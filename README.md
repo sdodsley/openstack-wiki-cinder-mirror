@@ -14,9 +14,9 @@ The newest real capture of any page here is dated 2026-09-18; the oldest is 2011
 | `docs/` | The browsable HTML version served by GitHub Pages: home page, filterable CI-systems table, full-text search, and every page with its earlier versions. Also works offline: open `docs/index.html` |
 | `INDEX.md` | Every recovered page, with capture counts and dates, linked to its Markdown copy |
 | `third-party-ci-systems.md` / `.csv` | One row per `ThirdPartySystems/<name>` page: system name, Gerrit account, contact, intent, structure, method, OpenStack programs, status |
-| `pages/` | Markdown copy of the newest archived version of each page (461 pages) |
-| `history/` | Earlier distinct versions of a page, named by the first capture that showed that content (265 files) |
-| `raw/` | The original HTML of every capture (1,420 files), one folder per page |
+| `pages/` | Markdown copy of the newest archived version of each page (463 pages) |
+| `history/` | Earlier distinct versions of a page, named by the first capture that showed that content (270 files) |
+| `raw/` | The original HTML of every capture (1,435 files), one folder per page |
 | `files/` | 20 original uploads: four PDFs, diagrams and Cinder PTG team photos |
 | `index/` | Wayback index listings, the download manifests, and `versions.tsv` (every distinct version of every page) |
 | `tools/` | The scripts that built this set |
@@ -26,10 +26,11 @@ Page groups:
 - **Cinder pages (107):** the main Cinder page (58 distinct versions, 2013 to 2026), PTG and mid-cycle
   summaries from Pike to Hibiscus, `Cinder/tested-3rdParty-drivers`, `Cinder/how-to-contribute-a-driver`,
   `Cinder/third-party-ci-status`, `Cinder/certified-drivers`, `CinderSupportMatrix`, `CinderMeetings`,
-  driver and blueprint pages, sprint pages.
+  driver and blueprint pages, and the three Cinder sprint (mid-cycle meetup) pages: Kilo, Liberty and Mitaka.
 - **Third-party CI pages (301):** `ThirdPartySystems` (10 versions, 2015 to 2026), 281 per-system pages,
   `Meetings/ThirdParty`, `ThirdPartyCIWorkingGroup`, the CI templates and category listings.
-- **Related pages (39):** volume feature and driver pages, `Manila` (main page only), `CrossProjectLiaisons`.
+- **Related pages (41):** volume feature and driver pages, `Manila` (main page only), `CrossProjectLiaisons`,
+  and the `Sprints` listing of all OpenStack sprints with `Sprints/Guidelines`.
 - **Pre-2013 pages (14):** pages from the wiki's earlier URL layout, including the 2012 Cinder page.
 
 ## Reading the copies

@@ -420,7 +420,7 @@ Recovered from the Internet Archive Wayback Machine. `pages/` holds the newest a
 | [ThirdPartySystems/ZadaraStorage_VPSA_CI](pages/ThirdPartySystems/ZadaraStorage_VPSA_CI.md) | 177232 | 4 | 2 | 2016-12-04 | 2026-09-02 |
 | [ThirdPartySystems/ZTE_cinder2_CI](pages/ThirdPartySystems/ZTE_cinder2_CI.md) | 131203 | 1 | 1 | 2019-08-23 | 2019-08-23 |
 
-## Related pages (volumes, drivers, meetings, sister projects) (39)
+## Related pages (volumes, drivers, meetings, sister projects) (41)
 
 | Page | Wiki revision id | Captures | Distinct versions | First capture | Last capture |
 | --- | --- | --- | --- | --- | --- |
@@ -452,6 +452,8 @@ Recovered from the Internet Archive Wayback Machine. `pages/` holds the newest a
 | [SnapshotVolume](pages/SnapshotVolume.md) | 17739 | 3 | 1 | 2016-06-17 | 2021-03-03 |
 | [SolidFireVolumeDriver](pages/SolidFireVolumeDriver.md) | 31024 | 3 | 1 | 2016-12-06 | 2021-02-26 |
 | [Special:PrefixIndex/EfficientVolumesFromImage/](pages/Special_PrefixIndex/EfficientVolumesFromImage/.md) |  | 1 | 1 | 2022-08-19 | 2022-08-19 |
+| [Sprints](pages/Sprints.md) | 130477 | 13 | 6 | 2014-09-15 | 2026-08-30 |
+| [Sprints/Guidelines](pages/Sprints/Guidelines.md) |  | 2 | 1 | 2015-09-13 | 2016-08-26 |
 | [Trove/Heat.ResizeVolume](pages/Trove/Heat.ResizeVolume.md) | 50198 | 1 | 1 | 2020-09-24 | 2020-09-24 |
 | [Trove/volume-data-snapshot-design](pages/Trove/volume-data-snapshot-design.md) | 58501 | 6 | 1 | 2014-09-20 | 2026-08-30 |
 | [VancouverSummit2018Summary](pages/VancouverSummit2018Summary.md) | 161841 | 3 | 1 | 2019-06-13 | 2026-09-05 |

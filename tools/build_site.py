@@ -640,6 +640,13 @@ def main():
     if ptg:
         home.append('<h2 class="wa-h">PTG and mid-cycle summaries</h2><p>' +
                     " &middot; ".join(plink(k, re.sub(r"^Cinder|Summary$", "", k)) for k in ptg) + "</p>")
+    sprints = sorted(k for k in pages if k.startswith("Sprints/Cinder"))
+    if sprints:
+        links = [plink(k, re.sub(r"^Sprints/Cinder|Sprint$", "", k) + " sprint") for k in sprints]
+        for key, label in (("Sprints", "All OpenStack sprints"), ("Sprints/Guidelines", "Sprint guidelines")):
+            if key in pages:
+                links.append(plink(key, label))
+        home.append('<h2 class="wa-h">Cinder sprints (mid-cycle meetups)</h2><p>' + " &middot; ".join(links) + "</p>")
     home.append('<h2 class="wa-h">All pages</h2>'
                 '<div class="wa-tools"><input type="search" data-filter="#wa-all" placeholder="Filter by page name" aria-label="Filter by page name">'
                 '<span class="wa-note" data-count="#wa-all"></span></div>'
