@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="client-nojs">
+<head>
+<meta charset="UTF-8" />
+<title>Cinder/tested-3rdParty-drivers - OpenStack</title>
+<meta name="generator" content="MediaWiki 1.25wmf4" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)" />
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd" />
+<link rel="alternate" hreflang="x-default" href="/wiki/Cinder/tested-3rdParty-drivers" />
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/" />
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom" />
+<link rel="stylesheet" href="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=ext.uls.nojs%7Cmediawiki.legacy.commonPrint%2Cshared%7Cmediawiki.ui.button&amp;only=styles&amp;skin=strapping&amp;*" />
+<link rel="stylesheet" href="/w/skins/strapping/bootstrap/css/bootstrap.css?303" media="screen" />
+<link rel="stylesheet" href="/w/skins/strapping/bootstrap/awesome/css/font-awesome.css?303" media="screen" />
+<link rel="stylesheet" href="/w/skins/strapping/screen.css?303" media="screen" />
+<link rel="stylesheet" href="/w/skins/strapping/theme.css?303" media="screen" /><meta name="ResourceLoaderDynamicStyles" content="" />
+<link rel="stylesheet" href="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=site&amp;only=styles&amp;skin=strapping&amp;*" />
+<style>a:lang(ar),a:lang(kk-arab),a:lang(mzn),a:lang(ps),a:lang(ur){text-decoration:none}
+/* cache key: openstack_wiki:resourceloader:filter:minify-css:7:d3155f57bef5c67e78be5cab96908cad */</style>
+<script src="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=strapping&amp;*"></script>
+<script>if(window.mw){
+mw.config.set({"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"Cinder/tested-3rdParty-drivers","wgTitle":"Cinder/tested-3rdParty-drivers","wgCurRevisionId":99218,"wgRevisionId":99218,"wgArticleId":3690,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["Cinder"],"wgBreakFrames":false,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"Cinder/tested-3rdParty-drivers","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"hidesig":true,"preview":false,"previewDialog":false,"publish":false},"wgULSAcceptLanguageList":[],"wgULSCurrentAutonym":"English","wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}"});
+}</script><script>if(window.mw){
+mw.loader.implement("user.options",function($,jQuery){mw.user.options.set({"ccmeonemails":0,"cols":80,"date":"default","diffonly":0,"disablemail":0,"editfont":"default","editondblclick":0,"editsectiononrightclick":0,"enotifminoredits":0,"enotifrevealaddr":0,"enotifusertalkpages":1,"enotifwatchlistpages":1,"extendwatchlist":1,"fancysig":0,"forceeditsummary":0,"gender":"unknown","hideminor":0,"hidepatrolled":0,"imagesize":2,"math":1,"minordefault":0,"newpageshidepatrolled":0,"nickname":"","norollbackdiff":0,"numberheadings":0,"previewonfirst":0,"previewontop":1,"rcdays":7,"rclimit":50,"rows":25,"showhiddencats":0,"shownumberswatching":1,"showtoolbar":1,"skin":"strapping","stubthreshold":0,"thumbsize":5,"underline":2,"uselivepreview":0,"usenewrc":1,"watchcreations":1,"watchdefault":1,"watchdeletion":0,"watchlistdays":3,"watchlisthideanons":0,"watchlisthidebots":0,"watchlisthideliu":0,"watchlisthideminor":0,"watchlisthideown":0,"watchlisthidepatrolled":0,"watchmoves":0,"watchrollback":0,
+"wllimit":250,"useeditwarning":1,"prefershttps":1,"openid-show-openid":true,"openid-userinfo-update-on-login-nickname":false,"openid-userinfo-update-on-login-email":false,"openid-userinfo-update-on-login-fullname":false,"openid-userinfo-update-on-login-language":false,"openid-userinfo-update-on-login-timezone":false,"usebetatoolbar":1,"usebetatoolbar-cgd":1,"translate":0,"translate-editlangs":"default","translate-recent-groups":"","translate-sandbox":"","echo-notify-show-link":true,"echo-show-alert":true,"echo-email-frequency":0,"echo-email-format":"plain-text","echo-subscriptions-email-system":true,"echo-subscriptions-web-system":true,"echo-subscriptions-email-user-rights":true,"echo-subscriptions-web-user-rights":true,"echo-subscriptions-email-other":false,"echo-subscriptions-web-other":true,"echo-subscriptions-email-edit-user-talk":false,"echo-subscriptions-web-edit-user-talk":true,"echo-subscriptions-email-reverted":false,"echo-subscriptions-web-reverted":true,
+"echo-subscriptions-email-article-linked":false,"echo-subscriptions-web-article-linked":false,"echo-subscriptions-email-mention":false,"echo-subscriptions-web-mention":true,"uls-preferences":"","language":"en","variant-gan":"gan","variant-iu":"iu","variant-kk":"kk","variant-ku":"ku","variant-shi":"shi","variant-sr":"sr","variant-tg":"tg","variant-uz":"uz","variant-zh":"zh","searchNs0":true,"searchNs1":false,"searchNs2":false,"searchNs3":false,"searchNs4":false,"searchNs5":false,"searchNs6":false,"searchNs7":false,"searchNs8":false,"searchNs9":false,"searchNs10":false,"searchNs11":false,"searchNs12":false,"searchNs13":false,"searchNs14":false,"searchNs15":false,"searchNs110":false,"searchNs111":false,"searchNs828":false,"searchNs829":false,"searchNs1198":false,"searchNs1199":false,"variant":"en"});},{},{});mw.loader.implement("user.tokens",function($,jQuery){mw.user.tokens.set({"editToken":"+\\","patrolToken":"+\\","watchToken":"+\\"});},{},{});
+/* cache key: openstack_wiki:resourceloader:filter:minify-js:7:9103c5351c1af08715851bded530c248 */
+}</script>
+<script>if(window.mw){
+mw.loader.load(["mediawiki.page.startup","mediawiki.legacy.wikibits","mediawiki.legacy.ajax","ext.uls.init","ext.uls.interface"]);
+}</script>
+<style type='text/css'>
+li#pt-openidlogin {
+background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+padding-left: 20px;
+text-transform: none;
+}
+</style>
+<!--[if lt IE 7]><style type="text/css">body{behavior:url("/w/skins/strapping/csshover.min.htc")}</style><![endif]-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="mediawiki ltr sitedir-ltr ns-0 ns-subject page-Cinder_tested-3rdParty-drivers skin-strapping action-view">
+
+<div id="userbar" class="navbar navbar-static">
+  <div class="navbar-inner">
+    <div style="width: auto;" class="container">
+
+      <div class="pull-left">
+                          <ul class="nav logo-container" role="navigation"><li id="p-logo"><a href="/wiki/Main_Page"  title="Visit the main page"><img src="https://wiki.openstack.org/w/images/thumb/c/c4/OpenStack_Logo_-_notext.png/30px-OpenStack_Logo_-_notext.png" alt="OpenStack"></a><li></ul>
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+            <li class="dropdown" id="p-namespaces" class="vectorMenu">
+                            <a data-toggle="dropdown" class="dropdown-toggle brand" role="menu">Page <b class="caret"></b></a>
+                                                                                                      <ul aria-labelledby="Namespaces" role="menu" class="dropdown-menu" >
+
+                <li id="ca-nstab-main" class="selected"><a href="/wiki/Cinder/tested-3rdParty-drivers"  title="View the content page [c]" accesskey="c" tabindex="-1">Page</a></li><li id="ca-talk" class="new"><a href="/w/index.php?title=Talk:Cinder/tested-3rdParty-drivers&amp;action=edit&amp;redlink=1"  title="Discussion about the content page [t]" accesskey="t" tabindex="-1">Discussion</a></li><li id="ca-viewsource"><a href="/w/index.php?title=Cinder/tested-3rdParty-drivers&amp;action=edit"  title="This page is protected.&#10;You can view its source [e]" accesskey="e" tabindex="-1">View source</a></li><li id="ca-history" class="collapsible"><a href="/w/index.php?title=Cinder/tested-3rdParty-drivers&amp;action=history"  title="Past revisions of this page [h]" accesskey="h" tabindex="-1">History</a></li></ul></li></ul>
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+          <li class="dropdown" id="p-Print/export" class="vectorMenu">
+          <a data-toggle="dropdown" class="dropdown-toggle" role="menu">Print/export <b class="caret"></b></a>
+          <ul aria-labelledby="Print/export" role="menu" class="dropdown-menu" >
+                <li class=""><a id="coll-create_a_book" href="/w/index.php?title=Special:Book&amp;bookcmd=book_creator&amp;referer=Cinder%2Ftested-3rdParty-drivers">Create a book</a></li>
+                <li class=""><a id="coll-download-as-rl" href="/w/index.php?title=Special:Book&amp;bookcmd=render_article&amp;arttitle=Cinder%2Ftested-3rdParty-drivers&amp;oldid=99218&amp;writer=rl">Download as PDF</a></li>
+                <li class=""><a id="t-print" href="/w/index.php?title=Cinder/tested-3rdParty-drivers&amp;printable=yes" title="Printable version of this page [p]" accesskey="p">Printable version</a></li>         </li>
+         </ul></ul>
+<!-- /Print/export -->
+
+<!-- 0 -->
+
+          <ul class="nav" role="navigation">
+
+            <li class="dropdown" id="p-toolbox" class="vectorMenu">
+
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">Tools <b class="caret"></b></a>
+
+              <ul aria-labelledby="Tools" role="menu" class="dropdown-menu" >
+
+                <li id="t-info"><a href="/w/index.php?title=Cinder/tested-3rdParty-drivers&amp;action=info" title="More information about this page">Page information</a></li><li id="t-permalink"><a href="/w/index.php?title=Cinder/tested-3rdParty-drivers&amp;oldid=99218" title="Permanent link to this revision of the page">Permanent link</a></li><li class="divider"></li><li id="t-specialpages"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q">Special pages</a></li><li id="t-recentchangeslinked"><a href="/wiki/Special:RecentChangesLinked/Cinder/tested-3rdParty-drivers" title="Recent changes in pages linked from this page [k]" accesskey="k">Related changes</a></li><li class="divider"></li><li id="t-whatlinkshere"><a href="/wiki/Special:WhatLinksHere/Cinder/tested-3rdParty-drivers" title="A list of all wiki pages that link here [j]" accesskey="j">What links here</a></li>              </ul>
+
+            </li>
+
+          </ul>
+          
+<!-- /0 -->
+      </div>
+
+      <div class="pull-right">
+        
+<!-- 0 -->
+            <form class="navbar-search" action="/w/index.php" id="searchform">
+              <input id="searchInput" class="search-query" type="search" accesskey="f" title="Special:Search" placeholder="Search" name="search" value="">
+              <input type="submit" name="fulltext" value="Search" title="Search the pages for this text" id="mw-searchButton" class="searchButton btn hidden" />            </form>
+
+          
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav pull-right" role="navigation">
+            <li class="dropdown" id="p-notifications" class="vectorMenu">
+                        </li>
+                        <li class="dropdown" id="p-createaccount" class="vectorMenu">
+                          </li>
+            <li class="dropdown" id="p-login" class="vectorMenu">
+            <li id="pt-login"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Cinder%2Ftested-3rdParty-drivers" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o">Log in</a></li>            </li>
+            <li class="dropdown" id="p-openidlogin" class="vectorMenu">
+            <li id="pt-openidlogin"><a href="/w/index.php?title=Special:OpenIDLogin&amp;returnto=Cinder/tested-3rdParty-drivers">Log in / create account with OpenID</a></li>            </li>
+                                    <li class="dropdown" id="p-personaltools" class="vectorMenu">
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">
+                <i class="icon-user"></i>
+                 <b class="caret"></b></a>
+              <ul aria-labelledby="Personal tools" role="menu" class="dropdown-menu" >
+              <li id="pt-uls" class="active"><a href="#" class="uls-trigger autonym">English</a></li>              </ul>
+            </li>
+                      </ul>
+          
+<!-- /0 -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <div id="mw-page-base" class="noprint"></div>
+    <div id="mw-head-base" class="noprint"></div>
+
+    <!-- Header -->
+    <div id="page-header" class="container signed-out">
+      <section class="span12">
+
+      
+      <ul class="navigation nav nav-pills pull-right searchform-disabled">
+
+      
+<!-- 0 -->
+
+                <li class=""><a href="http://www.openstack.org" id="n-Home" rel="nofollow">Home</a></li>
+                <li class=""><a href="http://www.openstack.org/software" id="n-Software" rel="nofollow">Software</a></li>
+                <li class=""><a href="http://www.openstack.org/user-stories" id="n-User-Stories" rel="nofollow">User Stories</a></li>
+                <li class=""><a href="http://www.openstack.org/community" id="n-Community" rel="nofollow">Community</a></li>
+                <li class=""><a href="http://www.openstack.org/profile" id="n-Profile" rel="nofollow">Profile</a></li>
+                <li class=""><a href="http://www.openstack.org/blog" id="n-Blog" rel="nofollow">Blog</a></li>
+                <li class=""><a href="http://wiki.openstack.org" id="n-Wiki" rel="nofollow">Wiki</a></li>
+                <li class=""><a href="http://docs.openstack.org" id="n-Documentation" rel="nofollow">Documentation</a></li>
+<!-- /coll-print_export -->
+
+      </ul>
+
+    </section>
+    </div>
+
+    
+    
+    <!-- content -->
+    <section id="content" class="mw-body container 0">
+      <div id="top"></div>
+      <div id="mw-js-message" style="display:none;"></div>
+            <!-- bodyContent -->
+      <div id="bodyContent">
+                        <!-- jumpto -->
+        <div id="jump-to-nav" class="mw-jump">
+          Jump to: <a href="#mw-head">navigation</a>,
+          <a href="#p-search">search</a>
+        </div>
+        <!-- /jumpto -->
+        
+        <!-- innerbodycontent -->
+                  <div id="innerbodycontent" class="row nolayout"><div class="offset1 span10">
+            <h1 id="firstHeading" class="firstHeading page-header">
+              <span dir="auto">Cinder/tested-3rdParty-drivers</span>
+            </h1>
+            <!-- subtitle -->
+            <div id="contentSub" ><span class="subpages">&lt; <a href="/wiki/Cinder" title="Cinder">Cinder</a></span></div>
+            <!-- /subtitle -->
+                        <div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Driver_Testing"><span class="tocnumber">1</span> <span class="toctext">Driver Testing</span></a>
+<ul>
+<li class="toclevel-2 tocsection-2"><a href="#Description"><span class="tocnumber">1.1</span> <span class="toctext">Description</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#Third_Party_CI_Requirements"><span class="tocnumber">1.2</span> <span class="toctext">Third Party CI Requirements</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#Existing_CI_Solutions"><span class="tocnumber">1.3</span> <span class="toctext">Existing CI Solutions</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#Current_Reporting_Cinder_CI.27s"><span class="tocnumber">1.4</span> <span class="toctext">Current Reporting Cinder CI's</span></a></li>
+<li class="toclevel-2 tocsection-6"><a href="#Questions"><span class="tocnumber">1.5</span> <span class="toctext">Questions</span></a></li>
+<li class="toclevel-2 tocsection-7"><a href="#FAQ"><span class="tocnumber">1.6</span> <span class="toctext">FAQ</span></a>
+<ul>
+<li class="toclevel-3 tocsection-8"><a href="#What_tests_do_I_use.3F"><span class="tocnumber">1.6.1</span> <span class="toctext">What tests do I use?</span></a></li>
+<li class="toclevel-3 tocsection-9"><a href="#How_do_I_configure_DevStack_so_my_Driver_Passes_Tempest.3F"><span class="tocnumber">1.6.2</span> <span class="toctext">How do I configure DevStack so my Driver Passes Tempest?</span></a></li>
+<li class="toclevel-3 tocsection-10"><a href="#How_do_I_run_my_CI_to_test_all_cinder_patches_with_my_driver_not_yet_merged.3F"><span class="tocnumber">1.6.3</span> <span class="toctext">How do I run my CI to test all cinder patches with my driver not yet merged?</span></a></li>
+<li class="toclevel-3 tocsection-11"><a href="#When_thirdparty_CI_voting_will_be_required.3F"><span class="tocnumber">1.6.4</span> <span class="toctext">When thirdparty CI voting will be required?</span></a></li>
+<li class="toclevel-3 tocsection-12"><a href="#How_do_I_test_FC_drivers.3F"><span class="tocnumber">1.6.5</span> <span class="toctext">How do I test FC drivers?</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h1><span class="mw-headline" id="Driver_Testing">Driver Testing</span></h1>
+<h3><span class="mw-headline" id="Description">Description</span></h3>
+<p>The Cinder community (and other OpenStack projects) have agreed that if a vendor wishes to submit a driver for their particular storage device that said vendor should also be required to set up a third party CI system in their lab which runs <a rel="nofollow" class="external text" href="https://wiki.openstack.org/wiki/Cinder/tested-3rdParty-drivers#What_tests_do_I_use.3F">Tempest volume tests</a> against their storage device for every Cinder commit, and provides feedback in to Gerrit.
+</p>
+<h3><span class="mw-headline" id="Third_Party_CI_Requirements">Third Party CI Requirements</span></h3>
+<ul><li> See the official <a rel="nofollow" class="external text" href="http://ci.openstack.org/third_party.html">Third Party Testing</a> wiki.</li>
+<li> Test all volume drivers your company has integrated in Cinder.</li>
+<li> Post all test results. Even if you have failure results, those need to be posted.</li>
+<li> Test all fabrics your solution uses.</li></ul>
+<p><br />
+For example, if your company has two volume drivers in Cinder and they both use ISCSI and FibreChannel, you would need to have a CI that tests against four backends and reports the results for each backend, for every Cinder upstream patch
+</p>
+<h3><span class="mw-headline" id="Existing_CI_Solutions">Existing CI Solutions</span></h3>
+<ul><li> Puppet modules for deploying OpenStack CI
+<ul><li> <a rel="nofollow" class="external text" href="https://github.com/openstack-infra/puppet-openstackci/tree/master/contrib">Git repo</a></li>
+<li> <a rel="nofollow" class="external text" href="http://lists.openstack.org/pipermail/openstack-dev/2015-November/080058.html">Mailing list information about CI</a></li>
+<li> Questions can be answered on the #openstack-infra IRC channel</li></ul></li></ul>
+<ul><li> For historical background you can review Jay Pipe's external testing series
+<ul><li> <b>Note:</b> Jay's repo is outdated, but the articles are useful to read. A more updated fork exists.</li>
+<li> <a rel="nofollow" class="external text" href="https://github.com/jaypipes/os-ext-testing">Git Repo</a></li>
+<li> <a rel="nofollow" class="external text" href="http://www.joinfu.com/2014/01/understanding-the-openstack-ci-system/">Understanding the OpenStack CI</a></li>
+<li> <a rel="nofollow" class="external text" href="http://www.joinfu.com/2014/02/setting-up-an-external-openstack-testing-system/">Setting up CI Part 1</a></li>
+<li> <a rel="nofollow" class="external text" href="http://www.joinfu.com/2014/02/setting-up-an-openstack-external-testing-system-part-2">Setting up a CI Part 2</a></li></ul></li></ul>
+<h3><span class="mw-headline" id="Current_Reporting_Cinder_CI.27s">Current Reporting Cinder CI's</span></h3>
+<p>See the <a rel="nofollow" class="external text" href="http://ci-watch.tintri.com/project?project=cinder&amp;time=7+days">list</a>.
+</p>
+<h3><span class="mw-headline" id="Questions">Questions</span></h3>
+<ul><li> Join <a rel="nofollow" class="external text" href="https://wiki.openstack.org/wiki/Meetings/ThirdParty">Third Party Meeting</a></li>
+<li> Reach out to IRC nicks DuncanT or asselin on Freenode #openstack-cinder.</li></ul>
+<h3><span class="mw-headline" id="FAQ">FAQ</span></h3>
+<h4><span class="mw-headline" id="What_tests_do_I_use.3F">What tests do I use?</span></h4>
+<p>Use the OpenStack integration test suite <a rel="nofollow" class="external text" href="http://git.openstack.org/cgit/openstack/tempest">Tempest</a>. The volume related tests can be started with the following command from a Tempest repo:
+</p>
+<pre>
+tox -e all -- volume | tee -a console.log.out
+</pre>
+<p>For those using devstack-gate export this variable before running the job:
+</p>
+<pre>
+export DEVSTACK_GATE_TEMPEST_REGEX=&quot;volume&quot;
+</pre>
+<h4><span class="mw-headline" id="How_do_I_configure_DevStack_so_my_Driver_Passes_Tempest.3F">How do I configure DevStack so my Driver Passes Tempest?</span></h4>
+<p>Sample local.conf for devstack setup.
+</p>
+<pre>
+[[local|localrc]]
+ADMIN_PASSWORD=password
+MYSQL_PASSWORD=password
+RABBIT_PASSWORD=password
+SERVICE_PASSWORD=password
+SERVICE_TOKEN=password
+
+# These options define  expected driver capabilities
+TEMPEST_VOLUME_DRIVER=foo
+TEMPEST_VOLUME_VENDOR=&quot;Foo Inc&quot;
+TEMPEST_STORAGE_PROTOCOL=iSCSI
+
+# These options allow you to specify a branch other than &quot;master&quot; be used
+CINDER_REPO=https://review.openstack.org/openstack/cinder
+CINDER_BRANCH=refs/changes/83/72183/4
+
+# Disable security groups entirely
+Q_USE_SECGROUP=False
+LIBVIRT_FIREWALL_DRIVER=nova.virt.firewall.NoopFirewallDriver
+CINDER_SECURE_DELETE=False
+
+[[post-config|$CINDER_CONF]]
+volume_driver=cinder.volume.drivers.foo.FooDriver
+</pre>
+<h4><span class="mw-headline" id="How_do_I_run_my_CI_to_test_all_cinder_patches_with_my_driver_not_yet_merged.3F">How do I run my CI to test all cinder patches with my driver not yet merged?</span></h4>
+<p>If using devstack-gate use the pre-test-hook to cherry-pick your driver on top of the cinder patch under review. If you've submitted your change to gerrit, you can use something like the following:
+</p>
+<pre>
+function pre_test_hook {
+    echo &quot;Cherry-picking latest driver from gerrit&quot;
+    cd $BASE/new/cinder
+
+    # fetch latest patchset from gerrit
+    UPSTREAM_REMOTE=https://review.openstack.org/openstack/cinder
+
+    # set this to your gerrit change number
+    CHANGE_NUM=999999
+
+    PATCHSET_BASE=refs/changes/${CHANGE_NUM:(-2)}/$CHANGE_NUM
+    LATEST_PATCHSET=$(git ls-remote $UPSTREAM_REMOTE $PATCHSET_BASE/\* |
+                      sort -t/ -k 5 -n | tail -n1 | cut -d$'\t' -f2)
+
+    if [ -z &quot;$LATEST_PATCHSET&quot; ]; then
+        echo &quot;Failed to determine latest patchset of $PATCHSET_BASE from $UPSTREAM_REMOTE&quot;
+        exit 1
+    fi
+
+    echo &quot;Latest patchset ref is $LATEST_PATCHSET&quot;
+
+    git fetch $UPSTREAM_REMOTE $LATEST_PATCHSET &amp;&amp; git cherry-pick FETCH_HEAD
+}
+</pre>
+<p>If you haven't submitted your change to gerrit yet, you'll have to fetch the change from your own repository (github or otherwise). For example:
+</p>
+<pre>
+function pre_test_hook {
+    echo &quot;Cherry-picking latest driver from private repository&quot;
+    cd $BASE/new/cinder
+
+    VENDOR_REMOTE=https://www.github.com/vendor/cinder-driver
+    REFSPEC=bp/new-cinder-driver
+
+    git fetch $VENDOR_REMOTE $REFSPEC &amp;&amp; git cherry-pick FETCH_HEAD
+}
+</pre>
+<p>Otherwise you can make the changes prior to calling stack.sh or via a custom <a rel="nofollow" class="external text" href="http://docs.openstack.org/developer/devstack/plugins.html">devstack plugin</a>.
+</p>
+<h4><span class="mw-headline" id="When_thirdparty_CI_voting_will_be_required.3F">When thirdparty CI voting will be required?</span></h4>
+<p>Once third party CI's become more common and stable, we'll revisit the subject. This was agreed in a  <a rel="nofollow" class="external text" href="http://eavesdrop.openstack.org/meetings/cinder/2014/cinder.2014-10-15-16.00.log.html">discussion</a> on October 15th 2014. In a <a rel="nofollow" class="external text" href="http://eavesdrop.openstack.org/meetings/cinder/2015/cinder.2015-04-08-16.00.log.html#l-34">discussion</a> on April 8th 2015, it was agreed that open source solutions that have Infra hosted CI's could have the chance to vote.
+</p>
+<h4><span class="mw-headline" id="How_do_I_test_FC_drivers.3F">How do I test FC drivers?</span></h4>
+<p>Use PCI Passthrough to give the VM access to the FC PCI Device
+Scripts available here: <a rel="nofollow" class="external free" href="http://git.openstack.org/cgit/openstack/third-party-ci-tools/tree/provisioning_scripts/fibre_channel">http://git.openstack.org/cgit/openstack/third-party-ci-tools/tree/provisioning_scripts/fibre_channel</a>
+</p>
+<!-- 
+NewPP limit report
+CPU time usage: 0.024 seconds
+Real time usage: 0.025 seconds
+Preprocessor visited node count: 91/1000000
+Preprocessor generated node count: 152/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+-->
+
+<!-- Saved in parser cache with key openstack_wiki:pcache:idhash:3690-0!*!*!!en!*!* and timestamp 20160322031903 and revision id 99218
+ -->
+</div>          </div></div>
+                <!-- /innerbodycontent -->
+
+                <!-- printfooter -->
+        <div class="printfooter">
+        Retrieved from "<a dir="ltr" href="https://wiki.openstack.org/w/index.php?title=Cinder/tested-3rdParty-drivers&amp;oldid=99218">https://wiki.openstack.org/w/index.php?title=Cinder/tested-3rdParty-drivers&amp;oldid=99218</a>"        </div>
+        <!-- /printfooter -->
+                        <!-- catlinks -->
+        <div id='catlinks' class='catlinks'><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="/wiki/Special:Categories" title="Special:Categories">Category</a>: <ul><li><a href="/wiki/Category:Cinder" title="Category:Cinder">Cinder</a></li></ul></div></div>        <!-- /catlinks -->
+                        <div class="visualClear"></div>
+        <!-- debughtml -->
+                <!-- /debughtml -->
+      </div>
+      <!-- /bodyContent -->
+    </section>
+    <!-- /content -->
+
+      <!-- footer -->
+
+      
+      <div id="footer" class="footer container">
+        <div class="row">
+    
+            <ul id="footer-places">
+                              <li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy policy</a></li>
+                              <li id="footer-places-about"><a href="/wiki/OpenStack:About" title="OpenStack:About">About OpenStack</a></li>
+                              <li id="footer-places-disclaimer"><a href="/wiki/OpenStack:General_disclaimer" title="OpenStack:General disclaimer">Disclaimers</a></li>
+                              <li id="footer-places-mobileview"><a href="https://wiki.openstack.org/w/index.php?title=Cinder/tested-3rdParty-drivers&amp;mobileaction=toggle_view_mobile" class="noprint stopMobileRedirectToggle">Mobile view</a></li>
+                                        </ul>
+                                <ul id="footer-icons" class="noprint">
+                  <li id="footer-copyrightico">
+                    <a href="http://creativecommons.org/licenses/by/3.0/"><img src="/w/resources/assets/licenses/cc-by.png" alt="Attribution 3.0 Unported (CC BY 3.0)" width="88" height="31" /></a>
+                  </li>
+                  <li id="footer-poweredbyico">
+                    <a href="//www.mediawiki.org/"><img src="/w/resources/assets/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" width="88" height="31" /></a>
+                  </li>
+                </ul>
+                  </div>
+      </div>
+      <!-- /footer -->
+
+
+    <script>/*<![CDATA[*/window.jQuery && jQuery.ready();/*]]>*/</script><script>if(window.mw){
+mw.loader.state({"skins.strapping":"loading","site":"loading","user":"ready","user.groups":"ready"});
+}</script>
+<script>if(window.mw){
+document.write("\u003Cscript src=\"https://wiki.openstack.org/w/load.php?debug=false\u0026amp;lang=en\u0026amp;modules=skins.strapping\u0026amp;only=scripts\u0026amp;skin=strapping\u0026amp;*\"\u003E\u003C/script\u003E");
+}</script>
+<script>if(window.mw){
+mw.loader.load(["mediawiki.toc","mediawiki.action.view.postEdit","mediawiki.user","mediawiki.hidpi","mediawiki.page.ready","mediawiki.searchSuggest","ext.uls.pt"],null,true);
+}</script>
+<script src="//bits.wikimedia.org/geoiplookup"></script>
+<script>if(window.mw){
+document.write("\u003Cscript src=\"https://wiki.openstack.org/w/load.php?debug=false\u0026amp;lang=en\u0026amp;modules=site\u0026amp;only=scripts\u0026amp;skin=strapping\u0026amp;*\"\u003E\u003C/script\u003E");
+}</script>
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("UA-17511903-1");
+pageTracker._trackPageview();
+} catch(err) {}
+</script><script>if(window.mw){
+mw.config.set({"wgBackendResponseTime":393});
+}</script>
+  </body>
+</html>

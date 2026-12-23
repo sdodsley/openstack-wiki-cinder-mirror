@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Cinder/MultiVolumeBackend - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../../index.html">wiki.openstack.org archive</a>
+<a href="../../../index.html">All pages</a>
+<a href="../../../ci-systems.html">CI systems</a>
+<a href="../../../files.html">Files</a>
+<form action="../../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../../index.html">All pages</a> / Pre-2013 wiki</div>
+<h1 class="wa-title">Cinder/MultiVolumeBackend</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2012-12-22<span class="wa-sep">|</span><a href="https://web.archive.org/web/20121222131243/http://wiki.openstack.org:80/Cinder/MultiVolumeBackend" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/Cinder/MultiVolumeBackend</div>
+<article class="wa-content"><span id="top"></span>
+<span id="line-1"></span><ul><li><p><strong>Launchpad Entry</strong>: <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/cinder/+spec/multi-volume-backends" class="wa-ext">https://blueprints.launchpad.net/cinder/+spec/multi-volume-backends</a> <span id="line-2"></span></p></li><li><p><strong>Created</strong>: 8 Aug 2012 <span id="line-3"></span></p></li><li><p><strong>Contributors</strong>: Nirmal Ranganathan <span id="line-4"></span><span id="line-5"></span></p></li></ul><p>
+</p><h2 id="Summary">Summary</h2>
+<span id="line-6"></span><span id="line-7"></span><p>Allow managing multi volume backends from a single volume manager. Right now there's a 1-1 mapping of manager-driver. This blueprint aims to provide suport for 1-n manager-drivers, where by certain volume drivers that really don't depend on local host storage can take advantage of this to manager multi backends without having to run multi volume managers. <span id="line-8"></span><span id="line-9"></span></p><p>The thought is to use the existing configuration sections to distinguish the various drivers to load for a single volume manager. <span id="line-10"></span><span id="line-11"></span></p><p>
+</p><h2 id="Release_Note">Release Note</h2>
+<span id="line-12"></span><ol><li>Run one or more drivers with a single volume manager. <span id="line-13"></span></li><li>Adds support for volume backends within the volumes table to distinguish which driver to choose for a certain volume. <span id="line-14"></span><span id="line-15"></span></li></ol><p>
+</p><h2 id="Rationale">Rationale</h2>
+<span id="line-16"></span><span id="line-17"></span><p>Currently there's no way to manage multi backends, it's 1-1. This provides more flexibility for an operator manager several backends, where they could just run 2 or 3 volume managers for load balancing instead of having to run multi instances of volume managers for each of the backends plus if they need to load balance it.  <span id="line-18"></span><span id="line-19"></span></p><p>
+</p><h2 id="User_stories">User stories</h2>
+<span id="line-20"></span><span id="line-21"></span><p>No user facing impact. <span id="line-22"></span><span id="line-23"></span></p><p>
+</p><h2 id="Design">Design</h2>
+<span id="line-24"></span><span id="line-25"></span><p>Provide a way in the configuration to support multiple sections per volume driver configuration. <span id="line-26"></span><span id="line-27"></span></p><p>
+</p><h2 id="Implementation">Implementation</h2>
+<span id="line-28"></span><span id="line-29"></span><p>
+</p><h3 id="Sample_Config">Sample Config</h3>
+<span id="line-30"></span><span id="line-31"></span><p>Here's how the configuration would look like with the new changes. <span id="line-32"></span>NOTE: You can still run the regular 1-1 manager-driver with the existing configuration options. <span id="line-33"></span><span id="line-34"></span></p><p><span id="line-35"></span><span id="line-36"></span><span id="line-37"></span><span id="line-38"></span><span id="line-39"></span><span id="line-40"></span><span id="line-41"></span><span id="line-42"></span><span id="line-43"></span><span id="line-44"></span><span id="line-45"></span><span id="line-46"></span><span id="line-47"></span><span id="line-48"></span><span id="line-49"></span><span id="line-50"></span><span id="line-51"></span><span id="line-52"></span><span id="line-53"></span></p><pre><span id="line-1"></span>[DEFAULT]
+<span id="line-2"></span>iscsi_helper=tgtadm
+<span id="line-3"></span>
+<span id="line-4"></span># Multi Volume Backend support
+<span id="line-5"></span>multi_backend_support=True
+<span id="line-6"></span>multi_backend_configs=locallvm,cluster1
+<span id="line-7"></span>
+<span id="line-8"></span>[locallvm]
+<span id="line-9"></span>volume_driver=nova.volume.driver.ISCSIDriver
+<span id="line-10"></span>volume_group=cinder-volumes
+<span id="line-11"></span>
+<span id="line-12"></span>[cluster1]
+<span id="line-13"></span>volume_driver=nova.volume.san.HpSanISCSIDriver
+<span id="line-14"></span>san_ip=x.x.x.x
+<span id="line-15"></span>san_ssh_port=123
+<span id="line-16"></span>san_login=foo
+<span id="line-17"></span>san_password=bar
+<span id="line-18"></span>san_clustername=cluster1</pre><span id="line-54"></span><span id="line-55"></span><p>
+</p><h3 id="Code_Changes">Code Changes</h3>
+<span id="line-56"></span><span id="line-57"></span><p>Mostly update the volume manager to support multi drivers and update the drivers to load configuration on startup rather than loading then when they need it. <span id="line-58"></span><span id="line-59"></span></p><p>
+</p><h3 id="Migration">Migration</h3>
+<span id="line-60"></span><span id="line-61"></span><p>
+</p><h4 id="Additions:">Additions:</h4>
+<span id="line-62"></span><ol><li>volume_backends <span id="line-63"></span><ol><li>created_at  - datetime <span id="line-64"></span></li><li>updated_at - datetime <span id="line-65"></span></li><li>deleted_at - datetime <span id="line-66"></span></li><li>deleted - tinyint(1) <span id="line-67"></span></li><li>id - int(11) <span id="line-68"></span></li><li>name - varchar(255) <span id="line-69"></span></li><li>description - varchar(255) <span id="line-70"></span><span id="line-71"></span></li></ol></li></ol><p>
+</p><h4 id="Modifications:">Modifications:</h4>
+<span id="line-72"></span><ol><li>volumes <span id="line-73"></span><ol><li>backend_id - int(11) Foreign key to volume_backends.id <span id="line-74"></span><span id="line-75"></span></li></ol></li></ol><p>
+</p><h2 id="Test.2BAC8-Demo_Plan">Test/Demo Plan</h2>
+<span id="line-76"></span><span id="line-77"></span><p>TBD <span id="line-78"></span><span id="line-79"></span><span id="line-80"></span></p><p><hr></p><p> <span id="line-81"></span><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/CategorySpec" class="wa-wb">CategorySpec</a> <span id="line-82"></span><span id="bottom"></span></p></article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

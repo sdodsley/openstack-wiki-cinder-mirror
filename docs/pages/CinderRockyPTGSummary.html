@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CinderRockyPTGSummary - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">CinderRockyPTGSummary</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2019-06-13 to 2026-09-05<span class="wa-sep">|</span><a href="https://web.archive.org/web/20190613073423/https://wiki.openstack.org/wiki/CinderRockyPTGSummary" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CinderRockyPTGSummary<span class="wa-sep">|</span>Wiki revision 160548</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1"><a href="#Rocky_Development_Priorities"><span class="tocnumber">2</span> <span class="toctext">Rocky Development Priorities</span></a></li>
+<li class="toclevel-1"><a href="#Wednesday_2.2F28.2F2018"><span class="tocnumber">3</span> <span class="toctext">Wednesday 2/28/2018</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Support_signature_verification_when_create_from_image"><span class="tocnumber">3.1</span> <span class="toctext">Support signature verification when create from image</span></a></li>
+<li class="toclevel-2"><a href="#Generic_Backup"><span class="tocnumber">3.2</span> <span class="toctext">Generic Backup</span></a></li>
+<li class="toclevel-2"><a href="#Support_restore_backup_to_different_volumes_simultaneously"><span class="tocnumber">3.3</span> <span class="toctext">Support restore backup to different volumes simultaneously</span></a></li>
+<li class="toclevel-2"><a href="#Automatic_config_generation"><span class="tocnumber">3.4</span> <span class="toctext">Automatic config generation</span></a></li>
+<li class="toclevel-2"><a href="#Revisit_grouping_release_notes"><span class="tocnumber">3.5</span> <span class="toctext">Revisit grouping release notes</span></a></li>
+<li class="toclevel-2"><a href="#Condense.2FStandardize_on_Base_Set_of_Config_Options"><span class="tocnumber">3.6</span> <span class="toctext">Condense/Standardize on Base Set of Config Options</span></a></li>
+<li class="toclevel-2"><a href="#Support_AZ_in_volume_type"><span class="tocnumber">3.7</span> <span class="toctext">Support AZ in volume type</span></a></li>
+<li class="toclevel-2"><a href="#Mark_volume_backend_or_pool_sold_out"><span class="tocnumber">3.8</span> <span class="toctext">Mark volume backend or pool sold out</span></a></li>
+<li class="toclevel-2"><a href="#Path_forward_with_our_documentation"><span class="tocnumber">3.9</span> <span class="toctext">Path forward with our documentation</span></a></li>
+<li class="toclevel-2"><a href="#Mutable_config_options"><span class="tocnumber">3.10</span> <span class="toctext">Mutable config options</span></a></li>
+<li class="toclevel-2"><a href="#Zoning_enhancements"><span class="tocnumber">3.11</span> <span class="toctext">Zoning enhancements</span></a></li>
+<li class="toclevel-2"><a href="#Auto_max_over_subscription_ratio_agreement"><span class="tocnumber">3.12</span> <span class="toctext">Auto max_over_subscription_ratio agreement</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Thursday_3.2F1.2F2018"><span class="tocnumber">4</span> <span class="toctext">Thursday 3/1/2018</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Nova.2FCinder_Cross_Project_Time"><span class="tocnumber">4.1</span> <span class="toctext">Nova/Cinder Cross Project Time</span></a></li>
+<li class="toclevel-2"><a href="#Cinder_new_attach_flow_fixes.2C_Multi-attach"><span class="tocnumber">4.2</span> <span class="toctext">Cinder new attach flow fixes, Multi-attach</span></a></li>
+<li class="toclevel-2"><a href="#Update_attachments_on_replication_failover"><span class="tocnumber">4.3</span> <span class="toctext">Update attachments on replication failover</span></a></li>
+<li class="toclevel-2"><a href="#Volume_details_shows_attached_compute_host_for_non-admins"><span class="tocnumber">4.4</span> <span class="toctext">Volume details shows attached compute host for non-admins</span></a></li>
+<li class="toclevel-2"><a href="#Bulk_Volume_Create.2FAttach"><span class="tocnumber">4.5</span> <span class="toctext">Bulk Volume Create/Attach</span></a></li>
+<li class="toclevel-2"><a href="#Continued_Cinder_Only_Time"><span class="tocnumber">4.6</span> <span class="toctext">Continued Cinder Only Time</span></a></li>
+<li class="toclevel-2"><a href="#Core_Activity_Concerns"><span class="tocnumber">4.7</span> <span class="toctext">Core Activity Concerns</span></a></li>
+<li class="toclevel-2"><a href="#python3_concerns"><span class="tocnumber">4.8</span> <span class="toctext">python3 concerns</span></a></li>
+<li class="toclevel-2"><a href="#Cinder-tempest-plugin_discussions"><span class="tocnumber">4.9</span> <span class="toctext">Cinder-tempest-plugin discussions</span></a></li>
+<li class="toclevel-2"><a href="#Work_for_an_Intern"><span class="tocnumber">4.10</span> <span class="toctext">Work for an Intern</span></a></li>
+<li class="toclevel-2"><a href="#Revisiting_the_capabilities_matrix"><span class="tocnumber">4.11</span> <span class="toctext">Revisiting the capabilities matrix</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Friday_3.2F2.2F2018"><span class="tocnumber">5</span> <span class="toctext">Friday 3/2/2018</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Quota_improvement_work"><span class="tocnumber">5.1</span> <span class="toctext">Quota improvement work</span></a></li>
+<li class="toclevel-2"><a href="#Migration_to_privsep"><span class="tocnumber">5.2</span> <span class="toctext">Migration to privsep</span></a></li>
+<li class="toclevel-2"><a href="#Numerous_problems_with_backup_discovered_by_Gorka"><span class="tocnumber">5.3</span> <span class="toctext">Numerous problems with backup discovered by Gorka</span></a></li>
+<li class="toclevel-2"><a href="#Scheduler_concerns"><span class="tocnumber">5.4</span> <span class="toctext">Scheduler concerns</span></a></li>
+<li class="toclevel-2"><a href="#Using_Cinder_Drivers_outside_of_Cinder"><span class="tocnumber">5.5</span> <span class="toctext">Using Cinder Drivers outside of Cinder</span></a></li>
+<li class="toclevel-2"><a href="#HA_Development_Support"><span class="tocnumber">5.6</span> <span class="toctext">HA Development Support</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h3><span id="Introduction" class="mw-headline">Introduction</span></h3>
+<p>This page contains a summary of the subjects covered during the Queens PTG in Dublin, Ireland Wednesday February 28th, through Friday March 2nd, 2018.
+</p><p>The full etherpad and all associated notes may be found  <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-ptg-rocky" class="wa-ext">here.</a>
+<br>
+<br>
+<br>
+</p>
+<h2><span id="Rocky_Development_Priorities" class="mw-headline">Rocky Development Priorities</span></h2>
+<pre>*<b>HA Documentation</b>
+*<b>HA Fixes</b>
+*<b>Scheduler Fixes to Support HA</b>
+*<b>Replication Failover FIxes</b>
+*<b>Quota Fixes</b>
+*<b>Fixes for Attachment Handling During Replication Failover</b>
+*<b>Image Signing</b>
+*<b>Volume Type AZ</b>
+*<b>Generic Backup Implementation</b>
+*<b>Privsep</b>
+*<b>Support Sold Out Mechanism in Scheduler</b>
+</pre>
+<hr>
+<h2><span id="Wednesday_2.2F28.2F2018" class="mw-headline">Wednesday 2/28/2018</span></h2>
+<p><a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-ptg-rocky-wednesday" class="wa-ext">Etherpad with Detailed Notes</a>
+</p><p><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=Qv-BnuCUE5o&amp;feature=youtu.be" class="wa-ext">Video Recording Part 1</a>
+</p>
+<h3><span id="Support_signature_verification_when_create_from_image" class="mw-headline">Support signature verification when create from image</span></h3>
+<ul><li><b>Decision:</b>  We do wish to go forward with this feature.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Agreement:</b> We will add a config option for this.  It should be enabled by default.  If the signature is in the image we verify it, if not there is nothing to do.
+*<b>Agreement:</b>  We will need to look close at where there are places in the code path that an image is being moved and make sure that we do appropriate checking.
+*<b>Action (tommylikehu):</b>  Ensure that we have pointers the documentation explaining how to set up the keys and signing.
+*<b>Action (jungleboyj):</b>  Add the spec to the spec review list:  <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/384143/" class="wa-ext">https://review.openstack.org/#/c/384143/</a>
+</pre>
+<p><br>
+</p>
+<h3><span id="Generic_Backup" class="mw-headline">Generic Backup</span></h3>
+<ul><li><b>Decision:</b>  We do want to continue forward implementing this.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (e0ne):</b>  Create documentation that indicates where this works and does not.
+*<b>Action (e0ne):</b>  Update the spec based on how the code is developed.
+*<b>Action (eharney):</b>   To review the following patch:  <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/543967/" class="wa-ext">https://review.openstack.org/#/c/543967/</a>
+</pre>
+<p><br>
+<a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=wxRXjSlYT0o&amp;feature=youtu.be" class="wa-ext">Video Recording Part 2</a>
+</p><p><br>
+</p>
+<h3><span id="Support_restore_backup_to_different_volumes_simultaneously" class="mw-headline">Support restore backup to different volumes simultaneously</span></h3>
+<ul><li><b>Decision:</b>  This is not something that we want to do as it really seems to be an inappropriate use of backup.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (abishop):</b>  To create a bug on narrowing the lock timing on creating a volume from the image cache. (method: _create_from_image_cache_or_download in cinder/volume/flows/manager/create_volume.py)
+</pre>
+<p><br>
+</p>
+<h3><span id="Automatic_config_generation" class="mw-headline">Automatic config generation</span></h3>
+<ul><li><b>Decision:</b>  This needs to be investigated and understood as far as how this can be automated/updated.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Agreement:</b>  This is a relatively critical thing to work on given the user experience impact. 
+*<b>Action (patrickeast):</b>  See if we can find the documentation for shared backend config options.
+*<b>Action (jungleboyj):</b>  Figure out how to bring in the extension for oslo.sphinx.
+*<b>Action (jungleboyj):</b>  Try migrating over the LVM driver to be automated as a first patch.
+</pre>
+<p><br>
+</p>
+<h3><span id="Revisit_grouping_release_notes" class="mw-headline">Revisit grouping release notes</span></h3>
+<ul><li><b>Decision:</b>  The release notes are not as user friendly as we would like.  Work in this area would be good.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (jungleboyj):</b>  Start documenting some standards around release note file names.  I.E. &lt;driver&gt;-&lt;what is being done (add|remove|fix|destroy)&gt;-&lt;description&gt;
+*<b>Action (jungleboyj):</b>  Figure out how the release note build process is working and document anything that might help us to better leverage the process.
+*<b>Action (jungleboyj):</b>  Clean up issues with existing notes.
+</pre>
+<p><br>
+</p>
+<h3><span id="Condense.2FStandardize_on_Base_Set_of_Config_Options" class="mw-headline">Condense/Standardize on Base Set of Config Options</span></h3>
+<ul><li><b>Decision:</b>  We do not want to pursue this further right now as we have enough other work to do to get the config options cleaned up.</li></ul>
+<p><br>
+</p><p><br>
+<a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=4mC_dxvTAw0&amp;feature=youtu.be" class="wa-ext">Video Recording Part 3</a>
+</p><p><br>
+</p>
+<h3><span id="Support_AZ_in_volume_type" class="mw-headline">Support AZ in volume type</span></h3>
+<ul><li><b>Decision:</b>  The team supports making this change.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (team):</b>  Need to review the spec:  <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/542691/" class="wa-ext">https://review.openstack.org/#/c/542691/</a>
+*<b>Action (tommylikehu):</b>  To propose code based on the final spec.
+</pre>
+<p><br>
+</p>
+<h3><span id="Mark_volume_backend_or_pool_sold_out" class="mw-headline">Mark volume backend or pool sold out</span></h3>
+<ul><li><b>Decision:</b>  The team needs to better understand what is really being proposed before making a decision.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (tommylikehu):</b>  To create a spec that addresses the items discussed and documented in the etherpad and we will continue discussion/review.
+</pre>
+<p><br>
+<a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=Rv_IwoXUWRo&amp;feature=youtu.be" class="wa-ext">Video Recording Part 4</a>
+</p><p><br>
+</p>
+<h3><span id="Path_forward_with_our_documentation" class="mw-headline">Path forward with our documentation</span></h3>
+<ul><li><b>Decision:</b>  Our documentation does need work and is something to put attention into during the Rocky cycle.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (datasundae):</b>  First step is to run through the process and verify it works for Ubuntu and fix it.  Determine what may need to be added or removed.
+*<b>Action (datasundae):</b>  Update the installation guide landing page to better describe what it is there for installation instructions.  Add links to devstack for development environment installation.  Add links to distributor install guides if appropriate.
+*<b>Action (eharney and hemna):</b>   Verify the SuSE and Red Hat documentation.  It is broken ... should be fixed.
+*<b>Action (smcginnis):</b>  Review upgrade guide to verify validity for current release. 
+*<b>Action (smcginnis):</b>  Add the option changes information for Queens.
+*<b>Action (jungleboyj):</b>  Propose forum topic on on documentation for Cinder.
+</pre>
+<p><br>
+</p>
+<h3><span id="Mutable_config_options" class="mw-headline">Mutable config options</span></h3>
+<ul><li><b>Decision:</b>  We need to make sure that what we think works for Cinder is working and can address doing more in the future.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (NEEDS OWNER):</b>  Ensure that the existing log level support for a mutable option works.
+*<b>Action (NEEDS OWNER):</b>  Make sure we don't restart our services with a SIGHUP.
+*<b>Agreement:</b>  If additional mutable config options are needed it will mostly likely be by driver developers.  We can work with them to get the features added when that time comes.
+</pre>
+<p><br>
+</p>
+<h3><span id="Zoning_enhancements" class="mw-headline">Zoning enhancements</span></h3>
+<ul><li><b>Decision:</b>  Team is in support of continuing to improve the zoning support.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (gman-tx):</b>  Will put up a patch to add the ability for the FCZM to do blacklists and also look into options to zone in parallel.
+*<b>Action (hemna):</b>  Will rebase the following patch to move the FCZM out to its own library:  <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/472855/" class="wa-ext">https://review.openstack.org/#/c/472855/</a>
+*<b>Action (hemna):</b>  Going to check if they have 3Pars that have FC and looking into what would need to be done to zone only on the first volume attach for an array.
+</pre>
+<p><br>
+</p>
+<h3><span id="Auto_max_over_subscription_ratio_agreement" class="mw-headline">Auto max_over_subscription_ratio agreement</span></h3>
+<ul><li><b>Decision:</b>  Do not want to have multiple config options supporting this.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (erlon):</b>  To talk to patrickeast and Nikesh to find out if the options that are in their drivers can be changed to use the common option that was added.
+</pre>
+<p><br>
+</p>
+<hr>
+<h2><span id="Thursday_3.2F1.2F2018" class="mw-headline">Thursday 3/1/2018</span></h2>
+<p><a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-ptg-rocky-thursday" class="wa-ext">Etherpad with Detailed Notes</a>
+</p>
+<h3><span id="Nova.2FCinder_Cross_Project_Time" class="mw-headline">Nova/Cinder Cross Project Time</span></h3>
+<h3><span id="Cinder_new_attach_flow_fixes.2C_Multi-attach" class="mw-headline">Cinder new attach flow fixes, Multi-attach</span></h3>
+<ul><li><b>Decision:</b>  There are a number of issues that need to be investigated and fixed.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Agreement:</b>  Second attachment is going to RW by default.  If the user wants RO then they need to specify it.  You can turn off multi-attach by policy if admins don't want to have this possible.
+*<b>Agreement:</b>  The compute API should be changed to allow the user to pass through the attach mode so Nova and then tell Cinder what mode to use for attachment.
+*<b>Agreement:</b>  Server multi-create with attaching to the same volume will be supported.  There is a bug in the Cinder state machine that needs to be addressed.  It will require a compute API microversion.
+</pre>
+<p><br>
+</p>
+<h3><span id="Update_attachments_on_replication_failover" class="mw-headline">Update attachments on replication failover</span></h3>
+<ul><li><b>Decision:</b>  Cinder and Nova would like to work out a solution that supports this.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Agreement:</b>  Need to understand if Nova needs to detach/attach a volume to make this work.
+*<b>Action (NEED OWNER):</b>  Write a spec and prototype the code for this.
+*<b>Agreement:</b>  Cinder drivers need to indicate the type of replication and what the recovery on the nova side needs to be.
+*<b>Agreement:</b>  Nova API microversion for the os-server-external-events change (like extended volume).
+</pre>
+<h3><span id="Volume_details_shows_attached_compute_host_for_non-admins" class="mw-headline">Volume details shows attached compute host for non-admins</span></h3>
+<ul><li><b>Decision:</b>  This is something that should be fixed and should be able to be fixed all on the Cinder side.  <a rel="noopener noreferrer" href="https://bugs.launchpad.net/cinder/+bug/1740950" class="wa-ext">https://bugs.launchpad.net/cinder/+bug/1740950</a></li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (NEED OWNER):</b>   Add a policy to not display the info for non-admins.  Should be just a Cinder change.
+</pre>
+<p><br>
+</p>
+<h3><span id="Bulk_Volume_Create.2FAttach" class="mw-headline">Bulk Volume Create/Attach</span></h3>
+<ul><li><b>Decision:</b>  Nova agreed that this is something that just makes things much more complicated and recommended against it.  Cinder team agrees with not going forward with this work.</li></ul>
+<p><br>
+</p>
+<h3><span id="Continued_Cinder_Only_Time" class="mw-headline">Continued Cinder Only Time</span></h3>
+<h3><span id="Core_Activity_Concerns" class="mw-headline">Core Activity Concerns</span></h3>
+<ul><li><b>Decision:</b>  Going to try to make it a bit easier for the team to know review priorities.  Team is going to work on being more active.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Agreement:</b>   Jungleboyj to keep the specs review list curated.
+*<b>Action (core team):</b>  Add a comment like 'target-rocky-1' to reviews to organize what reviews are targeted for what milestone.
+</pre>
+<p><br>
+</p>
+<h3><span id="python3_concerns" class="mw-headline">python3 concerns</span></h3>
+<ul><li><b>Decision:</b>  We need to do further investigation into how OpenStack is planning to go forward with this and then decide how Cinder will proceed.</li></ul>
+<p><br> 
+</p>
+<pre>*<b>Action (eharney):</b>  Try turning on Python3 in the CEPH or LIO job.
+*<b>Action (smcginnis):</b>  Ask the TC if it is ok for us to deprecate this?  Can we do that if other projects are not doing it?
+</pre>
+<p><br>
+</p>
+<h3><span id="Cinder-tempest-plugin_discussions" class="mw-headline">Cinder-tempest-plugin discussions</span></h3>
+<ul><li><b>Decision:</b>  We need to make sure that our 3rd Party CI systems are running using the cinder-tempest-plugin tests.</li></ul>
+<p><br> 
+</p>
+<pre>*<b>Action (jungleboyj):</b>  Add a note to the driver CI instruction page indicating that the 'all-plugin' option is specified when running tempest.
+*<b>Action (jungleboyj):</b>  Send a note to the mailing list about this and try to get attention to this from the CI maintainers.
+*<b>Action (jungleboyj):</b>  Send angrygrams to people who's CIs are just barfing right now.
+*<b>Action (jungleboyj):</b>  Prioritize pinging the owners of CI with CG support as they are the ones that really need to be running all tests.
+*<b>Action (jungleboyj):</b>  Start checking CI output for the tests.  Start pinging people who are not running it with a goal of all CIs running the tempest-plugin tests by the end of Rocky.
+</pre>
+<p><br>
+</p>
+<h3><span id="Work_for_an_Intern" class="mw-headline">Work for an Intern</span></h3>
+<ul><li><b>Decision:</b>  Don't have a lot of work that we can think of at the moment but it would be good to keep ideas for such work.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (geguileo):</b>  Write a spec for adding per user and per project volume type defaults.  This is work that an intern could possibly do with guidance.
+*<b>Action (jungleboyj):</b>  To create a page where we can keep a list of possible work items for interns.
+</pre>
+<p><br>
+</p>
+<h3><span id="Revisiting_the_capabilities_matrix" class="mw-headline">Revisiting the capabilities matrix</span></h3>
+<ul><li><b>Decision:</b>  We need a capabilities matrix with useful information but we need a better way of providing it.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Agreement:</b>  We need to mention since when a capability was available.
+*<b>Agreement:</b>  Matrix should include the 'unsupported' flag for drivers.
+*<b>Agreement:</b>  New matrix will start with just the drivers that are currently in Cinder.  Drivers will come and go as they do for each release.
+*<b>Agreement:</b>  Nova is using an approach like this:  <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/472488" class="wa-ext">https://review.openstack.org/#/c/472488</a>  We should go the same direction.
+</pre>
+<p><br>
+</p>
+<hr>
+<h2><span id="Friday_3.2F2.2F2018" class="mw-headline">Friday 3/2/2018</span></h2>
+<p><a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-ptg-rocky-friday" class="wa-ext">Etherpad with Detailed Notes</a>
+</p><p><br>
+</p>
+<h3><span id="Quota_improvement_work" class="mw-headline">Quota improvement work</span></h3>
+<ul><li><b>Decision:</b>  Nova has been working to improve/fix quotas.  We are based on the same code so we should do the same.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (tommylikehu and jbernard):</b>  Need to investigate DB and ensure we have all the appropriate indexes in place.
+*<b>Action (tommylikehu and jbernard):</b>  Work with Nova to get all the patches in place to improve Quota functionality and performance.
+</pre>
+<p><br>
+</p>
+<h3><span id="Migration_to_privsep" class="mw-headline">Migration to privsep</span></h3>
+<ul><li><b>Decision:</b>  We are not currently leveraging privsep as we should.  It would be good to start looking into this and implementing changes.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (eharney):</b> Start incrementally changing commands over to privsep and get a little improvement at a time.
+</pre>
+<p><br>
+</p>
+<h3><span id="Numerous_problems_with_backup_discovered_by_Gorka" class="mw-headline">Numerous problems with backup discovered by Gorka</span></h3>
+<ul><li><b>Decision:</b>  Team supports patches and work going into place to improve/fix backup support.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (lpetrut):</b>  To investigate solutions for logging in native threads.  Will work with Oslo to try and find a long term solution.
+*<b>Action (geguileo):</b>  To push up patches to fix issues when force deleting a backup that is in progress.  It should stop the backup and clean it up.
+*<b>Action (geguileo):</b>  Propose patches that make it possible to run more than one backup worker at a time.  This is intended to make the backup process more efficient.
+</pre>
+<p><br>
+</p>
+<h3><span id="Scheduler_concerns" class="mw-headline">Scheduler concerns</span></h3>
+<ul><li><b>Decision:</b>  We continue to have issues with the scheduler that should be addressed.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (geguileo):</b>  Submit patches to address some of the issues with scheduling in HA environments.  (I.E. the problem that not all the schedulers are updated simultaneously as mutliple requests are submitted.)
+*<b>Action (geguileo):</b>  To submit a spec for switching to using the database to keep multiple scheduler instances synchronized.
+</pre>
+<p><br>
+</p>
+<h3><span id="Using_Cinder_Drivers_outside_of_Cinder" class="mw-headline">Using Cinder Drivers outside of Cinder</span></h3>
+<ul><li><b>Decision:</b>  The team was supportive of the new library that Gorka has created to act as a wrapper to make independent use of Cinder drivers with no message queue or database.  </li></ul>
+<p><a rel="noopener noreferrer" href="https://github.com/akrog/cinderlib" class="wa-ext">https://github.com/akrog/cinderlib</a>
+<br>
+</p>
+<pre>*<b>Action (geguileo):</b>  To complete documentation/implementation of this stand alone library.
+*<b>Action (geguileo):</b>  Should present/demonstrate this to the rest of the Cinder community in a weekly meeting.
+*<b>Action (team):</b>  In the future we will need to decide where this library lives.  In OpenStack?  Keep it independent?
+</pre>
+<p><br>
+</p>
+<h3><span id="HA_Development_Support" class="mw-headline">HA Development Support</span></h3>
+<ul><li><b>Decision:</b>  This is the next top development priority for Cinder.  Need to focus on this during Rocky.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (jungleboyj):</b>  Add a section to the spec template asking if there is an Active/Active HA impact from the change.
+*<b>Action (jungleboyj):</b>  Add a recurring time slot in the Cinder weekly meeting to discuss HA development progress.
+*<b>Action (geguileo):</b>   Put together documentation in Cinder to start collecting the information that driver developers need to ensure they are HA compliant.  Use as a way to track our development progress forward.  Include information on how this can impact new features.
+*<b>Action (geguileo):</b>   Ensure the new attachment code is fixed so that is supports HA.  May require working with John and Ildiko.
+</pre>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

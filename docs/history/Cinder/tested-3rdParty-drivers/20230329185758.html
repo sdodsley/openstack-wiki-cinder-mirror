@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Cinder/tested-3rdParty-drivers - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../../index.html">wiki.openstack.org archive</a>
+<a href="../../../index.html">All pages</a>
+<a href="../../../ci-systems.html">CI systems</a>
+<a href="../../../files.html">Files</a>
+<form action="../../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../../index.html">All pages</a> / <a href="../../../pages/Cinder.html">Cinder</a></div>
+<h1 class="wa-title">Cinder/tested-3rdParty-drivers</h1>
+<div class="wa-old">This is an older version of the page. <a href="../../../pages/Cinder/tested-3rdParty-drivers.html">Go to the newest archived version</a>.</div><div class="wa-meta"><b>Archived copy.</b> This content was captured 2023-03-29 to 2023-05-22<span class="wa-sep">|</span><a href="https://web.archive.org/web/20230329185758/https://wiki.openstack.org/wiki/Cinder/tested-3rdParty-drivers" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Cinder/tested-3rdParty-drivers<span class="wa-sep">|</span>Wiki revision 182688<details><summary>7 archived versions of this page</summary><ol reversed><li><a href="../../../pages/Cinder/tested-3rdParty-drivers.html">2026-08-26 to 2026-09-04 (newest)</a> - revision 187808</li><li><b>2023-03-29 to 2023-05-22</b> - revision 182688 - this version</li><li><a href="20221129121846.html">2022-11-29</a> - revision 181639</li><li><a href="20190916040738.html">2019-09-16</a> - revision 171458</li><li><a href="20190719162016.html">2019-07-19</a> - revision 168117</li><li><a href="20160322034515.html">2016-03-22</a> - revision 99218</li><li><a href="20150918163837.html">2015-09-18</a></li></ol></details></div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Driver_Testing"><span class="tocnumber">1</span> <span class="toctext">Driver Testing</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Description"><span class="tocnumber">1.1</span> <span class="toctext">Description</span></a></li>
+<li class="toclevel-2"><a href="#Third_Party_CI_Requirements"><span class="tocnumber">1.2</span> <span class="toctext">Third Party CI Requirements</span></a></li>
+<li class="toclevel-2"><a href="#Existing_CI_Solutions"><span class="tocnumber">1.3</span> <span class="toctext">Existing CI Solutions</span></a></li>
+<li class="toclevel-2"><a href="#Current_Reporting_Cinder_CI.27s"><span class="tocnumber">1.4</span> <span class="toctext">Current Reporting Cinder CI's</span></a></li>
+<li class="toclevel-2"><a href="#Non-Compliance_Policy"><span class="tocnumber">1.5</span> <span class="toctext">Non-Compliance Policy</span></a></li>
+<li class="toclevel-2"><a href="#Questions"><span class="tocnumber">1.6</span> <span class="toctext">Questions</span></a></li>
+<li class="toclevel-2"><a href="#FAQ"><span class="tocnumber">1.7</span> <span class="toctext">FAQ</span></a>
+<ul>
+<li class="toclevel-3"><a href="#What_tests_do_I_use.3F"><span class="tocnumber">1.7.1</span> <span class="toctext">What tests do I use?</span></a>
+<ul>
+<li class="toclevel-4"><a href="#Volume_.26_Connector_Drivers"><span class="tocnumber">1.7.1.1</span> <span class="toctext">Volume &amp; Connector Drivers</span></a></li>
+<li class="toclevel-4"><a href="#Backup_Drivers"><span class="tocnumber">1.7.1.2</span> <span class="toctext">Backup Drivers</span></a></li>
+</ul>
+</li>
+<li class="toclevel-3"><a href="#How_do_I_configure_DevStack_so_my_Driver_Passes_Tempest.3F"><span class="tocnumber">1.7.2</span> <span class="toctext">How do I configure DevStack so my Driver Passes Tempest?</span></a></li>
+<li class="toclevel-3"><a href="#What_changes_should_I_test_on.3F"><span class="tocnumber">1.7.3</span> <span class="toctext">What changes should I test on?</span></a></li>
+<li class="toclevel-3"><a href="#How_do_I_run_my_CI_to_test_all_cinder_patches_with_my_driver_not_yet_merged.3F"><span class="tocnumber">1.7.4</span> <span class="toctext">How do I run my CI to test all cinder patches with my driver not yet merged?</span></a></li>
+<li class="toclevel-3"><a href="#When_thirdparty_CI_voting_will_be_required.3F"><span class="tocnumber">1.7.5</span> <span class="toctext">When thirdparty CI voting will be required?</span></a></li>
+<li class="toclevel-3"><a href="#How_do_I_test_FC_drivers.3F"><span class="tocnumber">1.7.6</span> <span class="toctext">How do I test FC drivers?</span></a></li>
+<li class="toclevel-3"><a href="#How_do_I_trigger_my_CI_to_rerun_on_gerrit_comments.3F"><span class="tocnumber">1.7.7</span> <span class="toctext">How do I trigger my CI to rerun on gerrit comments?</span></a></li>
+<li class="toclevel-3"><a href="#What_about_stable_branch_testing.3F"><span class="tocnumber">1.7.8</span> <span class="toctext">What about stable branch testing?</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h1><span id="Driver_Testing" class="mw-headline">Driver Testing</span></h1>
+<h3><span id="Description" class="mw-headline">Description</span></h3>
+<p>The Cinder community (and other OpenStack projects) have agreed that if a vendor wishes to submit a driver for their particular storage device that said vendor should also be required to set up a third party CI system in their lab which runs <a href="#What_tests_do_I_use.3F">Tempest</a> against their storage device for every relevant Cinder project commit (usually cinder <b>and</b> os-brick), and provides feedback in to Gerrit.
+</p>
+<h3><span id="Third_Party_CI_Requirements" class="mw-headline">Third Party CI Requirements</span></h3>
+<ul><li> See the official <a rel="noopener noreferrer" href="http://ci.openstack.org/third_party.html" class="wa-ext">Third Party Testing</a> wiki.</li>
+<li> Test all volume/backup/connector drivers your company has integrated in Cinder with each of the supported backends.</li>
+<li> Run on each change to cinder <b>and</b> os-brick.  (Cinder tests use the latest <i>released</i> version of os-brick, so bad changes to os-brick master can slip in if you aren't checking.)</li>
+<li> Post all test results. Even if you have failure results, those need to be posted.
+<ul><li> The posted results must be browseable directly from the web so they can be easily viewed by reviewers.  Do not post a link to an archive file that must be downloaded.</li></ul></li>
+<li> Test all fabrics your solution uses.</li>
+<li> Setup your CI to rerun if it is <a href="#How_do_I_trigger_my_CI_to_rerun_on_gerrit_comments.3F">triggered</a> to do so.</li>
+<li> You must execute your tests using at least one of the Python runtimes for the current development cycle.
+<ul><li> The current Python runtimes are determined by the OpenStack Technical Committee. See <a rel="noopener noreferrer" href="https://governance.openstack.org/tc/reference/project-testing-interface.html#tested-runtimes" class="wa-ext">Tested Runtimes</a> in the OpenStack governance documents.</li></ul></li></ul>
+<p><br>
+For example, if your company has two volume drivers in Cinder and they both use ISCSI and FibreChannel, you would need to have a CI that tests against four backends and reports the results for each backend, for every Cinder upstream patch.  Likewise, if your company has one volume driver that supports two different backends, you would need to have a CI that tests that driver against both backends and reports results for each backend, for every Cinder upstream patch.
+</p>
+<h3><span id="Existing_CI_Solutions" class="mw-headline">Existing CI Solutions</span></h3>
+<p>The CI solution you use is completely up to you.
+</p><p>That being said, we (the Cinder project team) are interested in fostering a community of Third Party CI maintainers so that people can more easily get help in setting up and maintaining a CI system.  (That's because what seems to happen is that a CI gets stood up, works great, the person who set it up moves on to other duties (at the same company or elsewhere), and suddenly one day it's no longer reporting, and a new person has to scramble to figure out how to fix it while things are on fire.)
+</p>
+<ul><li> Our current (as of January 2020) recommendation is: <a rel="noopener noreferrer" href="https://www.softwarefactory-project.io/" class="wa-ext">Software Factory</a>
+<ul><li> It's being used by RDO for their CI system</li>
+<li> <a rel="noopener noreferrer" href="https://www.softwarefactory-project.io/docs/3.4/operator/index.html" class="wa-ext">Software Factory Operator Documentation</a> (lots of other docs &amp; guides, but this is good for a quick look)</li>
+<li> if you try it out, please give us feedback in IRC (#openstack-cinder) or on the mailing list or on this wiki page</li></ul></li></ul>
+<ul><li> You can also try puppet modules for deploying OpenStack CI
+<ul><li> <a rel="noopener noreferrer" href="https://github.com/openstack-infra/puppet-openstackci/tree/master/contrib" class="wa-ext">Git repo</a></li>
+<li> <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-dev/2015-November/080058.html" class="wa-ext">Mailing list information about CI</a></li>
+<li> Questions can be answered on the #openstack-infra IRC channel</li></ul></li></ul>
+<ul><li> For historical background you can review Jay Pipe's external testing series
+<ul><li> <b>Note:</b> Jay's repo is outdated, but the articles are useful to read. A more updated fork exists.</li>
+<li> <a rel="noopener noreferrer" href="https://github.com/jaypipes/os-ext-testing" class="wa-ext">Git Repo</a></li>
+<li> <a rel="noopener noreferrer" href="http://www.joinfu.com/2014/01/understanding-the-openstack-ci-system/" class="wa-ext">Understanding the OpenStack CI</a></li>
+<li> <a rel="noopener noreferrer" href="http://www.joinfu.com/2014/02/setting-up-an-external-openstack-testing-system/" class="wa-ext">Setting up CI Part 1</a> <b>Outdated</b></li>
+<li> <a rel="noopener noreferrer" href="http://www.joinfu.com/2014/02/setting-up-an-openstack-external-testing-system-part-2" class="wa-ext">Setting up a CI Part 2</a> <b>Outdated</b></li>
+<li> <a rel="noopener noreferrer" href="http://docs.openstack.org/infra/openstackci/third_party_ci.html" class="wa-ext">Official Third-Party CI Setup Example</a></li></ul></li></ul>
+<h3><span id="Current_Reporting_Cinder_CI.27s" class="mw-headline">Current Reporting Cinder CI's</span></h3>
+<p>See the list: <a rel="noopener noreferrer" href="http://cinderstats.ivehearditbothways.com/cireport.txt" class="wa-ext">http://cinderstats.ivehearditbothways.com/cireport.txt</a>
+</p>
+<h3><span id="Non-Compliance_Policy" class="mw-headline">Non-Compliance Policy</span></h3>
+<p>The current policy for CI compliance is:
+</p>
+<ul><li> CI's must report on every patch, whether the code change is in their own driver code or not</li>
+<li> The CI comments must be properly formatted to show up in the CI summary in gerrit</li></ul>
+<p><br>
+Non-compliant drivers will be tagged as unsupported if:
+</p>
+<ul><li> No CI success reporting occurs within a two week span</li>
+<li> The CI is found to not be testing the expected driver (CI runs using the default LVM driver, etc.)</li>
+<li> Other issues are found but failed to be addressed in a timely manner</li></ul>
+<p>Note: Comment in the #openstack-cinder IRC to let the team know if the CI is down for any period of time. This does not mean it will be exempt from the non-compliance policy, but it will let us know that you are aware that your CI is down and you are working on it.
+</p><p>If a driver CI is found non compliant:
+</p>
+<ul><li> A driver patch will be submitted flagging it as unsupported
+<ul><li> This will cause warning messages to be logged in the c-vol log stating it is unsupported and deprecated</li>
+<li> Operators will need to set enable_unsupported_drivers=True in cinder.conf or the service will fail to load</li></ul></li>
+<li> If the issue is not corrected before the next release, the driver will subject to removal.  Please see the Cinder <a rel="noopener noreferrer" href="https://docs.openstack.org/cinder/latest/drivers-all-about.html#driver-removal" class="wa-ext">Driver Removal Policy</a> for details</li></ul>
+<p>CI results will be reviewed on a regular basis and if found non-compliant, drivers will be flagged. We will try to do a final review around the third milestone of the release. If marked as unsupported, vendors will have until the RC tag to become compliant. The flag can be reverted if addressed in time.
+</p><p>CI results are currently posted here: <a rel="noopener noreferrer" href="http://cinderstats.ivehearditbothways.com/cireport.txt" class="wa-ext">http://cinderstats.ivehearditbothways.com/cireport.txt</a>
+</p>
+<h3><span id="Questions" class="mw-headline">Questions</span></h3>
+<ul><li> Join <a href="../../../pages/Meetings/ThirdParty.html">Third Party Meeting</a></li>
+<li> Reach out to IRC nicks DuncanT or asselin on Freenode #openstack-cinder.</li></ul>
+<h3><span id="FAQ" class="mw-headline">FAQ</span></h3>
+<h4><span id="What_tests_do_I_use.3F" class="mw-headline">What tests do I use?</span></h4>
+<p>You must use <i>both</i>:
+</p>
+<ul><li> the OpenStack integration test suite <a rel="noopener noreferrer" href="http://git.openstack.org/cgit/openstack/tempest" class="wa-ext">Tempest</a></li>
+<li> the <a rel="noopener noreferrer" href="https://opendev.org/openstack/cinder-tempest-plugin" class="wa-ext">cinder-tempest-plugin</a> which will run additional tempest-based tests specifically for Cinder</li></ul>
+<p><br>
+Tempest will automatically discover any installed plugins when it is run. So by just installing the python packages containing the cinder-tempest-plugin, you’ll be using it with Tempest, nothing else is really required.
+</p>
+<h5><span id="Volume_.26_Connector_Drivers" class="mw-headline">Volume &amp; Connector Drivers</span></h5>
+<p>The volume related tests can be started with the following command from a Tempest repo:
+</p>
+<pre>
+tox -e all -- volume | tee -a console.log.out
+</pre>
+<p>For those using devstack-gate export this variable before running the job:
+</p>
+<pre>
+export DEVSTACK_GATE_TEMPEST_REGEX="volume"
+</pre>
+<h5><span id="Backup_Drivers" class="mw-headline">Backup Drivers</span></h5>
+<pre>
+tox -e all -- volume_backup | tee -a console.log.out
+</pre>
+<p>For those using devstack-gate export this variable before running the job:
+</p>
+<pre>
+export DEVSTACK_GATE_TEMPEST_REGEX="volume_backup"
+</pre>
+<h4><span id="How_do_I_configure_DevStack_so_my_Driver_Passes_Tempest.3F" class="mw-headline">How do I configure DevStack so my Driver Passes Tempest?</span></h4>
+<p>Sample local.conf for devstack setup.
+</p><p>for cinder:
+</p>
+<pre>
+[[local|localrc]]
+ADMIN_PASSWORD=password
+MYSQL_PASSWORD=password
+RABBIT_PASSWORD=password
+SERVICE_PASSWORD=password
+SERVICE_TOKEN=password
+
+# These options define  expected driver capabilities
+TEMPEST_VOLUME_DRIVER=foo
+TEMPEST_VOLUME_VENDOR="Foo Inc"
+TEMPEST_STORAGE_PROTOCOL=iSCSI
+
+# These options allow you to specify a branch other than "master" be used
+CINDER_REPO=https://opendev.org/openstack/cinder
+CINDER_BRANCH=refs/changes/83/72183/4
+
+# Disable security groups entirely
+Q_USE_SECGROUP=False
+LIBVIRT_FIREWALL_DRIVER=nova.virt.firewall.NoopFirewallDriver
+CINDER_SECURE_DELETE=False
+
+[[post-config|$CINDER_CONF]]
+volume_driver=cinder.volume.drivers.foo.FooDriver
+</pre>
+<p>for os-brick:
+</p>
+<pre>
+[[local|localrc]]
+ADMIN_PASSWORD=password
+MYSQL_PASSWORD=password
+RABBIT_PASSWORD=password
+SERVICE_PASSWORD=password
+SERVICE_TOKEN=password
+
+# These options define  expected driver capabilities
+TEMPEST_VOLUME_DRIVER=foo
+TEMPEST_VOLUME_VENDOR="Foo Inc"
+TEMPEST_STORAGE_PROTOCOL=iSCSI
+
+# These options allow you to specify a branch other than "master" be used
+OS_BRICK_REPO=https://review.opendev.org/openstack/os-brick
+OS_BRICK_BRANCH=refs/changes/85/873085/1
+LIBS_FROM_GIT=os-brick
+
+# Disable security groups entirely
+Q_USE_SECGROUP=False
+LIBVIRT_FIREWALL_DRIVER=nova.virt.firewall.NoopFirewallDriver
+CINDER_SECURE_DELETE=False
+
+[[post-config|$CINDER_CONF]]
+volume_driver=cinder.volume.drivers.foo.FooDriver
+</pre>
+<h4><span id="What_changes_should_I_test_on.3F" class="mw-headline">What changes should I test on?</span></h4>
+<p>You should test on all changes to <b>cinder</b> and <b>os-brick</b>.
+</p>
+<ul><li> You want to protect yourself from cinder changes that somehow impact your driver.  Note that because third-party CI systems are non-voting, a failure will <b>not</b> block a patch from merging.  Reviewers will (usually) check your third-party CI results on a change specifically to your driver's code, but they may not notice on patches to main cinder code that doesn't directly touch your driver.  So it's important for you to keep an eye on your CI's failures, and add a manual -1 if it's a real failure.</li></ul>
+<ul><li> The os-brick used in <b>cinder</b> CI testing is the latest appropriate <b>released</b> version of os-brick.  Thus, it is possible for changes to be happening in os-brick that might impact the functionality of your driver.  If you aren't testing os-brick changes, you won't find out about these until after the next os-brick release, which will really suck for your customers.</li></ul>
+<ul><li> NOTE: The expectation that third-party CIs would test os-brick changes had not been communicated clearly, and hence some drivers test and some don't.  Thus, this is not a hard requirement until the OpenStack 2023.1 release development cycle (that is, the cycle after the Zed release).</li></ul>
+<h4><span id="How_do_I_run_my_CI_to_test_all_cinder_patches_with_my_driver_not_yet_merged.3F" class="mw-headline">How do I run my CI to test all cinder patches with my driver not yet merged?</span></h4>
+<p>If using devstack-gate use the pre-test-hook to cherry-pick your driver on top of the cinder patch under review. If you've submitted your change to gerrit, you can use something like the following:
+</p>
+<pre>
+function pre_test_hook {
+    echo "Cherry-picking latest driver from gerrit"
+    cd $BASE/new/cinder
+
+    # fetch latest patchset from gerrit
+    UPSTREAM_REMOTE=https://opendev.org/openstack/cinder
+
+    # set this to your gerrit change number
+    CHANGE_NUM=999999
+
+    PATCHSET_BASE=refs/changes/${CHANGE_NUM:(-2)}/$CHANGE_NUM
+    LATEST_PATCHSET=$(git ls-remote $UPSTREAM_REMOTE $PATCHSET_BASE/\* |
+                      sort -t/ -k 5 -n | tail -n1 | cut -d$'\t' -f2)
+
+    if [ -z "$LATEST_PATCHSET" ]; then
+        echo "Failed to determine latest patchset of $PATCHSET_BASE from $UPSTREAM_REMOTE"
+        exit 1
+    fi
+
+    echo "Latest patchset ref is $LATEST_PATCHSET"
+
+    git fetch $UPSTREAM_REMOTE $LATEST_PATCHSET &amp;&amp; git cherry-pick FETCH_HEAD
+}
+</pre>
+<p>If you haven't submitted your change to gerrit yet, you'll have to fetch the change from your own repository (github or otherwise). For example:
+</p>
+<pre>
+function pre_test_hook {
+    echo "Cherry-picking latest driver from private repository"
+    cd $BASE/new/cinder
+
+    VENDOR_REMOTE=https://www.github.com/vendor/cinder-driver
+    REFSPEC=bp/new-cinder-driver
+
+    git fetch $VENDOR_REMOTE $REFSPEC &amp;&amp; git cherry-pick FETCH_HEAD
+}
+</pre>
+<p>Otherwise you can make the changes prior to calling stack.sh or via a custom <a rel="noopener noreferrer" href="http://docs.openstack.org/developer/devstack/plugins.html" class="wa-ext">devstack plugin</a>.
+</p>
+<h4><span id="When_thirdparty_CI_voting_will_be_required.3F" class="mw-headline">When thirdparty CI voting will be required?</span></h4>
+<p>Once third party CI's become more common and stable, we'll revisit the subject. This was agreed in a  <a rel="noopener noreferrer" href="http://eavesdrop.openstack.org/meetings/cinder/2014/cinder.2014-10-15-16.00.log.html" class="wa-ext">discussion</a> on October 15th 2014. In a <a rel="noopener noreferrer" href="http://eavesdrop.openstack.org/meetings/cinder/2015/cinder.2015-04-08-16.00.log.html#l-34" class="wa-ext">discussion</a> on April 8th 2015, it was agreed that open source solutions that have Infra hosted CI's could have the chance to vote.
+</p><p>As of July 2022, the third party CI systems are unfortunately so unstable that voting is out of the question.
+</p>
+<h4><span id="How_do_I_test_FC_drivers.3F" class="mw-headline">How do I test FC drivers?</span></h4>
+<p>Use PCI Passthrough to give the VM access to the FC PCI Device
+Scripts available here: <a rel="noopener noreferrer" href="https://opendev.org/x/third-party-ci-tools/src/branch/master/provisioning_scripts/fibre_channel" class="wa-ext">https://opendev.org/x/third-party-ci-tools/src/branch/master/provisioning_scripts/fibre_channel</a>
+</p>
+<h4><span id="How_do_I_trigger_my_CI_to_rerun_on_gerrit_comments.3F" class="mw-headline">How do I trigger my CI to rerun on gerrit comments?</span></h4>
+<p>It is required for your CI to rerun jobs if the following comment is posted in a gerrit review:
+</p><p><code>
+"run-&lt;CI NAME&gt;"
+</code>
+</p><p>So if your CI account name is "Super Cool Storage CI", the CI should be able to be retriggered by leaving the comment:
+</p><p><code>
+run-Super Cool Storage CI
+</code>
+</p><p>CI's do not need to kick off tests until Zuul's has given a +1, though it is up to the maintainer if you want to trigger immediately on all patchsets.
+</p><p>For the openstack-ci configuration, change the following to switch to only trigger on a Zuul's +1:
+</p><p>In layout.yaml:
+Delete the line:
+</p>
+<pre>
+      - event: patchset-created
+</pre>
+<p>And then add:
+</p>
+<pre>
+      - event: comment-added
+        require-approval:
+            - verified: 1
+              username: zuul
+</pre>
+<h4><span id="What_about_stable_branch_testing.3F" class="mw-headline">What about stable branch testing?</span></h4>
+<p>The current policy is described in this posting to the openstack-discuss mailing list:
+<a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-discuss/2022-February/027021.html" class="wa-ext">http://lists.openstack.org/pipermail/openstack-discuss/2022-February/027021.html</a>
+</p><p>Here's an example of what we're looking for: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/821893/3#message-ade9aa6ad8bd99fefab908c777fe106e907c7636" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/821893/</a>
+</p>
+
+
+
+
+
+</article>
+<div class="wa-cats">Categories: <a href="../../../pages/Category_Cinder.html">Cinder</a></div>
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="client-nojs">
+<head>
+<meta charset="UTF-8" />
+<title>Trove/volume-data-snapshot-design - OpenStack</title>
+<meta name="generator" content="MediaWiki 1.25wmf4" />
+<meta name="robots" content="noindex,nofollow" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)" />
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd" />
+<link rel="alternate" hreflang="x-default" href="/wiki/Trove/volume-data-snapshot-design" />
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/" />
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom" />
+<link rel="stylesheet" href="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=mediawiki.ui.button%7Cmobile.pagelist.styles%7Cskins.minerva.chrome.styles%7Cskins.minerva.content.styles%7Cskins.minerva.drawers.styles%7Cskins.minerva.tablet.styles&amp;only=styles&amp;skin=minerva&amp;target=mobile&amp;*" />
+<meta name="ResourceLoaderDynamicStyles" content="" />
+<script src="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=minerva&amp;target=mobile&amp;*"></script>
+<script>if(window.mw){
+mw.config.set({"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"Trove/volume-data-snapshot-design","wgTitle":"Trove/volume-data-snapshot-design","wgCurRevisionId":58501,"wgRevisionId":58501,"wgArticleId":3859,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":[],"wgBreakFrames":false,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"Trove/volume-data-snapshot-design","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"hidesig":true,"preview":false,"previewDialog":false,"publish":false},"wgULSAcceptLanguageList":[],"wgULSCurrentAutonym":"English","wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}","wgMFUseCentralAuthToken":false,"wgMFAjaxUploadProgressSupport":true,"wgMFAnonymousEditing":false,"wgMFPhotoUploadAppendToDesc":"","wgMFLeadPhotoUploadCssSelector":"img, .navbox","wgMFEnableCssAnimations":true,"wgMFPhotoUploadEndpoint":"","wgPreferredVariant":"en","wgIsPageEditable":false,"wgMFDeviceWidthTablet":768,"wgMFMode":"stable","wgMFCollapseSectionsByDefault":true,"wgTOC":true,"wgMFPageSections":true,"wgMFShowRedLinks":false,"wgMFThumbnailSizes":{"tiny":80,"small":150,"medium":300},"wgImagesDisabled":false,"wgUserCanUpload":false});
+}</script><script>if(window.mw){
+mw.loader.implement("user.options",function($,jQuery){mw.user.options.set({"ccmeonemails":0,"cols":80,"date":"default","diffonly":0,"disablemail":0,"editfont":"default","editondblclick":0,"editsectiononrightclick":0,"enotifminoredits":0,"enotifrevealaddr":0,"enotifusertalkpages":1,"enotifwatchlistpages":1,"extendwatchlist":1,"fancysig":0,"forceeditsummary":0,"gender":"unknown","hideminor":0,"hidepatrolled":0,"imagesize":2,"math":1,"minordefault":0,"newpageshidepatrolled":0,"nickname":"","norollbackdiff":0,"numberheadings":0,"previewonfirst":0,"previewontop":1,"rcdays":7,"rclimit":50,"rows":25,"showhiddencats":0,"shownumberswatching":1,"showtoolbar":1,"skin":"strapping","stubthreshold":0,"thumbsize":5,"underline":2,"uselivepreview":0,"usenewrc":1,"watchcreations":1,"watchdefault":1,"watchdeletion":0,"watchlistdays":3,"watchlisthideanons":0,"watchlisthidebots":0,"watchlisthideliu":0,"watchlisthideminor":0,"watchlisthideown":0,"watchlisthidepatrolled":0,"watchmoves":0,"watchrollback":0,
+"wllimit":250,"useeditwarning":1,"prefershttps":1,"openid-show-openid":true,"openid-userinfo-update-on-login-nickname":false,"openid-userinfo-update-on-login-email":false,"openid-userinfo-update-on-login-fullname":false,"openid-userinfo-update-on-login-language":false,"openid-userinfo-update-on-login-timezone":false,"usebetatoolbar":1,"usebetatoolbar-cgd":1,"translate":0,"translate-editlangs":"default","translate-recent-groups":"","translate-sandbox":"","echo-notify-show-link":true,"echo-show-alert":true,"echo-email-frequency":0,"echo-email-format":"plain-text","echo-subscriptions-email-system":true,"echo-subscriptions-web-system":true,"echo-subscriptions-email-user-rights":true,"echo-subscriptions-web-user-rights":true,"echo-subscriptions-email-other":false,"echo-subscriptions-web-other":true,"echo-subscriptions-email-edit-user-talk":false,"echo-subscriptions-web-edit-user-talk":true,"echo-subscriptions-email-reverted":false,"echo-subscriptions-web-reverted":true,
+"echo-subscriptions-email-article-linked":false,"echo-subscriptions-web-article-linked":false,"echo-subscriptions-email-mention":false,"echo-subscriptions-web-mention":true,"uls-preferences":"","language":"en","variant-gan":"gan","variant-iu":"iu","variant-kk":"kk","variant-ku":"ku","variant-shi":"shi","variant-sr":"sr","variant-tg":"tg","variant-uz":"uz","variant-zh":"zh","searchNs0":true,"searchNs1":false,"searchNs2":false,"searchNs3":false,"searchNs4":false,"searchNs5":false,"searchNs6":false,"searchNs7":false,"searchNs8":false,"searchNs9":false,"searchNs10":false,"searchNs11":false,"searchNs12":false,"searchNs13":false,"searchNs14":false,"searchNs15":false,"searchNs110":false,"searchNs111":false,"searchNs828":false,"searchNs829":false,"searchNs1198":false,"searchNs1199":false,"variant":"en"});},{},{});mw.loader.implement("user.tokens",function($,jQuery){mw.user.tokens.set({"editToken":"+\\","patrolToken":"+\\","watchToken":"+\\"});},{},{});
+/* cache key: openstack_wiki:resourceloader:filter:minify-js:7:9103c5351c1af08715851bded530c248 */
+}</script>
+<script>if(window.mw){
+mw.loader.load(["mediawiki.page.startup","mobile.head","mobile.site"]);
+}</script>
+<style type='text/css'>
+li#pt-openidlogin {
+background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+padding-left: 20px;
+text-transform: none;
+}
+</style>
+<meta name="viewport" content="initial-scale=1.0, user-scalable=yes, minimum-scale=0.25, maximum-scale=5.0" />
+</head>
+<body class="mediawiki ltr sitedir-ltr stable mw-mobile-mode skin-minerva action-view">
+		<div id="mw-mf-viewport">
+			<div id="mw-mf-page-left" class="navigation-drawer">
+						<ul>
+		<li><a href="/wiki/Main_Page" class="icon icon-text icon-home">Home</a></li><li><a href="/wiki/Special:Random/#/random" class="icon icon-text icon-random" id="randomButton">Random</a></li>		</ul>
+		<ul>
+		<li><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Special%3AWatchlist" class="icon icon-text icon-watchlist">Watchlist</a></li><li><a href="/w/index.php?title=Special:MobileOptions&amp;returnto=Trove%2Fvolume-data-snapshot-design" class="icon icon-text icon-settings">Settings</a></li><li><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Trove%2Fvolume-data-snapshot-design&amp;returntoquery=welcome%3Dyes" class="icon icon-text icon-anon">Log in</a></li>		</ul>
+		<ul class="hlist">
+		<li><a href="/wiki/OpenStack:About">About OpenStack</a></li><li><a href="/wiki/OpenStack:General_disclaimer">Disclaimers</a></li>		</ul>
+					</div>
+			<div id="mw-mf-page-center">
+				<div id="siteNotice"></div>				<div class="header">
+					<a title="Open main menu" href="/wiki/Special:MobileMenu" class="icon icon-mainmenu" id="mw-mf-main-menu-button"></a>							<form action="/w/index.php" class="search-box">
+							<input type="search" name="search" placeholder="Search OpenStack" title="Search OpenStack [f]" accesskey="f" id="searchInput" class="search" autocomplete="off" /><input type="submit" name="fulltext" value="Search" title="Search the pages for this text" class="fulltext-search no-js-only icon icon-search" />							</form>
+											</div>
+				<div id="content_wrapper">
+				<a id="mw-mf-last-modified" data-timestamp="1405905550" href="/wiki/Special:History/Trove/volume-data-snapshot-design" data-user-name="Slicknik" data-user-gender="unknown" class="top-bar truncated-text">Last modified on 21 July 2014, at 01:19</a>		<script>
+			if ( window.mw && mw.mobileFrontend ) { mw.mobileFrontend.emit( 'header-loaded' ); }
+		</script>
+				<div class="pre-content">
+			<h1 id="section_0">Trove/volume-data-snapshot-design</h1><ul id="page-actions" class="hlist"><li id="ca-edit" class="icon icon-edit icon-32px" title="Edit the lead section of this page."></li><li id="ca-talk" class="icon icon-talk icon-32px"><a href="/w/index.php?title=Talk:Trove/volume-data-snapshot-design&amp;action=edit&amp;redlink=1" title="Discussion about the content page [t]" accesskey="t">Discussion</a></li><li id="ca-watch" class="icon icon-watch icon-32px watch-this-article"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Trove%2Fvolume-data-snapshot-design" title="Add this page to your watchlist [w]" accesskey="w"></a></li></ul>		</div>
+		<div id="content" class="content" lang="en" dir="ltr">			<div>
+</div><h2><span class="mw-headline" id="Data_volume_snapshot">Data volume snapshot</span></h2><div>
+<h3><span class="mw-headline" id="Description">Description</span></h3>
+<dl><dd>This feature is being proposed as the addition backup/restore strategy</dd></dl>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) Can you please clarify this? You mention that it will be an "addition", but nowhere do you mention how a user will be able to specify through the API how to actually take a database backup through a volume snapshot. Or is it meant as an "alternative" rather than an "addition"?
+</p>
+<h4><span class="mw-headline" id="Volumes_Snapshots">Volumes Snapshots</span></h4>
+<dl><dd>This introduction provides a high level overview of the two basic resources offered by the OpenStack Block Storage service. The first is Volumes and the second is Snapshots which are derived from Volumes.</dd></dl>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) The BP / spec is supposed to contain relevant information about requirements for the spec, and what changes are proposed to meet the requirements. If you feel that the intended audience might need more background about Volumes, or Snapshots you can link to the Cinder wiki / docs (eg. <a rel="nofollow" class="external free" href="https://wiki.openstack.org/wiki/Cinder">https://wiki.openstack.org/wiki/Cinder</a>), rather than try and cover all background details in the spec, since it distracts from the purpose of the spec.
+</p>
+<h4><span class="mw-headline" id="Volumes">Volumes</span></h4>
+<dl><dd>Volumes are allocated block storage resources that can be attached to instances as secondary storage or they can be used as the root store to boot instances. Volumes are persistent R/W Block Storage devices most commonly attached to the Compute node via iSCSI.</dd></dl>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) See note above
+</p>
+<h4><span class="mw-headline" id="Snapshots">Snapshots</span></h4>
+<dl><dd>A Snapshot in OpenStack Block Storage is a read-only point in time copy of a Volume. The Snapshot can be created from a Volume that is currently in use (via the use of '--force True') or in an available state. The Snapshot can then be used to create a new volume via create from snapshot.</dd></dl>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) See note above
+</p>
+<hr />
+<h3><span class="mw-headline" id="Backup_workflow">Backup workflow</span></h3>
+<dl><dd>The actual flow will be:</dd></dl>
+<ol><li> ask if instance if it has the volume</li></ol>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) Who is asking whom, and based on what? Can we get some details here? 
+</p>
+<ol><li> prepare database for storage snapshot</li></ol>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) Once again which components are "preparing" the database? What needs to be done to "prepare" the database? Does the FS need to be quiesced? What API calls need to be made?
+</p>
+<ol><li> snapshot</li></ol>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) Can a consistent snapshot be guaranteed based on the prepare steps above? Does it depend on the API calls made previously? Do all cinder drivers support and API call to quiesce the FS?  
+</p>
+<ol><li> return database in to the normal state</li></ol>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) What does this entail? Is this even a task or a no-op?
+</p>
+<h3><span class="mw-headline" id="Restore_workflow">Restore workflow</span></h3>
+<ol><li> create a new volume from the given snapshot</li></ol>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>)Again, what API calls are involved here?
+</p>
+<ol><li> swap the volume</li></ol>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) Swap with what? How does the swap occur? Does the instance come up fully (i.e. prepare call is finished), and then the swap occurs? Or does it happen as part of prepare? If it's the former, what if the user writes data before the swap occurs? If it's the latter, how do you handle failures in prepare?
+</p>
+<ol><li> update backend record</li></ol>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) Are we proposing to extend the backend record? What new updates need to be made, and to what fields? How do we deal with incremental backups?
+</p>
+<ol><li> delete initial volume</li></ol>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) Seems extra work to create it just to delete it. Why can't we just boot an instance and attach the restored volume instead?
+</p>
+<h3><span class="mw-headline" id="Recovery_process">Recovery process</span></h3>
+<dl><dd>So, lets say, cinder failed to create the snapshot, for the Trove it's like - no problem, lets mark it as FAILED and thats all.</dd></dl>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) I'm unsure what this section is addressing. Are you trying to detail out areas where failures may occur which we have to handle? If so, I definitely see at least a few cases:
+</p>
+<ul><li> Unable to connect to cinder - (this probably already exists and can be reused)</li>
+<li> Able to connect to cinder, but unable to snapshot and instance</li>
+<li> Unable to quiesce FS so consistent snapshots are not possible</li>
+<li> Able to snapshot, but restore volume from snapshot fails</li>
+<li> Restore succeed, but we're unable to "swap-out" volumes.</li></ul>
+<p>This is just a quick list and there are probably other error cases that I'm missing - so this needs to be given some more thought.
+</p>
+<h3><span class="mw-headline" id="Justification.2FBenefits">Justification/Benefits</span></h3>
+<h4><span class="mw-headline" id="Justification">Justification</span></h4>
+<dl><dd>Data could be backued in two ways:</dd></dl>
+<ol><li> Standart backup strategies (innobackupex, nodetoolsnapshot) + Swift container (already implemented).</li>
+<li> Snapshot of the attached block storage (not implemented).</li></ol>
+<dl><dd>Basically, its the another way of backupin' data through standard OpenStack capabilities.</dd></dl>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) Well if it's _just_ another way of doing it, why do it at all? We already have a perfectly good way of doing it today, so what's the benefit in adding something else like this if it is just more code to write / maintain?
+</p>
+<hr />
+<h4><span class="mw-headline" id="Benefits">Benefits</span></h4>
+<dl><dd>Generic way to backup the data. This feature is not the datastore-type/version specific. Makes Swift storage optional.</dd></dl>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) These are all good points for the justification. You should expand on these.
+</p>
+<h3><span class="mw-headline" id="Impacts">Impacts</span></h3>
+<p>Changes the behavior to the backups made by Trove, it impacts at already implemented backuping process through native database tools (mysqldump, nodetool, etc.) and the Swift as storage container service. Changes are backward compatible.
+</p><p><br />
+<a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) How are changes backwards compatible? What if I was using innobackupex for backups so far, and now I want to switch to using Volumes? What happens to my existing backups? How can I restore from these? You haven't touched upon any of these scenarios.
+</p>
+<hr />
+<h4><span class="mw-headline" id="Configuration">Configuration</span></h4>
+<dl><dd>Configuration parameters are guest specific.</dd></dl>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) What do you mean by "guest specific"? Are they meant to be different on different guest agents? Please clarify 
+</p>
+<table class="wikitable">
+
+<tr>
+<th> Name </th>
+<th> Type </th>
+<th> Default </th>
+<th> Available variants
+</th></tr>
+<tr>
+<td> backup_agent </td>
+<td> String </td>
+<td> trove.guestagent.backup.backupagent.SwiftAgent </td>
+<td> trove.guestagent.backup.backupagent.CinderAgent
+</td></tr>
+<tr>
+<td> storage_strategy </td>
+<td> String </td>
+<td>Swift </td>
+<td> Cinder
+</td></tr>
+</table>
+<hr />
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) What if I have existing backups using Swift Storage Strategy, and then you switch to Cinder? How do we handle that?
+</p>
+<h3><span class="mw-headline" id="Database">Database</span></h3>
+<p>No changes
+</p><p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) How will we be able to distinguish a swift backup from a cinder backup if there are no DB changes to the backup?
+</p>
+<hr />
+<h3><span class="mw-headline" id="Public_API">Public API</span></h3>
+<p>No changes
+</p><p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) How does one specify which backup to take if there are no API changes?
+</p>
+<h3><span class="mw-headline" id="Internal_API">Internal API</span></h3>
+<hr />
+<h4><span class="mw-headline" id="From_trove-api_to_trove-taskamanger">From trove-api to trove-taskamanger</span></h4>
+<p>No changes
+</p>
+<hr />
+<h4><span class="mw-headline" id="From_trove-taskamanger_to_trove-guestagent">From trove-taskamanger to trove-guestagent</span></h4>
+<p>No changes
+</p><p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) How does the trove guest know which backup / storage strategy to pick / use if there are no internal API changes?
+</p>
+<h3><span class="mw-headline" id="Guest_Agent">Guest Agent</span></h3>
+<hr />
+<p>Changes are backward compatible. Changes will be available for all datastores. This method of the backuping is generic for the all datastores types/versions.
+</p><p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) How are changes backwards compatible? What if I was using innobackupex for backups so far, and now I want to switch to using Volumes? What happens to my existing backups? How can I restore from these? You haven't touched upon any of these scenarios. 
+</p>
+<hr />
+
+
+
+
+</div><div id="page-secondary-actions"></div>			</div>
+							</div>
+						<div id="footer">
+							<ul class="footer-info">
+					<li id="footer-info-mobile-switcher"><h2>OpenStack</h2>
+<ul>
+	<li>Mobile&zwnj;</li><li><a id="mw-mf-display-toggle" href="https://wiki.openstack.org/w/index.php?title=Trove/volume-data-snapshot-design&amp;mobileaction=toggle_view_desktop">Desktop</a></li>
+</ul></li><li id="footer-info-mobile-license">Content is available under <a class="external" rel="nofollow" href="http://creativecommons.org/licenses/by/3.0/">Attribution 3.0 Unported (CC BY 3.0)</a> unless otherwise noted.</li>				</ul>
+							<ul class="footer-places">
+					<li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy</a></li>				</ul>
+					</div>
+					</div>
+		</div>
+		<script>if(window.mw){
+mw.config.set({"wgBackendResponseTime":674});
+}</script><script>/*<![CDATA[*/window.jQuery && jQuery.ready();/*]]>*/</script><script>if(window.mw){
+mw.loader.state({"user.groups":"ready"});
+}</script>
+<script>if(window.mw){
+mw.loader.load(["mediawiki.toc","mediawiki.user","mediawiki.hidpi","mobile.search","mobile.startup","mobile.stable","mobile.issues","mobile.editor","mobile.languages","mobile.newusers","mobile.toggling","mobile.loggingSchemas"],null,true);
+}</script>
+<script src="//bits.wikimedia.org/geoiplookup"></script>
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("UA-17511903-1");
+pageTracker._trackPageview();
+} catch(err) {}
+</script>		</body>
+		</html>
+		

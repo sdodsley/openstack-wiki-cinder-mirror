@@ -1,0 +1,205 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+
+    <link rel="shortcut icon" href="/favicon.ico">
+    <script type="text/javascript">
+
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-17511903-5']);
+      _gaq.push(['_setDomainName', '.openstack.org']);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+
+     </script>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<meta name="robots" content="index,nofollow">
+
+<title>CreateVolumesFromImages - Wiki</title>
+<script type="text/javascript" src="/moin_static192/common/js/common.js"></script>
+
+<script type="text/javascript">
+<!--
+var search_hint = "Search";
+//-->
+</script>
+
+
+<link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static192/OpenStack/css/common.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="/moin_static192/OpenStack/css/screen.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="print" href="/moin_static192/OpenStack/css/print.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="projection" href="/moin_static192/OpenStack/css/projection.css">
+
+<!-- css only for MS IE6/IE7 browsers -->
+<!--[if lt IE 8]>
+   <link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static192/OpenStack/css/msie.css">
+<![endif]-->
+
+
+
+
+
+<link rel="Start" href="/StartingPage">
+<link rel="Alternate" title="Wiki Markup" href="/CreateVolumesFromImages?action=raw">
+<link rel="Alternate" media="print" title="Print View" href="/CreateVolumesFromImages?action=print">
+<link rel="Appendix" title="create_volume_from_image.png" href="/CreateVolumesFromImages?action=AttachFile&amp;do=view&amp;target=create_volume_from_image.png">
+<link rel="Search" href="/FindPage">
+<link rel="Index" href="/TitleIndex">
+<link rel="Glossary" href="/WordIndex">
+<link rel="Help" href="/HelpOnFormatting">
+</head>
+
+<body  lang="en" dir="ltr">
+
+<div id="header">
+
+<form id="searchform" method="get" action="/CreateVolumesFromImages">
+<div>
+<input type="hidden" name="action" value="fullsearch">
+<input type="hidden" name="context" value="180">
+<label for="searchinput">Search:</label>
+<input id="searchinput" type="text" name="value" value="" size="20"
+    onfocus="searchFocus(this)" onblur="searchBlur(this)"
+    onkeyup="searchChange(this)" onchange="searchChange(this)" alt="Search">
+<input id="titlesearch" name="titlesearch" type="submit"
+    value="Titles" alt="Search Titles">
+<input id="fullsearch" name="fullsearch" type="submit"
+    value="Text" alt="Search Full Text">
+</div>
+</form>
+<script type="text/javascript">
+<!--// Initialize search form
+var f = document.getElementById('searchform');
+f.getElementsByTagName('label')[0].style.display = 'none';
+var e = document.getElementById('searchinput');
+searchChange(e);
+searchBlur(e);
+//-->
+</script>
+
+
+<div id="locationline">
+<div id="interwiki"><span><a href="/StartingPage" rel="nofollow">Wiki</a></span></div>
+
+<ul id="pagelocation">
+<li><a class="backlink" href="/CreateVolumesFromImages?action=fullsearch&amp;context=180&amp;value=linkto%3A%22CreateVolumesFromImages%22" rel="nofollow" title="Click to do a full-text search for this title">CreateVolumesFromImages</a></li>
+</ul>
+
+</div>
+
+<ul id="pagetrail">
+<li><a href="/CreateVolumesFromImages">CreateVolumesFromImages</a></li>
+</ul>
+</div>
+
+<div id="sidebar">
+<div class="sidepanel">
+<h1>Wiki</h1>
+
+<ul id="navibar">
+<li class="wikilink"><a href="/StartingPage">StartingPage</a></li><li class="wikilink"><a href="/RecentChanges">RecentChanges</a></li><li class="wikilink"><a href="/FindPage">FindPage</a></li><li class="wikilink"><a href="/HelpContents">HelpContents</a></li><li class="current"><a href="/CreateVolumesFromImages">CreateVolumesFromImages</a></li>
+</ul>
+
+</div>
+<div class="sidepanel">
+<h1>Page</h1>
+<ul class="editbar"><li><span class="disabled">Immutable Page</span></li><li class="toggleCommentsButton" style="display:none;"><a href="#" class="nbcomment" onClick="toggleComments();return false;">Comments</a></li><li><a class="nbinfo" href="/CreateVolumesFromImages?action=info" rel="nofollow">Info</a></li><li><a class="nbattachments" href="/CreateVolumesFromImages?action=AttachFile" rel="nofollow">Attachments</a></li><li>
+<form class="actionsmenu" method="GET" action="/CreateVolumesFromImages">
+<div>
+    <label>More Actions:</label>
+    <select name="action"
+        onchange="if ((this.selectedIndex != 0) &&
+                      (this.options[this.selectedIndex].disabled == false)) {
+                this.form.submit();
+            }
+            this.selectedIndex = 0;">
+        <option value="raw">Raw Text</option>
+<option value="print">Print View</option>
+<option value="refresh">Delete Cache</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="SpellCheck">Check Spelling</option>
+<option value="LikePages">Like Pages</option>
+<option value="LocalSiteMap">Local Site Map</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="RenamePage" disabled class="disabled">Rename Page</option>
+<option value="DeletePage" disabled class="disabled">Delete Page</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Subscribe User</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Remove Spam</option>
+<option value="show" disabled class="disabled">Revert to this revision</option>
+<option value="PackagePages">Package Pages</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="Load">Load</option>
+<option value="Save">Save</option>
+<option value="SlideShow">SlideShow</option>
+    </select>
+    <input type="submit" value="Do">
+    
+</div>
+<script type="text/javascript">
+<!--// Init menu
+actionsMenuInit('More Actions:');
+//-->
+</script>
+</form>
+</li></ul>
+
+</div>
+<div class="sidepanel">
+<h1>User</h1>
+<ul id="username"><li><a href="/CreateVolumesFromImages?action=login&amp;login=1" id="login" rel="nofollow">Login</a></li></ul>
+</div>
+</div>
+
+<div id="page" lang="en" dir="ltr">
+<div dir="ltr" id="content" lang="en"><span class="anchor" id="top"></span>
+<span class="anchor" id="line-1"></span><ul><li><p class="line891"><strong>Launchpad Entry</strong>: <a class="interwiki" href="https://blueprints.launchpad.net/nova/+spec/create-volumes-from-images" title="NovaSpec">create-volumes-from-images</a> <span class="anchor" id="line-2"></span></li><li><p class="line891"><strong>Created</strong>: 03 April 2012 <span class="anchor" id="line-3"></span></li><li><p class="line891"><strong>Contributors</strong>: Josh Durgin, Tommi Virtanen <span class="anchor" id="line-4"></span><span class="anchor" id="line-5"></span></li></ul><p class="line867">
+<h2 id="Summary">Summary</h2>
+<span class="anchor" id="line-6"></span><span class="anchor" id="line-7"></span><p class="line874">Allow creating volumes based on images stored by Glance. This could be <span class="anchor" id="line-8"></span>done at boot time to make booting from a volume easy, or at any other <span class="anchor" id="line-9"></span>time to pre-create volumes. <span class="anchor" id="line-10"></span><span class="anchor" id="line-11"></span><p class="line867">
+<h2 id="Release_Note">Release Note</h2>
+<span class="anchor" id="line-12"></span><span class="anchor" id="line-13"></span><p class="line874">Volumes are now easy to populate with data and boot from. <span class="anchor" id="line-14"></span><span class="anchor" id="line-15"></span><p class="line867">
+<h2 id="Rationale">Rationale</h2>
+<span class="anchor" id="line-16"></span><span class="anchor" id="line-17"></span><p class="line874">Currently Nova has two separate kinds of storage for VMs: <span class="anchor" id="line-18"></span><span class="anchor" id="line-19"></span><ul><li>ephemeral disks - destroyed after guest termination, stored as files on the VM host <span class="anchor" id="line-20"></span></li><li>volumes - persistent (not ephemeral) block devices <span class="anchor" id="line-21"></span><span class="anchor" id="line-22"></span></li></ul><p class="line874">VMs can boot from either source, but there is no way for Nova to <span class="anchor" id="line-23"></span>create a volume based on an image or copy an image onto an existing <span class="anchor" id="line-24"></span>volume. Booting from a volume should be just as easy as booting from a <span class="anchor" id="line-25"></span>local disk. <span class="anchor" id="line-26"></span><span class="anchor" id="line-27"></span><p class="line874">Once booting from volumes is as easy as booting from ephemeral disks, <span class="anchor" id="line-28"></span>the benefits of Instances with no ephemeral disks are easier to use, <span class="anchor" id="line-29"></span>including: <span class="anchor" id="line-30"></span><span class="anchor" id="line-31"></span><ul><li>live migration is easy if volumes are network backed <span class="anchor" id="line-32"></span></li><li>interface is simpler/more traditional (everything is persistent, can reboot without losing data) <span class="anchor" id="line-33"></span></li><li>underlying storage system features can be used effectively (deduplication, replication, etc.) <span class="anchor" id="line-34"></span><span class="anchor" id="line-35"></span></li></ul><p class="line867">
+<h2 id="User_stories">User stories</h2>
+<span class="anchor" id="line-36"></span><span class="anchor" id="line-37"></span><p class="line874">User creates a bunch of new instances that have no ephemeral disks, <span class="anchor" id="line-38"></span>but are all based on the same image. The data from the image is copied <span class="anchor" id="line-39"></span>to a new volume for each new instance. <span class="anchor" id="line-40"></span><span class="anchor" id="line-41"></span><p class="line867">
+<h2 id="Design">Design</h2>
+<span class="anchor" id="line-42"></span><p class="line867"><img alt="create_volume_from_image.png" class="attachment" src="/CreateVolumesFromImages?action=AttachFile&amp;do=get&amp;target=create_volume_from_image.png" title="create_volume_from_image.png" /> <span class="anchor" id="line-43"></span><span class="anchor" id="line-44"></span><p class="line867">
+<h2 id="Implementation">Implementation</h2>
+<span class="anchor" id="line-45"></span><span class="anchor" id="line-46"></span><p class="line867">
+<h3 id="Backend">Backend</h3>
+<span class="anchor" id="line-47"></span><span class="anchor" id="line-48"></span><p class="line874">Current Nova volume drivers are "introducers", they merely configure <span class="anchor" id="line-49"></span>libvirt/xenapi storage, and do not access the stored bytes <span class="anchor" id="line-50"></span>directly. To support copying an image to a volume, an open/write/close <span class="anchor" id="line-51"></span>API for volume drivers is needed. <span class="anchor" id="line-52"></span><span class="anchor" id="line-53"></span><p class="line874">For drivers that expose a block device on the host, dd could be used <span class="anchor" id="line-54"></span>to write to the directly. This could be the default in <span class="anchor" id="line-55"></span>nova.volume.driver.<a class="nonexistent" href="/VolumeDriver">VolumeDriver</a>. <span class="anchor" id="line-56"></span><span class="anchor" id="line-57"></span><p class="line874">Other drivers could override this if they aren't exposed as block <span class="anchor" id="line-58"></span>devices on the host (like rbd and sheepdog), have more efficient ways <span class="anchor" id="line-59"></span>of copying, or have other restrictions that prevent dd from working. <span class="anchor" id="line-60"></span><span class="anchor" id="line-61"></span><p class="line874">Once volume drivers have a way to copy data in, Nova needs a way to <span class="anchor" id="line-62"></span>use this with an image. This could be done with a call from the <span class="anchor" id="line-63"></span>compute manager to the volume manager. <span class="anchor" id="line-64"></span><span class="anchor" id="line-65"></span><p class="line867">
+<h3 id="User_API">User API</h3>
+<span class="anchor" id="line-66"></span><span class="anchor" id="line-67"></span><p class="line874">There are a number of ways to expose this functionality. One is <span class="anchor" id="line-68"></span>through an API extension to boot from an image on a volume (probably N <span class="anchor" id="line-69"></span>images on N volumes). This could be a change to the existing boot from <span class="anchor" id="line-70"></span>volume API extension. <span class="anchor" id="line-71"></span><span class="anchor" id="line-72"></span><p class="line874">Another possible use case is easily copying non-boot data onto <span class="anchor" id="line-73"></span>volumes. This could be exposed as an API call to create a volume from <span class="anchor" id="line-74"></span>an image without booting a vm from it.  <span class="anchor" id="line-75"></span><span class="anchor" id="line-76"></span><p class="line867">
+<h3 id="Code_Changes">Code Changes</h3>
+<span class="anchor" id="line-77"></span><span class="anchor" id="line-78"></span><ul><li><p class="line862">New volume driver methods for open/write/close (nova.volume.<a class="nonexistent" href="/VolumeDriver">VolumeDriver</a>) <span class="anchor" id="line-79"></span></li><li>API for booting from a new volume in boot-from-volume API extension <span class="anchor" id="line-80"></span></li><li>API for creating a volume from an image (location TBD) <span class="anchor" id="line-81"></span><span class="anchor" id="line-82"></span></li></ul><p class="line867">
+<h3 id="Migration">Migration</h3>
+<span class="anchor" id="line-83"></span><span class="anchor" id="line-84"></span><p class="line874">No database or core API changes. <span class="anchor" id="line-85"></span><span class="anchor" id="line-86"></span><p class="line867">
+<h2 id="Test.2BAC8-Demo_Plan">Test/Demo Plan</h2>
+<span class="anchor" id="line-87"></span><span class="anchor" id="line-88"></span><p class="line874">This need not be added or completed until the specification is nearing beta. <span class="anchor" id="line-89"></span><span class="anchor" id="line-90"></span><p class="line867">
+<h2 id="Unresolved_Issues">Unresolved Issues</h2>
+<span class="anchor" id="line-91"></span><span class="anchor" id="line-92"></span><ul><li>Does the volume service split affect this? <span class="anchor" id="line-93"></span></li><li>Where should the API for creating a volume from an image go? <span class="anchor" id="line-94"></span><span class="anchor" id="line-95"></span></li></ul><p class="line867">
+<h2 id="BoF_agenda_and_discussion">BoF agenda and discussion</h2>
+<span class="anchor" id="line-96"></span><span class="anchor" id="line-97"></span><p class="line874">Use this section to take notes during the BoF; if you keep it in the approved spec, use it for summarising what was discussed and note any options that were rejected. <span class="anchor" id="line-98"></span><span class="anchor" id="line-99"></span><p class="line867"><hr /><p class="line874"> <span class="anchor" id="line-100"></span><a href="/CategorySpec">CategorySpec</a> <span class="anchor" id="line-101"></span><span class="anchor" id="bottom"></span></div><p id="pageinfo" class="info" lang="en" dir="ltr">Wiki: CreateVolumesFromImages  (last edited 2012-04-04 00:25:06 by <span title="JoshDurgin @ aon.hq.newdream.net[64.111.111.107]"><a class="nonexistent" href="/JoshDurgin" title="JoshDurgin @ aon.hq.newdream.net[64.111.111.107]">JoshDurgin</a></span>)</p>
+
+<div id="pagebottom"></div>
+</div>
+
+
+<div id="footer">
+
+    <ul id="credits">
+    <li>The OpenStack project is provided under the Apache 2.0 license.
+    wiki.openstack.org is powered by <a href="http://moinmo.in">MoinMoin</a> and  <a href="http://www.rackspacecloud.com/">Rackspace Cloud Computing</a>.
+    </li>
+    </ul> 
+
+</div>
+</body>
+</html>
+

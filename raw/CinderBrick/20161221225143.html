@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="client-nojs">
+<head>
+<meta charset="UTF-8"/>
+<title>CinderBrick - OpenStack</title>
+<script>document.documentElement.className = document.documentElement.className.replace( /(^|\s)client-nojs(\s|$)/, "$1client-js$2" );</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"CinderBrick","wgTitle":"CinderBrick","wgCurRevisionId":31290,"wgRevisionId":31290,"wgArticleId":2881,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":[],"wgBreakFrames":false,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"CinderBrick","wgRelevantArticleId":2881,"wgRequestId":"ee3ebc48b43bae04260930f8","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgULSAcceptLanguageList":[],"wgULSCurrentAutonym":"English","wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"preview":false,"publish":false},"wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}"});mw.loader.implement("user.options",function($,jQuery,require,module){mw.user.options.set({"variant":"en"});});mw.loader.implement("user.tokens",function ( $, jQuery, require, module ) {
+mw.user.tokens.set({"editToken":"+\\","patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});/*@nomin*/;
+
+});mw.loader.load(["mediawiki.page.startup","ext.uls.init","ext.uls.interface"]);});</script>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=ext.uls.nojs%7Cmediawiki.legacy.commonPrint%2Cshared%7Cmediawiki.sectionAnchor&amp;only=styles&amp;skin=strapping"/>
+<link rel="stylesheet" href="/w/skins/strapping/bootstrap/css/bootstrap.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/bootstrap/awesome/css/font-awesome.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/screen.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/theme.css?303" media="screen"/>
+<meta name="ResourceLoaderDynamicStyles" content=""/>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=site&amp;only=styles&amp;skin=strapping"/>
+<script async="" src="/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=strapping"></script>
+<meta name="generator" content="MediaWiki 1.27.1"/>
+<link rel="shortcut icon" href="/favicon.ico"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)"/>
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd"/>
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/"/>
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom"/>
+<style type='text/css'>
+li#pt-openidlogin {
+background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+padding-left: 20px;
+text-transform: none;
+}
+</style>
+<!--[if lt IE 7]><style type="text/css">body{behavior:url("/w/skins/strapping/csshover.min.htc")}</style><![endif]-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="mediawiki ltr sitedir-ltr ns-0 ns-subject page-CinderBrick rootpage-CinderBrick skin-strapping action-view">
+
+<div id="userbar" class="navbar navbar-static">
+  <div class="navbar-inner">
+    <div style="width: auto;" class="container">
+
+      <div class="pull-left">
+                          <ul class="nav logo-container" role="navigation"><li id="p-logo"><a href="/wiki/Main_Page"  title="Visit the main page"><img src="https://wiki.openstack.org/w/images/thumb/c/c4/OpenStack_Logo_-_notext.png/30px-OpenStack_Logo_-_notext.png" alt="OpenStack"></a><li></ul>
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+            <li class="dropdown" id="p-namespaces" class="vectorMenu">
+                            <a data-toggle="dropdown" class="dropdown-toggle brand" role="menu">Page <b class="caret"></b></a>
+                                                                                                      <ul aria-labelledby="Namespaces" role="menu" class="dropdown-menu" >
+
+                <li id="ca-nstab-main" class="selected"><a href="/wiki/CinderBrick"  title="View the content page [c]" accesskey="c" tabindex="-1">Page</a></li><li id="ca-talk" class="new"><a href="/w/index.php?title=Talk:CinderBrick&amp;action=edit&amp;redlink=1"  title="Discussion about the content page [t]" accesskey="t" tabindex="-1">Discussion</a></li><li id="ca-viewsource"><a href="/w/index.php?title=CinderBrick&amp;action=edit"  title="This page is protected.&#10;You can view its source [e]" accesskey="e" tabindex="-1">View source</a></li><li id="ca-history" class="collapsible"><a href="/w/index.php?title=CinderBrick&amp;action=history"  title="Past revisions of this page [h]" accesskey="h" tabindex="-1">History</a></li></ul></li></ul>
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+          <li class="dropdown" id="p-Print/export" class="vectorMenu">
+          <a data-toggle="dropdown" class="dropdown-toggle" role="menu">Print/export <b class="caret"></b></a>
+          <ul aria-labelledby="Print/export" role="menu" class="dropdown-menu" >
+                <li class=""><a id="coll-create_a_book" href="/w/index.php?title=Special:Book&amp;bookcmd=book_creator&amp;referer=CinderBrick">Create a book</a></li>
+                <li class=""><a id="coll-download-as-rl" href="/w/index.php?title=Special:Book&amp;bookcmd=render_article&amp;arttitle=CinderBrick&amp;oldid=31290&amp;writer=rl">Download as PDF</a></li>
+                <li class=""><a id="t-print" href="/w/index.php?title=CinderBrick&amp;printable=yes" title="Printable version of this page [p]" accesskey="p">Printable version</a></li>         </li>
+         </ul></ul>
+<!-- /Print/export -->
+
+<!-- 0 -->
+
+          <ul class="nav" role="navigation">
+
+            <li class="dropdown" id="p-toolbox" class="vectorMenu">
+
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">Tools <b class="caret"></b></a>
+
+              <ul aria-labelledby="Tools" role="menu" class="dropdown-menu" >
+
+                <li id="t-info"><a href="/w/index.php?title=CinderBrick&amp;action=info" title="More information about this page">Page information</a></li><li id="t-permalink"><a href="/w/index.php?title=CinderBrick&amp;oldid=31290" title="Permanent link to this revision of the page">Permanent link</a></li><li class="divider"></li><li id="t-specialpages"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q">Special pages</a></li><li id="t-recentchangeslinked"><a href="/wiki/Special:RecentChangesLinked/CinderBrick" title="Recent changes in pages linked from this page [k]" accesskey="k">Related changes</a></li><li class="divider"></li><li id="t-whatlinkshere"><a href="/wiki/Special:WhatLinksHere/CinderBrick" title="A list of all wiki pages that link here [j]" accesskey="j">What links here</a></li>              </ul>
+
+            </li>
+
+          </ul>
+          
+<!-- /0 -->
+      </div>
+
+      <div class="pull-right">
+        
+<!-- 0 -->
+            <form class="navbar-search" action="/w/index.php" id="searchform">
+              <input id="searchInput" class="search-query" type="search" accesskey="f" title="Special:Search" placeholder="Search" name="search" value="">
+              <input type="submit" name="fulltext" value="Search" title="Search the pages for this text" id="mw-searchButton" class="searchButton btn hidden"/>            </form>
+
+          
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav pull-right" role="navigation">
+            <li class="dropdown" id="p-notifications" class="vectorMenu">
+                        </li>
+                        <li class="dropdown" id="p-createaccount" class="vectorMenu">
+              <li id="pt-createaccount"><a href="/w/index.php?title=Special:CreateAccount&amp;returnto=CinderBrick" title="You are encouraged to create an account and log in; however, it is not mandatory">Create account</a></li>            </li>
+            <li class="dropdown" id="p-login" class="vectorMenu">
+            <li id="pt-login"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=CinderBrick" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o">Log in</a></li>            </li>
+            <li class="dropdown" id="p-openidlogin" class="vectorMenu">
+            <li id="pt-openidlogin"><a href="/w/index.php?title=Special:OpenIDLogin&amp;returnto=CinderBrick">Log in / create account with OpenID</a></li>            </li>
+                                    <li class="dropdown" id="p-personaltools" class="vectorMenu">
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">
+                <i class="icon-user"></i>
+                 <b class="caret"></b></a>
+              <ul aria-labelledby="Personal tools" role="menu" class="dropdown-menu" >
+              <li id="pt-uls" class="active"><a href="#" class="uls-trigger autonym">English</a></li>              </ul>
+            </li>
+                      </ul>
+          
+<!-- /0 -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <div id="mw-page-base" class="noprint"></div>
+    <div id="mw-head-base" class="noprint"></div>
+
+    <!-- Header -->
+    <div id="page-header" class="container signed-out">
+      <section class="span12">
+
+      
+      <ul class="navigation nav nav-pills pull-right searchform-disabled">
+
+      
+<!-- 0 -->
+
+                <li class=""><a href="http://www.openstack.org" id="n-Home" rel="nofollow">Home</a></li>
+                <li class=""><a href="http://www.openstack.org/software" id="n-Software" rel="nofollow">Software</a></li>
+                <li class=""><a href="http://www.openstack.org/user-stories" id="n-User-Stories" rel="nofollow">User Stories</a></li>
+                <li class=""><a href="http://www.openstack.org/community" id="n-Community" rel="nofollow">Community</a></li>
+                <li class=""><a href="http://www.openstack.org/profile" id="n-Profile" rel="nofollow">Profile</a></li>
+                <li class=""><a href="http://www.openstack.org/blog" id="n-Blog" rel="nofollow">Blog</a></li>
+                <li class=""><a href="http://wiki.openstack.org" id="n-Wiki" rel="nofollow">Wiki</a></li>
+                <li class=""><a href="http://docs.openstack.org" id="n-Documentation" rel="nofollow">Documentation</a></li>
+<!-- /coll-print_export -->
+
+      </ul>
+
+    </section>
+    </div>
+
+    
+    
+    <!-- content -->
+    <section id="content" class="mw-body container 0">
+      <div id="top"></div>
+      <div id="mw-js-message" style="display:none;"></div>
+            <!-- bodyContent -->
+      <div id="bodyContent">
+                        <!-- jumpto -->
+        <div id="jump-to-nav" class="mw-jump">
+          Jump to: <a href="#mw-head">navigation</a>,
+          <a href="#p-search">search</a>
+        </div>
+        <!-- /jumpto -->
+        
+        <!-- innerbodycontent -->
+                  <div id="innerbodycontent" class="row nolayout"><div class="offset1 span10">
+            <h1 id="firstHeading" class="firstHeading page-header">
+              <span dir="auto">CinderBrick</span>
+            </h1>
+            <!-- subtitle -->
+            <div id="contentSub" ></div>
+            <!-- /subtitle -->
+                        <div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#What_problems_do_we_want_to_solve:"><span class="tocnumber">1</span> <span class="toctext">What problems do we want to solve:</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#Focus:"><span class="tocnumber">2</span> <span class="toctext">Focus:</span></a></li>
+<li class="toclevel-1 tocsection-3"><a href="#UnFocus_.28what_the_goal_is_NOT.29:"><span class="tocnumber">3</span> <span class="toctext">UnFocus (what the goal is NOT):</span></a></li>
+<li class="toclevel-1 tocsection-4"><a href="#Use_Case_Example:"><span class="tocnumber">4</span> <span class="toctext">Use Case Example:</span></a></li>
+<li class="toclevel-1 tocsection-5"><a href="#Best_Example_.28presented_by_Vish_at_last_summit.29:"><span class="tocnumber">5</span> <span class="toctext">Best Example (presented by Vish at last summit):</span></a></li>
+<li class="toclevel-1 tocsection-6"><a href="#Link_to_etherpad_from_last_go_around:"><span class="tocnumber">6</span> <span class="toctext">Link to etherpad from last go around:</span></a></li>
+</ul>
+</div>
+
+<h3><span class="mw-headline" id="What_problems_do_we_want_to_solve:">What problems do we want to solve:</span></h3>
+<ul><li> We have storage related code in multiple projects now</li>
+<li> Resource and quota utilization is managed in each project indepently</li>
+<li> Availability Zones is not fine grained enough for scheduling (ie I want an instance with in rack or on node storage)</li>
+<li> Want to be able to deploy fast local or in rack storage to an instance that might need it (think super high perf DataBase instance etc)</li>
+<li> Key is they may not have high perf SAN type storage that Cinder would deploy normally, they want to utilize something local on the compute</li></ul>
+<p>node, or even a RAID etc that's in the same rack as the compute node (ie minimize network hops/latency)
+</p>
+<h3><span class="mw-headline" id="Focus:">Focus:</span></h3>
+<p>Emphasis on managing the following, rather than having for example both Nova and Cinder duplicate these things (think LOCAL):
+</p>
+<ul><li> lvm</li>
+<li> qcow</li>
+<li> vdi</li></ul>
+<h3><span class="mw-headline" id="UnFocus_.28what_the_goal_is_NOT.29:">UnFocus (what the goal is NOT):</span></h3>
+<ul><li> iSCSI</li></ul>
+<dl><dd>we've already done most of this work in H, and it does eliminate a fair amount of duplication so go with it.</dd>
+<dd>BUT that's iSCSI components like tgt and intiiator.  Storage related code that's duplicated</dd>
+<dd>It's a win, but it's not the point really</dd></dl>
+<ul><li> Backend drivers </li></ul>
+<dl><dd>The idea is NOT to move all the backend drivers out of Cinder and into a lib, there's nothing gained by that</dd>
+<dd>For example if you're making an iSCSI attach to a compute node that should still be served up from Cinder</dd></dl>
+<h3><span class="mw-headline" id="Use_Case_Example:">Use Case Example:</span></h3>
+<ul><li> Admin can create various storage resources on systems in their OpenStack cluster</li>
+<li> Tenant can then explicity or implicitly request paired or best effort matching based on locality (instance/volume grouping/pairing)</li></ul>
+<dl><dd>Explicit example: "nova boot --flavor xxx --image yyy --local-storage &lt;size-in-Gig&gt; my-special-instance"</dd>
+<dd>Implicit example: "nova boot --flavor ZZZ --image my-special-instance" (Where perhaps the flavor of the instance has the size of storage etc)</dd>
+<dd>This may be nova calling Cinder which then deploys the resources on the appropriate nodes (<b>so brick is installed on compute/other nodes such that brick becomes a backend<i>)</i></b></dd></dl>
+<p><br />
+</p>
+<h3><span class="mw-headline" id="Best_Example_.28presented_by_Vish_at_last_summit.29:">Best Example (presented by Vish at last summit):</span></h3>
+<pre>&#160;: request comes in to nova -&gt;
+&#160;: nova gets list of potential compute nodes -&gt;
+&#160;: nova calculates best X nodes and creates reservations -&gt;
+&#160;: nova asks cinder to create volume on best from list -&gt;
+&#160;: cinder creates volume and returns selected host -&gt;
+&#160;: (clear reservation and retry excluding the original nodes on failure)
+&#160;: nova clears reservation and boots instance on selected host
+&#160;: (cleanup volume and retry entire operation on failure)
+</pre>
+<h3><span class="mw-headline" id="Link_to_etherpad_from_last_go_around:">Link to etherpad from last go around:</span></h3>
+<p><a rel="nofollow" class="external free" href="https://etherpad.openstack.org/havana-cinder-local-storage-library">https://etherpad.openstack.org/havana-cinder-local-storage-library</a>
+</p>
+<!-- 
+NewPP limit report
+Cached time: 20161221202151
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.008 seconds
+Real time usage: 0.008 seconds
+Preprocessor visited node count: 22/1000000
+Preprocessor generated node count: 28/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+-->
+
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+
+<!-- Saved in parser cache with key openstack_wiki:pcache:idhash:2881-0!*!*!!en!*!* and timestamp 20161221202151 and revision id 31290
+ -->
+</div>          </div></div>
+                <!-- /innerbodycontent -->
+
+                <!-- printfooter -->
+        <div class="printfooter">
+        Retrieved from "<a dir="ltr" href="https://wiki.openstack.org/w/index.php?title=CinderBrick&amp;oldid=31290">https://wiki.openstack.org/w/index.php?title=CinderBrick&amp;oldid=31290</a>"        </div>
+        <!-- /printfooter -->
+                        <!-- catlinks -->
+        <div id="catlinks" class="catlinks catlinks-allhidden" data-mw="interface"></div>        <!-- /catlinks -->
+                        <div class="visualClear"></div>
+        <!-- debughtml -->
+                <!-- /debughtml -->
+      </div>
+      <!-- /bodyContent -->
+    </section>
+    <!-- /content -->
+
+      <!-- footer -->
+
+      
+      <div id="footer" class="footer container">
+        <div class="row">
+    
+            <ul id="footer-places">
+                              <li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy policy</a></li>
+                              <li id="footer-places-about"><a href="/wiki/OpenStack:About" title="OpenStack:About">About OpenStack</a></li>
+                              <li id="footer-places-disclaimer"><a href="/wiki/OpenStack:General_disclaimer" title="OpenStack:General disclaimer">Disclaimers</a></li>
+                                        </ul>
+                                <ul id="footer-icons" class="noprint">
+                  <li id="footer-copyrightico">
+                    <a href="http://creativecommons.org/licenses/by/3.0/"><img src="/w/resources/assets/licenses/cc-by.png" alt="Attribution 3.0 Unported (CC BY 3.0)" width="88" height="31"/></a>
+                  </li>
+                  <li id="footer-poweredbyico">
+                    <a href="//www.mediawiki.org/"><img src="/w/resources/assets/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" srcset="/w/resources/assets/poweredby_mediawiki_132x47.png 1.5x, /w/resources/assets/poweredby_mediawiki_176x62.png 2x" width="88" height="31"/></a>
+                  </li>
+                </ul>
+                  </div>
+      </div>
+      <!-- /footer -->
+
+
+    <script>(window.RLQ=window.RLQ||[]).push(function(){mw.loader.state({"skins.strapping":"loading","user":"ready","user.groups":"ready"});mw.loader.load("/w/load.php?debug=false\u0026lang=en\u0026modules=skins.strapping\u0026only=scripts\u0026skin=strapping");mw.loader.load(["mediawiki.toc","mediawiki.action.view.postEdit","site","mediawiki.user","mediawiki.hidpi","mediawiki.page.ready","mediawiki.searchSuggest","ext.uls.pt"]);});</script>
+<script src="//bits.wikimedia.org/geoiplookup"></script><script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("UA-17511903-1");
+pageTracker._trackPageview();
+} catch(err) {}
+</script><script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":76});});</script>
+  </body>
+</html>

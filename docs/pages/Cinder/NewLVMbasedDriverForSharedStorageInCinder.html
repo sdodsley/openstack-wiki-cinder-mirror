@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Cinder/NewLVMbasedDriverForSharedStorageInCinder - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / <a href="../Cinder.html">Cinder</a></div>
+<h1 class="wa-title">Cinder/NewLVMbasedDriverForSharedStorageInCinder</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2021-06-16 to 2026-08-31<span class="wa-sep">|</span><a href="https://web.archive.org/web/20210616140818/https://wiki.openstack.org/wiki/Cinder/NewLVMbasedDriverForSharedStorageInCinder" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Cinder/NewLVMbasedDriverForSharedStorageInCinder<span class="wa-sep">|</span>Wiki revision 55860</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Enhancement_of_LVM_driver_to_support_a_volume-group_on_shared_storage_volume"><span class="tocnumber">1</span> <span class="toctext">Enhancement of LVM driver to support a volume-group on shared storage volume</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Related_blueprints"><span class="tocnumber">1.1</span> <span class="toctext">Related blueprints</span></a></li>
+<li class="toclevel-2"><a href="#Documents:"><span class="tocnumber">1.2</span> <span class="toctext">Documents:</span></a></li>
+<li class="toclevel-2"><a href="#Goals"><span class="tocnumber">1.3</span> <span class="toctext">Goals</span></a></li>
+<li class="toclevel-2"><a href="#Overview"><span class="tocnumber">1.4</span> <span class="toctext">Overview</span></a></li>
+<li class="toclevel-2"><a href="#Approach"><span class="tocnumber">1.5</span> <span class="toctext">Approach</span></a></li>
+<li class="toclevel-2"><a href="#Benefits_of_this_driver"><span class="tocnumber">1.6</span> <span class="toctext">Benefits of this driver</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Support_target_environment"><span class="tocnumber">1.6.1</span> <span class="toctext">Support target environment</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Detail_of_Design"><span class="tocnumber">1.7</span> <span class="toctext">Detail of Design</span></a></li>
+<li class="toclevel-2"><a href="#Prerequisites"><span class="tocnumber">1.8</span> <span class="toctext">Prerequisites</span></a></li>
+<li class="toclevel-2"><a href="#Exclusive_access_control_for_metadata"><span class="tocnumber">1.9</span> <span class="toctext">Exclusive access control for metadata</span></a></li>
+<li class="toclevel-2"><a href="#Configuration"><span class="tocnumber">1.10</span> <span class="toctext">Configuration</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h1><span id="Enhancement_of_LVM_driver_to_support_a_volume-group_on_shared_storage_volume" class="mw-headline">Enhancement of LVM driver to support a volume-group on shared storage volume</span></h1>
+<h2><span id="Related_blueprints" class="mw-headline">Related blueprints</span></h2>
+<ul><li> <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/cinder/+spec/lvm-driver-for-shared-storage" class="wa-ext">https://blueprints.launchpad.net/cinder/+spec/lvm-driver-for-shared-storage</a></li>
+<li> <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/nova/+spec/lvm-driver-for-shared-storage" class="wa-ext">https://blueprints.launchpad.net/nova/+spec/lvm-driver-for-shared-storage</a></li></ul>
+<h2><span id="Documents:" class="mw-headline">Documents:</span></h2>
+<ul><li> Cinder-Support_LVM_on_a_sharedLU: <a href="../../files/Cinder-Support_LVM_on_a_sharedLU.pdf">File:Cinder-Support LVM on a sharedLU.pdf</a></li></ul>
+<h2><span id="Goals" class="mw-headline">Goals</span></h2>
+<ul><li> The goal of this blue print is support  a volume-group on shared storage volume which is visible from multiple nodes.</li></ul>
+<h2><span id="Overview" class="mw-headline">Overview</span></h2>
+<p>Currently, many vendor storages have vendor specific cinder driver and these drivers supports rich features to create/delete/snapshot volumes.
+On the other hands, there are also many storages which do not have specific cinder driver.
+LVM is one of an approach to provide light weight features such as volume creation/deletion/extend, snapshot, etc.
+By using "cinder LVM driver" with "a volume-group on shared storage volume", cinder will be able to handle these storages. 
+</p><p>The purpose of this blue print is support of storages which does not have specific cinder driver using LVM and VG on shared storage volume.
+</p>
+<h2><span id="Approach" class="mw-headline">Approach</span></h2>
+<p>Current LVM driver uses software iSCSI target (tgtd or LIO) on Cinder node to make logical volumes(LV) accessible from multiple nodes. 
+</p><p>When a volume-group on a shared storage volume(over fibre, iscsi or whatever) is visible from all nodes such as a cinder node and compute nodes, these nodes can access the volume-group simultaneously(*1) without software iSCSI target.
+</p><p>If LVM driver support this type of volume-group, qemu-kvm on each compute node can attach/detach a created LV to an instance via device path of “/dev/VG Name/LV Name” on each node, without a need of software iSCSI operations.(*2)
+</p><p>So the enhancement will support “a volume-group visible from multiple nodes” instead of iSCSI target.
+</p><p><br>
+</p>
+<pre>(*1) Some operations are required to exclusive access control. See the section “Exclusive access control for metadata”
+(*2) After running “lvchange -ay /dev/VG Name/LV Name” command on a compute node, the device file to access the LV is created.
+</pre>
+<h2><span id="Benefits_of_this_driver" class="mw-headline">Benefits of this driver</span></h2>
+<ul><li>General benefits</li></ul>
+<ol><li> In regard to one storage, reduce hardware based storage workload by offloading the workload to software based volume operation.</li>
+<li> Provide quicker volume creation and snapshot creation without storage workloads.</li>
+<li> Enable cinder to any kinds of shared storage volumes without specific cinder storage driver.</li>
+<li> Better I/O performance using direct volume access via fibre channel.</li></ol>
+<h3><span id="Support_target_environment" class="mw-headline">Support target environment</span></h3>
+<p>A volume-group visible from multiple nodes
+</p><p><a href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/File:SharedLVMsupport.png"><img src="https://web.archive.org/web/2026im_/https://wiki.openstack.org/w/images/thumb/b/bb/SharedLVMsupport.png/600px-SharedLVMsupport.png" alt="A volume-group on shared storage volume" loading="lazy" width="600" height="334"></a>
+</p>
+<h2><span id="Detail_of_Design" class="mw-headline">Detail of Design</span></h2>
+<ul><li> The enhancement introduce a feature to supports a volume- group(*3) visible from multiple nodes into the LVM driver.</li>
+<li> Most parts of volume handling features can be inherited from current LVM driver.</li>
+<li> Software iSCSI operations are bypassed.</li>
+<li> Additional works are,
+<ul><li> [Cinder] 
+<ol><li> Add a new driver class as a subclass of LVMVolumeDriver and driver.VolumeDriver to store a path of the device file “/dev/VG Name/LV Name”.</li>
+<li> Add a new connector as a subclass of InitiatorConnector for volume migrate.</li></ol></li>
+<li> [Nova] 
+<ol><li> Add a new connector as a subclass of LibvirtBaseVolumeDriver to  run “lvs” and “lvchange” in order to create/delete a device file of LV.</li></ol></li></ul></li></ul>
+<p><br>
+</p>
+<pre>(*3) The volume_group is necessary to be prepared by storage administrators.
+Ex. In case of FC storage.
+(a) Create the LU1 using storage management tool.
+(b) Register WWNs of control node and compute nodes into  Host group to permit an access to the LU1. The LU1 is recognized each node as a SCSI disk(sdx) after SCSI scan or reboot.
+(c) Create VG(1) on the LU1. The VG(1) is also recognized on each node after executing “vgscan”command.
+(d) Configure the VG1 to the cinder "volume_group“ parameter.
+</pre>
+<h2><span id="Prerequisites" class="mw-headline">Prerequisites</span></h2>
+<ul><li> Use QEMU/KVM as a hypervisor (via libvirt compute driver)</li>
+<li> A volume-group on a volume attached to multiple nodes</li>
+<li> Exclude a volume group from target of lvmetad on compute nodes
+<ul><li> When compute node attaches created volume to a virtual machine, latest LVM metadata is necessary. However the lvmetad caches LVM metadata and this prevent to obtain latest LVM metadata.</li></ul></li></ul>
+<h2><span id="Exclusive_access_control_for_metadata" class="mw-headline">Exclusive access control for metadata</span></h2>
+<ul><li> LVM holds management region including metadata of volume-group configuration information. If multiple nodes update the metadata simultaneously, the metadata will be broken. Therefore, exclusive access control is necessary. </li>
+<li> Specifically, operation of updating metadata is permited only cinder node.</li></ul>
+<ul><li> The operations of updating metadata are followings.
+<ul><li> Volume creation
+<ul><li> When Cinder node create a new LV on a volume-group, metadata of LVM is renewed but the update does not notify other compute nodes. Only cinder node knows the update this point.</li></ul></li>
+<li> Volume deletion
+<ul><li> Delete a LV on a volume-group from Cinder node.</li></ul></li>
+<li> Volume extend
+<ul><li> Extend a LV on a volume-group from Cinder node.</li></ul></li>
+<li> Snapshot creation
+<ul><li> Create a snapthot of a LV on a volume-group from Cinder node.</li></ul></li>
+<li> Snapshot deletion
+<ul><li> Delete a snapthot of a LV on a volume-group from Cinder node.</li></ul></li></ul></li></ul>
+<ul><li> The operations without updating metadata are followings. These operations are permitted every compute node.
+<ul><li> Volume attachment
+<ul><li> When attaching a LV to guest instance on a compute nodes, compute node have to reload LVM metadata using "lvscan" or "lvs" because compute node does not know latest LVM metadata. </li>
+<li>After reloading metadata, compute node recognise latest status of volume-group and LVs.</li>
+<li> And then, in order to attach new LV, compute nodes need to create a device file such as /dev/"volume-group name"/"LV name" using "lvchane -ay" command.</li>
+<li> After activation of LV, nova compute can attach the LV into guest VM.</li></ul></li></ul></li></ul>
+<ul><li> Volume detachment
+<ul><li> After detaching a volume from guest VM, compute node deactivate the LV using "lvchange -an". As a result, unnecessary device file is removed from the compute node.</li></ul></li></ul>
+<div class="wa-tablewrap"><table class="wikitable">
+<caption> Permitted operation matrix
+</caption>
+<tr>
+<th> Operations </th>
+<th> Volume create </th>
+<th> Volume delete </th>
+<th> Volume extend </th>
+<th> Snapshot create </th>
+<th> Snapshot delete </th>
+<th> Volume attach </th>
+<th> Volume detach
+</th></tr>
+<tr>
+<th> Cinder node
+</th>
+<td> x </td>
+<td> x </td>
+<td> x </td>
+<td> x </td>
+<td> x </td>
+<td> - </td>
+<td> -
+</td></tr>
+<tr>
+<th> Compute node
+</th>
+<td> - </td>
+<td> - </td>
+<td> - </td>
+<td> - </td>
+<td> - </td>
+<td> x </td>
+<td> x
+</td></tr>
+<tr>
+<th> Cinder node with compute
+</th>
+<td> x </td>
+<td> x </td>
+<td> x </td>
+<td> x </td>
+<td> x </td>
+<td> x </td>
+<td> x
+</td></tr></table></div>
+<p><br>
+</p>
+<h2><span id="Configuration" class="mw-headline">Configuration</span></h2>
+<p>In order to enable LVM multiple attached driver, need to define theses values at /etc/cinder/cinder.conf
+</p><p>Example
+</p>
+<pre>[LVM_shared]
+volume_group=cinder-volumes-shared
+volume_driver=cinder.volume.drivers.lvm.LVMSharedDriver
+volume_backend_name=LVM_shared
+</pre>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

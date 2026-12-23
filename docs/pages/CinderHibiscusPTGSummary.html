@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CinderHibiscusPTGSummary - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">CinderHibiscusPTGSummary</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2026-08-29<span class="wa-sep">|</span><a href="https://web.archive.org/web/20260829100333/https://wiki.openstack.org/wiki/CinderHibiscusPTGSummary" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CinderHibiscusPTGSummary<span class="wa-sep">|</span>Wiki revision 187525</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1"><a href="#Summary"><span class="tocnumber">2</span> <span class="toctext">Summary</span></a>
+<ul>
+<li class="toclevel-2"><a href="#2026.1_Gazpacho_Retrospective"><span class="tocnumber">2.1</span> <span class="toctext">2026.1 Gazpacho Retrospective</span></a></li>
+<li class="toclevel-2"><a href="#2026.2_Release_Planning"><span class="tocnumber">2.2</span> <span class="toctext">2026.2 Release Planning</span></a></li>
+<li class="toclevel-2"><a href="#Scheduler_Sending_Jobs_to_Disabled_Hosts_.28zigo.29"><span class="tocnumber">2.3</span> <span class="toctext">Scheduler Sending Jobs to Disabled Hosts (zigo)</span></a></li>
+<li class="toclevel-2"><a href="#Supply_WWID_Instead_of_LUN_Numbers_.28rajat.29"><span class="tocnumber">2.4</span> <span class="toctext">Supply WWID Instead of LUN Numbers (rajat)</span></a></li>
+<li class="toclevel-2"><a href="#New_Driver_Status_.28erlon.29"><span class="tocnumber">2.5</span> <span class="toctext">New Driver Status (erlon)</span></a></li>
+<li class="toclevel-2"><a href="#RBD_Encryption_Performance_.28rsasitilak.29"><span class="tocnumber">2.6</span> <span class="toctext">RBD Encryption Performance (rsasitilak)</span></a></li>
+<li class="toclevel-2"><a href="#Volume_Migration_with_Snapshots_.28fqi.29"><span class="tocnumber">2.7</span> <span class="toctext">Volume Migration with Snapshots (fqi)</span></a></li>
+<li class="toclevel-2"><a href="#HPE_Alletra_MP_Driver_.28Jyotsna.2Fraghavendrat.29"><span class="tocnumber">2.8</span> <span class="toctext">HPE Alletra MP Driver (Jyotsna/raghavendrat)</span></a></li>
+<li class="toclevel-2"><a href="#Backup_Container_Name_Templates_.28noonedeadpunk.29"><span class="tocnumber">2.9</span> <span class="toctext">Backup Container Name Templates (noonedeadpunk)</span></a></li>
+<li class="toclevel-2"><a href="#CBT-Based_Incremental_Backup_.28hong-p.29"><span class="tocnumber">2.10</span> <span class="toctext">CBT-Based Incremental Backup (hong-p)</span></a></li>
+<li class="toclevel-2"><a href="#Logging_Guidelines_.28Anoop_Shukla_.2F_NetApp.29"><span class="tocnumber">2.11</span> <span class="toctext">Logging Guidelines (Anoop_Shukla / NetApp)</span></a></li>
+<li class="toclevel-2"><a href="#RBD_Performance:_Direct_Import_.28ricolin.29"><span class="tocnumber">2.12</span> <span class="toctext">RBD Performance: Direct Import (ricolin)</span></a></li>
+<li class="toclevel-2"><a href="#Replication_v3_.28rajat.29"><span class="tocnumber">2.13</span> <span class="toctext">Replication v3 (rajat)</span></a></li>
+<li class="toclevel-2"><a href="#3rd-Party_CI_Systems_.28simondodsley.29"><span class="tocnumber">2.14</span> <span class="toctext">3rd-Party CI Systems (simondodsley)</span></a></li>
+<li class="toclevel-2"><a href="#NetApp_Topics_.28jayanan.29"><span class="tocnumber">2.15</span> <span class="toctext">NetApp Topics (jayanan)</span></a></li>
+<li class="toclevel-2"><a href="#Friday_Patch_Review"><span class="tocnumber">2.16</span> <span class="toctext">Friday Patch Review</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h2><span id="Introduction" class="mw-headline">Introduction</span></h2>
+<p>The virtual PTG for the 2026.2 (Hibiscus) cycle of Cinder was conducted
+from Monday, 20th April, 2026 to Friday, 24th April, 2026 (virtual).
+This page provides a summary of all the topics discussed throughout the PTG.
+</p>
+<h2><span id="Summary" class="mw-headline">Summary</span></h2>
+<h3><span id="2026.1_Gazpacho_Retrospective" class="mw-headline">2026.1 Gazpacho Retrospective</span></h3>
+<ul><li> Every release deadline was missed by a few days (including client libraries and os-brick).</li>
+<li> Agreement to be stricter about release deadlines and send explicit deadline reminders.</li>
+<li> No concrete solution yet for prioritizing reviews to ease deadline pressure.</li></ul>
+<h3><span id="2026.2_Release_Planning" class="mw-headline">2026.2 Release Planning</span></h3>
+<ul><li> Discussion of adding Cinder-specific entries to the Hibiscus release schedule.</li>
+<li> Contributor documentation needs updating: deliverables list, meeting cadence (resume monthly video meeting), and explicit os-brick readiness dates.</li>
+<li> Add a "new driver declaration deadline" early in the cycle to allow time for review planning.</li>
+<li> <b>Action:</b> agalica to review contributor docs for clarity and correctness.</li>
+<li> <b>Action:</b> jbernard to consider moving the review festival to a single block after the weekly meeting.</li></ul>
+<h3><span id="Scheduler_Sending_Jobs_to_Disabled_Hosts_.28zigo.29" class="mw-headline">Scheduler Sending Jobs to Disabled Hosts (zigo)</span></h3>
+<ul><li> Patch under review: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/979641" class="wa-ext">!979641</a>.</li>
+<li> Reviewers need a bug filed with more detail to understand the fix; a possible race condition is suspected.</li>
+<li> Patch needs unit tests. The question of whether "frozen" hosts are also affected needs investigation.</li></ul>
+<h3><span id="Supply_WWID_Instead_of_LUN_Numbers_.28rajat.29" class="mw-headline">Supply WWID Instead of LUN Numbers (rajat)</span></h3>
+<ul><li> Current iSCSI/FC logic uses LUN numbers, which can change or overlap under certain conditions.</li>
+<li> Proposal: use WWID (which is stable for the lifetime of a LUN) instead, with LUN-based code kept as a fallback.</li>
+<li> Drivers will need updates; strategy is to start with the LVM driver (LIO target) for iSCSI.</li>
+<li> A tempest test should be added to enforce the new contract, with a grace period of a couple of cycles for vendor CIs.</li>
+<li> <b>Action:</b> rajat to send a message to the mailing list for vendor feedback.</li></ul>
+<h3><span id="New_Driver_Status_.28erlon.29" class="mw-headline">New Driver Status (erlon)</span></h3>
+<p>Three new drivers are currently in review for Hibiscus:
+</p>
+<ul><li> ZTE: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/969207" class="wa-ext">!969207</a></li>
+<li> LINSTOR: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/964289" class="wa-ext">!964289</a></li>
+<li> HPE Alletra MP: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/969373" class="wa-ext">!969373</a></li></ul>
+<p>Goal is to compile a driver list early in the cycle to direct review resources appropriately.
+</p>
+<h3><span id="RBD_Encryption_Performance_.28rsasitilak.29" class="mw-headline">RBD Encryption Performance (rsasitilak)</span></h3>
+<ul><li> Proposal to use the librbd engine to bypass the QEMU single-thread bottleneck during encrypted volume I/O.</li>
+<li> Skepticism about the performance improvement claims and the level of rework required to the current RBD implementation.</li>
+<li> <b>Action:</b> jbernard to respond to the <a rel="noopener noreferrer" href="https://lists.openstack.org/archives/list/openstack-discuss@lists.openstack.org/thread/XDKBWQZUKEOV5INPMZQSROGNYCVAJ7AJ/" class="wa-ext">mailing list thread</a> requesting more detailed benchmarking information.</li></ul>
+<h3><span id="Volume_Migration_with_Snapshots_.28fqi.29" class="mw-headline">Volume Migration with Snapshots (fqi)</span></h3>
+<ul><li> Currently, migrating a volume that has snapshots fails.</li>
+<li> Proposal to query drivers for available functionality and use it when present, broken into three stages.</li>
+<li> Blueprint: <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/cinder/+spec/volume-migration-with-snapshot" class="wa-ext">volume-migration-with-snapshot</a></li>
+<li> Open questions remain around snapshot semantics (snapshots becoming separate volumes) and vendor-specific COW implementations.</li></ul>
+<h3><span id="HPE_Alletra_MP_Driver_.28Jyotsna.2Fraghavendrat.29" class="mw-headline">HPE Alletra MP Driver (Jyotsna/raghavendrat)</span></h3>
+<ul><li> New driver in review: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/969373" class="wa-ext">!969373</a>.</li>
+<li> Uses the <code>hpe-storage-flowkit-py</code> library as an intermediary layer to separate backend-specific logic from driver code.</li></ul>
+<h3><span id="Backup_Container_Name_Templates_.28noonedeadpunk.29" class="mw-headline">Backup Container Name Templates (noonedeadpunk)</span></h3>
+<ul><li> Spec: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/962306" class="wa-ext">!962306</a>; patch: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/962909" class="wa-ext">!962909</a>.</li>
+<li> Key concern: when the template changes in config, operators must manually migrate existing backup data.</li>
+<li> Discussion of adding a DB field to track the actual (post-template) container name separately from the configured value.</li></ul>
+<h3><span id="CBT-Based_Incremental_Backup_.28hong-p.29" class="mw-headline">CBT-Based Incremental Backup (hong-p)</span></h3>
+<ul><li> Spec: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/985089" class="wa-ext">!985089</a>.</li>
+<li> Proposal to optimize incremental backups using Changed Block Tracking (CBT).</li>
+<li> Nova involvement required for attached volumes; Cinder implementation useful for bare-metal attachments.</li>
+<li> No philosophical objections from the team; free to proceed. Open questions include where to store CBT data and the need for an external REST API.</li></ul>
+<h3><span id="Logging_Guidelines_.28Anoop_Shukla_.2F_NetApp.29" class="mw-headline">Logging Guidelines (Anoop_Shukla / NetApp)</span></h3>
+<ul><li> Proposal for a dedicated logging best-practices document for Cinder driver authors, covering log level definitions and usage of the <code>@volume_utils.trace</code> decorator.</li>
+<li> Working document: <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/OpenStack_Cinder_Logging_Guidelines" class="wa-ext">OpenStack Cinder Logging Guidelines etherpad</a>.</li>
+<li> Seeking community feedback.</li></ul>
+<h3><span id="RBD_Performance:_Direct_Import_.28ricolin.29" class="mw-headline">RBD Performance: Direct Import (ricolin)</span></h3>
+<p>Using QEMU to output directly rather than <code>rbd import</code> yields at least a 20% I/O performance improvement for large (&gt;1 TB) volumes, including encrypted volumes. Relevant patches:
+</p>
+<ul><li> Non-encrypted: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/972263" class="wa-ext">!972263</a></li>
+<li> Encrypted (direct import): <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/933006" class="wa-ext">!933006</a></li>
+<li> Encrypted (direct volume creation): <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/910700" class="wa-ext">!910700</a></li>
+<li> Alternative encrypted approach (rajat): <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/955273" class="wa-ext">!955273</a></li></ul>
+<h3><span id="Replication_v3_.28rajat.29" class="mw-headline">Replication v3 (rajat)</span></h3>
+<ul><li> Spec: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/985952" class="wa-ext">!985952</a>.</li>
+<li> Extends replication to support finer-grained failover (per-volume, per-pool, per-backend).</li>
+<li> Includes automation of failover for synchronous replication and cross-cluster failover with security guards.</li>
+<li> Safeguards needed to prevent overlap between replication granularities.</li></ul>
+<h3><span id="3rd-Party_CI_Systems_.28simondodsley.29" class="mw-headline">3rd-Party CI Systems (simondodsley)</span></h3>
+<ul><li> Current tooling (SoftwareFactory moving to OpenShift) is not sustainable for all vendors.</li>
+<li> Proposal to create a standard, simple CI template for running Cinder and os-brick tests, reporting to Gerrit, and storing logs in a GitHub repository with a standard URL format.</li></ul>
+<h3><span id="NetApp_Topics_.28jayanan.29" class="mw-headline">NetApp Topics (jayanan)</span></h3>
+<ul><li> Per-pool image cache enhancements.</li>
+<li> Replication over Fibre Channel.</li>
+<li> Best practices for raising dependent patches (noted: <code>git-restack</code> tool).</li>
+<li> ONTAP REST vs. ZAPI migration gaps.</li></ul>
+<h3><span id="Friday_Patch_Review" class="mw-headline">Friday Patch Review</span></h3>
+<ul><li> General patch review session.</li>
+<li> Kubernetes lock support patch flagged for attention: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/956528" class="wa-ext">!956528</a>.</li></ul>
+
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

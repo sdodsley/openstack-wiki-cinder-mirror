@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Cinder/Quobyte - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / <a href="../Cinder.html">Cinder</a></div>
+<h1 class="wa-title">Cinder/Quobyte</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2016-10-07<span class="wa-sep">|</span><a href="https://web.archive.org/web/20161007032222/https://wiki.openstack.org/wiki/Cinder/Quobyte" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Cinder/Quobyte<span class="wa-sep">|</span>Wiki revision 86519<details><summary>2 archived versions of this page</summary><ol reversed><li><b>2016-10-07 (newest)</b> - revision 86519 - this version</li><li><a href="../../history/Cinder/Quobyte/20150913175944.html">2015-09-13</a></li></ol></details></div>
+<article class="wa-content"><h3><span id="Quobyte_Cinder_Driver_Configuration" class="mw-headline">Quobyte Cinder Driver Configuration</span></h3>
+<p>The Quobyte Cinder driver allows using a Quobyte volume as storage for OpenStack Cinder. Use the following configuration options: 
+</p>
+<dl><dt>quobyte_volume_url</dt>
+<dd> URL to the Quobyte volume, e.g. quobyte://&lt;DIR host&gt;/&lt;volume name&gt; .</dd>
+<dt>quobyte_client_cfg</dt>
+<dd> Path to a Quobyte Client configuration file.</dd>
+<dt>quobyte_sparsed_volumes</dt>
+<dd> Create volumes as sparse files which take no space.</dd>
+<dd> If set to False, volume is created as regular file, in such cases volume creation may take a lot of time.</dd>
+<dt>quobyte_qcow2_volumes</dt>
+<dd> Create volumes as QCOW2 files rather than raw files.</dd>
+<dt>quobyte_mount_point_base</dt>
+<dd> Base dir containing the mount point for the Quobyte volume.</dd></dl>
+<p>Example in <i>/etc/cinder/cinder.conf</i>:
+</p>
+<div><pre><span>[default]</span>
+<span>ENABLED_BACKENDS</span> <span>=</span> <span>client:Quobyte</span>
+<span>DEFAULT_VOLUME_TYPE</span> <span>=</span> <span>Quobyte</span>
+
+<span>[Quobyte]</span>
+<span>volume_driver</span> <span>=</span> <span>cinder.volume.drivers.quobyte.QuobyteDriver</span>
+<span>quobyte_volume_url</span> <span>=</span> <span>quobyte://&lt;server&gt;/&lt;Quobyte volume name&gt;</span>
+<span>quobyte_client_cfg</span> <span>=</span> <span>/etc/quobyte/client.cfg</span>
+<span>quobyte_sparsed_volumes</span> <span>=</span> <span>True</span>
+<span>quobyte_qcow2_volumes</span> <span>=</span> <span>True</span>
+<span>quobyte_mount_point_base</span> <span>=</span> <span>/mnt/openstack/quobytemnt</span>
+</pre></div>
+<p><br>
+</p>
+<h4><span id="Online_Snapshots" class="mw-headline">Online Snapshots</span></h4>
+<p>If planning to use online snapshot features, ensure that Cinder, Nova and libvirtd are configured to run with the same UID or GID and configure libvirtd to use <i>dynamic_ownership = 0</i>.
+</p>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

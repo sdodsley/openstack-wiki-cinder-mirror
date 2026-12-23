@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CinderCaracalPTGSummary - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">CinderCaracalPTGSummary</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2024-01-21 to 2026-08-27<span class="wa-sep">|</span><a href="https://web.archive.org/web/20240121083751/https://wiki.openstack.org/wiki/CinderCaracalPTGSummary" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CinderCaracalPTGSummary<span class="wa-sep">|</span>Wiki revision 183844</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1"><a href="#Tuesday_24_October"><span class="tocnumber">2</span> <span class="toctext">Tuesday 24 October</span></a>
+<ul>
+<li class="toclevel-2"><a href="#recordings"><span class="tocnumber">2.1</span> <span class="toctext">recordings</span></a></li>
+<li class="toclevel-2"><a href="#Bobcat_Retrospective"><span class="tocnumber">2.2</span> <span class="toctext">Bobcat Retrospective</span></a></li>
+<li class="toclevel-2"><a href="#Gate_Issues"><span class="tocnumber">2.3</span> <span class="toctext">Gate Issues</span></a></li>
+<li class="toclevel-2"><a href="#Backup.2FRestore_performance"><span class="tocnumber">2.4</span> <span class="toctext">Backup/Restore performance</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Wednesday_25_October"><span class="tocnumber">3</span> <span class="toctext">Wednesday 25 October</span></a>
+<ul>
+<li class="toclevel-2"><a href="#recordings_2"><span class="tocnumber">3.1</span> <span class="toctext">recordings</span></a></li>
+<li class="toclevel-2"><a href="#Cinder_multi-tenancy_support"><span class="tocnumber">3.2</span> <span class="toctext">Cinder multi-tenancy support</span></a></li>
+<li class="toclevel-2"><a href="#NetApp_LUN_space_allocation"><span class="tocnumber">3.3</span> <span class="toctext">NetApp LUN space allocation</span></a></li>
+<li class="toclevel-2"><a href="#Operator_Hour"><span class="tocnumber">3.4</span> <span class="toctext">Operator Hour</span></a></li>
+<li class="toclevel-2"><a href="#Block_device_driver"><span class="tocnumber">3.5</span> <span class="toctext">Block device driver</span></a></li>
+<li class="toclevel-2"><a href="#Cross_project_with_nova"><span class="tocnumber">3.6</span> <span class="toctext">Cross project with nova</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Improper_attachment_cleanup_during_failure_in_some_operations"><span class="tocnumber">3.6.1</span> <span class="toctext">Improper attachment cleanup during failure in some operations</span></a></li>
+<li class="toclevel-3"><a href="#fixing_RBD_retype_regressed_in_Wallaby"><span class="tocnumber">3.6.2</span> <span class="toctext">fixing RBD retype regressed in Wallaby</span></a></li>
+<li class="toclevel-3"><a href="#Image_Metadata_in_Cinder.2C_Nova.2C_and_Glance"><span class="tocnumber">3.6.3</span> <span class="toctext">Image Metadata in Cinder, Nova, and Glance</span></a></li>
+<li class="toclevel-3"><a href="#Gate_Issues_2"><span class="tocnumber">3.6.4</span> <span class="toctext">Gate Issues</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Thursday_26_October"><span class="tocnumber">4</span> <span class="toctext">Thursday 26 October</span></a>
+<ul>
+<li class="toclevel-2"><a href="#recordings_3"><span class="tocnumber">4.1</span> <span class="toctext">recordings</span></a></li>
+<li class="toclevel-2"><a href="#New_Quota_system"><span class="tocnumber">4.2</span> <span class="toctext">New Quota system</span></a></li>
+<li class="toclevel-2"><a href="#Force_volume_unmanage"><span class="tocnumber">4.3</span> <span class="toctext">Force volume unmanage</span></a></li>
+<li class="toclevel-2"><a href="#Encryption_retype"><span class="tocnumber">4.4</span> <span class="toctext">Encryption retype</span></a></li>
+<li class="toclevel-2"><a href="#OSC_.2B_SDK_work"><span class="tocnumber">4.5</span> <span class="toctext">OSC + SDK work</span></a></li>
+<li class="toclevel-2"><a href="#Cross_Project_with_Manila"><span class="tocnumber">4.6</span> <span class="toctext">Cross Project with Manila</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Improve_the_extend_volume_operation_in_the_generic_driver"><span class="tocnumber">4.6.1</span> <span class="toctext">Improve the extend volume operation in the generic driver</span></a></li>
+<li class="toclevel-3"><a href="#Multitenancy_support_in_Cinder"><span class="tocnumber">4.6.2</span> <span class="toctext">Multitenancy support in Cinder</span></a></li>
+<li class="toclevel-3"><a href="#SRBAC_work_in_Manila"><span class="tocnumber">4.6.3</span> <span class="toctext">SRBAC work in Manila</span></a></li>
+<li class="toclevel-3"><a href="#OSC_SDK_parity_work_with_manila_client"><span class="tocnumber">4.6.4</span> <span class="toctext">OSC SDK parity work with manila client</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Friday_27_October"><span class="tocnumber">5</span> <span class="toctext">Friday 27 October</span></a>
+<ul>
+<li class="toclevel-2"><a href="#recordings_4"><span class="tocnumber">5.1</span> <span class="toctext">recordings</span></a></li>
+<li class="toclevel-2"><a href="#Stalled_reviews"><span class="tocnumber">5.2</span> <span class="toctext">Stalled reviews</span></a></li>
+<li class="toclevel-2"><a href="#SQLAlchemy_2.0"><span class="tocnumber">5.3</span> <span class="toctext">SQLAlchemy 2.0</span></a></li>
+<li class="toclevel-2"><a href="#Nova_Cinder_cross_project_.28Part_2.29"><span class="tocnumber">5.4</span> <span class="toctext">Nova Cinder cross project (Part 2)</span></a>
+<ul>
+<li class="toclevel-3"><a href="#NFS_Encryption"><span class="tocnumber">5.4.1</span> <span class="toctext">NFS Encryption</span></a></li>
+<li class="toclevel-3"><a href="#Feedback_regarding_approach_for_online_extend_in_NFS-based_volume_drivers"><span class="tocnumber">5.4.2</span> <span class="toctext">Feedback regarding approach for online extend in NFS-based volume drivers</span></a></li>
+<li class="toclevel-3"><a href="#Unable_to_take_snapshot_of_a_NFS_volume_attached_to_an_instance_which_is_stopped"><span class="tocnumber">5.4.3</span> <span class="toctext">Unable to take snapshot of a NFS volume attached to an instance which is stopped</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h3><span id="Introduction" class="mw-headline">Introduction</span></h3>
+<p>The Eighth virtual PTG for the 2024.1 (Caracal) cycle of Cinder was conducted from Tuesday, 24th October, 2023 to Friday, 27th October, 2023, 4 hours each day (1300-1700 UTC).
+This page will provide a summary of all the topics discussed throughout the PTG.
+</p>
+<div><div><div><a href="../files/2024.1_Caracal_PTG_Cinder.png"><img src="../files/2024.1_Caracal_PTG_Cinder.png" alt="" loading="lazy" width="1000" height="484"></a>  <div><div></div>Cinder 2024.1 (Caracal) Virtual PTG 25 October 2023</div></div></div></div>
+<p><br>
+This document aims to give a summary of each session.  More information is available on the cinder 2024.1 Caracal PTG etherpad:
+</p>
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/caracal-ptg-cinder" class="wa-ext">https://etherpad.opendev.org/p/caracal-ptg-cinder</a></li></ul>
+<p><br>
+The sessions were recorded, so to get all the details of any discussion, you can watch/listen to the recording.  Links to the recordings for each day are below their respective day's heading.
+</p>
+<h2><span id="Tuesday_24_October" class="mw-headline">Tuesday 24 October</span></h2>
+<h3><span id="recordings" class="mw-headline">recordings</span></h3>
+<h3><span id="Bobcat_Retrospective" class="mw-headline">Bobcat Retrospective</span></h3>
+<p>We categorized the discussion into the following sub sections:
+</p>
+<ul><li> What went good?
+<ul><li> Active contribution across different companies</li>
+<li> We got 2 Outreachy interns in summer internship having great contributions in api-ref sample tests</li>
+<li> Releases happened on time</li></ul></li></ul>
+<ul><li> What went bad?
+<ul><li> CI failure rate impacting productivity</li>
+<li> Sofia leaving the team really affected review bandwidth</li></ul></li></ul>
+<ul><li> What should we start doing?
+<ul><li> Need to get more cores
+<ul><li> Also explained what is expected from a core reviewer.</li>
+<li> <a rel="noopener noreferrer" href="https://docs.openstack.org/cinder/latest/contributor/gerrit.html#efficient-review-guidelines" class="wa-ext">https://docs.openstack.org/cinder/latest/contributor/gerrit.html#efficient-review-guidelines</a></li></ul></li></ul></li></ul>
+<ul><li> What should we continue doing?
+<ul><li> Sponsoring outreachy interns
+<ul><li> proposal accepted with at least one applicant</li></ul></li></ul></li></ul>
+<ul><li> What should we stop doing?
+<ul><li> Lack of structure around the review request section in cinder meetings
+<ul><li> Too many patches discourage the reviewers from taking a look</li>
+<li> Authors should add explanation if the patch is complicated and ask if they have any doubts</li>
+<li> Author should try to add only the relevant patch based on milestone instead of adding all patches possible</li>
+<li> Author should be active in reviews since the core team prioritizes patches of contributors that do active reviews</li>
+<li> #action: whoami-rajat to follow up on this in a cinder meeting</li></ul></li></ul></li></ul>
+<h3><span id="Gate_Issues" class="mw-headline">Gate Issues</span></h3>
+<p>Continuing the discussion from 2023.2 Bobcat midcycle, we are still seeing gate issues consisting of OOMs and timeouts.
+Looking at a sample gate job failure, we decided on the following points:
+</p>
+<ul><li> Increase system memory of VM if possible, 8GB is not enough for tempest tests</li>
+<li> Increase swap space (make it same size as RAM for one to one mapping)</li>
+<li> Change cinder to use the file lock for the coordination in order to get rid of etcd</li>
+<li> Reduce number of processes
+<ul><li> We see the pattern of multiple services running multiple instances
+<ul><li> neutron-server: 5</li>
+<li> nova-conductor: 6</li>
+<li> nova-scheduler: 2</li>
+<li> swift: 3 for each of its service</li></ul></li></ul></li>
+<li> Reduce concurrency to 2 for testing purposes to see how many VMs we end up running</li>
+<li> #action: rosmaita to propose patch for few straightforward tasks like increasing swap space</li></ul>
+<h3><span id="Backup.2FRestore_performance" class="mw-headline">Backup/Restore performance</span></h3>
+<p>There is a bug reported against S3 and swift backend complaining they are very slow.
+Launchpad: <a rel="noopener noreferrer" href="https://bugs.launchpad.net/cinder/+bug/1918119" class="wa-ext">https://bugs.launchpad.net/cinder/+bug/1918119</a>
+</p><p>The general discussion was around the following points:
+</p>
+<ul><li> If there are issues in backup/restore, report a bug, it helps the team to be aware about all potential improvements</li>
+<li> Using stream instead of chunks
+<ul><li> The basic infrastructure in the backup metadata should be there, as we can store the version</li>
+<li> <a rel="noopener noreferrer" href="https://github.com/openstack/cinder/blob/04e11c1f773b40b16b95a8638c473972d3b42886/cinder/backup/chunkeddriver.py#L107" class="wa-ext">https://github.com/openstack/cinder/blob/04e11c1f773b40b16b95a8638c473972d3b42886/cinder/backup/chunkeddriver.py#L107</a></li></ul></li>
+<li> We don't have a backup or restore progress status anywhere</li>
+<li> We can work on something to get data about long running operations and their current status.</li>
+<li> #action: zaitcev is to investigate what we have now and propose a spec for observability, in particular for restores ~ we have %% notifications already, but no current %%</li></ul>
+<p><br>
+Few of the specs related to backup were also mentioned:
+</p>
+<ul><li> Encrypted backups
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/862601" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/862601</a></li></ul></li>
+<li> Introduce a new backup status field
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/868761" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/868761</a></li></ul></li>
+<li> Multiple cinder backup backends
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/712301" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/712301</a></li></ul></li></ul>
+<h2><span id="Wednesday_25_October" class="mw-headline">Wednesday 25 October</span></h2>
+<h3><span id="recordings_2" class="mw-headline">recordings</span></h3>
+<h3><span id="Cinder_multi-tenancy_support" class="mw-headline">Cinder multi-tenancy support</span></h3>
+<p>Use Case: An operator wants to partition and isolate their storage array on a per tenant basis.
+</p><p>Manila has DHSS (Driver Handles Server Share) support which allows it's backends to create virtual storage instances.
+</p><p>Currently for cinder, they will need to create all the virtual storage instance manually and map that to a backend in cinder.conf.
+</p><p>They can use a private volume type to tie a particular volume type to a project and also to a backend with "volume_backend_name" extra spec.
+</p><p>Conclusion:
+</p>
+<ul><li> The use case is NetApp specific since the virtual storage instance creation happens on the storage side and manila's workflow includes the step to create virtual instances (share server)</li>
+<li> The Manila architecture allows using neutron for network partitioning which is completely different from how cinder exposes the LUNs</li>
+<li> The use case is not suitable for Cinder because
+<ul><li> Cinder doesn't interact with neutron at all</li>
+<li> Even if we add the support, other drivers won't be able to make use of it</li></ul></li></ul>
+<h3><span id="NetApp_LUN_space_allocation" class="mw-headline">NetApp LUN space allocation</span></h3>
+<p>Netapp team wants a way to configure a <b>space_allocation</b> property for their volumes in the NetApp backend.
+</p><p>Space allocation enables ONTAP to reclaim space automatically when host deletes a file.
+</p><p>The current proposal is to configure it via a volume type extra spec and the volumes created with that type will have space allocation enabled.
+</p><p>Another case is that we need to be able to notify nova that the LUN is sparse.
+</p><p>If the LUN is sparse and nova guest supports TRIM/DISCARD, the guest will send the TRIM/DISCARD commands to the storage array to reclaim the storage space.
+</p><p>By default thin provisioning is enabled in the NetApp backend but space allocation is disabled.
+</p><p>Agreed Design
+</p>
+<ul><li> Add the space_allocation property in volume type extra specs</li>
+<li> Report the discard value same as space_allocation when returning connection info</li>
+<li> By default, report_discard_supported will be reported with the "discard" parameter (if operator sets it in cinder.conf)</li>
+<li> #action: NetApp team to add support for space_allocation and report discard.</li></ul>
+<p>NOTE: If we enable/change configuration on backend side, we need to remap the LUN (detach then attach) for the space_allocation/discard value to be reflected
+</p>
+<h3><span id="Operator_Hour" class="mw-headline">Operator Hour</span></h3>
+<p>No operator showed up in the operator hour.
+</p><p>Operators not showing up doesn't seem to be a cinder problem
+</p><p>Manila also had similar problems of operators not showing up.
+</p>
+<ul><li> #action: Ask the opendev team for stats about operators attendance in other project's operator hours.</li></ul>
+<h3><span id="Block_device_driver" class="mw-headline">Block device driver</span></h3>
+<p>Block device driver allowed creating local block devices and making it available to nova instances.
+</p><p>It supported providing device path and also exporting the device via iSCSI.
+</p><p>It had limited features and people were not using it so it was removed from the cinder driver tree
+</p><p>The use case to bring is back is replicated databases and it is not limited to etcd.
+</p><p>We can modify the LVM driver to do local attach.
+</p><p>Problems with using nova ephemeral
+</p>
+<ul><li> not configurable: we can either use ceph or lvm</li>
+<li> deployed computes may not have local storage available</li>
+<li> we don't have a dedicated block device for etcd, we will just allocate a part of total ephemeral storage to etcd</li></ul>
+<p><br>
+Some of the constraints using this configuration is:
+</p>
+<ul><li> the cinder-volume service needs to be deployed in compute nodes hosting the instance</li>
+<li> a local connector that returns a path -- which we have one already</li>
+<li> No volume migration and data persistence (it is not a priority)</li>
+<li> We will have some k8s controllers with cinder+LVM and some without it</li>
+<li> running cinder volume on every compute and scaling it to a number like 500 might put load on scheduler if it reports every 60 seconds (default)</li></ul>
+<p><br>
+Conclusion
+</p>
+<ul><li> LVM with local storage should be a good option
+<ul><li> block device driver might be a future option if the latency issue persists (currently we don't have a performance claim that block device driver performs better than LVM local)</li></ul></li>
+<li> #action: eharney to go work on this</li></ul>
+<h3><span id="Cross_project_with_nova" class="mw-headline">Cross project with nova</span></h3>
+<p>Wednesday: 1600-1700 UTC
+</p>
+<h4><span id="Improper_attachment_cleanup_during_failure_in_some_operations" class="mw-headline">Improper attachment cleanup during failure in some operations</span></h4>
+<p>Some of the nova operations, that interact with cinder attachments, doesn't do proper cleanup in failure scenarios.
+</p>
+<ul><li> Live migration</li>
+<li> Evacuate</li>
+<li> Cold migration</li></ul>
+<p>Improper cleanup leads to inconsistencies in the deployment that needs to be addressed manually which has been harder to address after CVE-2023-2088 since attachment-delete only works when requested by a service user with a service token.
+</p><p>Solution:
+</p>
+<ul><li> at compute init_host, we could identify the attachments and log each of them which are uncleaned</li>
+<li> We have a cinder API that returns all the attachments for a given compute host.
+<ul><li> /attachments?all_tenants=1&amp;attach_host=?</li>
+<li> We will require admin + service token to get it</li></ul></li>
+<li> #action: nova team can report a bug and decide who would like to work on it</li></ul>
+<h4><span id="fixing_RBD_retype_regressed_in_Wallaby" class="mw-headline">fixing RBD retype regressed in Wallaby</span></h4>
+<p>Cinder has 2 migration paths:
+</p>
+<ul><li> generic: cinder does the migration</li>
+<li> optimized: backend driver does the migration</li></ul>
+<p>A change in wallaby caused the operation to use optimized path for drivers that wasn't used before.
+</p><p>This introduced us to a new bug in the optimized migration path.
+</p><p>We have two ways to fix the issue:
+</p>
+<ul><li> Short term fix: revert the change that disallows using optimized path for migration
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/899157" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/899157</a></li></ul></li>
+<li> Long term fix: Fix the optimized migration path to call nova API and update nova with the migrated volume info</li></ul>
+<p>This will also require certain level of testing:
+</p>
+<ul><li> Tempest patch to test regression
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/tempest/+/890360" class="wa-ext">https://review.opendev.org/c/openstack/tempest/+/890360</a></li></ul></li>
+<li> devstack-plugin-ceph patch to enable config of separate Ceph pools
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/devstack-plugin-ceph/+/895533" class="wa-ext">https://review.opendev.org/c/openstack/devstack-plugin-ceph/+/895533</a></li></ul></li>
+<li> cinder patch to add a cinder-tempest-ceph-multibackend job
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/896172" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/896172</a></li></ul></li>
+<li> #action: Need someone to work on it</li></ul>
+<h4><span id="Image_Metadata_in_Cinder.2C_Nova.2C_and_Glance" class="mw-headline">Image Metadata in Cinder, Nova, and Glance</span></h4>
+<ul><li> In glance, the image metadata is unrestricted but cinder and nova restricts it to 255 chars in the schema validation. It is because glance doesn't have any schema validation for image properties.</li>
+<li> currently it's a text field (64k) in nova, cinder, glance etc, DB causing lot of IO while reading it which isn't ideal.</li>
+<li> #action: (rosmaita) bring it to the mailing list as to what should be the correct value for this field (based on how it is used)</li></ul>
+<h4><span id="Gate_Issues_2" class="mw-headline">Gate Issues</span></h4>
+<p>The gate job shows 6 conductor instances running in the gate job.
+Based on the configuration, the workers are set to two.
+</p><p>[conductor]
+</p><p>workers = 2
+</p><p>The conductor processes should not cause gate failures but might consume memory causing other processes to starve.
+</p><p>Proposed Solutions:
+</p>
+<ul><li> Increasing swap space. Recommendation: 8 GB</li>
+<li> keystone and neutron DB queries can be optimized with caching</li>
+<li> the 14 qemu processes is possibly a result of higher tempest concurrency but with current concurrency (6) it shouldn't reach to 14 instances so need to check if there are any cleanup issues</li>
+<li> Request for higher RAM systems (16GB) for gate jobs</li></ul>
+<p><br>
+Another gate issue that requires attention is the lvm calls being stuck in nova gate jobs. grenade can be an example.
+</p>
+<ul><li> Proposal to move lvm calls to privsep
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/891386" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/891386</a></li></ul></li>
+<li> Switch gate jobs to use ceph
+<ul><li> we won't be testing iscsi code path (os-brick connector)</li></ul></li>
+<li> check if lvm configure device filters in devstack
+<ul><li> Melanie checked it and fixed issue around it</li></ul></li>
+<li> #action: cinder team to look into gate failures faced by nova regarding LVM</li></ul>
+<p><br>
+</p>
+<h2><span id="Thursday_26_October" class="mw-headline">Thursday 26 October</span></h2>
+<h3><span id="recordings_3" class="mw-headline">recordings</span></h3>
+<h3><span id="New_Quota_system" class="mw-headline">New Quota system</span></h3>
+<ul><li> Provided a presentation for an overview of the accepted quota system design.
+<ul><li> <a rel="noopener noreferrer" href="https://docs.google.com/presentation/d/1fVQM1zYM5vJ01irM8ClH4XWjcMOJhNOnn2yo9ormrx0/edit#slide=id.p" class="wa-ext">https://docs.google.com/presentation/d/1fVQM1zYM5vJ01irM8ClH4XWjcMOJhNOnn2yo9ormrx0/edit#slide=id.p</a></li></ul></li>
+<li> The Counters and Counting sounds very confusing
+<ul><li> DynamicQuotaDriver, StoredQuotaDriver are good examples</li>
+<li> another suggestion is strictQuotaDriver</li></ul></li>
+<li> Should we use quota resync and periodically execute it?
+<ul><li> Yes, we'll need it, like we do today: automatic or using cinder-manage
+<ul><li> Automatic: for deployments that are ok with blocking all operations for a bit when the sync is undergoing</li>
+<li> Manual: for the deployments that cannot afford to pause operations</li></ul></li></ul></li>
+<li> PostgreSQL support was removed from devstack in 2019
+<ul><li> <a rel="noopener noreferrer" href="https://lists.openstack.org/pipermail/openstack-discuss/2019-October/010196.html" class="wa-ext">https://lists.openstack.org/pipermail/openstack-discuss/2019-October/010196.html</a></li>
+<li> OpenStack documentation still mentions posgres as a supported backend
+<ul><li> <a rel="noopener noreferrer" href="https://docs.openstack.org/security-guide/databases/database-backend-considerations.html" class="wa-ext">https://docs.openstack.org/security-guide/databases/database-backend-considerations.html</a></li>
+<li> <a rel="noopener noreferrer" href="https://docs.openstack.org/oslo.db/latest/install/index.html" class="wa-ext">https://docs.openstack.org/oslo.db/latest/install/index.html</a></li></ul></li></ul></li>
+<li> #action: Rajat to work on the implementation</li></ul>
+<h3><span id="Force_volume_unmanage" class="mw-headline">Force volume unmanage</span></h3>
+<ul><li> The assumption is we can call the unmanage or delete to remove DB entries for resources deleted on backend side.
+<ul><li> Currently they call the driver which is not expected.</li></ul></li>
+<li> There was a concern that if we use force with unmanage, operators might include it always with the unmanage command without first trying it the normal way</li>
+<li> We should do the unmanage force in API itself and not call volume service at all (also not the driver)
+<ul><li> the volume_delete/unmanage path in c-vol requires the driver to be initialized</li>
+<li> new flag = only do this in the API and don't touch the volume service</li></ul></li>
+<li> We don't allow unmanaging encrypted volumes because we have no way to (re-)manage them but we will allow unmanage encrypted volumes with new flag</li>
+<li> #action: Eric to write a spec on this</li></ul>
+<h3><span id="Encryption_retype" class="mw-headline">Encryption retype</span></h3>
+<p>Currently retyping volume from encrypted to non-encrypted volume type doesn't work as expected.
+</p>
+<ul><li> Encrypted volumes lose an amount of space for LUKS header</li>
+<li> The current solution is to make the destination 1 GB bigger to account for the header
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/749991" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/749991</a></li></ul></li>
+<li> First target for implementation:  add size increase options to resize/migrate to allow unenc-&gt;enc migration
+<ul><li> We will be introducing a new flag so user knows they want to opt into this i.e. to have an extra GB for the encrypted volume</li>
+<li> Gorka thinks it's not "cloudy" because it exposes the implementation and a cloud hides it</li>
+<li> We can work on this as the initial implementation and later improve it with "user visible" vs "actual" size implementation</li></ul></li>
+<li> We also have a tempest test for this
+<ul><li>  <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-tempest-plugin/+/715566" class="wa-ext">https://review.opendev.org/c/openstack/cinder-tempest-plugin/+/715566</a></li></ul></li>
+<li> #action: Repropose the spec and it should focus only on migrate</li>
+<li> #action: Bring this up in the next cinder meeting if there are any takers, a new contributor should be able to implement this</li></ul>
+<h3><span id="OSC_.2B_SDK_work" class="mw-headline">OSC + SDK work</span></h3>
+<p>We have gaps between cinderclient and SDK.
+</p>
+<ul><li> The work is being tracked with following topics
+<ul><li> OSC: <a rel="noopener noreferrer" href="https://review.opendev.org/q/topic:cinderclient-sdk-migration" class="wa-ext">https://review.opendev.org/q/topic:cinderclient-sdk-migration</a></li>
+<li> SDK: <a rel="noopener noreferrer" href="https://review.opendev.org/q/topic:cinder-sdk-gap" class="wa-ext">https://review.opendev.org/q/topic:cinder-sdk-gap</a></li>
+<li> Presentation: <a rel="noopener noreferrer" href="https://docs.google.com/presentation/d/1c2yAhnLkTrOp0H_v2fgLkfvFzOOWDae1Ekdf3Lsx648/edit#slide=id.p" class="wa-ext">https://docs.google.com/presentation/d/1c2yAhnLkTrOp0H_v2fgLkfvFzOOWDae1Ekdf3Lsx648/edit#slide=id.p</a></li>
+<li> Tracker Document: <a rel="noopener noreferrer" href="https://docs.google.com/document/d/1XUFsOnVBxo6sCvF9tSwPFfwMd0COEbeUF7yndRL92i4/edit" class="wa-ext">https://docs.google.com/document/d/1XUFsOnVBxo6sCvF9tSwPFfwMd0COEbeUF7yndRL92i4/edit</a></li></ul></li>
+<li> Pete saw a case where backup restore was doing something different as compared to the cinderclient operation
+<ul><li> <a rel="noopener noreferrer" href="https://bugs.launchpad.net/cinder/+bug/2025277" class="wa-ext">https://bugs.launchpad.net/cinder/+bug/2025277</a></li></ul></li>
+<li> #action: Rajat to follow up with all the interested people that are planning to work on it</li></ul>
+<h3><span id="Cross_Project_with_Manila" class="mw-headline">Cross Project with Manila</span></h3>
+<p>Etherpads
+</p>
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/caracal-ptg-manila-planning" class="wa-ext">https://etherpad.opendev.org/p/caracal-ptg-manila-planning</a></li>
+<li> <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/caracal-ptg-manila" class="wa-ext">https://etherpad.opendev.org/p/caracal-ptg-manila</a></li></ul>
+<h4><span id="Improve_the_extend_volume_operation_in_the_generic_driver" class="mw-headline">Improve the extend volume operation in the generic driver</span></h4>
+<p>Blueprint:  <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/manila/+spec/enhance-extend-volume-workflow" class="wa-ext">https://blueprints.launchpad.net/manila/+spec/enhance-extend-volume-workflow</a>
+</p><p>Currently the generic driver in manila creates a volume and uses it as a share. When we plan to extend it, it detaches the volume, extends and attaches it again.
+</p>
+<ul><li> Cinder microversion 3.42 has the support for extending in-use volumes.</li>
+<li> the manila code has not pinned a specific API microversion so it'll fall back to the 3.0 microversion.</li>
+<li> #action: Rajat can work on it if he has some cycles but would be great if someone else volunteers</li></ul>
+<h4><span id="Multitenancy_support_in_Cinder" class="mw-headline">Multitenancy support in Cinder</span></h4>
+<p>This is a continuation of a previous PTG topic to answer some of the doubts.
+</p>
+<ul><li> Does manila created a virtual storage instance in it's workflow?
+<ul><li> Yes, essentially, in DHSS=True Manila will manage the storage virtual machines</li>
+<li> DHSS=False is something more similar to the way cinder works with the backends configuration and setups</li></ul></li>
+<li> How the interaction with neutron works?
+<ul><li> For Manila, in DHSS=True, the operators can define the networking where Manila will allocate ports/IPs when creating the share servers (Storage VMs)</li></ul></li></ul>
+<h4><span id="SRBAC_work_in_Manila" class="mw-headline">SRBAC work in Manila</span></h4>
+<p>Completed phase 1.
+Need to start with phase 2.
+</p>
+<h4><span id="OSC_SDK_parity_work_with_manila_client" class="mw-headline">OSC SDK parity work with manila client</span></h4>
+<p>Complete parity with OSC. Still missing support in SDK but not planning to add it anytime soon since Manila already has SDK in manilaclient which is widely used.
+</p>
+<ul><li> Manila SDK trackers
+<ul><li> <a rel="noopener noreferrer" href="https://tree.taiga.io/project/ashrod98-openstacksdk-manila-support/kanban" class="wa-ext">https://tree.taiga.io/project/ashrod98-openstacksdk-manila-support/kanban</a></li></ul></li>
+<li> Manila OSC trackers
+<ul><li> <a rel="noopener noreferrer" href="https://tree.taiga.io/project/gouthampacha-openstack-manila-osc-integration-with-python-manilaclient/kanban" class="wa-ext">https://tree.taiga.io/project/gouthampacha-openstack-manila-osc-integration-with-python-manilaclient/kanban</a></li></ul></li></ul>
+<h2><span id="Friday_27_October" class="mw-headline">Friday 27 October</span></h2>
+<h3><span id="recordings_4" class="mw-headline">recordings</span></h3>
+<h3><span id="Stalled_reviews" class="mw-headline">Stalled reviews</span></h3>
+<ul><li> Speedup of cinder-backup startup time by optimizing DB query
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/657543" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/657543</a></li>
+<li> Need someone to take ownership and address the review comments</li></ul></li>
+<li> Handle missing volumes during cleanup of incomplete backups
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/886584" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/886584</a></li>
+<li> Just some exception handling to make things more robust</li></ul></li>
+<li> Ceph: add option to keep only last n snapshots per backup
+<ul><li> Topic: <a rel="noopener noreferrer" href="https://review.opendev.org/q/topic:ceph_keep_snapshots" class="wa-ext">https://review.opendev.org/q/topic:ceph_keep_snapshots</a></li>
+<li> Not keeping an unbounded number of RBD snapshots on the primary storage saves lots of (expensive) space</li></ul></li>
+<li> Make volume Glance metadata bulk update idempotent
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/764045" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/764045</a></li>
+<li> Fixes volume create in scenarios where create volume fails
+<ul><li> When rescheduling the create volume operation and metadata is already created</li>
+<li> In some workflow, the signature_verified key is added twice</li></ul></li></ul></li>
+<li> #action: Review the above patches</li></ul>
+<h3><span id="SQLAlchemy_2.0" class="mw-headline">SQLAlchemy 2.0</span></h3>
+<ul><li> Need to get the changes in to declare Cinder's support for sqlalchemy 2.0
+<ul><li> This is needed since the UC currents constraints sqlalchemy to &lt; 2.0 and we need to unblock it</li></ul></li>
+<li> There are 10 patches in review
+<ul><li> Topic:  <a rel="noopener noreferrer" href="https://review.opendev.org/q/topic:sqlalchemy-20+project:openstack/cinder+is:open" class="wa-ext">https://review.opendev.org/q/topic:sqlalchemy-20+project:openstack/cinder+is:open</a></li>
+<li> The first 5 patches are important to close the work for sqlalchemy 2.0</li>
+<li> Need to prioritize since Cinder and Manila are the only projects left</li></ul></li>
+<li> #action: Review first 5 patches on priority</li></ul>
+<h3><span id="Nova_Cinder_cross_project_.28Part_2.29" class="mw-headline">Nova Cinder cross project (Part 2)</span></h3>
+<h4><span id="NFS_Encryption" class="mw-headline">NFS Encryption</span></h4>
+<p>The idea is to support encryption for the NFS driver
+</p>
+<ul><li> Nova spec: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/nova-specs/+/883516" class="wa-ext">https://review.opendev.org/c/openstack/nova-specs/+/883516</a>
+<ul><li> Sofia started the effort but not working in Cinder anymore</li></ul></li>
+<li> Nova's concern was reagarding upgrade scenario hence the need for the spec
+<ul><li> the spec was asked during a nova meeting as upgrade concerns were raised which are still missing in the spec
+<ul><li> <a rel="noopener noreferrer" href="https://meetings.opendev.org/meetings/nova/2023/nova.2023-05-02-16.00.log.html#l-129" class="wa-ext">https://meetings.opendev.org/meetings/nova/2023/nova.2023-05-02-16.00.log.html#l-129</a></li></ul></li>
+<li> During an upgrade, if the attach/BFV request goes to an old compute, what should be done in that scenario</li></ul></li>
+<li> There are 2 cases we need to handle
+<ul><li> BFV: we can have a trait that the scheduler can use to only schedule instance on a compute that supports</li>
+<li> Attach volume to existing instance
+<ul><li> fail the attachment as we do now</li></ul></li></ul></li>
+<li> Need a way to get the transport protocol from cinder before attaching the volume</li>
+<li> Maybe we can work out with the current behavior we have and only mark feature complete when all computes are upgraded</li></ul>
+<h4><span id="Feedback_regarding_approach_for_online_extend_in_NFS-based_volume_drivers" class="mw-headline">Feedback regarding approach for online extend in NFS-based volume drivers</span></h4>
+<p>This feature supports the extend feature for attached NFS volumes.
+</p>
+<ul><li> Cinder-Spec: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/896014" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/896014</a></li>
+<li> Nova-Spec: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/nova-specs/+/895648" class="wa-ext">https://review.opendev.org/c/openstack/nova-specs/+/895648</a></li>
+<li> Need tempest tests covering combinations of extend+snapshot operations in various orders</li>
+<li> Currently reviews are needed and first dependency is Cinder.</li>
+<li> #action: Cinder team to review the changes</li></ul>
+<h4><span id="Unable_to_take_snapshot_of_a_NFS_volume_attached_to_an_instance_which_is_stopped" class="mw-headline">Unable to take snapshot of a NFS volume attached to an instance which is stopped</span></h4>
+<ul><li> Currently snapshot'ing an NFS volume is problematic when it's attached and VM is stopped.
+<ul><li> This is because the format information is not correctly updated in the attachment record leading to VM not being able to start.</li></ul></li>
+<li> Bug: <a rel="noopener noreferrer" href="https://bugs.launchpad.net/cinder/+bug/1989514" class="wa-ext">https://bugs.launchpad.net/cinder/+bug/1989514</a></li>
+<li> Patch: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/857528" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/857528</a></li>
+<li> #action: Cinder team to review the patch</li></ul>
+
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

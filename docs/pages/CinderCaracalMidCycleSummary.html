@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CinderCaracalMidCycleSummary - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">CinderCaracalMidCycleSummary</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2026-08-27<span class="wa-sep">|</span><a href="https://web.archive.org/web/20260827152449/https://wiki.openstack.org/wiki/CinderCaracalMidCycleSummary" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CinderCaracalMidCycleSummary<span class="wa-sep">|</span>Wiki revision 184384</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1"><a href="#Session_Two:_R-7:_14_February_2024"><span class="tocnumber">2</span> <span class="toctext">Session Two: R-7: 14 February 2024</span></a>
+<ul>
+<li class="toclevel-2"><a href="#recordings"><span class="tocnumber">2.1</span> <span class="toctext">recordings</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Session_One:_R-17:_06_December_2023"><span class="tocnumber">3</span> <span class="toctext">Session One: R-17: 06 December 2023</span></a>
+<ul>
+<li class="toclevel-2"><a href="#recordings_2"><span class="tocnumber">3.1</span> <span class="toctext">recordings</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h2><span id="Introduction" class="mw-headline">Introduction</span></h2>
+<p>Welcome to the Cinder 2024.1 (Caracal) midcycle summary page!
+</p><p>We conduct 2 midcycles between the OpenStack development cycle (6 months) that acts as a checkpoint for the following:
+</p>
+<ul><li> Revisiting/following up the topics discussed at PTG</li>
+<li> Discuss topics that were missed during PTG due to author's unavailability or lack of time or any other reason</li>
+<li> Status of work items based on the milestone</li></ul>
+<p><br>
+There could be more reasons but the above highlighted are the major ones.
+</p><p>For 2024.2 (Caracal), the Midcycle will happen at:
+</p>
+<ol><li> R-17: 6th December, 2023 (Wednesday) 1400-1600 UTC</li>
+<li> R-7: 14th February, 2024 (Wednesday) 1400-1600 UTC</li></ol>
+<p><br>
+Etherpad: <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/cinder-caracal-midcycles" class="wa-ext">https://etherpad.opendev.org/p/cinder-caracal-midcycles</a>
+</p>
+<h2><span id="Session_Two:_R-7:_14_February_2024" class="mw-headline">Session Two: R-7: 14 February 2024</span></h2>
+<h3><span id="recordings" class="mw-headline">recordings</span></h3>
+<ul><li> Recording for Midcycle 2 (YouTube): <a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=kDo4TQ0_heM" class="wa-ext">https://www.youtube.com/watch?v=kDo4TQ0_heM</a></li></ul>
+<p><br>
+</p><p>We held our second midcycle of the 2024.1 Caracal development cycle on 14th February, 2024 1400-1600 UTC.
+</p>
+<ul><li> Feature reviews
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/cinder-2024.1-caracal-features" class="wa-ext">https://etherpad.opendev.org/p/cinder-2024.1-caracal-features</a></li>
+<li> We discussed the features are newly proposed to Caracal as well as old ones that couldn't make it into the 2023.2 Bobcat.</li>
+<li> We have a total of 6 features in which 3 of them have dependencies on other patches.</li>
+<li> #action: Review features</li></ul></li></ul>
+<ul><li> os-brick release 22nd Feb, 2024
+<ul><li> Discussed about potential patches that should be focused on for the release</li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/os-brick/+/906743" class="wa-ext">https://review.opendev.org/c/openstack/os-brick/+/906743</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/os-brick/+/891318" class="wa-ext">https://review.opendev.org/c/openstack/os-brick/+/891318</a></li></ul></li></ul>
+<ul><li> Adding possibility for user facing information in volume types
+<ul><li> Usecase: We want properties like encryption and replication to be user visible</li>
+<li> It is required for some cases where we want to know if the volume created with a particular type, it will be replicated or encrypted</li>
+<li> Currently the user visible extra specs is a way to show it but the properties goes through scheduler so it causes a problem with encryption
+<ul><li> Handling encryption this way would need code written to make it pass scheduler</li></ul></li>
+<li> Replication should work when using Cinder replication
+<ul><li> It is possible that the backend enables replication but doesn't report to cinder about it</li></ul></li>
+<li> #action: check if anyone using backend encryption?  can we remove it?</li>
+<li> #action: continue the discussion on the mailing list and eventually write a spec mentioning all details</li></ul></li></ul>
+<ul><li> NFS online extend
+<ul><li> Race condition when creating snapshots while extending the volume</li>
+<li> Handled with locks in the generic nfs driver</li>
+<li> need to check if netapp nfs handles this correctly -- NetApp driver team claims that this shouldn't be a problem since snapshots are just a reference copy which is instataneous</li></ul></li></ul>
+<ul><li> Support for "bring your own keys"
+<ul><li> BP: <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/cinder/+spec/byok-for-cinder" class="wa-ext">https://blueprints.launchpad.net/cinder/+spec/byok-for-cinder</a></li>
+<li> Spec: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/908750" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/908750</a></li>
+<li> The idea is to allow encrypted volume creation with an already existing key in barbican
+<ul><li> cinder won't be creating the key in this case</li></ul></li>
+<li> Need to check if this will work correctly with the re-key feature
+<ul><li> maybe we can tag the volume with byok so we don't re-key in that scenario</li></ul></li>
+<li> #action: continue discussion on spec</li></ul></li></ul>
+<ul><li> CI compliance check (whoami-rajat)
+<ul><li> <a rel="noopener noreferrer" href="http://cinderstats.ivehearditbothways.com/cireport.txt" class="wa-ext">http://cinderstats.ivehearditbothways.com/cireport.txt</a></li>
+<li> Following two things should be correct for the script to generate correct CI reporting information
+<ul><li> CI name in the volume driver should point to correct wiki page
+<ul><li> Example of HPE driver: <a rel="noopener noreferrer" href="https://opendev.org/openstack/cinder/src/branch/master/cinder/volume/drivers/hpe/hpe_3par_iscsi.py#L140" class="wa-ext">https://opendev.org/openstack/cinder/src/branch/master/cinder/volume/drivers/hpe/hpe_3par_iscsi.py#L140</a></li></ul></li>
+<li> The wiki page should have correct information about CI
+<ul><li> Example of HPE wiki: <a href="ThirdPartySystems/HPE_Storage_CI.html">https://wiki.openstack.org/wiki/ThirdPartySystems/HPE_Storage_CI</a></li></ul></li></ul></li></ul></li></ul>
+<ul><li> Current gate situation
+<ul><li> Still seeing failures in gate and unstable CI jobs</li>
+<li> zswap support was added in devstack (by default disabled)
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/devstack/+/890693" class="wa-ext">https://review.opendev.org/c/openstack/devstack/+/890693</a></li>
+<li> Doing a query on codesearch, doesn't seem like any job is using it as of now</li></ul></li>
+<li> nova tracking: <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/nova-ci-failures-minimal" class="wa-ext">https://etherpad.opendev.org/p/nova-ci-failures-minimal</a></li>
+<li> #action: Rajat to look into opensearch and if we can use it to track our CI failures</li></ul></li></ul>
+<h2><span id="Session_One:_R-17:_06_December_2023" class="mw-headline">Session One: R-17: 06 December 2023</span></h2>
+<h3><span id="recordings_2" class="mw-headline">recordings</span></h3>
+<ul><li> Recording for Midcycle 1 (YouTube): <a rel="noopener noreferrer" href="https://youtu.be/QSKWA1St97A" class="wa-ext">https://youtu.be/QSKWA1St97A</a></li></ul>
+<p><br>
+</p><p>We held our first mid cycle of the 2024.1 (Caracal) development Cycle on 6th December (R-17 week) between 1400-1600 UTC.
+</p>
+<ul><li> Retiring cinderlib
+<ul><li> Etherpad: <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/cinderlib-retirement" class="wa-ext">https://etherpad.opendev.org/p/cinderlib-retirement</a></li>
+<li> Major consumers of Cinderlib are Ember-CSI and oVirt
+<ul><li> They are happy with old releases of cinderlib and don't require new development work into it</li></ul></li>
+<li> We will not transition to 2024.1 (Caracal) development</li>
+<li> We will not accept any new patches in cinderlib</li>
+<li> We will support the last 3 stable releases i.e. 2023.2, 2023.1 and Zed (approximately 18 months)</li>
+<li> EM branches will transition to Unmantained (Victoria -&gt; Yoga)</li>
+<li> #action: rosmaita to follow up on work associated with the deprecation</li></ul></li>
+<li> Rework of JovianDSS Driver
+<ul><li> Patch: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/889284" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/889284</a></li>
+<li> Refactoring of an old driver</li>
+<li> #action: Review the patch</li></ul></li></ul>
+<ul><li> NFS online extend
+<ul><li> Blueprint: <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/cinder/+spec/extend-volume-completion-action" class="wa-ext">https://blueprints.launchpad.net/cinder/+spec/extend-volume-completion-action</a></li>
+<li> Patches in order of dependency
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/873557" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/873557</a>
+<ul><li> Add the os-extend-volume-completion volume action</li></ul></li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/python-cinderclient/+/873558" class="wa-ext">https://review.opendev.org/c/openstack/python-cinderclient/+/873558</a>
+<ul><li> Support the new volume action in python-cinderclient</li></ul></li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/nova/+/873560" class="wa-ext">https://review.opendev.org/c/openstack/nova/+/873560</a>
+<ul><li> Make Nova use the new volume action when handling "volume-extended" events</li></ul></li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/891602" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/891602</a>]
+<ul><li> Make the new feature available for volume drivers</li></ul></li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/873686" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/873686</a>
+<ul><li> Add support in the NFS driver</li></ul></li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/873889" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/873889</a>
+<ul><li> Add support in the Netapp NFS driver </li></ul></li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/devstack-plugin-nfs/+/896196" class="wa-ext">https://review.opendev.org/c/openstack/devstack-plugin-nfs/+/896196</a>
+<ul><li> Enable attached volume extend tests in devstack-plugin-nfs-tempest-full</li></ul></li></ul></li>
+<li> Slides to explain the current workflow and the changes going to be made by the feature
+<ul><li> <a rel="noopener noreferrer" href="https://github.com/kgube/cinder-2024.1-midcycle-1/blob/main/nfs_online_resize.pdf" class="wa-ext">https://github.com/kgube/cinder-2024.1-midcycle-1/blob/main/nfs_online_resize.pdf</a></li></ul></li>
+<li> #action: review the patches (at least ones that are blocking nova side reviews)</li></ul></li></ul>
+<ul><li> acceptable usage of `__init__()` in os-brick
+<ul><li> Patch: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/os-brick/+/887576" class="wa-ext">https://review.opendev.org/c/openstack/os-brick/+/887576</a></li>
+<li> Eric's concern is that this code in __init__ shouldn't affect other brick connectors
+<ul><li> by failing initialization of other connectors</li>
+<li> by holding the initialization for too long (a heavy weight call to backend)</li></ul></li>
+<li> The above concerns shouldn't be an issue in this case</li>
+<li> #action: document standards for working on os-brick connectors</li></ul></li></ul>
+<ul><li> CI Monitoring
+<ul><li> Etherpad: <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/cinder-caracal-ci-tracking" class="wa-ext">https://etherpad.opendev.org/p/cinder-caracal-ci-tracking</a></li>
+<li> Lately we have been facing too many CI issues</li>
+<li> There are also issues reported from Nova and Glace team for some cinder related failures</li>
+<li> The actions to fix the CI have mostly been reactive so it would be better to monitor the CI proactively</li>
+<li> Jon Bernard volunteered to actively monitor our CI and integrate it in weekly bug report status</li>
+<li> cinder-tempest-plugin-cbak-s3 history has also been consistently failing
+<ul><li> <a rel="noopener noreferrer" href="https://zuul.opendev.org/t/openstack/builds?job_name=cinder-tempest-plugin-cbak-s3" class="wa-ext">https://zuul.opendev.org/t/openstack/builds?job_name=cinder-tempest-plugin-cbak-s3</a></li></ul></li>
+<li> swap space increase patch to make gate stable
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-tempest-plugin/+/901672" class="wa-ext">https://review.opendev.org/c/openstack/cinder-tempest-plugin/+/901672</a></li></ul></li>
+<li> #action rosmaita - get info from infra team about the nodepool nodes and what kind of control we have over configuration from the zuul side</li>
+<li> #action whoami-rajat: check the blocker for concurrency effort - talk to Luigi as he was working on it some time ago</li></ul></li></ul>
+<ul><li> Supporting AND operation on time comparison filters
+<ul><li> original spec: <a rel="noopener noreferrer" href="https://specs.openstack.org/openstack/cinder-specs/specs/ussuri/query-cinder-resources-filter-by-time-comparison-operators.html" class="wa-ext">https://specs.openstack.org/openstack/cinder-specs/specs/ussuri/query-cinder-resources-filter-by-time-comparison-operators.html</a></li>
+<li> Patch: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/740146" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/740146</a></li>
+<li> The change to use AND operator instead of OR seems to be a bug in the original feature fixed by this patch</li>
+<li> Need to verify if any user is not using the OR filter as a feature and we are not breaking backward compatibility</li>
+<li> #action: Verify if the patch has right approach to fix this as a bugfix</li>
+<li> #action: check if this is the case with other APIs (apart from the one mentioned on the ML) like backups, messages etc</li></ul></li></ul>
+<ul><li> Several  patches to the StorPool Cinder driver
+<ul><li> Storpool driver reports multiple pools under one backend</li>
+<li> This can be problematic if we are using image volume cache or cinder as glance backend</li>
+<li> When using the optimized clone path to create a bootable volume from image, we check if the image-volume exists in the same host (host@backend#pool) to clone it from</li>
+<li> The pool part can be different for the image-volume and the new volume to be created skipping the optimized path</li>
+<li> Since storpool driver supports cross pool cloning, it can be reported as a capability which can be leveraged to perform cross pool volume cloning in the optimized path</li>
+<li> The only problem here is this feature shouldn't be added in the support matrix since it might have end users asking other vendors for this feature whereas this feature is a specific case and doesn't provide any benefit in general operations</li>
+<li> #action Review the storpool patch
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/843277" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/843277</a></li></ul></li></ul></li></ul>
+
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

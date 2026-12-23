@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Cinder/QuiescedSnapshotWithQemuGuestAgent - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / <a href="../Cinder.html">Cinder</a></div>
+<h1 class="wa-title">Cinder/QuiescedSnapshotWithQemuGuestAgent</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2019-09-21 to 2026-08-29<span class="wa-sep">|</span><a href="https://web.archive.org/web/20190921131100/https://wiki.openstack.org/wiki/Cinder/QuiescedSnapshotWithQemuGuestAgent" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Cinder/QuiescedSnapshotWithQemuGuestAgent<span class="wa-sep">|</span>Wiki revision 41400</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Quiescing_filesystems_with_QEMU_guest_agent_during_snapshotting"><span class="tocnumber">1</span> <span class="toctext">Quiescing filesystems with QEMU guest agent during snapshotting</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Related_blueprints"><span class="tocnumber">1.1</span> <span class="toctext">Related blueprints</span></a></li>
+<li class="toclevel-2"><a href="#Goals"><span class="tocnumber">1.2</span> <span class="toctext">Goals</span></a></li>
+<li class="toclevel-2"><a href="#Prerequisites"><span class="tocnumber">1.3</span> <span class="toctext">Prerequisites</span></a></li>
+<li class="toclevel-2"><a href="#Overview"><span class="tocnumber">1.4</span> <span class="toctext">Overview</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Creation_of_Image_Snapshot"><span class="tocnumber">1.4.1</span> <span class="toctext">Creation of Image Snapshot</span></a></li>
+<li class="toclevel-3"><a href="#Creating_of_Volume_Snapshot"><span class="tocnumber">1.4.2</span> <span class="toctext">Creating of Volume Snapshot</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#New_API"><span class="tocnumber">1.5</span> <span class="toctext">New API</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Nova"><span class="tocnumber">1.5.1</span> <span class="toctext">Nova</span></a></li>
+<li class="toclevel-3"><a href="#Cinder"><span class="tocnumber">1.5.2</span> <span class="toctext">Cinder</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Related_links"><span class="tocnumber">1.6</span> <span class="toctext">Related links</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h1><span id="Quiescing_filesystems_with_QEMU_guest_agent_during_snapshotting" class="mw-headline">Quiescing filesystems with QEMU guest agent during snapshotting</span></h1>
+<h2><span id="Related_blueprints" class="mw-headline">Related blueprints</span></h2>
+<ul><li> <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/nova/+spec/quiesced-snapshots-with-qemu-guest-agent" class="wa-ext">https://blueprints.launchpad.net/nova/+spec/quiesced-snapshots-with-qemu-guest-agent</a></li>
+<li> <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/cinder/+spec/quiesced-snapshots-with-qemu-guest-agent" class="wa-ext">https://blueprints.launchpad.net/cinder/+spec/quiesced-snapshots-with-qemu-guest-agent</a></li></ul>
+<h2><span id="Goals" class="mw-headline">Goals</span></h2>
+<ol><li> Create consistent snapshots of volumes and images with quiesced I/O using QEMU guest agent</li>
+<li> Take online backup of nova images and cinder volumes with application-level consistency</li></ol>
+<h2><span id="Prerequisites" class="mw-headline">Prerequisites</span></h2>
+<ul><li> Use QEMU/KVM as a hypervisor (via libvirt compute driver)</li>
+<li> The image metadata has 'hw_qemu_guest_agent=yes' property</li>
+<li> QEMU guest agent is installed</li></ul>
+<h2><span id="Overview" class="mw-headline">Overview</span></h2>
+<p>Currently, we need to quiesce filesystems manually by 'fsfreeze' command before creating snapshots and taking backups, however freezing root filesystems has a slight risk of deadlock. As for cinder volumes, we can take a snapshot even if it is attached to the instance by specifying --force option, but then consistency of the snapshot is not guaranteed without fsfreeze.
+</p><p>This proposal is to enable automatic freezing of filesystems safely while snapshots are taken, using QEMU guest agent on KVM instances. The agent also has a hook for applications, so that applications such as mysql can be quiesced when it is configured appropriately.
+</p>
+<h3><span id="Creation_of_Image_Snapshot" class="mw-headline">Creation of Image Snapshot</span></h3>
+<ol><li> User calls Nova's image-create API</li>
+<li> If the instance is active and has QEMU guest agent installed, send 'guest-fsfreeze-freeze' command to the agent to quiesce filesystems in it.</li>
+<li> Take a snapshot</li>
+<li> If we quiesced successfully at step 2, unquiesce it by sending 'guest-fsfreeze-thaw' command to the agent.</li></ol>
+<h3><span id="Creating_of_Volume_Snapshot" class="mw-headline">Creating of Volume Snapshot</span></h3>
+<ol><li> User calls Cinder's snapshot-create API with new "quiesce=True" parameter.</li>
+<li> If the volume is attached and the instance is active, call Nova's "quiesce" API (admin_action) via novaclient.</li>
+<li> Nova (compute/libvirt) quiesces the instance by sending 'guest-fsfreeze-freeze' to the agent, if installed.</li>
+<li> If the "quiesce" API succeeded, create the volume snapshot. Otherwise report an error and quit.</li>
+<li> Call Nova's "unquiesce" API (admin_action) via novaclient.</li>
+<li> Nova (compute/libvirt) unquiesces the instance by sending 'guest-fsfreeze-thaw' to the agent.</li></ol>
+<h2><span id="New_API" class="mw-headline">New API</span></h2>
+<h3><span id="Nova" class="mw-headline">Nova</span></h3>
+<ul><li> New quiesce() admin action
+<ul><li> In libvirt/kvm driver, send 'guest-fsfreeze-freeze' command to the guest agent, if installed.</li>
+<li> Otherwise, return an error.</li>
+<li> Needs to be added to novaclient so that cinder can call it.</li></ul></li>
+<li> New unquiesce() admin action
+<ul><li> In libvirt/kvm driver, send 'guest-fsfreeze-thaw' command to the guest agent, if installed.</li>
+<li> Otherwise, return an error.</li>
+<li> Needs to be added to novaclient so that cinder can call it.</li></ul></li></ul>
+<h3><span id="Cinder" class="mw-headline">Cinder</span></h3>
+<ul><li> Changes in volume_snapshot_create() API
+<ul><li> If force=True is specified:
+<ul><li> if the volume is attached to active guest, try calling Nova's quiesce()/unquisce() API before/after snapshotting.</li></ul></li></ul></li></ul>
+<h2><span id="Related_links" class="mw-headline">Related links</span></h2>
+<ul><li> Blueprint: Add qemu-guest-agent support for kvm instance
+<ul><li> <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/nova/+spec/qemu-guest-agent-support" class="wa-ext">https://blueprints.launchpad.net/nova/+spec/qemu-guest-agent-support</a></li></ul></li></ul>
+<ul><li> QEMU Wiki - Live Snapshots / Guest Agent 
+<ul><li> <a rel="noopener noreferrer" href="http://wiki.qemu.org/Features/Snapshots#Guest_Agent" class="wa-ext">http://wiki.qemu.org/Features/Snapshots#Guest_Agent</a></li></ul></li></ul>
+
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

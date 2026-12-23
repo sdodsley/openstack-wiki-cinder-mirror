@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CinderEpoxyPTGSummary - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">CinderEpoxyPTGSummary</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2025-09-25 to 2026-08-29<span class="wa-sep">|</span><a href="https://web.archive.org/web/20250925132716/https://wiki.openstack.org/wiki/CinderEpoxyPTGSummary" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CinderEpoxyPTGSummary<span class="wa-sep">|</span>Wiki revision 185753</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1"><a href="#Recordings"><span class="tocnumber">2</span> <span class="toctext">Recordings</span></a></li>
+<li class="toclevel-1"><a href="#Summary"><span class="tocnumber">3</span> <span class="toctext">Summary</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Retrospective"><span class="tocnumber">3.1</span> <span class="toctext">Retrospective</span></a></li>
+<li class="toclevel-2"><a href="#NetApp"><span class="tocnumber">3.2</span> <span class="toctext">NetApp</span></a></li>
+<li class="toclevel-2"><a href="#Handling_MYPY_Updates"><span class="tocnumber">3.3</span> <span class="toctext">Handling MYPY Updates</span></a></li>
+<li class="toclevel-2"><a href="#New_volume_driver_LVM.2BClone"><span class="tocnumber">3.4</span> <span class="toctext">New volume driver LVM+Clone</span></a></li>
+<li class="toclevel-2"><a href="#Reviews_for_backup_service"><span class="tocnumber">3.5</span> <span class="toctext">Reviews for backup service</span></a></li>
+<li class="toclevel-2"><a href="#New_Location_API_adoption"><span class="tocnumber">3.6</span> <span class="toctext">New Location API adoption</span></a></li>
+<li class="toclevel-2"><a href="#Adding_.60service.60_query_parameter_to_AZ_API"><span class="tocnumber">3.7</span> <span class="toctext">Adding `service` query parameter to AZ API</span></a></li>
+<li class="toclevel-2"><a href="#Adding_a_backup_summary_API"><span class="tocnumber">3.8</span> <span class="toctext">Adding a backup summary API</span></a></li>
+<li class="toclevel-2"><a href="#Horizon_Feature_Gap"><span class="tocnumber">3.9</span> <span class="toctext">Horizon Feature Gap</span></a></li>
+<li class="toclevel-2"><a href="#Optimize_RBD_update_from_Cinder_to_Glance"><span class="tocnumber">3.10</span> <span class="toctext">Optimize RBD update from Cinder to Glance</span></a></li>
+<li class="toclevel-2"><a href="#State_of_volume_replication"><span class="tocnumber">3.11</span> <span class="toctext">State of volume replication</span></a></li>
+<li class="toclevel-2"><a href="#Image_Encryption_.28Glance_Cross-Project.29"><span class="tocnumber">3.12</span> <span class="toctext">Image Encryption (Glance Cross-Project)</span></a></li>
+<li class="toclevel-2"><a href="#Volume_type_metadata_progress"><span class="tocnumber">3.13</span> <span class="toctext">Volume type metadata progress</span></a></li>
+<li class="toclevel-2"><a href="#Status_of_OpenAPI_effort"><span class="tocnumber">3.14</span> <span class="toctext">Status of OpenAPI effort</span></a></li>
+<li class="toclevel-2"><a href="#Removal_of_uWSGI_scripts_.28stephenfin.29"><span class="tocnumber">3.15</span> <span class="toctext">Removal of uWSGI scripts (stephenfin)</span></a></li>
+<li class="toclevel-2"><a href="#Eventlet"><span class="tocnumber">3.16</span> <span class="toctext">Eventlet</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h2><span id="Introduction" class="mw-headline">Introduction</span></h2>
+<p>The Tenth virtual PTG for the 2025.1 (Epoxy) cycle of Cinder was conducted
+from Tuesday, 9th April, 2024 to Friday, 12th April, 2024, 4 hours each day
+(1300-1700 UTC).  This page will provide a summary of all the topics discussed
+throughout the PTG.
+</p><p>This document aims to give a summary of each session.  More information is
+available on the cinder 2025.1 Epoxy PTG etherpad:
+</p>
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/epoxy-ptg-cinder" class="wa-ext">https://etherpad.opendev.org/p/epoxy-ptg-cinder</a></li></ul>
+<p><br>
+The sessions were recorded, so to get all the details of any discussion, you
+can watch/listen to the recording.  Links to the recordings for each day are
+below their respective day's heading.
+</p>
+<h2><span id="Recordings" class="mw-headline">Recordings</span></h2>
+<ul><li> Wednesday: <a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=d003EP85wYI" class="wa-ext">https://www.youtube.com/watch?v=d003EP85wYI</a></li>
+<li> Thursday: <a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=VaxVm_9SrqI" class="wa-ext">https://www.youtube.com/watch?v=VaxVm_9SrqI</a></li>
+<li> Friday: <a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=V2KALjvDXFY" class="wa-ext">https://www.youtube.com/watch?v=V2KALjvDXFY</a></li></ul>
+<h2><span id="Summary" class="mw-headline">Summary</span></h2>
+<h3><span id="Retrospective" class="mw-headline">Retrospective</span></h3>
+<p>We spent the first few minutes discussing the state the Dalmatian
+release, what went well, not so well, and how we can improve in the
+Epoxy release cycle.  The most notable point raised is that we have two
+less cores this cycle.  This adds additional strain to an already
+sizable review queue.  We will be looking to cultivate and elevate
+any qualified contributors if the opportunity arises.
+</p>
+<h3><span id="NetApp" class="mw-headline">NetApp</span></h3>
+<p>We covered 6 different topics related to NetApp's feature development
+plans for the Epoxy cycle in an effort to make sure we're all aligned.
+Below is a summary of the full set:
+</p>
+<ul><li> Certificate-based authentication</li></ul>
+<p>Right now only basic auth is implemented, which requires a username and
+password.  There is a strong desire to add support for certificate-based
+auth.  Discussions covered possible approaches and a few helpful links
+to existing implementations that can be used as a reference.
+</p>
+<ul><li> HA Active-Active support for NVMe driver</li></ul>
+<p>This will allow users to configure NVMe driver backends in cinder
+clustered environments.  We covered the failover process and which
+methods needed to be implemented.  The related use cases were discussed
+as well as testing scenarios.  We do not have replication and failover
+coverage in our upstream gate, so special care is needed in testing and
+verification on the developer side at the moment.  Mention of Rally for
+testing as a possibility.
+</p>
+<ul><li> SVM scoping support for NVMe</li></ul>
+<p>Desire to add support to the NVMe driver to SVM scoping.  At the moment
+the driver fails to initialize.  Work is ongoing to add full support for
+this feature.  Nothing concerning was raised, looking forward to this
+for Epoxy.
+</p>
+<ul><li> ASA r2 support</li></ul>
+<p>ASA r2 systems use storage units and consistency groups to simplify
+storage management and data protection.  The REST API is different, and
+some features are restricted.  We'll see how this unfolds in this cycle,
+good to have this on the radar as we go forward.
+</p>
+<ul><li> Replication - Snapmirror Sync Support</li></ul>
+<p>Synchronous mirroring achieves a recovery point objective (RPO) of zero
+lost data by having a copy of important data available if a disaster
+happens on one of the two storage arrays.  The copy is identical to
+production data at every moment because each time a write is done to the
+primary volume, a write is done to the secondary volume.  The host does
+not receive an acknowledgment that the write was successful until the
+secondary volume is successfully updated with the changes that were made
+on the primary volume.
+</p>
+<ul><li> Metrocluster Support</li></ul>
+<p>Metro cluster is a clustering solution with synchronous replication to
+deliver continuous availability, immediately duplicating all of the
+mission-critical data on a transaction-by-transaction basis.
+MetroCluster configurations enhance the built-in high availability and
+non disruptive operations of NetApp hardware and ONTAP storage software,
+providing an additional layer of protection for the entire storage and
+host environment.  A few changes beyond driver-specific updates were
+discussed, no blockers.
+</p>
+<h3><span id="Handling_MYPY_Updates" class="mw-headline">Handling MYPY Updates</span></h3>
+<p>We support mypy in our gate jobs, but having the version unpinned causes
+occasional breakages.  We pin hacking and similar tools, and we agreed
+that mypy should be included.  The caveat being we need to remember to
+periodically unpin and update these version numbers to stay current.
+</p>
+<h3><span id="New_volume_driver_LVM.2BClone" class="mw-headline">New volume driver LVM+Clone</span></h3>
+<p>Jan Horstmann proposed a derivative of our LVM driver to add support for
+using device mapper clone target for transparently migrating volumes.
+This would all an admin to leverage local storage for performance and
+still be able to live migrate instances across compute hosts.  A
+POC/Demo is hopefully coming soon, no fundamental blockers were
+identified, very interested to see how this comes together.
+</p>
+<h3><span id="Reviews_for_backup_service" class="mw-headline">Reviews for backup service</span></h3>
+<p>It is very difficult to get reviews for cinder-backup related changes.
+Tobias asked if any cores can focus some time on cinder-backup
+specifically (an potential backports).  We agreed that mention of the
+backup review queue and review dashboard at the weekly meeting may help
+raise awareness.
+</p>
+<h3><span id="New_Location_API_adoption" class="mw-headline">New Location API adoption</span></h3>
+<p>Rajat proposed a patch that adds the call for the `add_image_location`
+method which triggers the new location API workflow that is more secure
+and robust than the old location workflow.  This call is made when
+glance is using cinder as a backend and we want to perform an optimized
+"upload volume to image" operation.  Additional patches are up that add
+support for testing this feature.  We may still need some input from the
+Glance team, to be followed up on in our weekly meeting.
+</p>
+<h3><span id="Adding_.60service.60_query_parameter_to_AZ_API" class="mw-headline">Adding `service` query parameter to AZ API</span></h3>
+<p>Tobias proposed an API change, adding a query parameter to an existing
+API.  Specifically, adding `service` query parameter to
+os-availability-zone API.  The patch is thought to be complete and ready
+for review.
+</p>
+<h3><span id="Adding_a_backup_summary_API" class="mw-headline">Adding a backup summary API</span></h3>
+<p>Tobias proposed adding a backup summary API (same way that is available
+for volumes).  He also found a volume summary API bug when implementing
+this feature.  The patch is ready for review.
+</p>
+<h3><span id="Horizon_Feature_Gap" class="mw-headline">Horizon Feature Gap</span></h3>
+<p>We had the privilege to meet with the Horizon team and discuss their
+efforts on closing existing feature gaps.  Several specifics were
+discussed and clarity was achieved.  Concerns were raised over possible
+incompatibility issues between the openstack client and the SDK.
+Further, Horizon updates microversion only when necessary and value was
+identified in reviewing microversions to see if any additional
+functionality can be leveraged.
+</p>
+<h3><span id="Optimize_RBD_update_from_Cinder_to_Glance" class="mw-headline">Optimize RBD update from Cinder to Glance</span></h3>
+<p>Currently the path to upload a cinder volume to glance image is not
+optimized when cinder and glance are both using RBD.  We can leverage
+RBD layering (or copy-on-write cloning) to complete the operation in
+seconds irrespective of the volume size (since no actual copy is
+happening).
+</p><p>There are 3 features implemented that were needed to support this
+feature:
+</p><p>1. RBD clone dependency deletion: We have landed changes in glance and cinder that handle the RBD dependency chains so dependency from volumes to images pools shouldn't be an issue
+</p><p>2. Service role: Currently the attachment delete API already uses service role + service token and we can use similar changes for this feature
+</p><p>3. New location APIs: This new glance feature eliminates the security risk as we will be calculating the image hash even in this optimized path (in background so our operation performance won't be affected)
+</p>
+<ul><li> Previously several blockers, appear to be all resolved now</li>
+<li> Significant performance increase</li>
+<li> Glance -&gt; Cinder already supported</li>
+<li> Fallback to unoptimized codepath</li>
+<li> Related, recent patches to improve RBD cinder/glance, need to be considered/reviewed</li></ul>
+<p>Eric has committed to help with the reviews.
+</p>
+<h3><span id="State_of_volume_replication" class="mw-headline">State of volume replication</span></h3>
+<p>Some time was spent discussing the current state of replication.  We do
+not have testing coverage in tempest, so the current state of any
+particular driver implementation is difficult to know.  An idea was
+raised to poll vendors for use cases and testing results.  There is a
+general lack of clarity for this feature across projects and what our
+overall disaster recovery solution is.
+</p>
+<h3><span id="Image_Encryption_.28Glance_Cross-Project.29" class="mw-headline">Image Encryption (Glance Cross-Project)</span></h3>
+<p>The goal with this effort is to standardize encrypted images between
+Glance, Cinder and Nova, in an effort to make them consistent and
+accessible to users.  Here is a recap:
+</p><p>1. We merged a patchset in os-brick so far that extends key handling to support more types of Barbican keys for image encryption in addition to Cinder's existing implementation (which strictly uses binascii.hexlify() conversion).
+</p><p>2. Patchset for Glance has been written to add Secret Consumer API from Barbican for encrypted images and to handle the new standardized format.
+</p><p>3. Patchset for Cinder has been written, making it able to produce and use the new standardized format + additionally support qcow2+LUKS in addition to raw LUKS format as well as non-hexlified keys from Barbican.
+</p><p>After the initial discussion with Glance, we agreed on *not* introducing
+any new container_format or disk_format and instead handle this with
+`os_encrypt_*` properties instead (e.g. os_encrypt_format=luks); this is
+how the patchsets are currently implemented.
+</p><p>However, due to the recent CVEs around image format parsing and
+conversion, valid concerns were raised that this approach might lead to
+new vulnerabilities due to potential conflicts and ambiguities between
+container_format, disk_format and the encryption attributes. We need to
+agree on a new way of handling the classification of encrypted images in
+the metadata. We have at least two cases to consider:
+</p><p>1. Raw LUKS (as currently produced by Cinder from encrypted volumes)
+</p><p>2. qcow2+LUKS (as produced by Nova for Ephemeral Storage); both could
+also be produced by the user (see the gist link in the reference
+section).
+</p>
+<h3><span id="Volume_type_metadata_progress" class="mw-headline">Volume type metadata progress</span></h3>
+<p>We received a progress update on the volume type metadata effort.
+Consensus that the direction is sound.  A new API endpoint in addition
+to changes to the response of volume type show / create will require a
+new microversion.  The tempest test still need to be adjusted.  Patches
+need review.
+</p>
+<h3><span id="Status_of_OpenAPI_effort" class="mw-headline">Status of OpenAPI effort</span></h3>
+<p>Very little traction on initial patches, needs help getting reviews for
+the first set of patches.  Patches also cleanup technical debt and fix
+several bugs, would be very good to have.  The next set of patches is
+more meaningful, but being held until initial reviews are available.
+</p>
+<h3><span id="Removal_of_uWSGI_scripts_.28stephenfin.29" class="mw-headline">Removal of uWSGI scripts (stephenfin)</span></h3>
+<p>The patch to remove uWSGI scripts has been up and needs review.
+Relatively small patch.  Update: this has been reviewed and merged.
+</p>
+<h3><span id="Eventlet" class="mw-headline">Eventlet</span></h3>
+<p>A dedicated etherpad was created to help document current status.
+Cinder is still in the investigatory phase.  Not only do we use eventlet
+directly, some drivers such as RBD use C libraries that spawn native
+threads.  We must take care in how we handle these cases.  Our goal is
+only preparatory changes in Epoxy (because it is a SLURP release), and
+hold big changes for F (which most people won't upgrade to, so will give
+us more time to detect &amp; fix issues)
+</p>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>xenapi-sm-volume-driver - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / Pre-2013 wiki</div>
+<h1 class="wa-title">xenapi-sm-volume-driver</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2012-04-20 to 2012-12-06<span class="wa-sep">|</span><a href="https://web.archive.org/web/20120420002510/http://wiki.openstack.org:80/xenapi-sm-volume-driver" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/xenapi-sm-volume-driver<details><summary>4 archived versions of this page</summary><ol reversed><li><b>2012-04-20 to 2012-12-06 (newest)</b> - this version</li><li><a href="../../history/_oldstyle/xenapi-sm-volume-driver/20110505160738.html">2011-05-05</a></li><li><a href="../../history/_oldstyle/xenapi-sm-volume-driver/20110403001504.html">2011-04-03</a></li><li><a href="../../history/_oldstyle/xenapi-sm-volume-driver/20110325072128.html">2011-03-25</a></li></ol></details></div>
+<article class="wa-content"><span id="top"></span>
+<span id="line-1"></span><span id="line-2"></span><ul><li><p><strong>Launchpad Entry</strong>: <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/nova/+spec/xenapi-sm-support" class="wa-ext">xenapi-sm-support</a> <span id="line-3"></span></p></li><li><p><strong>Created</strong>: 1 February 2011 <span id="line-4"></span></p></li><li><p><strong>Contributors</strong>: Renuka Apte, Armando Migliaccio <span id="line-5"></span><span id="line-6"></span></p></li></ul><p>
+</p><h2 id="Summary">Summary</h2>
+<span id="line-7"></span><p>Design and implement a new driver for Nova-Volume, based on XenAPI Storage Manager. This will provide basic storage functionality (like volume creation, and destruction) on a number of different storage back-ends, but it will enable the capability of using more sophisticated storage back-ends for operations like cloning/snapshotting etc. To have an idea of the benefits of using XenAPI SM to provide back-end storage services, the list below shows some of the storage plugins already supported in XenServer/XCP: <span id="line-8"></span><span id="line-9"></span></p><ul><li>NFS VHD: SR plugin which stores disks as VHD files on a remote NFS filesystem <span id="line-10"></span></li><li>Local VHD on LVM: SR plugin which represents disks as VHD disks on Logical Volumes within a locally-attached Volume Group <span id="line-11"></span></li><li>HBA LUN-per-VDI driver: SR plugin which represents LUNs as VDIs sourced by hardware HBA adapters, e.g. hardware-based iSCSI or FC support <span id="line-12"></span></li><li><p><a href="../NetApp.html">NetApp</a>: SR driver for mapping of LUNs to VDIs on a NETAPP server, providing use of fast snapshot and clone features on the filer <span id="line-13"></span></p></li><li>LVHD over FC:  SR plugin which represents disks as VHDs on Logical Volumes within a Volume Group created on an HBA LUN, e.g. hardware-based iSCSI or FC support <span id="line-14"></span></li><li>iSCSI: Base ISCSI SR driver, provides a LUN-per-VDI. Does not support creation of VDIs but accesses existing LUNs on a target. <span id="line-15"></span></li><li>LVHD over iSCSI: SR plugin which represents disks as Logical Volumes within a Volume Group created on an iSCSI LUN <span id="line-16"></span></li><li><p><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/EqualLogic" class="wa-wb">EqualLogic</a>: SR driver for mapping of LUNs to VDIs on a EQUALLOGIC array group, providing use of fast snapshot and clone features on the array <span id="line-17"></span><span id="line-18"></span></p></li></ul><p>
+</p><h2 id="Glossary">Glossary</h2>
+<span id="line-19"></span><ul><li><p><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/XenServer" class="wa-wb">XenServer</a>: Commercial, supported product from Citrix <span id="line-20"></span></p></li><li><p>Xen Cloud Platform (XCP): Open-source equivalent of <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/XenServer" class="wa-wb">XenServer</a> (and the development project for the toolstack). Everything said about <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/XenServer" class="wa-wb">XenServer</a> below applies equally to XCP <span id="line-21"></span></p></li><li><p>XenAPI: The management API exposed by <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/XenServer" class="wa-wb">XenServer</a> and XCP <span id="line-22"></span></p></li><li><p>xapi: The primary daemon on <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/XenServer" class="wa-wb">XenServer</a> and Xen Cloud Platform; the one that exposes the XenAPI <span id="line-23"></span><span id="line-24"></span></p></li></ul><p>
+</p><h2 id="Release_Note">Release Note</h2>
+<span id="line-25"></span><p>No direct impact on user consuming the external HTTP API services. This blueprint enables the use of several storage back-ends by writing a single nova-volume driver, rather than several ones, as many as the specific storage back-ends required to be supported are needed. In due course, leveraging capabilities of specific back-ends, will enable operations like volume snapshotting, cloning, etc. that can be exposed via official API. <span id="line-26"></span><span id="line-27"></span></p><p>
+</p><h2 id="Rationale">Rationale</h2>
+<span id="line-28"></span><p>This new driver will sit alongside drivers already developed like AoE, iSCSI and SAN (both running on commodity boxes running Linux). However, the latter is slightly different as it will still run on commodity hardware, but it access remote controllers on SAN hardware by some protocol like SSH, CLI or custom API. This is clearly undesirable because every time there is a need to support new hardware, a new driver must be designed and developed. The adoption of XenAPI SM will enable a number of storage back-end that are abstracted by a common API. Moreover, this becomes premium value to customers of service providers and may become differentiator for enterprise private clouds. <span id="line-29"></span><span id="line-30"></span></p><p>
+</p><h2 id="User_stories">User stories</h2>
+<span id="line-31"></span><p>The system administrator of a medium sized company deploys a private cloud based on <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/OpenStack" class="wa-wb">OpenStack</a>. He had previously bought and deployed a <a href="../NetApp.html">NetApp</a> filer to provide back-end storage to employees' virtual machines. He now uses XenAPISM volume driver to provide block storage to VMs created using the <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/OpenStack" class="wa-wb">OpenStack</a> private cloud. <span id="line-32"></span><span id="line-33"></span></p><p>A service provider wants to deliver premium storage to its customers. Storage back-ends like <a href="../NetApp.html">NetApp</a> or <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/EqualLogic" class="wa-wb">EqualLogic</a> can be easily supported using XenAPISM volume driver. <span id="line-34"></span><span id="line-35"></span></p><p>
+</p><h2 id="Assumptions">Assumptions</h2>
+<span id="line-36"></span><p>For the design and implementation of the new Nova-Volume driver, XenAPI for XenServer/XCP is going to be used. <span id="line-37"></span><span id="line-38"></span></p><p>
+</p><h2 id="Design">Design</h2>
+<span id="line-39"></span><p>
+</p><h3 id="Definitions">Definitions</h3>
+<span id="line-40"></span><ul><li>Backend: A term for a particular     storage backend. This could be iSCSI, NFS, Netapp etc. <span id="line-41"></span></li><li>Backend-config: All the parameters   required to connect to a specific backend. For e.g. For NFS, this       would be the server, path, etc. <span id="line-42"></span></li><li>Flavor: A user friendly term to specify some notion of       quality of service. For example, "gold" might mean that         the volumes will use a backend where backups are possible. <span id="line-43"></span><span id="line-44"></span></li></ul><p>The concept of flavor has been introduced in keeping with the LUNR work. No API changes have been introduced to allow for creating a volume of a particular flavor. This will be deferred until the LUNR code is available. <span id="line-45"></span><span id="line-46"></span></p><p>A flavor can be associated with multiple backends. Some kind of policy will decide which backend will be used to create a volume of a particular flavor. Until we have a way of selecting flavor, we will use a simple "first-fit" policy, where the first backend that can successfully create this volume is the one that is used. <span id="line-47"></span><span id="line-48"></span></p><p>The entity relationship diagram is given below: <span id="line-49"></span><span id="line-50"></span></p><p><img src="https://web.archive.org/web/2026im_/https://wiki.openstack.org/xenapi-sm-volume-driver?action=AttachFile&amp;do=get&amp;target=erd-xenapi-sm.png" alt="erd-xenapi-sm.png" loading="lazy"> <span id="line-51"></span><span id="line-52"></span></p><p>
+</p><h3 id="Operation">Operation</h3>
+<span id="line-53"></span><p>Using the nova-manage command detailed in the implementation, an admin can add flavors and backends. <span id="line-54"></span><span id="line-55"></span></p><p>One or more nova-volume service instances will be deployed per availability zone. When an instance is started, it will create storage repositories (SRs) to connect to the backends available within that zone. All nova-volume instances within a zone can see all the available backends. These instances are completely symmetric and hence should be able to service any create_volume request within the zone. <span id="line-56"></span><span id="line-57"></span></p><p>
+</p><h2 id="Implementation">Implementation</h2>
+<span id="line-58"></span><p>
+</p><h3 id="Commands">Commands</h3>
+<span id="line-59"></span><p>A category called “sm” has been added to nova-manage in the class <strong><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/StorageManagerCommands" class="wa-wb">StorageManagerCommands</a></strong> <span id="line-60"></span><span id="line-61"></span></p><p>The following actions will be added: <span id="line-62"></span><span id="line-63"></span></p><ol><li>flavor_list <span id="line-64"></span></li><li>flavor_create <span id="line-65"></span></li><li>flavor_delete <span id="line-66"></span></li><li>backend_list <span id="line-67"></span></li><li>backend_add <span id="line-68"></span></li><li>backend_remove <span id="line-69"></span><span id="line-70"></span></li></ol><p>Usage: <span id="line-71"></span><span id="line-72"></span></p><p>nova-manage sm flavor_create &lt;label&gt; &lt;description&gt; <span id="line-73"></span><span id="line-74"></span></p><p>nova-manage sm flavor_delete&lt;label&gt; <span id="line-75"></span><span id="line-76"></span></p><p>nova-manage sm backend_add &lt;flavor label&gt; &lt;SR type&gt; [config connection parameters] <span id="line-77"></span><span id="line-78"></span></p><p>Note: SR type and config connection parameters are in keeping with the Xen Command Line Interface. <a rel="noopener noreferrer" href="http://support.citrix.com/article/CTX124887" class="wa-ext">http://support.citrix.com/article/CTX124887</a> <span id="line-79"></span><span id="line-80"></span></p><p>nova-manage sm backend_delete &lt;backend-id&gt; <span id="line-81"></span><span id="line-82"></span></p><p>Examples: <span id="line-83"></span><span id="line-84"></span></p><p>nova-manage sm flavor_create gold "Not all that glitters" <span id="line-85"></span><span id="line-86"></span></p><p>nova-manage sm flavor_delete gold <span id="line-87"></span><span id="line-88"></span></p><p>nova-manage sm backend_add gold nfs name_label=toybox-renuka server=myserver serverpath=/local/scratch/myname <span id="line-89"></span><span id="line-90"></span></p><p>nova-manage sm backend_remove 1 <span id="line-91"></span><span id="line-92"></span></p><p>
+</p><h3 id="API_Changes">API Changes</h3>
+<span id="line-93"></span><p>As mentioned above, the API changes required to create/delete a volume<strong> </strong><em>of a particular flavor </em>will be deferred till the LUNR code is available. It is therefore not possible to create a volume for a particular flavor yet, although the code/design exists. <span id="line-94"></span><span id="line-95"></span></p><p>The existing euca-create-volume and euca-delete-volume commands should be used. <span id="line-96"></span><span id="line-97"></span></p><p>
+</p><h3 id="New_Tables">New Tables</h3>
+<span id="line-98"></span><p>SM Flavor: <span id="line-99"></span></p><div><div class="wa-tablewrap"><table><tbody><tr>  <td><p>Field </p></td>
+  <td><p>Type </p></td>
+  <td><p>Null </p></td>
+  <td><p>Key </p></td>
+  <td><p>Default </p></td>
+  <td><p>Extra </p></td>
+</tr>
+<tr>  <td><span id="line-100"></span><p>created_at </p></td>
+  <td><p>datetime </p></td>
+  <td><p>YES </p></td>
+  <td><p> </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+<tr>  <td><span id="line-101"></span><p>updated_at </p></td>
+  <td><p>datetime </p></td>
+  <td><p>YES </p></td>
+  <td><p> </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+<tr>  <td><span id="line-102"></span><p>deleted_at </p></td>
+  <td><p>datetime </p></td>
+  <td><p>YES </p></td>
+  <td><p> </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+<tr>  <td><span id="line-103"></span><p>deleted </p></td>
+  <td><p>tinyint(1) </p></td>
+  <td><p>YES </p></td>
+  <td><p> </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+<tr>  <td><span id="line-104"></span><p>id </p></td>
+  <td><p>int(11) </p></td>
+  <td><p>NO </p></td>
+  <td><p>PRI </p></td>
+  <td><p>NULL </p></td>
+  <td><p>auto_increment </p></td>
+</tr>
+<tr>  <td><span id="line-105"></span><p>label </p></td>
+  <td><p>varchar(255) </p></td>
+  <td><p>YES </p></td>
+  <td><p> </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+<tr>  <td><span id="line-106"></span><p>description </p></td>
+  <td><p>varchar(255) </p></td>
+  <td><p>YES </p></td>
+  <td><p> </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+</tbody></table></div></div><span id="line-107"></span><span id="line-108"></span><span id="line-109"></span><span id="line-110"></span><span id="line-111"></span><p>Backend-config: <span id="line-112"></span></p><div><div class="wa-tablewrap"><table><tbody><tr>  <td><p>Field </p></td>
+  <td><p>Type </p></td>
+  <td><p>Null </p></td>
+  <td><p>Key </p></td>
+  <td><p>Default </p></td>
+  <td><p>Extra </p></td>
+</tr>
+<tr>  <td><span id="line-113"></span><p>created_at </p></td>
+  <td><p>datetime </p></td>
+  <td><p>YES </p></td>
+  <td><p> </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+<tr>  <td><span id="line-114"></span><p>updated_at </p></td>
+  <td><p>datetime </p></td>
+  <td><p>YES </p></td>
+  <td><p> </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+<tr>  <td><span id="line-115"></span><p>deleted_at </p></td>
+  <td><p>datetime </p></td>
+  <td><p>YES </p></td>
+  <td><p> </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+<tr>  <td><span id="line-116"></span><p>deleted </p></td>
+  <td><p>tinyint(1) </p></td>
+  <td><p>YES </p></td>
+  <td><p> </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+<tr>  <td><span id="line-117"></span><p>id </p></td>
+  <td><p>int(11) </p></td>
+  <td><p>NO </p></td>
+  <td><p>PRI </p></td>
+  <td><p>NULL </p></td>
+  <td><p>auto_increment </p></td>
+</tr>
+<tr>  <td><span id="line-118"></span><p>flavor_id </p></td>
+  <td><p>int(11) </p></td>
+  <td><p>NO </p></td>
+  <td><p>MUL </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+<tr>  <td><span id="line-119"></span><p>sr_uuid </p></td>
+  <td><p>varchar(255) </p></td>
+  <td><p>YES </p></td>
+  <td><p> </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+<tr>  <td><span id="line-120"></span><p>sr_type </p></td>
+  <td><p>varchar(255) </p></td>
+  <td><p>YES </p></td>
+  <td><p> </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+<tr>  <td><span id="line-121"></span><p>config_params </p></td>
+  <td><p>varchar(2047) </p></td>
+  <td><p>YES </p></td>
+  <td><p> </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+</tbody></table></div></div><span id="line-122"></span><span id="line-123"></span><span id="line-124"></span><span id="line-125"></span><span id="line-126"></span><p>SM Volume: <span id="line-127"></span></p><div><div class="wa-tablewrap"><table><tbody><tr>  <td><p>Field </p></td>
+  <td><p>Type </p></td>
+  <td><p>Null </p></td>
+  <td><p>Key </p></td>
+  <td><p>Default </p></td>
+  <td><p>Extra </p></td>
+</tr>
+<tr>  <td><span id="line-128"></span><p>created_at </p></td>
+  <td><p>datetime </p></td>
+  <td><p>YES </p></td>
+  <td><p> </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+<tr>  <td><span id="line-129"></span><p>updated_at </p></td>
+  <td><p>datetime </p></td>
+  <td><p>YES </p></td>
+  <td><p> </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+<tr>  <td><span id="line-130"></span><p>deleted_at </p></td>
+  <td><p>datetime </p></td>
+  <td><p>YES </p></td>
+  <td><p> </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+<tr>  <td><span id="line-131"></span><p>deleted </p></td>
+  <td><p>tinyint(1) </p></td>
+  <td><p>YES </p></td>
+  <td><p> </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+<tr>  <td><span id="line-132"></span><p>id </p></td>
+  <td><p>int(11) </p></td>
+  <td><p>NO </p></td>
+  <td><p>PRI </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+<tr>  <td><span id="line-133"></span><p>backend_id </p></td>
+  <td><p>int(11) </p></td>
+  <td><p>NO </p></td>
+  <td><p>MUL </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+<tr>  <td><span id="line-134"></span><p>vdi_uuid </p></td>
+  <td><p>varchar(255) </p></td>
+  <td><p>YES </p></td>
+  <td><p> </p></td>
+  <td><p>NULL </p></td>
+  <td><p> </p></td>
+</tr>
+</tbody></table></div></div><span id="line-135"></span><span id="line-136"></span><span id="line-137"></span><span id="line-138"></span><span id="line-139"></span><p>
+</p><h3 id="Code_Changes">Code Changes</h3>
+<span id="line-140"></span><p>A new volume driver called XenSMDriver has been added to nova/volume. It leverages the xenapi  storage manager to control the available backends. Functions have been exposed to create/forget storage repositories and connect to them. <span id="line-141"></span><span id="line-142"></span></p><p>A do_setup function is added to volume driver in order to perform initialization (which includes creating backend repositories) when the service is started. <span id="line-143"></span><span id="line-144"></span></p><p>
+</p><h2 id="Test.2BAC8-Demo_Plan">Test/Demo Plan</h2>
+<span id="line-145"></span><p>Unit tests will be provided as code is developed. <span id="line-146"></span><span id="line-147"></span></p><p>
+</p><h2 id="Unresolved_issues">Unresolved issues</h2>
+<span id="line-148"></span><p>None at the time of writing <span id="line-149"></span><span id="line-150"></span></p><p>
+</p><h2 id="BoF_agenda_and_discussion">BoF agenda and discussion</h2>
+<span id="line-151"></span><p>Related topics: <span id="line-152"></span><span id="line-153"></span></p><ul><li>Having VM's root devices running on block storage <span id="line-154"></span></li><li>Thin provisioning <span id="line-155"></span></li><li>Fast cloning <span id="line-156"></span></li><li>Advanced volume API (Volume as a Service) <span id="line-157"></span></li><li><p>Fibre channel and <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/StorageLink" class="wa-wb">StorageLink</a> <span id="line-158"></span></p></li><li>Dedup <span id="line-159"></span><span id="line-160"></span></li></ul><p><hr></p><p> <span id="line-161"></span><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/CategorySpec" class="wa-wb">CategorySpec</a> <span id="line-162"></span><span id="bottom"></span></p></article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

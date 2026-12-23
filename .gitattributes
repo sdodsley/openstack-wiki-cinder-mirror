@@ -1,0 +1,2 @@
+# Archived captures must stay byte-for-byte: no line-ending conversion anywhere.
+* -text

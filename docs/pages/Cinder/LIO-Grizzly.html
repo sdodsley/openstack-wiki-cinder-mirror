@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Cinder/LIO-Grizzly - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / <a href="../Cinder.html">Cinder</a></div>
+<h1 class="wa-title">Cinder/LIO-Grizzly</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2015-03-16 to 2017-06-06<span class="wa-sep">|</span><a href="https://web.archive.org/web/20150316215747/https://wiki.openstack.org/wiki/Cinder/LIO-Grizzly" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Cinder/LIO-Grizzly<span class="wa-sep">|</span>Wiki revision 20043</div>
+<article class="wa-content"><h2><span id="LIO_support_in_Grizzly" class="mw-headline">LIO support in Grizzly</span></h2>
+<p>In the Grizzly release, Cinder has added support for using LIO (<a rel="noopener noreferrer" href="http://linux-iscsi.org/" class="wa-ext">http://linux-iscsi.org/</a>) as an iSCSI target backend, as an optional replacement for tgtd (part of scsi-target-utils).
+</p><p>Note that migration from tgtd to LIO is not supported -- only switch drivers if no volumes exist.
+</p>
+<h3><span id="To_enable_the_LIO_driver" class="mw-headline">To enable the LIO driver</span></h3>
+<p>1.  Prerequisites:
+</p><p>Install rtstool from <a rel="noopener noreferrer" href="https://pypi.python.org/pypi/rtstool/" class="wa-ext">https://pypi.python.org/pypi/rtstool/</a> with pip.  This is a supporting tool required by this driver.
+</p><p>Install rtslib-fb from <a rel="noopener noreferrer" href="https://pypi.python.org/pypi/rtslib-fb/" class="wa-ext">https://pypi.python.org/pypi/rtslib-fb/</a> with pip or your distribution's packages.
+</p><p><br>
+2.  Ensure that /etc/cinder/cinder.conf is set to use the LVM iSCSI driver:
+</p>
+<div>
+<div><div><pre><span>volume_driver</span> <span>=</span><span> cinder.volume.drivers.lvm.LVMISCSIDriver</span></pre></div></div>
+</div>
+<p><br>
+3.  Configure the iSCSI helper in /etc/cinder.conf:
+</p>
+<div>
+<div><div><pre><span>iscsi_helper</span> <span>=</span><span> lioadm</span></pre></div></div>
+</div>
+<p>(The default is "tgtadm", for tgtd.)
+</p><p>4.  Restart the Cinder volume service.
+</p><p><br>
+You may now create a cinder volume.  Running "targetcli ls" will show that a backstore and iSCSI target have been configured in the LIO iSCSI subsystem.
+</p>
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

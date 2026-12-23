@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>ThirdPartySystems/IBM PowerVM CI - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / <a href="../ThirdPartySystems.html">ThirdPartySystems</a></div>
+<h1 class="wa-title">ThirdPartySystems/IBM PowerVM CI</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2019-08-24<span class="wa-sep">|</span><a href="https://web.archive.org/web/20190824045819/https://wiki.openstack.org/wiki/ThirdPartySystems/IBM_PowerVM_CI" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/ThirdPartySystems/IBM_PowerVM_CI<span class="wa-sep">|</span>Wiki revision 161584<details><summary>2 archived versions of this page</summary><ol reversed><li><b>2019-08-24 (newest)</b> - revision 161584 - this version</li><li><a href="../../history/ThirdPartySystems/IBM_PowerVM_CI/20161204125157.html">2016-12-04</a> - revision 134955</li></ol></details></div>
+<article class="wa-content"><div class="wa-tablewrap"><table>
+<caption><b>3rd party system:</b> IBM PowerVM CI</caption>
+<tr><td colspan="2" style="text-align:left"><b>Gerrit Account</b>: powervmci</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Contact Information</b>: IBM PowerVM CI &lt;powervm-os-ci-maintainers@wwpdl.vnet.ibm.com&gt;</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Intent</b>: Run full OpenStack Tempest suite with IBM PowerVM drivers</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Structure</b>: <a rel="noopener noreferrer" href="http://docs.openstack.org/infra/openstackci/" class="wa-ext">puppet-openstackci</a> based, running upstream components (Zuul, Nodepool, Jenkins, JJB) with local configuration. Currently runs tempest on Ubuntu PPC64LE using the configuration <a rel="noopener noreferrer" href="https://github.com/powervm/powervm-ci" class="wa-ext">published here</a>.
+To re-run the CI on a given change, leave a comment of "powervm:recheck". To run additional volume tests, also leave of a comment of "powervm:volume-check".</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Method</b>: Zuul monitoring event queue</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>OpenStack Programs</b>: nova-powervm (reporting and gating), networking-powervm (reporting and gating), ceilometer-powervm (reporting and gating), nova (reporting and non-voting), neutron (silent), ceilometer (silent)</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Current Status</b>: Logs are <a rel="noopener noreferrer" href="http://184.172.12.213/" class="wa-ext">published here</a> and preserved for one week after a run completes.</td></tr>
+</table></div>
+<hr>
+
+
+
+
+
+
+</article>
+<div class="wa-cats">Categories: <a href="../Category_ThirdPartySystems.html">ThirdPartySystems</a></div>
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

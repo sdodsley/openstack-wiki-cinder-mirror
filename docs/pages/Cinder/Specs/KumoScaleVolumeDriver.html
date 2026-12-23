@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Cinder/Specs/KumoScaleVolumeDriver - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../../index.html">wiki.openstack.org archive</a>
+<a href="../../../index.html">All pages</a>
+<a href="../../../ci-systems.html">CI systems</a>
+<a href="../../../files.html">Files</a>
+<form action="../../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../../index.html">All pages</a> / <a href="../../Cinder.html">Cinder</a> / Specs</div>
+<h1 class="wa-title">Cinder/Specs/KumoScaleVolumeDriver</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2021-04-10<span class="wa-sep">|</span><a href="https://web.archive.org/web/20210410231449/https://wiki.openstack.org/wiki/Cinder/Specs/KumoScaleVolumeDriver" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Cinder/Specs/KumoScaleVolumeDriver<span class="wa-sep">|</span>Wiki revision 176977</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#KumoScale_Cinder_Volume_Driver"><span class="tocnumber">1</span> <span class="toctext">KumoScale Cinder Volume Driver</span></a>
+<ul>
+<li class="toclevel-2"><a href="#create_volume"><span class="tocnumber">1.1</span> <span class="toctext">create_volume</span></a></li>
+<li class="toclevel-2"><a href="#delete_volume"><span class="tocnumber">1.2</span> <span class="toctext">delete_volume</span></a></li>
+<li class="toclevel-2"><a href="#create_snapshot"><span class="tocnumber">1.3</span> <span class="toctext">create_snapshot</span></a></li>
+<li class="toclevel-2"><a href="#delete_snapshot"><span class="tocnumber">1.4</span> <span class="toctext">delete_snapshot</span></a></li>
+<li class="toclevel-2"><a href="#create_volume_from_snapshot"><span class="tocnumber">1.5</span> <span class="toctext">create_volume_from_snapshot</span></a></li>
+<li class="toclevel-2"><a href="#extend_volume"><span class="tocnumber">1.6</span> <span class="toctext">extend_volume</span></a></li>
+<li class="toclevel-2"><a href="#initialize_connection"><span class="tocnumber">1.7</span> <span class="toctext">initialize_connection</span></a></li>
+<li class="toclevel-2"><a href="#terminate_connection"><span class="tocnumber">1.8</span> <span class="toctext">terminate_connection</span></a></li>
+<li class="toclevel-2"><a href="#get_volume_stats"><span class="tocnumber">1.9</span> <span class="toctext">get_volume_stats</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h3><span id="KumoScale_Cinder_Volume_Driver" class="mw-headline">KumoScale Cinder Volume Driver</span></h3>
+<h5><span id="create_volume" class="mw-headline">create_volume</span></h5>
+<pre>  volume:
+      display_name
+      name
+      size
+      availability_zone
+</pre>
+<p>Call provisioner create_volume with StorageClass and VolumeCreate entities
+</p>
+<pre>  entities.StorageClass(self.num_replicas, None, None, zone_list, self.block_size, self.max_iops_per_gb, self.desired_iops_per_gb, self.max_bw_per_gb, self.desired_bw_per_gb, self.same_rack_allowed, self.max_replica_down_time, None, self.span_allowed)
+  entities.VolumeCreate(volume_name, volume_size, storage_class, Self.provisioning_type, self.vol_reserved_space_percentage, 'NVMeoF', volume_uuid)
+  kumoscale.create_volume(ks_volume)
+</pre>
+<p><br>
+</p>
+<h5><span id="delete_volume" class="mw-headline">delete_volume</span></h5>
+<pre>  volume:
+      name
+</pre>
+<p>Call provisioner delete_volume
+</p>
+<pre>  kumoscale.delete_volume(volume_uuid)
+</pre>
+<p><br>
+</p>
+<h5><span id="create_snapshot" class="mw-headline">create_snapshot</span></h5>
+<pre>  snapshot:
+      display_name
+      name
+      volume_id
+</pre>
+<p>Call provisioner create_snapshot with SnapshotCreate entity
+</p>
+<pre>  ks_snapshot = entities.SnapshotCreate(snapshot_name, volume_uuid, self.snap_reserved_space_percentage, snapshot_uuid)
+  kumoscale.create_snapshot(ks_snapshot)
+</pre>
+<p><br>
+</p>
+<h5><span id="delete_snapshot" class="mw-headline">delete_snapshot</span></h5>
+<pre>  snapshot:
+      name
+</pre>
+<p>Call provisioner delete_snapshot
+</p>
+<pre>  kumoscale.delete_snapshot(snapshot_uuid)
+</pre>
+<p><br>
+</p>
+<h5><span id="create_volume_from_snapshot" class="mw-headline">create_volume_from_snapshot</span></h5>
+<pre>  volume:
+      display_name
+      name
+      snapshot:
+      name
+</pre>
+<p>Call provisioner create_snapshot_volume with SnapshotVolumeCreate entity
+</p>
+<pre>  entities.SnapshotVolumeCreate(volume_name, snapshot_uuid, self.writable, reserved_space_percentage, volume_uuid, self.max_iops_per_gb, self.max_bw_per_gb, 'NVMeoF', self.snap_vol_span_allowed)
+  kumoscale.create_snapshot_volume(ks_snapshot_volume)
+</pre>
+<p><br>
+</p>
+<h5><span id="extend_volume" class="mw-headline">extend_volume</span></h5>
+<pre>  volume:
+      name
+  new_size
+</pre>
+<p>Call provisioner extend volume API
+</p>
+<pre>  kumoscale.&lt;extend volume&gt;(volume_uuid, new_size)
+</pre>
+<p><br>
+</p>
+<h5><span id="initialize_connection" class="mw-headline">initialize_connection</span></h5>
+<pre>  volume:
+      display_name
+      name
+  connector:
+       uuid
+       nqn
+</pre>
+<p>Call provisioner host probe (to register initiator host for first time)
+(alternatively can first check if host already registered)
+</p>
+<pre>  kumoscale.&lt;hostprobe&gt;(connector.uuid, connector.nqn, [-1 interval])
+</pre>
+<p>Call provisioner publish
+</p>
+<pre>  kumoscale.publish(host_uuid, volume_uuid)
+</pre>
+<p>Now, build connection info dict with replica info as per return value spec (at end of this method spec)
+</p><p>Query provisioner for volume dict
+</p>
+<pre>  kumoscale.get_volumes_by_id(volume_uuid)
+</pre>
+<p>Expected volume dict: (use first element of result)
+</p>
+<pre>  uuid
+  location:
+  [
+      uuid
+      backend:
+          persistentID
+  ]
+  writeable
+</pre>
+<p>Query provisioner for targets for the volume uuid
+</p>
+<pre>  kumoscale.get_targets(None, volume_uuid)
+</pre>
+<p>For each target, query provisioner for its backend and add the backend portals to a list
+</p>
+<pre>  kumoscale.get_backend_by_id(persistent_id)
+</pre>
+<p>Expected backend dict: (use first (and only) element)
+</p>
+<pre>  pi #backend persistent id
+  portals:
+  [
+      ip
+      port
+      transport
+  ]
+</pre>
+<p><br>
+Also for each target, loop through volume replicas:
+For each matching replica by backend persistentID to target backend persistentID:
+Match replica persistentID with portals list (above) - and add matching portals to replica dict
+</p>
+<pre>  replica dict:
+      vol_uuid
+      target_nqn
+      alias
+      writable
+      portals
+</pre>
+<p>return:
+</p>
+<pre>  driver_volume_type
+  data:
+      volume_replicas:
+      [
+          vol_uuid
+          alias
+          writable
+          target_nqn
+          portals
+      ]
+</pre>
+<p><br>
+</p>
+<h5><span id="terminate_connection" class="mw-headline">terminate_connection</span></h5>
+<pre>  volume:
+      display_name
+      name
+  connector:
+      uuid
+</pre>
+<p>Call provisioner unpublish
+</p>
+<pre>  kumoscale.unpublish(host_uuid, volume_uuid)
+</pre>
+<p><br>
+</p>
+<h5><span id="get_volume_stats" class="mw-headline">get_volume_stats</span></h5>
+<p>Populate static/constant values…
+Call provisioner get_tenants
+</p>
+<pre>  kumoscale.get_tenants()
+</pre>
+<p>Use “default tenant” (0) stats for total capacity and free capacity
+</p><p>return:
+</p>
+<pre>  dict:
+      volume_backend_name
+      vendor_name
+      driver_version
+      storage_protocol
+      consistencygroup_support
+      thin_provisioning_support
+      multiattach
+      total_capacity_gb
+      free_capacity_gb
+</pre>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

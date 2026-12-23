@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Cinder/blueprints/multi-attach-volume - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../../index.html">wiki.openstack.org archive</a>
+<a href="../../../index.html">All pages</a>
+<a href="../../../ci-systems.html">CI systems</a>
+<a href="../../../files.html">Files</a>
+<form action="../../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../../index.html">All pages</a> / <a href="../../Cinder.html">Cinder</a> / blueprints</div>
+<h1 class="wa-title">Cinder/blueprints/multi-attach-volume</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2016-06-10 to 2026-08-30<span class="wa-sep">|</span><a href="https://web.archive.org/web/20160610011903/https://wiki.openstack.org/wiki/Cinder/blueprints/multi-attach-volume" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Cinder/blueprints/multi-attach-volume<span class="wa-sep">|</span>Wiki revision 39404</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#.5B_DRAFT_.5D"><span class="tocnumber">1</span> <span class="toctext">[ DRAFT ]</span></a></li>
+<li class="toclevel-1"><a href="#Summary"><span class="tocnumber">2</span> <span class="toctext">Summary</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Rationale"><span class="tocnumber">2.1</span> <span class="toctext">Rationale</span></a></li>
+<li class="toclevel-2"><a href="#Reference_Material"><span class="tocnumber">2.2</span> <span class="toctext">Reference Material</span></a></li>
+<li class="toclevel-2"><a href="#User_Story"><span class="tocnumber">2.3</span> <span class="toctext">User Story</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Detailed_Design"><span class="tocnumber">3</span> <span class="toctext">Detailed Design</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Requirements"><span class="tocnumber">3.1</span> <span class="toctext">Requirements</span></a></li>
+<li class="toclevel-2"><a href="#Assumptions"><span class="tocnumber">3.2</span> <span class="toctext">Assumptions</span></a></li>
+<li class="toclevel-2"><a href="#Migration"><span class="tocnumber">3.3</span> <span class="toctext">Migration</span></a></li>
+<li class="toclevel-2"><a href="#Test.2FDemo_Plan"><span class="tocnumber">3.4</span> <span class="toctext">Test/Demo Plan</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Implementation"><span class="tocnumber">4</span> <span class="toctext">Implementation</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Cinder"><span class="tocnumber">4.1</span> <span class="toctext">Cinder</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Database"><span class="tocnumber">4.1.1</span> <span class="toctext">Database</span></a></li>
+<li class="toclevel-3"><a href="#Exceptions"><span class="tocnumber">4.1.2</span> <span class="toctext">Exceptions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Nova"><span class="tocnumber">4.2</span> <span class="toctext">Nova</span></a></li>
+<li class="toclevel-2"><a href="#Horizon"><span class="tocnumber">4.3</span> <span class="toctext">Horizon</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Release_Notes"><span class="tocnumber">5</span> <span class="toctext">Release Notes</span></a></li>
+<li class="toclevel-1"><a href="#Comments_and_Discussion"><span class="tocnumber">6</span> <span class="toctext">Comments and Discussion</span></a></li>
+</ul>
+</div>
+
+<h1><span id=".5B_DRAFT_.5D" class="mw-headline">[ DRAFT ]</span></h1>
+<ul><li> Blueprints: 
+<ul><li> Cinder:
+<ul><li> <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/cinder/+spec/multi-attach-volume" class="wa-ext">https://blueprints.launchpad.net/cinder/+spec/multi-attach-volume</a></li>
+<li> <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/cinder/+spec/shared-volume" class="wa-ext">https://blueprints.launchpad.net/cinder/+spec/shared-volume</a></li></ul></li>
+<li> Nova:
+<ul><li> TBD</li></ul></li></ul></li>
+<li> Created: 25th November 2013                                                      </li>
+<li> Author: <a rel="noopener noreferrer" href="https://launchpad.net/~sgordon" class="wa-ext">Stephen Gordon</a></li></ul>
+<h1><span id="Summary" class="mw-headline">Summary</span></h1>
+<p>Currently the Block Storage (Cinder) service only allow a volume to be attached to one instance at a time. The Compute Service (Nova) also makes assumptions in a number of places to this effect as do the APIs, CLIs, and UIs exposed to users. This specification aims to outline the changes required to allow users to share volumes between multiple guests using either read-write or read-only attachments.
+</p><p>There have been several discussions about adding this type of functionality over the Grizzly and Havana cycles. This page is intended to link together those discussions and provide a place for recording future consensus on any and all outstanding issues with the design backing these blueprint(s).
+</p>
+<h2><span id="Rationale" class="mw-headline">Rationale</span></h2>
+<h2><span id="Reference_Material" class="mw-headline">Reference Material</span></h2>
+<p>In addition to the noted blueprints these references were consulted in framing this page:
+</p>
+<ul><li> Design summit minutes:
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/summit-havana-cinder-multi-attach-and-ro-volumes" class="wa-ext">summit-havana-cinder-multi-attach-and-ro-volumes minutes</a></li></ul></li>
+<li> Cinder meeting logs:
+<ul><li> <a rel="noopener noreferrer" href="http://eavesdrop.openstack.org/meetings/cinder/2013/cinder.2013-09-25-16.13.log.html" class="wa-ext">2013-09-25-16.13 Cinder Meeting</a></li>
+<li> <a rel="noopener noreferrer" href="http://eavesdrop.openstack.org/meetings/cinder/2013/cinder.2013-04-03-16.00.log.html" class="wa-ext">2013-04-03-16.00 Cinder Meeting</a></li>
+<li> <a rel="noopener noreferrer" href="http://eavesdrop.openstack.org/meetings/cinder/2013/cinder.2013-12-04-16.01.log.html" class="wa-ext">2013-12-04-16.00 Cinder Meeting</a></li></ul></li>
+<li> Mailing list threads:
+<ul><li> <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-dev/2013-May/008942.html" class="wa-ext">openstack-dev: About Read-Only volume support</a></li></ul></li></ul>
+<h2><span id="User_Story" class="mw-headline">User Story</span></h2>
+<p>Traditional cluster solutions rely on the use of clustered filesystems and quorum disks, writeable by one or more systems and often read by a larger number of systems, to maintain high availability. Users would like to be able to run such clustered applications on their OpenStack clouds. This requires the ability to have a volume attached to multiple compute instances, with some instances having read-only access and some having read-write access.
+</p>
+<h1><span id="Detailed_Design" class="mw-headline">Detailed Design</span></h1>
+<h2><span id="Requirements" class="mw-headline">Requirements</span></h2>
+<ul><li> Read-only volume support in Cinder and Nova (<a rel="noopener noreferrer" href="https://blueprints.launchpad.net/cinder/+spec/read-only-volumes" class="wa-ext">read-only-volumes</a>).</li>
+<li> Users must be able to explicitly define a volume as "shareable" at creation time.</li>
+<li> Users must be able to attach a "shareable" volume to multiple compute instances, specifying a separate mode (read-write or read-only) for each attachment. That is, some attachments to a volume may be read-only, while other attachments to the same volume may be read-write.</li>
+<li> While Cinder will track the mode of each attachment restriction of write access must be handled by the Hypervisor drivers in Nova.</li>
+<li> Normal reservations should be required (and enforced) for volumes that are not marked as shareable.</li>
+<li> Multi-attach must be implemented as an extension to core functionality in Cinder. A proposal for how extensions should be limited in future is being framed separately but in practice this currently means that:
+<ul><li> An extension must not modify the schema of existing tables.</li>
+<li> An extension may introduce a table of its own.</li>
+<li> An extension may inject itself at defined points in the existing core task flow.</li></ul></li></ul>
+<h2><span id="Assumptions" class="mw-headline">Assumptions</span></h2>
+<ul><li> Administrators and users are ultimately responsible for ensuring data integrity is maintained once a shared volume is attached to multiple instances in read-write mode, however such attachments must only occur as the result of an explicit request.</li>
+<li> Horizon support is not crucial to "Phase I" implementation of this feature, but must be considered and properly tracked as a potential future addition.</li>
+<li> Instances are to expect the same level of read/write consistency as provided by iSCSI LVM, no more and no less.</li></ul>
+<h2><span id="Migration" class="mw-headline">Migration</span></h2>
+<p>All existing volumes must automatically be marked, or assumed to be marked, as non-shareable. User impact is therefore expected to be minimal except for users explicitly using this new feature.
+</p>
+<h2><span id="Test.2FDemo_Plan" class="mw-headline">Test/Demo Plan</span></h2>
+<p>This need not be added or completed until the specification is nearing beta.
+</p>
+<h1><span id="Implementation" class="mw-headline">Implementation</span></h1>
+<h2><span id="Cinder" class="mw-headline">Cinder</span></h2>
+<p><a rel="noopener noreferrer" href="https://review.openstack.org/#/c/42886/" class="wa-ext">initial patchset</a> submitted by <a rel="noopener noreferrer" href="https://launchpad.net/~zhouzlin" class="wa-ext">Charlie Zhou</a> likely need further discussion and iteration to ensure they meet the requirements outlined above. In particular additional changes would be required to support explicit marking volumes as shareable, the current patch assumes all volumes are shareable and also effectively removes the reservation system previously introduced to correct <a rel="noopener noreferrer" href="https://bugs.launchpad.net/nova/+bug/1096983" class="wa-ext">1096983</a> as a result.
+</p>
+<h3><span id="Database" class="mw-headline">Database</span></h3>
+<ul><li> New <b>volume_attachment</b> table:</li></ul>
+<pre>Column('id', String(length=36), primary_key=True, nullable=False),
+Column('volume_id', String(length=36), ForeignKey('volumes.id'), nullable=False),
+
+Column('instance_uuid', String(length=36)),
+Column('attached_host', String(length=255)),
+Column('mountpoint', String(length=255)),
+Column('attach_time', DateTime),
+Column('detach_time', DateTime),
+Column('attach_status', String(length=255)),
+Column('attach_mode',String(255)),
+
+Column('created_at', DateTime),
+Column('updated_at', DateTime),
+Column('deleted_at', DateTime),
+Column('deleted', Boolean)</pre>
+<ul><li> Currently we save 'attached_mode' in volume's admin_metadata table (r/o-attach change did), under mutli-attach an attached_mode should be related to an attachment but volume, so we will move attached_mode to volume_attachment table as a column.</li></ul>
+<ul><li> Column 'volume_id', 'instance_uuid' and 'attached_host' will be an unique constraint as a composite index for volume_attachment table.</li></ul>
+<h3><span id="Exceptions" class="mw-headline">Exceptions</span></h3>
+<ul><li> New exceptions:
+<ul><li> <b>VolumeAttachmentNotFound</b></li></ul></li></ul>
+<h2><span id="Nova" class="mw-headline">Nova</span></h2>
+<ul><li> TBD based on Cinder implementation, read-only volume support in the Libvirt/KVM driver has merged.</li></ul>
+<ul><li> Adding mode argument to OpenStack API volumes extension (volume-attach, v2, v3) and novaclient:
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/44817/" class="wa-ext">https://review.openstack.org/#/c/44817/</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/44674/" class="wa-ext">https://review.openstack.org/#/c/44674/</a></li></ul></li></ul>
+<h2><span id="Horizon" class="mw-headline">Horizon</span></h2>
+<ul><li> <b>Volumes</b> screen:
+<ul><li> Reflect multiple attachments in the <b>Attached To</b> column/field.</li>
+<li> Reflect the mode of each attachment (ro or rw).</li>
+<li> Reflect whether a volume is "shareable" or not.</li></ul></li>
+<li> <b>Volume Detail</b> screen:
+<ul><li> As per requirements for <b>Volumes</b> screen.</li></ul></li>
+<li> <b>Create Volume</b> dialog:
+<ul><li> Allow the marking of the volume as "shareable".</li></ul></li>
+<li> <b>Edit Attachments</b> dialog:
+<ul><li> Allow the addition of further attachments to shareable volumes that have already been attached to an instance.</li>
+<li> Allow setting of the attachment mode.</li></ul></li></ul>
+<h1><span id="Release_Notes" class="mw-headline">Release Notes</span></h1>
+<h1><span id="Comments_and_Discussion" class="mw-headline">Comments and Discussion</span></h1>
+<p>These issues or questions are outstanding and without resolution will block implementation of this proposal:
+</p>
+<ul><li> A determination needs to be made with regards to what to resolve the conflict between the overall volume status and the status of individual attachment ('attach_status').
+<ul><li> Current volume status set:
+<ul><li> Attachment: attaching, in-use, detaching</li>
+<li> Basic: creating, available, deleting, deleted</li>
+<li> Misc: uploading, extending, awaiting-transfer</li>
+<li> Error: error, error_deleting, error_attaching, error_detaching, error_extending, error_restoring</li></ul></li>
+<li> Current volume attachment status set:
+<ul><li> attached, detached</li></ul></li>
+<li> <b>Proposal</b> (from zhiyan and thingee):
+<ul><li> Adding attaching and detaching to volume attachment status set.</li>
+<li> The priority of volume status determination is in-use, attaching, detaching.
+<ul><li> Volume status = <b>in-use</b> if any of the attachments are in attached status, even if one of the attachments is in an attaching or detaching status.</li>
+<li> Volume status = <b>attaching</b> if none of attachments are in a in-use status, but one of them is in an attaching status.</li>
+<li> Volume status = <b>detaching</b> if none of attachments are in an attaching status, but one of attachments is in a detaching status.</li></ul></li>
+<li> what about the determination for error_attaching, error_detaching?</li></ul></li></ul></li>
+<li> If multi-attach is determined to be extension functionality, then how to implement as an extension of the core attachment functionality?</li>
+<li> In the discussion on the <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/cinder/+spec/shared-volume" class="wa-ext">shared-volume</a> blueprint itself it was suggested that volumes should have to be explicitly marked as shareable to allow multi-attachment, in addition to later discussion about failing the attach if no mode is specified. Is there consensus that a "shareable" marker is required? Currently this proposal assumes the answer is yes.</li>
+<li> Are there additional issues to watch out for when snapshotting a shared volume?</li>
+<li> Wont work for QCOW2 disks on Libvirt/KVM only RAW - do other Hypervisors have any similar restrictions for sharing of volumes with read-write?</li>
+<li> Are there any consistency requirements/expectations at all for multi-attach? Filesystems that can use multi-attach, like GFS, have certain requirements of the underlying storage. If you aren't a simple iSCSI mount, those requirements become important (DuncanT).</li>
+<li> I think we should state that generally volumes have a single writer. We're allowing you to do multiple, but it is up to you to get them to coordinate as though they were a single writer. (caitlin56).
+<ul><li> 'coordinate' has no meaning without a /lot/ more detail, what 'coordiation' is required is dependent on your specific application. It is also totally and utterly dependent on the facilities provided by the block device, When flushes and barriers happen and such (DuncanT).</li>
+<li> FibreChannel(FC) use case (kmartin) - The use case for why this is to support ESX clusters in a FC environment, as a number of cinder drivers support FC today. The ESX Cluster can be made up of one or more ESX hosts. In the majority of customer setups, a ESX Cluster is made up of multiple ESX hosts. Multi-attach in this case means attaching the same cinder volume with read/write access to multiple hosts of the same cluster. It's my understanding the nova ESX(VMware) hypervisor(along with other OpenStack hypervisors, KVM libvirt) driver supports FC attaches thus the need for FC multi-attach. This FC use case would be the same an iSCSI use case, it just using a different attach method. The 'coordination' as mentioned above is handled by the ESX Cluster software. (kmartin)</li></ul></li>
+<li> Where to store shareable flag under extension model?</li></ul>
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

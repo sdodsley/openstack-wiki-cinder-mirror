@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html class="client-nojs" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<title>Obsolete:Cinder/EMCVolumeDriver - OpenStack</title>
+<script>document.documentElement.className = document.documentElement.className.replace( /(^|\s)client-nojs(\s|$)/, "$1client-js$2" );</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgCanonicalNamespace":"Obsolete","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":110,"wgPageName":"Obsolete:Cinder/EMCVolumeDriver","wgTitle":"Cinder/EMCVolumeDriver","wgCurRevisionId":125156,"wgRevisionId":125156,"wgArticleId":690,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":[],"wgBreakFrames":false,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"Obsolete:Cinder/EMCVolumeDriver","wgRelevantArticleId":690,"wgRequestId":"23f90bb2b34b5c04af15bbed","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"preview":false,"publish":false},"wgULSAcceptLanguageList":["en-us","en"],"wgULSCurrentAutonym":"English","wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}"});mw.loader.state({"site.styles":"ready","noscript":"ready","user.styles":"ready","user.cssprefs":"ready","user":"ready","user.options":"loading","user.tokens":"loading","ext.uls.pt":"ready","mediawiki.legacy.shared":"ready","mediawiki.legacy.commonPrint":"ready","mediawiki.sectionAnchor":"ready","skins.strapping":"loading"});mw.loader.implement("user.options@0j3lz3q",function($,jQuery,require,module){mw.user.options.set({"variant":"en"});});mw.loader.implement("user.tokens@1s7arvx",function ( $, jQuery, require, module ) {
+mw.user.tokens.set({"editToken":"+\\","patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});/*@nomin*/;
+
+});mw.loader.load(["mediawiki.page.startup","ext.uls.interface"]);});</script>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=ext.uls.pt%7Cmediawiki.legacy.commonPrint%2Cshared%7Cmediawiki.sectionAnchor&amp;only=styles&amp;skin=strapping"/>
+<script async="" src="/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=strapping"></script>
+<link rel="stylesheet" href="/w/skins/strapping/bootstrap/css/bootstrap.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/bootstrap/awesome/css/font-awesome.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/screen.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/theme.css?303" media="screen"/>
+<meta name="ResourceLoaderDynamicStyles" content=""/>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=strapping"/>
+<meta name="generator" content="MediaWiki 1.28.2"/>
+<link rel="shortcut icon" href="/favicon.ico"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)"/>
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd"/>
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/"/>
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom"/>
+<style type='text/css'>
+li#pt-openidlogin {
+background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+padding-left: 20px;
+text-transform: none;
+}
+</style>
+<!--[if lt IE 7]><style type="text/css">body{behavior:url("/w/skins/strapping/csshover.min.htc")}</style><![endif]-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-110 ns-subject page-Obsolete_Cinder_EMCVolumeDriver rootpage-Obsolete_Cinder skin-strapping action-view">
+<div id="userbar" class="navbar navbar-static">
+  <div class="navbar-inner">
+    <div style="width: auto;" class="container">
+
+      <div class="pull-left">
+                          <ul class="nav logo-container" role="navigation"><li id="p-logo"><a href="/wiki/Main_Page"  title="Visit the main page"><img src="https://wiki.openstack.org/w/images/thumb/c/c4/OpenStack_Logo_-_notext.png/30px-OpenStack_Logo_-_notext.png" alt="OpenStack"></a><li></ul>
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+            <li class="dropdown" id="p-namespaces" class="vectorMenu">
+                            <a data-toggle="dropdown" class="dropdown-toggle brand" role="menu">Obsolete <b class="caret"></b></a>
+                                                                                                      <ul aria-labelledby="Namespaces" role="menu" class="dropdown-menu" >
+
+                <li id="ca-nstab-obsolete" class="selected"><a href="/wiki/Obsolete:Cinder/EMCVolumeDriver"  tabindex="-1">Obsolete</a></li><li id="ca-talk" class="new"><a href="/w/index.php?title=Obsolete_talk:Cinder/EMCVolumeDriver&amp;action=edit&amp;redlink=1"  title="Discussion about the content page [t]" accesskey="t" tabindex="-1">Discussion</a></li><li id="ca-viewsource"><a href="/w/index.php?title=Obsolete:Cinder/EMCVolumeDriver&amp;action=edit"  title="This page is protected.&#10;You can view its source [e]" accesskey="e" tabindex="-1">View source</a></li><li id="ca-history" class="collapsible"><a href="/w/index.php?title=Obsolete:Cinder/EMCVolumeDriver&amp;action=history"  title="Past revisions of this page [h]" accesskey="h" tabindex="-1">History</a></li></ul></li></ul>
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+          <li class="dropdown" id="p-Print/export" class="vectorMenu">
+          <a data-toggle="dropdown" class="dropdown-toggle" role="menu">Print/export <b class="caret"></b></a>
+          <ul aria-labelledby="Print/export" role="menu" class="dropdown-menu" >
+                <li class=""><a id="coll-create_a_book" href="/w/index.php?title=Special:Book&amp;bookcmd=book_creator&amp;referer=Obsolete%3ACinder%2FEMCVolumeDriver">Create a book</a></li>
+                <li class=""><a id="coll-download-as-rl" href="/w/index.php?title=Special:Book&amp;bookcmd=render_article&amp;arttitle=Obsolete%3ACinder%2FEMCVolumeDriver&amp;returnto=Obsolete%3ACinder%2FEMCVolumeDriver&amp;oldid=125156&amp;writer=rl">Download as PDF</a></li>
+                <li class=""><a id="t-print" href="/w/index.php?title=Obsolete:Cinder/EMCVolumeDriver&amp;printable=yes" title="Printable version of this page [p]" accesskey="p">Printable version</a></li>         </li>
+         </ul></ul>
+<!-- /Print/export -->
+
+<!-- 0 -->
+
+          <ul class="nav" role="navigation">
+
+            <li class="dropdown" id="p-toolbox" class="vectorMenu">
+
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">Tools <b class="caret"></b></a>
+
+              <ul aria-labelledby="Tools" role="menu" class="dropdown-menu" >
+
+                <li id="t-info"><a href="/w/index.php?title=Obsolete:Cinder/EMCVolumeDriver&amp;action=info" title="More information about this page">Page information</a></li><li id="t-permalink"><a href="/w/index.php?title=Obsolete:Cinder/EMCVolumeDriver&amp;oldid=125156" title="Permanent link to this revision of the page">Permanent link</a></li><li class="divider"></li><li id="t-specialpages"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q">Special pages</a></li><li id="t-recentchangeslinked"><a href="/wiki/Special:RecentChangesLinked/Obsolete:Cinder/EMCVolumeDriver" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k">Related changes</a></li><li class="divider"></li><li id="t-whatlinkshere"><a href="/wiki/Special:WhatLinksHere/Obsolete:Cinder/EMCVolumeDriver" title="A list of all wiki pages that link here [j]" accesskey="j">What links here</a></li>              </ul>
+
+            </li>
+
+          </ul>
+          
+<!-- /0 -->
+      </div>
+
+      <div class="pull-right">
+        
+<!-- 0 -->
+            <form class="navbar-search" action="/w/index.php" id="searchform">
+              <input id="searchInput" class="search-query" type="search" accesskey="f" title="Special:Search" placeholder="Search" name="search" value="">
+              <input type="submit" name="fulltext" value="Search" title="Search the pages for this text" id="mw-searchButton" class="searchButton btn hidden"/>            </form>
+
+          
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav pull-right" role="navigation">
+            <li class="dropdown" id="p-notifications" class="vectorMenu">
+                        </li>
+                        <li class="dropdown" id="p-createaccount" class="vectorMenu">
+              <li id="pt-createaccount"><a href="/w/index.php?title=Special:CreateAccount&amp;returnto=Obsolete%3ACinder%2FEMCVolumeDriver" title="You are encouraged to create an account and log in; however, it is not mandatory">Create account</a></li>            </li>
+            <li class="dropdown" id="p-login" class="vectorMenu">
+            <li id="pt-login"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Obsolete%3ACinder%2FEMCVolumeDriver" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o">Log in</a></li>            </li>
+            <li class="dropdown" id="p-openidlogin" class="vectorMenu">
+            <li id="pt-openidlogin"><a href="/w/index.php?title=Special:OpenIDLogin&amp;returnto=Obsolete:Cinder/EMCVolumeDriver">Log in / create account with OpenID</a></li>            </li>
+                                    <li class="dropdown" id="p-personaltools" class="vectorMenu">
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">
+                <i class="icon-user"></i>
+                 <b class="caret"></b></a>
+              <ul aria-labelledby="Personal tools" role="menu" class="dropdown-menu" >
+              <li id="pt-uls" class="active"><a href="#" class="uls-trigger autonym">English</a></li>              </ul>
+            </li>
+                      </ul>
+          
+<!-- /0 -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <div id="mw-page-base" class="noprint"></div>
+    <div id="mw-head-base" class="noprint"></div>
+
+    <!-- Header -->
+    <div id="page-header" class="container signed-out">
+      <section class="span12">
+
+      
+      <ul class="navigation nav nav-pills pull-right searchform-disabled">
+
+      
+<!-- 0 -->
+
+                <li class=""><a href="http://www.openstack.org" id="n-Home" rel="nofollow">Home</a></li>
+                <li class=""><a href="http://www.openstack.org/software" id="n-Software" rel="nofollow">Software</a></li>
+                <li class=""><a href="http://www.openstack.org/user-stories" id="n-User-Stories" rel="nofollow">User Stories</a></li>
+                <li class=""><a href="http://www.openstack.org/community" id="n-Community" rel="nofollow">Community</a></li>
+                <li class=""><a href="http://www.openstack.org/profile" id="n-Profile" rel="nofollow">Profile</a></li>
+                <li class=""><a href="http://www.openstack.org/blog" id="n-Blog" rel="nofollow">Blog</a></li>
+                <li class=""><a href="http://wiki.openstack.org" id="n-Wiki" rel="nofollow">Wiki</a></li>
+                <li class=""><a href="http://docs.openstack.org" id="n-Documentation" rel="nofollow">Documentation</a></li>
+<!-- /coll-print_export -->
+
+      </ul>
+
+    </section>
+    </div>
+
+    
+    
+    <!-- content -->
+    <section id="content" class="mw-body container 0">
+      <div id="top"></div>
+      <div id="mw-js-message" style="display:none;"></div>
+            <!-- bodyContent -->
+      <div id="bodyContent">
+                        <!-- jumpto -->
+        <div id="jump-to-nav" class="mw-jump">
+          Jump to: <a href="#mw-head">navigation</a>,
+          <a href="#p-search">search</a>
+        </div>
+        <!-- /jumpto -->
+        
+        <!-- innerbodycontent -->
+                  <div id="innerbodycontent" class="row nolayout"><div class="offset1 span10">
+            <h1 id="firstHeading" class="firstHeading page-header">
+              <span dir="auto">Obsolete:Cinder/EMCVolumeDriver</span>
+            </h1>
+            <!-- subtitle -->
+            <div id="contentSub" ></div>
+            <!-- /subtitle -->
+                        <div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr"><ul><li> <b>Launchpad Entry</b>:</li>
+<li> <b>Created</b>: 12 December 2012</li>
+<li> <b>Contributors</b>: Xing Yang</li></ul>
+<div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Summary"><span class="tocnumber">1</span> <span class="toctext">Summary</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#Release_Note"><span class="tocnumber">2</span> <span class="toctext">Release Note</span></a></li>
+<li class="toclevel-1 tocsection-3"><a href="#Rationale"><span class="tocnumber">3</span> <span class="toctext">Rationale</span></a></li>
+<li class="toclevel-1 tocsection-4"><a href="#User_stories"><span class="tocnumber">4</span> <span class="toctext">User stories</span></a></li>
+<li class="toclevel-1 tocsection-5"><a href="#Assumptions"><span class="tocnumber">5</span> <span class="toctext">Assumptions</span></a></li>
+<li class="toclevel-1 tocsection-6"><a href="#Notes"><span class="tocnumber">6</span> <span class="toctext">Notes</span></a></li>
+<li class="toclevel-1 tocsection-7"><a href="#Design"><span class="tocnumber">7</span> <span class="toctext">Design</span></a></li>
+</ul>
+</div>
+
+<h2><span class="mw-headline" id="Summary">Summary</span></h2>
+<p>We would like to introduce support for EMC storage in the Cinder-Volume service.  This blueprint proposes a driver based on the existing ISCSIDriver, with the ability to create/delete and attach/detach volumes and create/delete snapshots, etc.
+</p><p>The Cinder Driver executes the volume operations by communicating with the backend EMC storage.  It uses a CIM client in python called PyWBEM to make CIM operations over HTTP.  
+</p><p>EMC CIM Object Manager (ECOM) is packaged with the SMI-S Provider.  It is a CIM server that allows CIM clients to make CIM operations over HTTP, using SMI-S in the backend for EMC storage operations. 
+</p><p>SMI-S Provider supports the SNIA Storage Management Initiative (SMI), an ANSI standard for storage management. It supports VMAX/VMAXe and VNX storage systems.
+</p>
+<h2><span class="mw-headline" id="Release_Note">Release Note</span></h2>
+<p>For the initial implementation we would like to provide the ability to create, delete, attach, and detach VMAX/VMAXe and VNX volumes to nova-compute VM's via iSCSI.
+</p><p>The following operations will be supported on both VMAX/VMAXe and VNX arrays:
+</p>
+<ul><li> Create volume</li>
+<li> Delete volume</li>
+<li> Attach volume</li>
+<li> Detach volume</li></ul>
+<p>Snapshot is not supported on VMAXe with SMI-S 4.5.0.  Support will be added in SMI-S 4.5.1 which is scheduled to release in Q1 2013.  The following operations will be supported on VMAX and VMAX arrays.  
+</p>
+<ul><li> Create snapshot</li>
+<li> Delete snapshot</li></ul>
+<p>The following operations will be supported on VNX only:
+</p>
+<ul><li> Create volume from snapshot</li></ul>
+<p>Only thin provisioning is supported by EMC Cinder Plugin.
+</p>
+<h2><span class="mw-headline" id="Rationale">Rationale</span></h2>
+<h2><span class="mw-headline" id="User_stories">User stories</span></h2>
+<p>User needs to install pyWBEM on the cinder-volume node.  pyWBEM is opensource and can be downloaded from  <a rel="nofollow" class="external free" href="http://sourceforge.net">http://sourceforge.net</a>.
+</p><p>User also needs to set flags in /etc/cinder.conf, and starts/restarts cinder-volume service.
+</p><p>Example cinder.conf entries:
+</p><p>--iscsi_target_prefix = iqn.2001-07.com.vnx
+</p><p>--iscsi_ip_address = 10.10.61.35
+</p><p>--volume_driver = cinder.volume.emc.EMCISCSIDriver
+</p><p>--cinder_emc_config_file = /opt/stack/cinder/etc/cinder/cinder_emc_config.xml
+</p><p>Cinder-volume doesn't need to be restarted if you changed cinder_emc_config.xml. Example cinder_emc_config.xml entries is in the following.  <a href="/w/index.php?title=MaskingView&amp;action=edit&amp;redlink=1" class="new" title="MaskingView (page does not exist)">MaskingView</a> is only needed for VMAX/VMAXe arrays.
+</p><p>&lt;?xml version='1.0' encoding='UTF-8'?&gt;
+</p><p>&lt;EMC&gt;
+</p><p>&lt;<a href="/w/index.php?title=StorageType&amp;action=edit&amp;redlink=1" class="new" title="StorageType (page does not exist)">StorageType</a>&gt;gold&lt;/StorageType&gt;
+</p><p>&lt;<a href="/w/index.php?title=MaskingView&amp;action=edit&amp;redlink=1" class="new" title="MaskingView (page does not exist)">MaskingView</a>&gt;openstack&lt;/MaskingView&gt;
+</p><p>&lt;<a href="/w/index.php?title=EcomServerIp&amp;action=edit&amp;redlink=1" class="new" title="EcomServerIp (page does not exist)">EcomServerIp</a>&gt;x.x.x.x&lt;/EcomServerIp&gt;
+</p><p>&lt;<a href="/w/index.php?title=EcomServerPort&amp;action=edit&amp;redlink=1" class="new" title="EcomServerPort (page does not exist)">EcomServerPort</a>&gt;xxxx&lt;/EcomServerPort&gt;
+</p><p>&lt;<a href="/w/index.php?title=EcomUserName&amp;action=edit&amp;redlink=1" class="new" title="EcomUserName (page does not exist)">EcomUserName</a>&gt;xxxxxxxx&lt;/EcomUserName&gt;
+</p><p>&lt;<a href="/w/index.php?title=EcomPassword&amp;action=edit&amp;redlink=1" class="new" title="EcomPassword (page does not exist)">EcomPassword</a>&gt;xxxxxxxx&lt;/EcomPassword&gt;
+</p><p>&lt;/EMC&gt;
+</p><p>EMC VMAX/VMAXe or VNX storage should now be available for use by <a href="/wiki/OpenStack" title="OpenStack">OpenStack</a> for additional block storage.
+</p><p>This has been tested with the Folsom release using Horizon and Cinder CLI.
+</p>
+<h2><span class="mw-headline" id="Assumptions">Assumptions</span></h2>
+<h2><span class="mw-headline" id="Notes">Notes</span></h2>
+<h2><span class="mw-headline" id="Design">Design</span></h2>
+<p>Subclass implementation of the ISCSIDriver in cinder/volume/driver.py
+</p><p>create-volume:
+</p>
+<ul><li> In create_volume, one SMI-S method call is invoked to create a volume of the specified size.</li></ul>
+<pre>Class: EMC_StorageConfigurationService
+</pre>
+<pre>Method: <a href="/w/index.php?title=CreateOrModifyElementFromStoragePool&amp;action=edit&amp;redlink=1" class="new" title="CreateOrModifyElementFromStoragePool (page does not exist)">CreateOrModifyElementFromStoragePool</a>
+</pre>
+<p>delete-volume:
+</p>
+<ul><li> In delete_volume, one SMI-S method call is invoked to delete the specified volume.</li></ul>
+<pre>Class: EMC_StorageConfigurationService
+</pre>
+<pre>Method: EMCReturnToStoragePool
+</pre>
+<p>create-volume-from-snapshot:
+</p>
+<ul><li> In create_volume_from_snapshot, two SMI-S method calls are involved. First a target volume is created from a source snapshot.  Then the clone relationship will be removed so the new volume can be used independently from the source snapshot.</li></ul>
+<pre>Class: EMC_ReplicationService
+Method: <a href="/w/index.php?title=CreateElementReplica&amp;action=edit&amp;redlink=1" class="new" title="CreateElementReplica (page does not exist)">CreateElementReplica</a> 
+</pre>
+<p>create-snapshot:
+</p>
+<ul><li> In create_snapshot, one SMI-S method call is invoked to create a target snapshot from a source volume.  This will create a target element (the snapshot) as well as a snap session.  For VNX, a new VNX snapshot will be created, not the Snapview snapshot.</li></ul>
+<pre>Class: EMC_ReplicationService
+Method: <a href="/w/index.php?title=CreateElementReplica&amp;action=edit&amp;redlink=1" class="new" title="CreateElementReplica (page does not exist)">CreateElementReplica</a> 
+</pre>
+<p>delete-snapshot:
+</p>
+<ul><li> In delete_snapshot, one SMI-S method call is invoked to delete both the target element and the snap session.</li></ul>
+<pre>Class: EMC_ReplicationService
+Method: <a href="/w/index.php?title=ModifyReplicaSynchronization&amp;action=edit&amp;redlink=1" class="new" title="ModifyReplicaSynchronization (page does not exist)">ModifyReplicaSynchronization</a> 
+</pre>
+<p>ensure-export:
+</p>
+<ul><li> Ensure_export finds the DeviceID of an EMC_StorageVolume object and writes it in provider_location field of a volume entry in the Cinder database.</li></ul>
+<p>create-export:
+</p>
+<ul><li> Create_export finds the DeviceID of an EMC_StorageVolume object and writes it in provider_location field of a volume entry in the Cinder database.</li></ul>
+<p>delete-export:
+</p>
+<ul><li> No operation is performed in this method as it is not necessary.</li></ul>
+<p>initialize-connection:
+</p>
+<ul><li> In initialize_connection, a volume is mapped to a compute node, then an iSCSI discovery is done, and the volume’s iscsi property including the IQN of the iSCSI target, the portal of the iSCSI target, the lun of the iSCSI target, and the id of the volume, will be returned to the caller.</li>
+<li> VNX and VMAX/VMAXe have different implementations for lun mapping.  Masking and Mapping subprofile in SMI-S is available for VNX lun mapping.  Masking and Mapping profile in SMI-S is available to use groups of Initiators, Target Ports, and Volumes on Symmetrix arrays running Enginuity 5874 and higher.  The Cinder Plugin implementation only supports Symmetrix arrays running Enginuity 5874 and higher.</li>
+<li> For VNX, the following SMI-S method call is invoked to map a lun to a host.</li></ul>
+<pre>Class: EMC_ControllerConfigurationService
+Method: <a href="/w/index.php?title=ExposePaths&amp;action=edit&amp;redlink=1" class="new" title="ExposePaths (page does not exist)">ExposePaths</a> 
+</pre>
+<ul><li> For VMAX, the following SMI-S method call is invoked to map a lun to a host.</li></ul>
+<pre>Class: EMC_ControllerConfigurationService
+Method: <a href="/w/index.php?title=AddMembers&amp;action=edit&amp;redlink=1" class="new" title="AddMembers (page does not exist)">AddMembers</a> 
+</pre>
+<p>terminate-connection:
+</p>
+<ul><li> In terminate_connection, a volume is unmapped from a compute node.</li>
+<li> VNX and VMAX/VMAXe have different implementations for lun mapping.  Masking and Mapping subprofile in SMI-S is available for VNX lun mapping.  Masking and Mapping profile in SMI-S is available to use groups of Initiators, Target Ports, and Volumes on Symmetrix arrays running Enginuity 5874 and higher.  The Cinder Plugin implementation only support Symmetrix arrays running Enginuity 5874 and higher.</li>
+<li> For VNX, the following SMI-S method call is invoked to unmap a lun from a host.</li></ul>
+<pre>Class: EMC_ControllerConfigurationService
+Method: <a href="/w/index.php?title=HidePaths&amp;action=edit&amp;redlink=1" class="new" title="HidePaths (page does not exist)">HidePaths</a> 
+</pre>
+<ul><li> For VMAX, the following SMI-S method call is invoked to unmap a lun from a host.</li></ul>
+<pre>Class: EMC_ControllerConfigurationService
+Method: <a href="/w/index.php?title=RemoveMembers&amp;action=edit&amp;redlink=1" class="new" title="RemoveMembers (page does not exist)">RemoveMembers</a>
+</pre>
+<!-- 
+NewPP limit report
+Cached time: 20210303093445
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.021 seconds
+Real time usage: 0.022 seconds
+Preprocessor visited node count: 27/1000000
+Preprocessor generated node count: 32/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+-->
+
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+
+<!-- Saved in parser cache with key openstack_wiki:pcache:idhash:690-0!*!0!!en!*!* and timestamp 20210303093445 and revision id 125156
+ -->
+</div>          </div></div>
+                <!-- /innerbodycontent -->
+
+                <!-- printfooter -->
+        <div class="printfooter">
+        Retrieved from "<a dir="ltr" href="https://wiki.openstack.org/w/index.php?title=Obsolete:Cinder/EMCVolumeDriver&amp;oldid=125156">https://wiki.openstack.org/w/index.php?title=Obsolete:Cinder/EMCVolumeDriver&amp;oldid=125156</a>"        </div>
+        <!-- /printfooter -->
+                        <!-- catlinks -->
+        <div id="catlinks" class="catlinks catlinks-allhidden" data-mw="interface"></div>        <!-- /catlinks -->
+                        <div class="visualClear"></div>
+        <!-- debughtml -->
+                <!-- /debughtml -->
+      </div>
+      <!-- /bodyContent -->
+    </section>
+    <!-- /content -->
+
+      <!-- footer -->
+
+      
+      <div id="footer" class="footer container">
+        <div class="row">
+    
+            <ul id="footer-places">
+                              <li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy policy</a></li>
+                              <li id="footer-places-about"><a href="/wiki/OpenStack:About" title="OpenStack:About">About OpenStack</a></li>
+                              <li id="footer-places-disclaimer"><a href="/wiki/OpenStack:General_disclaimer" title="OpenStack:General disclaimer">Disclaimers</a></li>
+                                        </ul>
+                                <ul id="footer-icons" class="noprint">
+                  <li id="footer-copyrightico">
+                    <a href="http://creativecommons.org/licenses/by/3.0/"><img src="/w/resources/assets/licenses/cc-by.png" alt="Attribution 3.0 Unported (CC BY 3.0)" width="88" height="31"/></a>
+                  </li>
+                  <li id="footer-poweredbyico">
+                    <a href="//www.mediawiki.org/"><img src="/w/resources/assets/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" srcset="/w/resources/assets/poweredby_mediawiki_132x47.png 1.5x, /w/resources/assets/poweredby_mediawiki_176x62.png 2x" width="88" height="31"/></a>
+                  </li>
+                </ul>
+                  </div>
+      </div>
+      <!-- /footer -->
+
+
+    <script>(window.RLQ=window.RLQ||[]).push(function(){mw.loader.load("/w/load.php?debug=false\u0026lang=en\u0026modules=skins.strapping\u0026only=scripts\u0026skin=strapping");mw.loader.load(["mediawiki.toc","mediawiki.action.view.postEdit","site","mediawiki.user","mediawiki.hidpi","mediawiki.page.ready","mediawiki.searchSuggest","ext.uls.init","ext.uls.geoclient"]);});</script><script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-17511903-5', 'auto');
+  ga('set', 'anonymizeIp', true);
+  ga('send', 'pageview');
+
+</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":287});});</script>
+  </body>
+</html>

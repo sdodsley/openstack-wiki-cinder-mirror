@@ -1,0 +1,396 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+
+    <link rel="shortcut icon" href="/favicon.ico">
+    <script type="text/javascript">
+
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-17511903-5']);
+      _gaq.push(['_setDomainName', '.openstack.org']);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+
+     </script>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<meta name="robots" content="index,nofollow">
+
+<title>xenapi-sm-volume-driver - Wiki</title>
+<script type="text/javascript" src="/moin_static192/common/js/common.js"></script>
+
+<script type="text/javascript">
+<!--
+var search_hint = "Search";
+//-->
+</script>
+
+
+<link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static192/OpenStack/css/common.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="/moin_static192/OpenStack/css/screen.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="print" href="/moin_static192/OpenStack/css/print.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="projection" href="/moin_static192/OpenStack/css/projection.css">
+
+<!-- css only for MS IE6/IE7 browsers -->
+<!--[if lt IE 8]>
+   <link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static192/OpenStack/css/msie.css">
+<![endif]-->
+
+
+
+
+
+<link rel="Start" href="/StartingPage">
+<link rel="Alternate" title="Wiki Markup" href="/xenapi-sm-volume-driver?action=raw">
+<link rel="Alternate" media="print" title="Print View" href="/xenapi-sm-volume-driver?action=print">
+<link rel="Appendix" title="erd-xenapi-sm" href="/xenapi-sm-volume-driver?action=AttachFile&amp;do=view&amp;target=erd-xenapi-sm">
+<link rel="Appendix" title="erd-xenapi-sm.png" href="/xenapi-sm-volume-driver?action=AttachFile&amp;do=view&amp;target=erd-xenapi-sm.png">
+<link rel="Search" href="/FindPage">
+<link rel="Index" href="/TitleIndex">
+<link rel="Glossary" href="/WordIndex">
+<link rel="Help" href="/HelpOnFormatting">
+</head>
+
+<body  lang="en" dir="ltr">
+
+<div id="header">
+
+<form id="searchform" method="get" action="/xenapi-sm-volume-driver">
+<div>
+<input type="hidden" name="action" value="fullsearch">
+<input type="hidden" name="context" value="180">
+<label for="searchinput">Search:</label>
+<input id="searchinput" type="text" name="value" value="" size="20"
+    onfocus="searchFocus(this)" onblur="searchBlur(this)"
+    onkeyup="searchChange(this)" onchange="searchChange(this)" alt="Search">
+<input id="titlesearch" name="titlesearch" type="submit"
+    value="Titles" alt="Search Titles">
+<input id="fullsearch" name="fullsearch" type="submit"
+    value="Text" alt="Search Full Text">
+</div>
+</form>
+<script type="text/javascript">
+<!--// Initialize search form
+var f = document.getElementById('searchform');
+f.getElementsByTagName('label')[0].style.display = 'none';
+var e = document.getElementById('searchinput');
+searchChange(e);
+searchBlur(e);
+//-->
+</script>
+
+
+<div id="locationline">
+<div id="interwiki"><span><a href="/StartingPage" rel="nofollow">Wiki</a></span></div>
+
+<ul id="pagelocation">
+<li><a class="backlink" href="/xenapi-sm-volume-driver?action=fullsearch&amp;context=180&amp;value=linkto%3A%22xenapi-sm-volume-driver%22" rel="nofollow" title="Click to do a full-text search for this title">xenapi-sm-volume-driver</a></li>
+</ul>
+
+</div>
+
+<ul id="pagetrail">
+<li><a href="/xenapi-sm-volume-driver">xenapi-sm-volume-driver</a></li>
+</ul>
+</div>
+
+<div id="sidebar">
+<div class="sidepanel">
+<h1>Wiki</h1>
+
+<ul id="navibar">
+<li class="wikilink"><a href="/StartingPage">StartingPage</a></li><li class="wikilink"><a href="/RecentChanges">RecentChanges</a></li><li class="wikilink"><a href="/FindPage">FindPage</a></li><li class="wikilink"><a href="/HelpContents">HelpContents</a></li><li class="current"><a href="/xenapi-sm-volume-driver">xenapi-sm-volume-driver</a></li>
+</ul>
+
+</div>
+<div class="sidepanel">
+<h1>Page</h1>
+<ul class="editbar"><li><span class="disabled">Immutable Page</span></li><li class="toggleCommentsButton" style="display:none;"><a href="#" class="nbcomment" onClick="toggleComments();return false;">Comments</a></li><li><a class="nbinfo" href="/xenapi-sm-volume-driver?action=info" rel="nofollow">Info</a></li><li><a class="nbattachments" href="/xenapi-sm-volume-driver?action=AttachFile" rel="nofollow">Attachments</a></li><li>
+<form class="actionsmenu" method="GET" action="/xenapi-sm-volume-driver">
+<div>
+    <label>More Actions:</label>
+    <select name="action"
+        onchange="if ((this.selectedIndex != 0) &&
+                      (this.options[this.selectedIndex].disabled == false)) {
+                this.form.submit();
+            }
+            this.selectedIndex = 0;">
+        <option value="raw">Raw Text</option>
+<option value="print">Print View</option>
+<option value="refresh">Delete Cache</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="SpellCheck">Check Spelling</option>
+<option value="LikePages">Like Pages</option>
+<option value="LocalSiteMap">Local Site Map</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="RenamePage" disabled class="disabled">Rename Page</option>
+<option value="DeletePage" disabled class="disabled">Delete Page</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Subscribe User</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Remove Spam</option>
+<option value="show" disabled class="disabled">Revert to this revision</option>
+<option value="PackagePages">Package Pages</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="Load">Load</option>
+<option value="Save">Save</option>
+<option value="SlideShow">SlideShow</option>
+    </select>
+    <input type="submit" value="Do">
+    
+</div>
+<script type="text/javascript">
+<!--// Init menu
+actionsMenuInit('More Actions:');
+//-->
+</script>
+</form>
+</li></ul>
+
+</div>
+<div class="sidepanel">
+<h1>User</h1>
+<ul id="username"><li><a href="/xenapi-sm-volume-driver?action=login&amp;login=1" id="login" rel="nofollow">Login</a></li></ul>
+</div>
+</div>
+
+<div id="page" lang="en" dir="ltr">
+<div dir="ltr" id="content" lang="en"><span class="anchor" id="top"></span>
+<span class="anchor" id="line-1"></span><span class="anchor" id="line-2"></span><ul><li><p class="line891"><strong>Launchpad Entry</strong>: <a class="interwiki" href="https://blueprints.launchpad.net/nova/+spec/xenapi-sm-support" title="NovaSpec">xenapi-sm-support</a> <span class="anchor" id="line-3"></span></li><li><p class="line891"><strong>Created</strong>: 1 February 2011 <span class="anchor" id="line-4"></span></li><li><p class="line891"><strong>Contributors</strong>: Renuka Apte, Armando Migliaccio <span class="anchor" id="line-5"></span><span class="anchor" id="line-6"></span></li></ul><p class="line867">
+<h2 id="Summary">Summary</h2>
+<span class="anchor" id="line-7"></span><p class="line874">Design and implement a new driver for Nova-Volume, based on XenAPI Storage Manager. This will provide basic storage functionality (like volume creation, and destruction) on a number of different storage back-ends, but it will enable the capability of using more sophisticated storage back-ends for operations like cloning/snapshotting etc. To have an idea of the benefits of using XenAPI SM to provide back-end storage services, the list below shows some of the storage plugins already supported in XenServer/XCP: <span class="anchor" id="line-8"></span><span class="anchor" id="line-9"></span><ul><li>NFS VHD: SR plugin which stores disks as VHD files on a remote NFS filesystem <span class="anchor" id="line-10"></span></li><li>Local VHD on LVM: SR plugin which represents disks as VHD disks on Logical Volumes within a locally-attached Volume Group <span class="anchor" id="line-11"></span></li><li>HBA LUN-per-VDI driver: SR plugin which represents LUNs as VDIs sourced by hardware HBA adapters, e.g. hardware-based iSCSI or FC support <span class="anchor" id="line-12"></span></li><li><p class="line891"><a href="/NetApp">NetApp</a>: SR driver for mapping of LUNs to VDIs on a NETAPP server, providing use of fast snapshot and clone features on the filer <span class="anchor" id="line-13"></span></li><li>LVHD over FC:  SR plugin which represents disks as VHDs on Logical Volumes within a Volume Group created on an HBA LUN, e.g. hardware-based iSCSI or FC support <span class="anchor" id="line-14"></span></li><li>iSCSI: Base ISCSI SR driver, provides a LUN-per-VDI. Does not support creation of VDIs but accesses existing LUNs on a target. <span class="anchor" id="line-15"></span></li><li>LVHD over iSCSI: SR plugin which represents disks as Logical Volumes within a Volume Group created on an iSCSI LUN <span class="anchor" id="line-16"></span></li><li><p class="line891"><a class="nonexistent" href="/EqualLogic">EqualLogic</a>: SR driver for mapping of LUNs to VDIs on a EQUALLOGIC array group, providing use of fast snapshot and clone features on the array <span class="anchor" id="line-17"></span><span class="anchor" id="line-18"></span></li></ul><p class="line867">
+<h2 id="Glossary">Glossary</h2>
+<span class="anchor" id="line-19"></span><ul><li><p class="line891"><a href="/XenServer">XenServer</a>: Commercial, supported product from Citrix <span class="anchor" id="line-20"></span></li><li><p class="line862">Xen Cloud Platform (XCP): Open-source equivalent of <a href="/XenServer">XenServer</a> (and the development project for the toolstack). Everything said about <a href="/XenServer">XenServer</a> below applies equally to XCP <span class="anchor" id="line-21"></span></li><li><p class="line862">XenAPI: The management API exposed by <a href="/XenServer">XenServer</a> and XCP <span class="anchor" id="line-22"></span></li><li><p class="line862">xapi: The primary daemon on <a href="/XenServer">XenServer</a> and Xen Cloud Platform; the one that exposes the XenAPI <span class="anchor" id="line-23"></span><span class="anchor" id="line-24"></span></li></ul><p class="line867">
+<h2 id="Release_Note">Release Note</h2>
+<span class="anchor" id="line-25"></span><p class="line874">No direct impact on user consuming the external HTTP API services. This blueprint enables the use of several storage back-ends by writing a single nova-volume driver, rather than several ones, as many as the specific storage back-ends required to be supported are needed. In due course, leveraging capabilities of specific back-ends, will enable operations like volume snapshotting, cloning, etc. that can be exposed via official API. <span class="anchor" id="line-26"></span><span class="anchor" id="line-27"></span><p class="line867">
+<h2 id="Rationale">Rationale</h2>
+<span class="anchor" id="line-28"></span><p class="line874">This new driver will sit alongside drivers already developed like AoE, iSCSI and SAN (both running on commodity boxes running Linux). However, the latter is slightly different as it will still run on commodity hardware, but it access remote controllers on SAN hardware by some protocol like SSH, CLI or custom API. This is clearly undesirable because every time there is a need to support new hardware, a new driver must be designed and developed. The adoption of XenAPI SM will enable a number of storage back-end that are abstracted by a common API. Moreover, this becomes premium value to customers of service providers and may become differentiator for enterprise private clouds. <span class="anchor" id="line-29"></span><span class="anchor" id="line-30"></span><p class="line867">
+<h2 id="User_stories">User stories</h2>
+<span class="anchor" id="line-31"></span><p class="line862">The system administrator of a medium sized company deploys a private cloud based on <a href="/OpenStack">OpenStack</a>. He had previously bought and deployed a <a href="/NetApp">NetApp</a> filer to provide back-end storage to employees' virtual machines. He now uses XenAPISM volume driver to provide block storage to VMs created using the <a href="/OpenStack">OpenStack</a> private cloud. <span class="anchor" id="line-32"></span><span class="anchor" id="line-33"></span><p class="line862">A service provider wants to deliver premium storage to its customers. Storage back-ends like <a href="/NetApp">NetApp</a> or <a class="nonexistent" href="/EqualLogic">EqualLogic</a> can be easily supported using XenAPISM volume driver. <span class="anchor" id="line-34"></span><span class="anchor" id="line-35"></span><p class="line867">
+<h2 id="Assumptions">Assumptions</h2>
+<span class="anchor" id="line-36"></span><p class="line874">For the design and implementation of the new Nova-Volume driver, XenAPI for XenServer/XCP is going to be used. <span class="anchor" id="line-37"></span><span class="anchor" id="line-38"></span><p class="line867">
+<h2 id="Design">Design</h2>
+<span class="anchor" id="line-39"></span><p class="line867">
+<h3 id="Definitions">Definitions</h3>
+<span class="anchor" id="line-40"></span><ul><li>Backend: A term for a particular     storage backend. This could be iSCSI, NFS, Netapp etc. <span class="anchor" id="line-41"></span></li><li>Backend-config: All the parameters   required to connect to a specific backend. For e.g. For NFS, this       would be the server, path, etc. <span class="anchor" id="line-42"></span></li><li>Flavor: A user friendly term to specify some notion of       quality of service. For example, "gold" might mean that         the volumes will use a backend where backups are possible. <span class="anchor" id="line-43"></span><span class="anchor" id="line-44"></span></li></ul><p class="line874">The concept of flavor has been introduced in keeping with the LUNR work. No API changes have been introduced to allow for creating a volume of a particular flavor. This will be deferred until the LUNR code is available. <span class="anchor" id="line-45"></span><span class="anchor" id="line-46"></span><p class="line874">A flavor can be associated with multiple backends. Some kind of policy will decide which backend will be used to create a volume of a particular flavor. Until we have a way of selecting flavor, we will use a simple "first-fit" policy, where the first backend that can successfully create this volume is the one that is used. <span class="anchor" id="line-47"></span><span class="anchor" id="line-48"></span><p class="line874">The entity relationship diagram is given below: <span class="anchor" id="line-49"></span><span class="anchor" id="line-50"></span><p class="line867"><img alt="erd-xenapi-sm.png" class="attachment" src="/xenapi-sm-volume-driver?action=AttachFile&amp;do=get&amp;target=erd-xenapi-sm.png" title="erd-xenapi-sm.png" /> <span class="anchor" id="line-51"></span><span class="anchor" id="line-52"></span><p class="line867">
+<h3 id="Operation">Operation</h3>
+<span class="anchor" id="line-53"></span><p class="line874">Using the nova-manage command detailed in the implementation, an admin can add flavors and backends. <span class="anchor" id="line-54"></span><span class="anchor" id="line-55"></span><p class="line874">One or more nova-volume service instances will be deployed per availability zone. When an instance is started, it will create storage repositories (SRs) to connect to the backends available within that zone. All nova-volume instances within a zone can see all the available backends. These instances are completely symmetric and hence should be able to service any create_volume request within the zone. <span class="anchor" id="line-56"></span><span class="anchor" id="line-57"></span><p class="line867">
+<h2 id="Implementation">Implementation</h2>
+<span class="anchor" id="line-58"></span><p class="line867">
+<h3 id="Commands">Commands</h3>
+<span class="anchor" id="line-59"></span><p class="line862">A category called “sm” has been added to nova-manage in the class <strong><a class="nonexistent" href="/StorageManagerCommands">StorageManagerCommands</a></strong> <span class="anchor" id="line-60"></span><span class="anchor" id="line-61"></span><p class="line874">The following actions will be added: <span class="anchor" id="line-62"></span><span class="anchor" id="line-63"></span><ol type="1"><li>flavor_list <span class="anchor" id="line-64"></span></li><li>flavor_create <span class="anchor" id="line-65"></span></li><li>flavor_delete <span class="anchor" id="line-66"></span></li><li>backend_list <span class="anchor" id="line-67"></span></li><li>backend_add <span class="anchor" id="line-68"></span></li><li>backend_remove <span class="anchor" id="line-69"></span><span class="anchor" id="line-70"></span></li></ol><p class="line874">Usage: <span class="anchor" id="line-71"></span><span class="anchor" id="line-72"></span><p class="line862">nova-manage sm flavor_create &lt;label&gt; &lt;description&gt; <span class="anchor" id="line-73"></span><span class="anchor" id="line-74"></span><p class="line862">nova-manage sm flavor_delete&lt;label&gt; <span class="anchor" id="line-75"></span><span class="anchor" id="line-76"></span><p class="line862">nova-manage sm backend_add &lt;flavor label&gt; &lt;SR type&gt; [config connection parameters] <span class="anchor" id="line-77"></span><span class="anchor" id="line-78"></span><p class="line862">Note: SR type and config connection parameters are in keeping with the Xen Command Line Interface. <a class="http" href="http://support.citrix.com/article/CTX124887">http://support.citrix.com/article/CTX124887</a> <span class="anchor" id="line-79"></span><span class="anchor" id="line-80"></span><p class="line862">nova-manage sm backend_delete &lt;backend-id&gt; <span class="anchor" id="line-81"></span><span class="anchor" id="line-82"></span><p class="line874">Examples: <span class="anchor" id="line-83"></span><span class="anchor" id="line-84"></span><p class="line874">nova-manage sm flavor_create gold "Not all that glitters" <span class="anchor" id="line-85"></span><span class="anchor" id="line-86"></span><p class="line874">nova-manage sm flavor_delete gold <span class="anchor" id="line-87"></span><span class="anchor" id="line-88"></span><p class="line874">nova-manage sm backend_add gold nfs name_label=toybox-renuka server=myserver serverpath=/local/scratch/myname <span class="anchor" id="line-89"></span><span class="anchor" id="line-90"></span><p class="line874">nova-manage sm backend_remove 1 <span class="anchor" id="line-91"></span><span class="anchor" id="line-92"></span><p class="line867">
+<h3 id="API_Changes">API Changes</h3>
+<span class="anchor" id="line-93"></span><p class="line862">As mentioned above, the API changes required to create/delete a volume<strong> </strong><em>of a particular flavor </em>will be deferred till the LUNR code is available. It is therefore not possible to create a volume for a particular flavor yet, although the code/design exists. <span class="anchor" id="line-94"></span><span class="anchor" id="line-95"></span><p class="line874">The existing euca-create-volume and euca-delete-volume commands should be used. <span class="anchor" id="line-96"></span><span class="anchor" id="line-97"></span><p class="line867">
+<h3 id="New_Tables">New Tables</h3>
+<span class="anchor" id="line-98"></span><p class="line874">SM Flavor: <span class="anchor" id="line-99"></span><div><table style="width: 534px"><tbody><tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 72px"><p class="line862">Field </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 83px"><p class="line862">Type </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 63px"><p class="line862">Null </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 63px"><p class="line862">Key </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 67px"><p class="line862">Default </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 99px"><p class="line862">Extra </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 72px"><span class="anchor" id="line-100"></span><p class="line862">created_at </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 83px"><p class="line862">datetime </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 63px"><p class="line862">YES </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 63px"><p class="line862"> </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 67px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 99px"><p class="line862"> </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 72px"><span class="anchor" id="line-101"></span><p class="line862">updated_at </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 83px"><p class="line862">datetime </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 63px"><p class="line862">YES </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 63px"><p class="line862"> </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 67px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 99px"><p class="line862"> </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 72px"><span class="anchor" id="line-102"></span><p class="line862">deleted_at </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 83px"><p class="line862">datetime </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 63px"><p class="line862">YES </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 63px"><p class="line862"> </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 67px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 99px"><p class="line862"> </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 72px"><span class="anchor" id="line-103"></span><p class="line862">deleted </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 83px"><p class="line862">tinyint(1) </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 63px"><p class="line862">YES </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 63px"><p class="line862"> </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 67px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 99px"><p class="line862"> </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 72px"><span class="anchor" id="line-104"></span><p class="line862">id </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 83px"><p class="line862">int(11) </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 63px"><p class="line862">NO </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 63px"><p class="line862">PRI </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 67px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 99px"><p class="line862">auto_increment </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 72px"><span class="anchor" id="line-105"></span><p class="line862">label </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 83px"><p class="line862">varchar(255) </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 63px"><p class="line862">YES </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 63px"><p class="line862"> </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 67px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 99px"><p class="line862"> </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 72px"><span class="anchor" id="line-106"></span><p class="line862">description </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 83px"><p class="line862">varchar(255) </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 63px"><p class="line862">YES </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 63px"><p class="line862"> </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 67px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 99px"><p class="line862"> </td>
+</tr>
+</tbody></table></div><span class="anchor" id="line-107"></span><span class="anchor" id="line-108"></span><span class="anchor" id="line-109"></span><span class="anchor" id="line-110"></span><span class="anchor" id="line-111"></span><p class="line874">Backend-config: <span class="anchor" id="line-112"></span><div><table style="page-break-before:always;           ; width: 548px"><tbody><tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 89px"><p class="line862">Field </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 91px"><p class="line862">Type </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 58px"><p class="line862">Null </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 60px"><p class="line862">Key </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 64px"><p class="line862">Default </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 99px"><p class="line862">Extra </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 89px"><span class="anchor" id="line-113"></span><p class="line862">created_at </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 91px"><p class="line862">datetime </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 58px"><p class="line862">YES </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 60px"><p class="line862"> </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 64px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 99px"><p class="line862"> </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 89px"><span class="anchor" id="line-114"></span><p class="line862">updated_at </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 91px"><p class="line862">datetime </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 58px"><p class="line862">YES </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 60px"><p class="line862"> </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 64px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 99px"><p class="line862"> </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 89px"><span class="anchor" id="line-115"></span><p class="line862">deleted_at </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 91px"><p class="line862">datetime </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 58px"><p class="line862">YES </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 60px"><p class="line862"> </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 64px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 99px"><p class="line862"> </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 89px"><span class="anchor" id="line-116"></span><p class="line862">deleted </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 91px"><p class="line862">tinyint(1) </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 58px"><p class="line862">YES </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 60px"><p class="line862"> </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 64px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 99px"><p class="line862"> </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 89px"><span class="anchor" id="line-117"></span><p class="line862">id </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 91px"><p class="line862">int(11) </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 58px"><p class="line862">NO </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 60px"><p class="line862">PRI </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 64px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 99px"><p class="line862">auto_increment </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 89px"><span class="anchor" id="line-118"></span><p class="line862">flavor_id </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 91px"><p class="line862">int(11) </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 58px"><p class="line862">NO </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 60px"><p class="line862">MUL </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 64px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 99px"><p class="line862"> </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 89px"><span class="anchor" id="line-119"></span><p class="line862">sr_uuid </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 91px"><p class="line862">varchar(255) </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 58px"><p class="line862">YES </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 60px"><p class="line862"> </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 64px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 99px"><p class="line862"> </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 89px"><span class="anchor" id="line-120"></span><p class="line862">sr_type </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 91px"><p class="line862">varchar(255) </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 58px"><p class="line862">YES </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 60px"><p class="line862"> </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 64px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 99px"><p class="line862"> </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 89px"><span class="anchor" id="line-121"></span><p class="line862">config_params </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 91px"><p class="line862">varchar(2047) </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 58px"><p class="line862">YES </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 60px"><p class="line862"> </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 64px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 99px"><p class="line862"> </td>
+</tr>
+</tbody></table></div><span class="anchor" id="line-122"></span><span class="anchor" id="line-123"></span><span class="anchor" id="line-124"></span><span class="anchor" id="line-125"></span><span class="anchor" id="line-126"></span><p class="line874">SM Volume: <span class="anchor" id="line-127"></span><div><table style="width: 517px"><tbody><tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 79px"><p class="line862">Field </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 102px"><p class="line862">Type </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 42px"><p class="line862">Null </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 69px"><p class="line862">Key </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 70px"><p class="line862">Default </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 69px"><p class="line862">Extra </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 79px"><span class="anchor" id="line-128"></span><p class="line862">created_at </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 102px"><p class="line862">datetime </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 42px"><p class="line862">YES </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 69px"><p class="line862"> </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 70px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 69px"><p class="line862"> </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 79px"><span class="anchor" id="line-129"></span><p class="line862">updated_at </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 102px"><p class="line862">datetime </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 42px"><p class="line862">YES </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 69px"><p class="line862"> </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 70px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 69px"><p class="line862"> </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 79px"><span class="anchor" id="line-130"></span><p class="line862">deleted_at </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 102px"><p class="line862">datetime </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 42px"><p class="line862">YES </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 69px"><p class="line862"> </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 70px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 69px"><p class="line862"> </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 79px"><span class="anchor" id="line-131"></span><p class="line862">deleted </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 102px"><p class="line862">tinyint(1) </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 42px"><p class="line862">YES </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 69px"><p class="line862"> </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 70px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 69px"><p class="line862"> </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 79px"><span class="anchor" id="line-132"></span><p class="line862">id </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 102px"><p class="line862">int(11) </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 42px"><p class="line862">NO </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 69px"><p class="line862">PRI </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 70px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 69px"><p class="line862"> </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 79px"><span class="anchor" id="line-133"></span><p class="line862">backend_id </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 102px"><p class="line862">int(11) </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 42px"><p class="line862">NO </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 69px"><p class="line862">MUL </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 70px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 69px"><p class="line862"> </td>
+</tr>
+<tr>  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 79px"><span class="anchor" id="line-134"></span><p class="line862">vdi_uuid </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 102px"><p class="line862">varchar(255) </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 42px"><p class="line862">YES </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 69px"><p class="line862"> </td>
+  <td style="border-width:1px medium 1px 1px; border-style:solid none solid solid; border-color:rgb(0, 0, 0) -moz-use-text-color rgb(0, 0, 0) rgb(0, 0, 0); padding:0in 0in 0in 0.08in;           ; width: 70px"><p class="line862">NULL </td>
+  <td style="border:1px solid rgb(0, 0, 0); padding:0in 0.08in;           ; width: 69px"><p class="line862"> </td>
+</tr>
+</tbody></table></div><span class="anchor" id="line-135"></span><span class="anchor" id="line-136"></span><span class="anchor" id="line-137"></span><span class="anchor" id="line-138"></span><span class="anchor" id="line-139"></span><p class="line867">
+<h3 id="Code_Changes">Code Changes</h3>
+<span class="anchor" id="line-140"></span><p class="line874">A new volume driver called XenSMDriver has been added to nova/volume. It leverages the xenapi  storage manager to control the available backends. Functions have been exposed to create/forget storage repositories and connect to them. <span class="anchor" id="line-141"></span><span class="anchor" id="line-142"></span><p class="line874">A do_setup function is added to volume driver in order to perform initialization (which includes creating backend repositories) when the service is started. <span class="anchor" id="line-143"></span><span class="anchor" id="line-144"></span><p class="line867">
+<h2 id="Test.2BAC8-Demo_Plan">Test/Demo Plan</h2>
+<span class="anchor" id="line-145"></span><p class="line874">Unit tests will be provided as code is developed. <span class="anchor" id="line-146"></span><span class="anchor" id="line-147"></span><p class="line867">
+<h2 id="Unresolved_issues">Unresolved issues</h2>
+<span class="anchor" id="line-148"></span><p class="line874">None at the time of writing <span class="anchor" id="line-149"></span><span class="anchor" id="line-150"></span><p class="line867">
+<h2 id="BoF_agenda_and_discussion">BoF agenda and discussion</h2>
+<span class="anchor" id="line-151"></span><p class="line874">Related topics: <span class="anchor" id="line-152"></span><span class="anchor" id="line-153"></span><ul><li>Having VM's root devices running on block storage <span class="anchor" id="line-154"></span></li><li>Thin provisioning <span class="anchor" id="line-155"></span></li><li>Fast cloning <span class="anchor" id="line-156"></span></li><li>Advanced volume API (Volume as a Service) <span class="anchor" id="line-157"></span></li><li><p class="line862">Fibre channel and <a class="nonexistent" href="/StorageLink">StorageLink</a> <span class="anchor" id="line-158"></span></li><li>Dedup <span class="anchor" id="line-159"></span><span class="anchor" id="line-160"></span></li></ul><p class="line867"><hr /><p class="line874"> <span class="anchor" id="line-161"></span><a href="/CategorySpec">CategorySpec</a> <span class="anchor" id="line-162"></span><span class="anchor" id="bottom"></span></div><p id="pageinfo" class="info" lang="en" dir="ltr">Wiki: xenapi-sm-volume-driver  (last edited 2011-07-20 21:05:02 by <span title="RenukaApte @ 207.47.50.254.static.nextweb.net[207.47.50.254]"><a class="nonexistent" href="/RenukaApte" title="RenukaApte @ 207.47.50.254.static.nextweb.net[207.47.50.254]">RenukaApte</a></span>)</p>
+
+<div id="pagebottom"></div>
+</div>
+
+
+<div id="footer">
+
+    <ul id="credits">
+    <li>The OpenStack project is provided under the Apache 2.0 license.
+    wiki.openstack.org is powered by <a href="http://moinmo.in">MoinMoin</a> and  <a href="http://www.rackspacecloud.com/">Rackspace Cloud Computing</a>.
+    </li>
+    </ul> 
+
+</div>
+</body>
+</html>
+

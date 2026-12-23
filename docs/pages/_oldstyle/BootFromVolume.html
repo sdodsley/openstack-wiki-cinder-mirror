@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>BootFromVolume - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / Pre-2013 wiki</div>
+<h1 class="wa-title">BootFromVolume</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2012-01-14<span class="wa-sep">|</span><a href="https://web.archive.org/web/20120114103134/http://wiki.openstack.org/BootFromVolume" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/BootFromVolume</div>
+<article class="wa-content"><span id="top"></span>
+<span id="line-1"></span><ul><li><p><strong>Launchpad Entry</strong>: <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/nova/+spec/boot-from-volume" class="wa-ext">boot-from-volume</a> <span id="line-2"></span></p></li><li><p><strong>Created</strong>: 2011-Apr-19 <span id="line-3"></span></p></li><li><p><strong>Contributors</strong>: Isaku Yamahata, Yoshiaki Tamura <span id="line-4"></span><span id="line-5"></span></p></li></ul><p>
+</p><h2 id="Summary">Summary</h2>
+<span id="line-6"></span><span id="line-7"></span><p>Suport EC2 EBS boot with both nova api and ec2 api <span id="line-8"></span><span id="line-9"></span></p><p>
+</p><h2 id="Release_Note">Release Note</h2>
+<span id="line-10"></span><span id="line-11"></span><p>When this is implemented, VM will be able to boot with volume attached as user specifies. <span id="line-12"></span>Some related commands and libraries needs to be latest one.(I'm testing it with euca2ools. I don't know about ec2 tools) <span id="line-13"></span>I'm using Ubuntu 11.04(natty) with some codes replaced. <span id="line-14"></span><span id="line-15"></span></p><ul><li>euca2ools <span id="line-16"></span><ul><li>lp:euca2ools rev 421  <span id="line-17"></span>I'm using the one from the repo which includes several bug fixes. <span id="line-18"></span>Maybe more bug fixes might come related to block device mapping. <span id="line-19"></span><span id="line-20"></span></li></ul></li><li>boto <span id="line-21"></span><ul><li><p>from the google repo. <a rel="noopener noreferrer" href="http://code.google.com/p/boto/" class="wa-ext">http://code.google.com/p/boto/</a> <span id="line-22"></span><a rel="noopener noreferrer" href="https://github.com/boto/boto/commit/6c9e5181193c829b926e5445a90508ba0375e009" class="wa-ext">https://github.com/boto/boto/commit/6c9e5181193c829b926e5445a90508ba0375e009</a> <span id="line-23"></span>or later.(which is newer than officital release 2.0b4) <span id="line-24"></span>It includes some bug fixes and requires python 2.7 or later. (it doesn't work with python 2.6) <span id="line-25"></span><span id="line-26"></span></p></li></ul></li><li>python 2.7 <span id="line-27"></span><ul><li>boto 2.0bN requires python 2.7 (or later), so I'm using Ubuntu 11.04(natty) <span id="line-28"></span>I'm not sure tt would be easy to use boto 2.0 on ubuntu 10.x which adopt python 2.6. <span id="line-29"></span><span id="line-30"></span></li></ul></li></ul><p>
+</p><h2 id="Rationale">Rationale</h2>
+<span id="line-31"></span><span id="line-32"></span><p>EC2 supports EBS-based boot and openstack doesn't have its counter part. <span id="line-33"></span>Amazon advocates EBS-based boot benefits than S3-based boot. For openstack, especially we would gain <span id="line-34"></span></p><ul><li>shorter boot time <span id="line-35"></span></li><li>persistent root partition <span id="line-36"></span><span id="line-37"></span></li></ul><p>
+</p><h2 id="User_stories">User stories</h2>
+<span id="line-38"></span><span id="line-39"></span><ul><li>User registers volume ids or snapshot ids to machine image or specify the ids at boot time. <span id="line-40"></span></li><li>User will see instances booted with volumes attached. <span id="line-41"></span><span id="line-42"></span></li></ul><p>
+</p><h2 id="Assumptions">Assumptions</h2>
+<span id="line-43"></span><span id="line-44"></span><p>For volume snapshot support, the following blueprints are assumed. <span id="line-45"></span></p><ul><li><p><a rel="noopener noreferrer" href="https://blueprints.launchpad.net/nova/+spec/snapshot-volume" class="wa-ext">volume snapshot</a> <span id="line-46"></span></p></li><li><p><a rel="noopener noreferrer" href="https://blueprints.launchpad.net/nova/+spec/clone-volume" class="wa-ext">clone volume</a> <span id="line-47"></span><span id="line-48"></span></p></li></ul><p>
+</p><h2 id="Design">Design</h2>
+<span id="line-49"></span><span id="line-50"></span><p>pass down the informations that is necessary for boot-from-volume will be passed down to compute <span id="line-51"></span>node and virt driver. During those pass, necessary action will be taken and db will be <span id="line-52"></span>updated accordingly. <span id="line-53"></span><span id="line-54"></span></p><p>
+</p><h2 id="Implementation">Implementation</h2>
+<span id="line-55"></span><span id="line-56"></span><ul><li>machine image support <span id="line-57"></span><ul><li>enhance machine image to allow volume id/snapshot id. <span id="line-58"></span></li></ul></li><li>volume db  <span id="line-59"></span><ul><li>add new column to allows delete-on-terminate <span id="line-60"></span></li></ul></li><li>User API <span id="line-61"></span><ul><li>ec2 api is already designed by Amazon. <span id="line-62"></span></li><li>nova api with json is to add volume like "volume": {"id":"7", "mountpoint":"/dev/vda"} <span id="line-63"></span></li></ul></li><li>api node <span id="line-64"></span><ul><li>parser enhance and pass down those infos compute-api updates volume db to tell compute node which <span id="line-65"></span>volumes to be used by changing its status into in-use. <span id="line-66"></span>For supporting ephemeral device or snapshot, more infos needs to be passed to compute node via db or somehow. <span id="line-67"></span>Currently volume db is used to avoid changing db schema. <span id="line-68"></span></li></ul></li><li>compute node <span id="line-69"></span><ul><li>Check if which volumes are attached. If snapshot ids are specify, create the volumes based on them. <span id="line-70"></span>Lastly tell virt driver so. <span id="line-71"></span></li></ul></li><li>When VM is terminated, delete the volume if delete-on-terminate is specified. <span id="line-72"></span><span id="line-73"></span></li></ul><p>
+</p><h3 id="UI_Changes">UI Changes</h3>
+<span id="line-74"></span><span id="line-75"></span><ul><li>AMI setting <span id="line-76"></span></li><li>creating instances <span id="line-77"></span><span id="line-78"></span></li></ul><p>
+</p><h3 id="Code_Changes">Code Changes</h3>
+<span id="line-79"></span><span id="line-80"></span><p>TBD <span id="line-81"></span>Code changes should include an overview of what needs to change, and in some cases even the specific details. <span id="line-82"></span><span id="line-83"></span></p><p>
+</p><h3 id="Migration">Migration</h3>
+<span id="line-84"></span><span id="line-85"></span><p>TBD <span id="line-86"></span>Include: <span id="line-87"></span></p><ul><li>data migration, if any <span id="line-88"></span></li><li>redirects from old URLs to new ones, if any <span id="line-89"></span></li><li>how users will be pointed to the new way of doing things, if necessary. <span id="line-90"></span><span id="line-91"></span></li></ul><p>
+</p><h2 id="Test.2BAC8-Demo_Plan">Test/Demo Plan</h2>
+<span id="line-92"></span><span id="line-93"></span><p>This need not be added or completed until the specification is nearing beta. <span id="line-94"></span><span id="line-95"></span></p><p>
+</p><h2 id="Unresolved_issues">Unresolved issues</h2>
+<span id="line-96"></span><span id="line-97"></span><ul><li>volume snapshot related stuff. <span id="line-98"></span><ul><li><p><a rel="noopener noreferrer" href="https://blueprints.launchpad.net/nova/+spec/snapshot-volume" class="wa-ext">volume snapshot</a> <span id="line-99"></span></p></li><li><p><a rel="noopener noreferrer" href="https://blueprints.launchpad.net/nova/+spec/clone-volume" class="wa-ext">clone volume</a> <span id="line-100"></span><span id="line-101"></span></p></li></ul></li><li>EC2 API: <span id="line-102"></span>At the moment EC2 API allows snapshot id to specify boot volume. However right now volume id is used. <span id="line-103"></span>As a result the patches for euca2ools is necessary which includes bug fix. <span id="line-104"></span><span id="line-105"></span></li></ul><p>
+</p><h2 id="BoF_agenda_and_discussion">BoF agenda and discussion</h2>
+<span id="line-106"></span><span id="line-107"></span><p>Use this section to take notes during the BoF; if you keep it in the approved spec, use it for summarising what was discussed and note any options that were rejected. <span id="line-108"></span><span id="line-109"></span></p><p><hr></p><p> <span id="line-110"></span><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/CategorySpec" class="wa-wb">CategorySpec</a> <span id="line-111"></span><span id="bottom"></span></p></article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>ThirdPartySystems/IBM DB2 CI BACK/ExcludedTests BACK - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../../index.html">wiki.openstack.org archive</a>
+<a href="../../../index.html">All pages</a>
+<a href="../../../ci-systems.html">CI systems</a>
+<a href="../../../files.html">Files</a>
+<form action="../../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../../index.html">All pages</a> / <a href="../../ThirdPartySystems.html">ThirdPartySystems</a> / IBM DB2 CI BACK</div>
+<h1 class="wa-title">ThirdPartySystems/IBM DB2 CI BACK/ExcludedTests BACK</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2021-10-25<span class="wa-sep">|</span><a href="https://web.archive.org/web/20211025131824/https://wiki.openstack.org/wiki/ThirdPartySystems/IBM_DB2_CI_BACK/ExcludedTests_BACK" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/ThirdPartySystems/IBM_DB2_CI_BACK/ExcludedTests_BACK<span class="wa-sep">|</span>Wiki revision 73203</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Project_nova"><span class="tocnumber">1</span> <span class="toctext">Project nova</span></a></li>
+<li class="toclevel-1"><a href="#Project_keystone"><span class="tocnumber">2</span> <span class="toctext">Project keystone</span></a></li>
+<li class="toclevel-1"><a href="#Project_glance"><span class="tocnumber">3</span> <span class="toctext">Project glance</span></a></li>
+<li class="toclevel-1"><a href="#Project_cinder"><span class="tocnumber">4</span> <span class="toctext">Project cinder</span></a></li>
+<li class="toclevel-1"><a href="#Project_neutron"><span class="tocnumber">5</span> <span class="toctext">Project neutron</span></a></li>
+<li class="toclevel-1"><a href="#Project_heat"><span class="tocnumber">6</span> <span class="toctext">Project heat</span></a></li>
+</ul>
+</div>
+
+<h2><span id="Project_nova" class="mw-headline">Project nova</span></h2>
+<p>None
+</p>
+<h2><span id="Project_keystone" class="mw-headline">Project keystone</span></h2>
+<p><b>Excluded Tests:</b>
+</p><p>None
+</p>
+<h2><span id="Project_glance" class="mw-headline">Project glance</span></h2>
+<p><b>Excluded Tests:</b>
+</p><p>tempest.api.image.v1.test_images.ListSnapshotImagesTest.test_index_server_id 
+</p><p>tempest.api.image.v1.test_images.ListSnapshotImagesTest.test_index_type
+</p><p>tempest.api.image.v1.test_images.ListSnapshotImagesTest.test_index_limit 
+</p><p>tempest.api.image.v1.test_images.ListSnapshotImagesTest.test_index_by_change_since 
+</p><p>Reason: Needs nova supporting db2 installed and keystone V3
+</p>
+<h2><span id="Project_cinder" class="mw-headline">Project cinder</span></h2>
+<p><b>Ingored Files:</b>
+</p><p>test_volumes_actions.py
+</p><p>Reason: Needs nova supporting db2 installed.
+</p><p>test_multi_backend.py
+</p><p>Reason: mutiple backend is not configured by devstack.
+</p><p><b>Excluded Tests:</b>
+</p><p>tempest.api.volume.admin.test_volumes_backup.VolumesBackupsTest.test_volume_backup_create_get_detailed_list_restore_delete
+</p><p>Reason: Needs swift supporting db2 installed
+</p>
+<h2><span id="Project_neutron" class="mw-headline">Project neutron</span></h2>
+<p>None
+</p>
+<h2><span id="Project_heat" class="mw-headline">Project heat</span></h2>
+<p>None
+</p>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

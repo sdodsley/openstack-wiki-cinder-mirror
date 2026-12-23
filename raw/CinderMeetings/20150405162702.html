@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="client-nojs">
+<head>
+<meta charset="UTF-8" />
+<title>CinderMeetings - OpenStack</title>
+<meta name="generator" content="MediaWiki 1.25wmf4" />
+<meta name="robots" content="noindex,nofollow" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)" />
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd" />
+<link rel="alternate" hreflang="x-default" href="/wiki/CinderMeetings" />
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/" />
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom" />
+<link rel="stylesheet" href="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=mediawiki.ui.button%7Cmobile.pagelist.styles%7Cskins.minerva.chrome.styles%7Cskins.minerva.content.styles%7Cskins.minerva.drawers.styles%7Cskins.minerva.tablet.styles&amp;only=styles&amp;skin=minerva&amp;target=mobile&amp;*" />
+<meta name="ResourceLoaderDynamicStyles" content="" />
+<script src="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=minerva&amp;target=mobile&amp;*"></script>
+<script>if(window.mw){
+mw.config.set({"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"CinderMeetings","wgTitle":"CinderMeetings","wgCurRevisionId":76616,"wgRevisionId":76616,"wgArticleId":309,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["Cinder","Meetings"],"wgBreakFrames":false,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"CinderMeetings","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"hidesig":true,"preview":false,"previewDialog":false,"publish":false},"wgULSAcceptLanguageList":[],"wgULSCurrentAutonym":"English","wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}","wgMFUseCentralAuthToken":false,"wgMFAjaxUploadProgressSupport":true,"wgMFAnonymousEditing":false,"wgMFPhotoUploadAppendToDesc":"","wgMFLeadPhotoUploadCssSelector":"img, .navbox","wgMFEnableCssAnimations":true,"wgMFPhotoUploadEndpoint":"","wgPreferredVariant":"en","wgIsPageEditable":false,"wgMFDeviceWidthTablet":768,"wgMFMode":"stable","wgMFCollapseSectionsByDefault":true,"wgTOC":true,"wgMFPageSections":true,"wgMFShowRedLinks":false,"wgMFThumbnailSizes":{"tiny":80,"small":150,"medium":300},"wgImagesDisabled":false,"wgUserCanUpload":false});
+}</script><script>if(window.mw){
+mw.loader.implement("user.options",function($,jQuery){mw.user.options.set({"ccmeonemails":0,"cols":80,"date":"default","diffonly":0,"disablemail":0,"editfont":"default","editondblclick":0,"editsectiononrightclick":0,"enotifminoredits":0,"enotifrevealaddr":0,"enotifusertalkpages":1,"enotifwatchlistpages":1,"extendwatchlist":1,"fancysig":0,"forceeditsummary":0,"gender":"unknown","hideminor":0,"hidepatrolled":0,"imagesize":2,"math":1,"minordefault":0,"newpageshidepatrolled":0,"nickname":"","norollbackdiff":0,"numberheadings":0,"previewonfirst":0,"previewontop":1,"rcdays":7,"rclimit":50,"rows":25,"showhiddencats":0,"shownumberswatching":1,"showtoolbar":1,"skin":"strapping","stubthreshold":0,"thumbsize":5,"underline":2,"uselivepreview":0,"usenewrc":1,"watchcreations":1,"watchdefault":1,"watchdeletion":0,"watchlistdays":3,"watchlisthideanons":0,"watchlisthidebots":0,"watchlisthideliu":0,"watchlisthideminor":0,"watchlisthideown":0,"watchlisthidepatrolled":0,"watchmoves":0,"watchrollback":0,
+"wllimit":250,"useeditwarning":1,"prefershttps":1,"openid-show-openid":true,"openid-userinfo-update-on-login-nickname":false,"openid-userinfo-update-on-login-email":false,"openid-userinfo-update-on-login-fullname":false,"openid-userinfo-update-on-login-language":false,"openid-userinfo-update-on-login-timezone":false,"usebetatoolbar":1,"usebetatoolbar-cgd":1,"translate":0,"translate-editlangs":"default","translate-recent-groups":"","translate-sandbox":"","echo-notify-show-link":true,"echo-show-alert":true,"echo-email-frequency":0,"echo-email-format":"plain-text","echo-subscriptions-email-system":true,"echo-subscriptions-web-system":true,"echo-subscriptions-email-user-rights":true,"echo-subscriptions-web-user-rights":true,"echo-subscriptions-email-other":false,"echo-subscriptions-web-other":true,"echo-subscriptions-email-edit-user-talk":false,"echo-subscriptions-web-edit-user-talk":true,"echo-subscriptions-email-reverted":false,"echo-subscriptions-web-reverted":true,
+"echo-subscriptions-email-article-linked":false,"echo-subscriptions-web-article-linked":false,"echo-subscriptions-email-mention":false,"echo-subscriptions-web-mention":true,"uls-preferences":"","language":"en","variant-gan":"gan","variant-iu":"iu","variant-kk":"kk","variant-ku":"ku","variant-shi":"shi","variant-sr":"sr","variant-tg":"tg","variant-uz":"uz","variant-zh":"zh","searchNs0":true,"searchNs1":false,"searchNs2":false,"searchNs3":false,"searchNs4":false,"searchNs5":false,"searchNs6":false,"searchNs7":false,"searchNs8":false,"searchNs9":false,"searchNs10":false,"searchNs11":false,"searchNs12":false,"searchNs13":false,"searchNs14":false,"searchNs15":false,"searchNs110":false,"searchNs111":false,"searchNs828":false,"searchNs829":false,"searchNs1198":false,"searchNs1199":false,"variant":"en"});},{},{});mw.loader.implement("user.tokens",function($,jQuery){mw.user.tokens.set({"editToken":"+\\","patrolToken":"+\\","watchToken":"+\\"});},{},{});
+/* cache key: openstack_wiki:resourceloader:filter:minify-js:7:9103c5351c1af08715851bded530c248 */
+}</script>
+<script>if(window.mw){
+mw.loader.load(["mediawiki.page.startup","mobile.head","mobile.site"]);
+}</script>
+<style type='text/css'>
+li#pt-openidlogin {
+background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+padding-left: 20px;
+text-transform: none;
+}
+</style>
+<meta name="viewport" content="initial-scale=1.0, user-scalable=yes, minimum-scale=0.25, maximum-scale=5.0" />
+</head>
+<body class="mediawiki ltr sitedir-ltr stable mw-mobile-mode skin-minerva action-view">
+		<div id="mw-mf-viewport">
+			<div id="mw-mf-page-left" class="navigation-drawer">
+						<ul>
+		<li><a href="/wiki/Main_Page" class="icon icon-text icon-home">Home</a></li><li><a href="/wiki/Special:Random/#/random" class="icon icon-text icon-random" id="randomButton">Random</a></li>		</ul>
+		<ul>
+		<li><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Special%3AWatchlist" class="icon icon-text icon-watchlist">Watchlist</a></li><li><a href="/w/index.php?title=Special:MobileOptions&amp;returnto=CinderMeetings" class="icon icon-text icon-settings">Settings</a></li><li><a href="/w/index.php?title=Special:UserLogin&amp;returnto=CinderMeetings&amp;returntoquery=welcome%3Dyes" class="icon icon-text icon-anon">Log in</a></li>		</ul>
+		<ul class="hlist">
+		<li><a href="/wiki/OpenStack:About">About OpenStack</a></li><li><a href="/wiki/OpenStack:General_disclaimer">Disclaimers</a></li>		</ul>
+					</div>
+			<div id="mw-mf-page-center">
+				<div id="siteNotice"></div>				<div class="header">
+					<a title="Open main menu" href="/wiki/Special:MobileMenu" class="icon icon-mainmenu" id="mw-mf-main-menu-button"></a>							<form action="/w/index.php" class="search-box">
+							<input type="search" name="search" placeholder="Search OpenStack" title="Search OpenStack [f]" accesskey="f" id="searchInput" class="search" autocomplete="off" /><input type="submit" name="fulltext" value="Search" title="Search the pages for this text" class="fulltext-search no-js-only icon icon-search" />							</form>
+											</div>
+				<div id="content_wrapper">
+				<a id="mw-mf-last-modified" data-timestamp="1427810970" href="/wiki/Special:History/CinderMeetings" data-user-name="Alex Meade" data-user-gender="unknown" class="top-bar truncated-text">Last modified on 31 March 2015, at 14:09</a>		<script>
+			if ( window.mw && mw.mobileFrontend ) { mw.mobileFrontend.emit( 'header-loaded' ); }
+		</script>
+				<div class="pre-content">
+			<h1 id="section_0">CinderMeetings</h1><ul id="page-actions" class="hlist"><li id="ca-edit" class="icon icon-edit icon-32px" title="Edit the lead section of this page."></li><li id="ca-talk" class="icon icon-talk icon-32px"><a href="/w/index.php?title=Talk:CinderMeetings&amp;action=edit&amp;redlink=1" title="Discussion about the content page [t]" accesskey="t">Discussion</a></li><li id="ca-watch" class="icon icon-watch icon-32px watch-this-article"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=CinderMeetings" title="Add this page to your watchlist [w]" accesskey="w"></a></li></ul>		</div>
+		<div id="content" class="content" lang="en" dir="ltr">			<div>
+</div><h1><span class="mw-headline" id="Weekly_Cinder_team_meeting">Weekly Cinder team meeting</span></h1><div>
+<p><b>NOTE MEETING TIME: Wed's at 16:00 UTC</b>
+</p><p>If you're interested in Cinder or Block Storage in general for OpenStack, we have a weekly meetings in <code>#openstack-meeting</code>, on Wednesdays at 16:00 UTC.  Please feel free to add items to the agenda below.  NOTE: When adding topics please include your IRC name so we know who's topic it is and how to get more info.
+</p>
+<h2><span class="mw-headline" id="Next_meeting">Next meeting</span></h2>
+<p><b>NOTE:</b> <i>Include your IRC nickname with your agenda items so that you can be called upon in the meeting and arrive at the meeting promptly if placing items in agenda. Please have any supporting links ready. You might want to put this on your calendar if you are adding items.</i>
+</p><p><b>April 1st, 2015 16:00 UTC</b>
+</p>
+<ul><li> Proposal to readd NetApp FC drivers (ameade)
+<ul><li> <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/NetApp-Kilo-Fibre-Channel">https://etherpad.openstack.org/p/NetApp-Kilo-Fibre-Channel</a></li></ul></li></ul>
+<p><br />
+</p>
+<h2><span class="mw-headline" id="Previous_meetings">Previous meetings</span></h2>
+<p><b>March 25th, 2015 16:00 UTC</b>
+</p>
+<ul><li> Future of tasflow in cinder
+<ul><li> <b>Led by:</b> abhishekk</li>
+<li> <a rel="nofollow" class="external free" href="http://www.mail-archive.com/openstack-dev@lists.openstack.org/msg46666.html">http://www.mail-archive.com/openstack-dev@lists.openstack.org/msg46666.html</a></li></ul></li>
+<li> CI Status Page:
+<ul><li> <b>Led by:</b> jungleboyj</li>
+<li> Currently this page:  <a rel="nofollow" class="external free" href="https://wiki.openstack.org/wiki/Cinder/tested-3rdParty-drivers">https://wiki.openstack.org/wiki/Cinder/tested-3rdParty-drivers</a> links here:  <a rel="nofollow" class="external free" href="https://wiki.openstack.org/wiki/Cinder/third-party-ci-status">https://wiki.openstack.org/wiki/Cinder/third-party-ci-status</a></li>
+<li> The status page either needs to be updated or we should link to Mike's spreadsheet.</li></ul></li>
+<li> Deadline for readding volume drivers and RC
+<ul><li> <b>Led by:</b> thingee</li></ul></li></ul>
+<p><b>March 18th, 2015 16:00 UTC</b>
+</p>
+<ul><li> Modifying existing migrations in <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/159854/">https://review.openstack.org/#/c/159854/</a> (DuncanT)
+<ul><li> I think in this case it is fine, but I'd like some more eyes on it please</li></ul></li>
+<li> Non-eventlet WSGI endpoint for cinder-api (e0ne)
+<ul><li> <a rel="nofollow" class="external free" href="http://lists.openstack.org/pipermail/openstack-dev/2015-February/057359.html">http://lists.openstack.org/pipermail/openstack-dev/2015-February/057359.html</a> - Keystone's thread</li>
+<li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/142659/">https://review.openstack.org/#/c/142659/</a> - new oslo.service library in Liberty</li></ul></li>
+<li> Proposing changes for Liberty (jungleboyj)
+<ul><li> Process for proposing changes for Liberty?</li>
+<li> Submit BP and indicate it is for Liberty?</li>
+<li> Mark patch as WIP?</li></ul></li>
+<li> Bugs triage (e0ne)
+<ul><li> Just a reminder for it</li>
+<li> There are 135 bugs with 'new' status and with 'undecided' importance
+<ul><li> There isn't much consistency around how to determine importance of bugs even just looking at <a rel="nofollow" class="external free" href="https://launchpad.net/cinder/+milestone/kilo-3">https://launchpad.net/cinder/+milestone/kilo-3</a> . How should people be categorizing these?  Driver bugs especially are scattered randomly between Low and Critical.</li></ul></li>
+<li> Should we announce Bugs Triage Day in openstack-dev?</li></ul></li></ul>
+<p><b>March 11th, 2015 16:00 UTC</b>
+</p>
+<ul><li> Cinder supports several target objects now for the lvm driver.   Where are those different targets getting CI'd&#160;?
+<ul><li> <b>Submitted by:</b> Walt (hemna)</li>
+<li> Interested Parties<code>anish</code></li>
+<li> when new targets get submitted, how can we ensure that they actually work.   We need to think about integrating the different target objects with lvm for tempest tests
+<ul><li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/158829/">https://review.openstack.org/#/c/158829/</a></li></ul></li></ul></li></ul>
+<ul><li>Make public Volume Snapshots
+<ul><li> Create public snapshots.</li>
+<li> Modify snapshot permission (make it private or public) by owner only</li>
+<li> Other users can create volume with the public snapshot but can't reset the permission</li>
+<li> Interested Parties<code>Rakesh_Mishra</code> <code> Rushi </code>
+<ul><li> BluePrint&#160;:<a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/125045/">https://review.openstack.org/#/c/125045/</a>
+<ul><li>Patch&#160;: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/159372/">https://review.openstack.org/#/c/159372/</a></li></ul></li></ul></li></ul></li></ul>
+<ul><li> FFE request for NFS backup
+<ul><li><b>Submitted by:</b> Tom Barron (tbarron)</li>
+<li> Blueprint spec merged Jan. 19.
+<ul><li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/130858">https://review.openstack.org/#/c/130858</a></li></ul></li>
+<li> The review in question has two core +2s but awaited a dependent change.
+<ul><li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/149726">https://review.openstack.org/#/c/149726</a> (the review in question)</li>
+<li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/149725">https://review.openstack.org/#/c/149725</a> (the dependent review)</li></ul></li>
+<li> Formal email request has been sent to the dev list, this is just a heads up and opportunity for Q&amp;A.</li></ul></li></ul>
+<p><b>March 4th, 2015 16:00 UTC</b>
+</p>
+<ul><li> The usual warning: CI systems need to note that review.openstack.org IP is changing, so firewalls might need updating
+<ul><li>READ: <a rel="nofollow" class="external free" href="http://lists.openstack.org/pipermail/openstack-dev/2015-February/056508.html">http://lists.openstack.org/pipermail/openstack-dev/2015-February/056508.html</a></li>
+<li> ACTION: If you have a firewall that blocks port 29418/tcp, be sure to start the process to get it updated, otherwise you may not be able to subscribe to the gerrit event stream.</li>
+<li> How to read the gerrit event stream: <a rel="nofollow" class="external free" href="http://ci.openstack.org/third_party.html#reading-the-event-stream">http://ci.openstack.org/third_party.html#reading-the-event-stream</a></li>
+<li> Update 2-24: Infra team will setup a netcat hello-world on new gerrit port 29418 to aid with testing firewall egress rules
+<ul><li> <a rel="nofollow" class="external free" href="http://eavesdrop.openstack.org/meetings/infra/2015/infra.2015-02-24-19.01.txt">http://eavesdrop.openstack.org/meetings/infra/2015/infra.2015-02-24-19.01.txt</a></li></ul></li>
+<li> Update 3-3: Infra team setup the netcat server. Use this command to test:<br /></li></ul></li></ul>
+<p><br />
+telnet 104.130.159.134 29418<br />
+</p><p><br />
+You should get this output if everything works:<br />
+</p><p><br />
+Trying 104.130.159.134...<br />
+</p><p>Connected to 104.130.159.134.<br />
+</p><p>Escape character is '^]'.<br />
+</p><p><br />
+</p>
+<ul><li> Reminder about daylight savings time (in the USA) and how it will affect next week's meeting.</li></ul>
+<ul><li> Vendor driver documentation changes
+<ul><li> <b>Led by:</b> smcginnis</li>
+<li> (May need to drop off early so adding this early in the agenda. Sorry for inserting myself ahead of others. Should just take a minute.)</li>
+<li> New vendor driver documentation guidelines approved: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/133372/">https://review.openstack.org/#/c/133372/</a></li>
+<li> Please update driver documentation maintainer contact info here: <a rel="nofollow" class="external free" href="https://wiki.openstack.org/wiki/Documentation/VendorDrivers">https://wiki.openstack.org/wiki/Documentation/VendorDrivers</a></li></ul></li></ul>
+<ul><li> Following up modifying volume image metadata
+<ul><li> <b>Led by:</b> davechen</li>
+<li> Remove snapshot related changes: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/160147/">https://review.openstack.org/#/c/160147/</a> (SPEC); <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/147077/">https://review.openstack.org/#/c/147077/</a> (CLI)</li>
+<li> Props protection: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/160090/">https://review.openstack.org/#/c/160090/</a> (Role based properties protection); <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/160145/">https://review.openstack.org/#/c/160145/</a> (Policies based properties protection)</li></ul></li></ul>
+<ul><li> OpenStack Infra: add non-voting Sheepdog test job to cinder check pipeline
+<ul><li> <b>Led by:</b> kazum</li>
+<li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/153868/">https://review.openstack.org/#/c/153868/</a></li></ul></li></ul>
+<ul><li> Porting volume drivers to use ABCmeta 
+<ul><li> <b>Led by:</b> mkoderer, DuncanT</li>
+<li> Main patch was merged: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/127455/">https://review.openstack.org/#/c/127455/</a></li>
+<li> Manager change in discussion: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/138999/">https://review.openstack.org/#/c/138999/</a></li>
+<li> Porting of drivers:
+<ul><li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/q/project:openstack/cinder+branch:master+topic:bp/abc-volume-drivers,n,z">https://review.openstack.org/#/q/project:openstack/cinder+branch:master+topic:bp/abc-volume-drivers,n,z</a></li></ul></li></ul></li></ul>
+<ul><li> Move to oslo_log is coming!
+<ul><li> <b>Led by:</b> jungleboyj, DuncanT, e0ne</li>
+<li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/157441">https://review.openstack.org/#/c/157441</a></li>
+<li> Need to get the patch in for Kilo.  Planning to do it as soon as the March 10th deadline passes.</li>
+<li> Unfortunately will cause may merge conflicts.</li></ul></li></ul>
+<ul><li> Replication follow up from last meeting
+<ul><li> <b>Led by:</b> jungleboyj</li>
+<li> After further internal discussion we have decided to hold off on the GPFS and Storwize patches for replication.</li>
+<li> Want to use the time to focus on getting the V2 design put together and moved forward as early as possible in L.</li></ul></li></ul>
+<ul><li> Generic volume migration consensus
+<ul><li> <b>Led by:</b> jbernard</li>
+<li> The volume migration patch is available for review <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/135002/">https://review.openstack.org/#/c/135002/</a></li>
+<li> Winston has posted an alternative approach <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/161094/">https://review.openstack.org/#/c/161094/</a> that I would like to get agreement on before I begin rework, as K is drawing near.</li></ul></li></ul>
+<p><b>Feb 25th, 2015 16:00 UTC</b>
+</p>
+<ul><li> Display dates with tz info with API change
+<ul><li> <b>Led by:</b> yuriy_n17</li>
+<li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/156552/">https://review.openstack.org/#/c/156552/</a></li></ul></li>
+<li> Notice only: 3rd Party CI - Important Action required
+<ul><li> Led by: asselin</li>
+<li> READ: <a rel="nofollow" class="external free" href="http://lists.openstack.org/pipermail/openstack-dev/2015-February/056508.html">http://lists.openstack.org/pipermail/openstack-dev/2015-February/056508.html</a></li>
+<li> ACTION: If you have a firewall that blocks port 29418/tcp, be sure to start the process to get it updated, otherwise you may not be able to subscribe to the gerrit event stream.</li>
+<li> How to read the gerrit event stream: <a rel="nofollow" class="external free" href="http://ci.openstack.org/third_party.html#reading-the-event-stream">http://ci.openstack.org/third_party.html#reading-the-event-stream</a></li>
+<li> Update 2-24: Infra team will setup a netcat hello-world on new gerrit port 29418 to aid with testing firewall egress rules
+<ul><li> <a rel="nofollow" class="external free" href="http://eavesdrop.openstack.org/meetings/infra/2015/infra.2015-02-24-19.01.txt">http://eavesdrop.openstack.org/meetings/infra/2015/infra.2015-02-24-19.01.txt</a></li></ul></li></ul></li>
+<li> Approach to bug 1409012
+<ul><li> <b>Led by:</b> dulek, DuncanT</li>
+<li> <a rel="nofollow" class="external free" href="https://bugs.launchpad.net/cinder/+bug/1409012">https://bugs.launchpad.net/cinder/+bug/1409012</a></li>
+<li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/158623/">https://review.openstack.org/#/c/158623/</a> - patch fixing scheduler requests for metrics</li>
+<li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/156219/">https://review.openstack.org/#/c/156219/</a> - patch delaying requests received by scheduler in 60-second-wide window after service start</li></ul></li></ul>
+<p><br />
+<b>Feb 18th, 2015 16:00 UTC</b>
+</p>
+<ul><li> 3rd Party CI - Important Action required
+<ul><li> <b>Led by:</b> asselin</li>
+<li> READ: <a rel="nofollow" class="external free" href="http://lists.openstack.org/pipermail/openstack-dev/2015-February/056508.html">http://lists.openstack.org/pipermail/openstack-dev/2015-February/056508.html</a></li>
+<li> ACTION: If you have a firewall that blocks port 29418/tcp, be sure to start the process to get it updated, otherwise you may not be able to subscribe to the gerrit event stream.</li>
+<li> How to read the gerrit event stream: <a rel="nofollow" class="external free" href="http://ci.openstack.org/third_party.html#reading-the-event-stream">http://ci.openstack.org/third_party.html#reading-the-event-stream</a></li></ul></li>
+<li> Volume Replication Plan Going Forward
+<ul><li>  <b>Led by:</b> jungleboyj</li>
+<li> We have started reviewing Reliplication V2 Plan</li>
+<li> Have a number of drivers and proposed drivers that work with the existing replication.</li>
+<li> Propose getting the proposed patches merged.</li></ul></li>
+<li> Standard Capabilities
+<ul><li> <b>Led by:</b> thingee</li>
+<li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/150511/">https://review.openstack.org/#/c/150511/</a></li></ul></li>
+<li> Driver Filters and Goodness Weighers
+<ul><li> <b>Led by:</b> thingee</li>
+<li> <a rel="nofollow" class="external free" href="http://lists.openstack.org/pipermail/openstack-operators/2015-February/006218.html">http://lists.openstack.org/pipermail/openstack-operators/2015-February/006218.html</a></li></ul></li></ul>
+<p><br />
+<b>Feb 11th, 2015 16:00 UTC</b>
+</p>
+<ul><li> Cinder State Management
+<ul><li> <b>Led by:</b> vilobhmm [ Vilobh Meshram ]</li>
+<li> Merits of each approach and would like to discuss/take inputs on the convergence of the two approaches.</li>
+<li> <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/cinder-enforcement-of-states">https://etherpad.openstack.org/p/cinder-enforcement-of-states</a>  - Microstates </li>
+<li> <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/cinder-kilo-persistance-workflow-status">https://etherpad.openstack.org/p/cinder-kilo-persistance-workflow-status</a>  -  Persistance Workflow Status</li></ul></li>
+<li> Local File Locks Removal from Volume Manager Update
+<ul><li> <b>Led by:</b> leeantho</li>
+<li> spec:  <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/149894/">https://review.openstack.org/#/c/149894/</a></li>
+<li> bp:  <a rel="nofollow" class="external free" href="https://blueprints.launchpad.net/cinder/+spec/remove-volume-manager-locks">https://blueprints.launchpad.net/cinder/+spec/remove-volume-manager-locks</a></li>
+<li> wip patch:  <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/153748/">https://review.openstack.org/#/c/153748/</a></li>
+<li> Looking for feedback on current approach and possible alternatives.</li></ul></li>
+<li> APIs for modifying volume and shapshot image metadata Update
+<ul><li> <b>Led by:</b> davechen</li>
+<li> spec:  <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/136253/">https://review.openstack.org/#/c/136253/</a></li>
+<li> IMPL: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/147077/">https://review.openstack.org/#/c/147077/</a> (CLI); <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/147726/">https://review.openstack.org/#/c/147726/</a> (volume); <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/149163/(snapshot)">https://review.openstack.org/#/c/149163/(snapshot)</a></li>
+<li> status update and hope to see if there is any big mistakes</li></ul></li>
+<li> Return request ID to caller
+<ul><li> <b>Led by:</b> abhishekk</li>
+<li> cinder-specs: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/132161/7/">https://review.openstack.org/#/c/132161/7/</a></li>
+<li> cinder-client patch: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/152075/">https://review.openstack.org/#/c/152075/</a></li>
+<li> Working on creating cross-project specs (openstack-specs)</li>
+<li> Looking for feedback on current approach and possible alternatives.</li></ul></li>
+<li> Driver filters and Goodness Functions
+<ul><li> <b>Led by:</b> thingee</li>
+<li> <a rel="nofollow" class="external free" href="http://lists.openstack.org/pipermail/openstack-operators/2015-February/006218.html">http://lists.openstack.org/pipermail/openstack-operators/2015-February/006218.html</a></li></ul></li></ul>
+<p><b>Feb 4th, 2015 16:00 UTC</b>
+</p>
+<ul><li> Oversubscribed for K3
+<ul><li> <b>Led by:</b> thingee</li>
+<li> <a rel="nofollow" class="external free" href="https://launchpad.net/cinder/+milestone/kilo-3">https://launchpad.net/cinder/+milestone/kilo-3</a></li></ul></li>
+<li> Volume Replication Update:
+<ul><li> Have collected the existing documentation here:  <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/cinder-replication-redoc">https://etherpad.openstack.org/p/cinder-replication-redoc</a></li>
+<li> Looking for feedback and what improvements are needed.</li>
+<li> Have updated spec proposed here:  <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/152735/">https://review.openstack.org/#/c/152735/</a></li></ul></li>
+<li> What is a driver in Cinder -  Reminder of k-1 deadline
+<ul><li> <b>Led by:</b> thingee</li>
+<li> <a rel="nofollow" class="external free" href="http://lists.openstack.org/pipermail/openstack-dev/2014-October/049512.html">http://lists.openstack.org/pipermail/openstack-dev/2014-October/049512.html</a></li></ul></li></ul>
+<p><b>Jan 21st, 2015 16:00 UTC</b>
+</p>
+<ul><li> Sharing volume snapshots
+<ul><li> <b>Led by:</b> rushiagr</li>
+<li> <a rel="nofollow" class="external free" href="https://blueprints.launchpad.net/cinder/+spec/snapshot-sharing">https://blueprints.launchpad.net/cinder/+spec/snapshot-sharing</a></li></ul></li>
+<li> Additional requirements with Third Party CI
+<ul><li> <b>Led by:</b> Mike Perez (thingee)</li>
+<li> How long can a system be down? How many warnings to the maintainer before the driver is considered inactive?</li>
+<li> What response time do we expect?</li></ul></li>
+<li> Target drivers - DRBD transport layer Nova
+<ul><li> <b>Led by:</b> Philipp Marek (flip214)</li>
+<li> Currently the Nova node that shall use the storage isn't available on create_export. Should it be? Is that information available at this point?</li>
+<li> There's already some keys in the volume parameter: "'attach_time': None, 'attached_host': None, "</li>
+<li> provider_location is too small to store all storage nodes and other data; enlarge to 4kB?</li>
+<li> cinder/brick/initiator/connector.py factory() used, AND cinder/volume/target/drbd.py&#160;??</li>
+<li> Only provider_location as a string gets passed around, no structured data? (Passing to Nova, too)</li></ul></li>
+<li> Persistent TaskFlow workflows
+<ul><li> <b>Led by:</b> Michal Dulko (dulek)</li>
+<li> Discuss the idea and BPs.</li>
+<li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/147879/">https://review.openstack.org/#/c/147879/</a> - and dependent blueprints.</li></ul></li></ul>
+<p><b>Jan 14th, 2015 16:00 UTC</b>
+</p>
+<ul><li> Kilo Third Party CI Deadline Confusion
+<ul><li> <b>Led by:</b> thingee
+<ul><li> <a rel="nofollow" class="external free" href="http://lists.openstack.org/pipermail/openstack-dev/2015-January/054101.html">http://lists.openstack.org/pipermail/openstack-dev/2015-January/054101.html</a></li>
+<li> <a rel="nofollow" class="external free" href="http://eavesdrop.openstack.org/meetings/cinder/2014/cinder.2014-11-19-16.00.html">http://eavesdrop.openstack.org/meetings/cinder/2014/cinder.2014-11-19-16.00.html</a></li></ul></li></ul></li>
+<li> Fixing allocated_capacity in Cinder
+<ul><li> <b>Led by</b>: jgriffith or thingee</li>
+<li> <a rel="nofollow" class="external free" href="https://bugs.launchpad.net/cinder/+bug/1408763/comments/1">https://bugs.launchpad.net/cinder/+bug/1408763/comments/1</a></li></ul></li>
+<li> Kilo feature freeze
+<ul><li> <b>Led by:</b> thingee</li></ul></li>
+<li> Sharing volume snapshots
+<ul><li> <b>Led by:</b> rushiagr</li>
+<li> <a rel="nofollow" class="external free" href="https://blueprints.launchpad.net/cinder/+spec/snapshot-sharing">https://blueprints.launchpad.net/cinder/+spec/snapshot-sharing</a></li></ul></li></ul>
+<p><b>Jan 7th, 2015 16:00 UTC</b>
+</p>
+<ul><li> What makes a unit test valid (<a rel="nofollow" class="external free" href="https://bugs.launchpad.net/cinder/+bug/1404339">https://bugs.launchpad.net/cinder/+bug/1404339</a>)
+<ul><li> <b>Led by:</b> jgriffith</li></ul></li>
+<li> Game plan for seperation of Target drivers (<a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/135139/">https://review.openstack.org/#/c/135139/</a>)
+<ul><li> <b>Led by:</b> jgriffith</li></ul></li>
+<li> Update on Oslo namespace changes:  - jungleboyj
+<ul><li> <a rel="nofollow" class="external free" href="http://git.openstack.org/cgit/openstack/oslo-specs/plain/specs/kilo/drop-namespace-packages.rst">http://git.openstack.org/cgit/openstack/oslo-specs/plain/specs/kilo/drop-namespace-packages.rst</a></li>
+<li> Change for oslo.concurrency to oslo_concurrency:  <a rel="nofollow" class="external free" href="https://github.com/openstack/cinder/commit/8ddcf590b98182eaf7dcfc46f1d8d5b888d2eac9">https://github.com/openstack/cinder/commit/8ddcf590b98182eaf7dcfc46f1d8d5b888d2eac9</a></li>
+<li> I will be merging change for oslo.config to oslo_config later this week.</li></ul></li>
+<li> Request to review logging standards documentation - jungleboyj
+<ul><li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/132552/">https://review.openstack.org/#/c/132552/</a></li></ul></li>
+<li> Where to do" replica array configuration" analysis for volume replication, driver or general part&#160;? - TaoBai
+<ul><li>There is some conflict between Avishay and Duncan's review comments, see the two solutions below:
+<ul><li><a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/145113/1/cinder/volume/drivers/san/san.py">https://review.openstack.org/#/c/145113/1/cinder/volume/drivers/san/san.py</a>  Line:77 Duncan's comments</li>
+<li><a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/144080/1/cinder/volume/drivers/ibm/storwize_svc/__init__.py">https://review.openstack.org/#/c/144080/1/cinder/volume/drivers/ibm/storwize_svc/__init__.py</a>   Line:125 Avishay's comments</li></ul></li></ul></li>
+<li> Mid-Cycle meetup in Austin - jungleboyj
+<ul><li> Just a couple weeks away.  Has everyone registered?</li>
+<li> <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/cinder-kilo-midcycle-meetup">https://etherpad.openstack.org/p/cinder-kilo-midcycle-meetup</a></li></ul></li>
+<li> Request quick resolution for <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/133102/">https://review.openstack.org/#/c/133102/</a> - deepakcs
+<ul><li> Needed for upstream Cinder-GlusterFS CI to work</li>
+<li> sdague puts a dep on <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/142805/">https://review.openstack.org/#/c/142805/</a> (devstack plugins)</li></ul></li></ul>
+<p><b>Dec 17th, 2014 16:00 UTC</b>
+</p>
+<ul><li> Volume deletion while snapshots exist
+<ul><li> <b>Led by:</b> smatzek</li>
+<li> Kilo blueprint: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/133822/">https://review.openstack.org/#/c/133822/</a></li>
+<li> EMC VMAX FC and IBM SVC FC volume drivers implement Cinder snapshots as whole standalone volumes</li></ul></li>
+<li> Return request ID to caller
+<ul><li> <b>Led by:</b> abhijeetm</li>
+<li> Reference: <a rel="nofollow" class="external free" href="http://lists.openstack.org/pipermail/openstack-dev/2014-December/052822.html">http://lists.openstack.org/pipermail/openstack-dev/2014-December/052822.html</a></li></ul></li>
+<li> Reopen discussion of "RemoteFS configuration improvements"
+<ul><li> <b>Led by:</b> erlon</li>
+<li> SPEC: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/133173/">https://review.openstack.org/#/c/133173/</a></li>
+<li> Summary of the problems: <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/remotefs-improvments">https://etherpad.openstack.org/p/remotefs-improvments</a></li></ul></li>
+<li> Cinder unit test coverage improvement
+<ul><li> <b>Led by:</b> winston-d</li></ul></li></ul>
+<p><b>Dec 10th, 2014 16:00 UTC</b>
+</p>
+<ul><li> Abstract interface for volume drivers
+<ul><li> <b>Led by:</b> thingee or mkoderer</li>
+<li> cinder.volume.driver changes: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/127455/">https://review.openstack.org/#/c/127455/</a></li>
+<li> Example of applying the interface to the RBD driver: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/138661/2/cinder/volume/drivers/rbd.py">https://review.openstack.org/#/c/138661/2/cinder/volume/drivers/rbd.py</a></li>
+<li> Want to know how to configure consistency group. ie create , delete and what changes needed in the conf files. <a rel="nofollow" class="external free" href="https://bugs.launchpad.net/bugs/1400392">https://bugs.launchpad.net/bugs/1400392</a></li>
+<li> How to configure the lioadm or tgtadm for cinder juno. (For our own driver) <a rel="nofollow" class="external free" href="https://bugs.launchpad.net/bugs/1399921">https://bugs.launchpad.net/bugs/1399921</a></li></ul></li>
+<li> CI for zone drivers?
+<ul><li> <b>Led by:</b> jnrao</li></ul></li>
+<li> NFS/posix backup drivers again
+<ul><li> <b>Led by:</b> tbarron and kfox1111</li>
+<li> "posix" implementation: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/82996/">https://review.openstack.org/#/c/82996/</a></li>
+<li> "chunking" base class implementation: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/139737/">https://review.openstack.org/#/c/139737/</a></li>
+<li> blueprint spec: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/130858/">https://review.openstack.org/#/c/130858/</a></li>
+<li> original "nfs" implementation: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/138234">https://review.openstack.org/#/c/138234</a></li></ul></li>
+<li> Discuss implementation direction of PureISCSIDriver CHAP support changes
+<ul><li> <b>Led by:</b> patrickeast</li>
+<li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/137175/">https://review.openstack.org/#/c/137175/</a></li>
+<li> Summary of the problems &amp; FAQ: <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/pureiscsi-chap-faq">https://etherpad.openstack.org/p/pureiscsi-chap-faq</a></li></ul></li>
+<li> Discuss database cleanup status and priorities
+<ul><li> <b>Led by:</b> e0ne</li>
+<li> <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/cinder-kilo-db-cleanup">https://etherpad.openstack.org/p/cinder-kilo-db-cleanup</a></li></ul></li>
+<li> Discuss HA issues mentioned by Ops during the summit
+<ul><li> <b>Led by:</b> dulek</li>
+<li> <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/kilo-crossproject-ha-integration">https://etherpad.openstack.org/p/kilo-crossproject-ha-integration</a> (Cinder section specifically)</li></ul></li>
+<li> Third Party CI updates
+<ul><li> <b>Led by:</b> asselin</li>
+<li> Would like to invite Cinder third party ci "operators" to third party ci meeting: <a rel="nofollow" class="external free" href="https://wiki.openstack.org/wiki/Meetings/ThirdParty">https://wiki.openstack.org/wiki/Meetings/ThirdParty</a></li>
+<li> Meeting time change is proposed on mailing list. Vote here: <a rel="nofollow" class="external free" href="http://lists.openstack.org/pipermail/openstack-dev/2014-December/052546.html">http://lists.openstack.org/pipermail/openstack-dev/2014-December/052546.html</a></li>
+<li> Asselin is proposing an in-tree 3rd party ci solution. Idea well received in 3rd party ci &amp; infra meetings. Please review spec and/or let me know your interest. 
+<ul><li> Gerrit topic "thirdpartyci" query: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/q/topic:thirdpartyci,n,z">https://review.openstack.org/#/q/topic:thirdpartyci,n,z</a></li></ul></li></ul></li></ul>
+<p><b>Dec 3rd, 2014 16:00 UTC</b>
+</p>
+<ul><li> Should #openstack-cinder IRC be archived?
+<ul><li> <b>Led by:</b> scottda</li>
+<li> It is not present in <a rel="nofollow" class="external free" href="http://eavesdrop.openstack.org/irclogs/">http://eavesdrop.openstack.org/irclogs/</a></li>
+<li> Infra room indicated a resolution at this meeting would make things happen</li></ul></li>
+<li> Continue the discussion on over subscription
+<ul><li> <b>Led by:</b> xyang</li>
+<li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/129342/">https://review.openstack.org/#/c/129342/</a></li></ul></li>
+<li> Discussion on the current status of  this spec "Support Modifying Volume Image Metadata"
+<ul><li> <b>Led by:</b> davechen</li>
+<li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/136253/">https://review.openstack.org/#/c/136253/</a></li></ul></li>
+<li> Posix backup driver replaces NFS backup driver
+<ul><li> NFS backup driver: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/138234/1">https://review.openstack.org/#/c/138234/1</a>
+<ul><li> Kevin Fox views the Posix backup driver as a replacement to NFS <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/130858/">https://review.openstack.org/#/c/130858/</a></li></ul></li>
+<li> Posix backup driver: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/82996/">https://review.openstack.org/#/c/82996/</a></li></ul></li>
+<li> RemoteFS snapshots
+<ul><li>  <b>Led by:</b> kaisers</li>
+<li> <a rel="nofollow" class="external free" href="https://blueprints.launchpad.net/cinder/+spec/remotefs-snaps">https://blueprints.launchpad.net/cinder/+spec/remotefs-snaps</a></li>
+<li> Some parts of refactoring functionality from RemoteFS based drivers to the parent class have been done, we would like to complete the refactoring in the next weeks
+<ul><li> Currently the addition of new drivers produces code duplication (e.g. <a rel="nofollow" class="external free" href="https://blueprints.launchpad.net/cinder/+spec/quobyte-usp-driver">https://blueprints.launchpad.net/cinder/+spec/quobyte-usp-driver</a>)</li>
+<li> Work will be based on aspects discussed in a previous meeting  (<a rel="nofollow" class="external free" href="http://eavesdrop.openstack.org/meetings/cinder/2014/cinder.2014-05-21-16.00.log.txt">http://eavesdrop.openstack.org/meetings/cinder/2014/cinder.2014-05-21-16.00.log.txt</a> , 1655h+)</li></ul></li></ul></li></ul>
+<p><b>Nov 26th, 2014 16:00 UTC</b>
+</p>
+<ul><li> Volume status polling
+<ul><li> <b>Led by:</b> TobiasE1</li>
+<li> Cinder spec: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/132225/">https://review.openstack.org/#/c/132225/</a></li>
+<li> Nova spec: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/135367/">https://review.openstack.org/#/c/135367/</a></li>
+<li> This is related to the reset-state blueprint</li></ul></li>
+<li> Over-Subscription Alternative
+<ul><li> <b>Led by:</b> bswartz</li>
+<li> Cinder spec: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/129342/">https://review.openstack.org/#/c/129342/</a> (xyang: Discussed at the design summit in Paris)</li></ul></li></ul>
+<p><b>Nov 19th, 2014 16:00 UTC</b>
+</p>
+<ul><li> 3rd party CI
+<ul><li> <b>Led by:</b> DuncanT</li>
+<li> Current blockers? <a rel="nofollow" class="external free" href="https://wiki.openstack.org/wiki/Cinder/third-party-ci-status">https://wiki.openstack.org/wiki/Cinder/third-party-ci-status</a></li>
+<li> Pencil in a new cutoff date?</li>
+<li> Dashboard - initial discussion at <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/Third-Party-CI-Dashboard-InitialPlanning">https://etherpad.openstack.org/p/Third-Party-CI-Dashboard-InitialPlanning</a></li></ul></li>
+<li> Kilo mid-cycle meet-up:
+<ul><li> <b>Led by:</b> JungleboyJ</li>
+<li> IBM has started planning the event and needs to know how many people are planning on attending.  (Need to figure out how big a room to have.)</li>
+<li> Please sign up here if planning to attend: <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/cinder-kilo-midcycle-meetup">https://etherpad.openstack.org/p/cinder-kilo-midcycle-meetup</a></li></ul></li>
+<li> What to do about cinder.conf.sample
+<ul><li> <b>Led by:</b> JungleboyJ</li>
+<li> If we can't get rid of it, how do we keep it from breaking the gate?</li></ul></li>
+<li> Volume metadata having semantic meaning to Cinder
+<ul><li> <b>Led by:</b> DuncanT</li>
+<li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/102511/">https://review.openstack.org/#/c/102511/</a></li></ul></li>
+<li> Discuss how to cleanup stuck volumes (creating/deleting/attaching/detaching)
+<ul><li> <b>Led by:</b> scottda</li>
+<li> <a rel="nofollow" class="external free" href="https://blueprints.launchpad.net/cinder/+spec/reset-state-with-driver">https://blueprints.launchpad.net/cinder/+spec/reset-state-with-driver</a></li>
+<li> Is there interest in *any* solution?</li>
+<li> Alternatives to proposed blueprint</li></ul></li>
+<li> Are changes to the Cinder V1 API still worth the trouble?
+<ul><li> <b>Led by:</b> pwehrle</li>
+<li> changes are submitted changing both v1 and v2 of the Cinder API (<a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/133383/">https://review.openstack.org/#/c/133383/</a>, <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/132657/">https://review.openstack.org/#/c/132657/</a>)</li>
+<li> the Cinder V1 API is deprecated in Juno (<a rel="nofollow" class="external free" href="https://wiki.openstack.org/wiki/ReleaseNotes/Juno">https://wiki.openstack.org/wiki/ReleaseNotes/Juno</a>)</li>
+<li> are (backward compatible) changes just discouraged or outright forbidden?</li></ul></li>
+<li> Backport NFS security bugfix to stable/juno and stable/icehouse
+<ul><li> <b>Led by:</b> bswartz</li>
+<li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/107693/">https://review.openstack.org/#/c/107693/</a></li></ul></li></ul>
+<p><b>Nov 12th, 2014 16:00 UTC</b>
+</p>
+<ul><li> Cancelled since the summit just happened last week. We'll meet again November 19th.</li></ul>
+<p><b>Nov 5th, 2014</b>
+</p>
+<ul><li> No meeting - Openstack Summit in Paris</li></ul>
+<p><b>Oct 29th, 2014 16:00 UTC</b>
+</p>
+<ul><li> Discuss the brick spec/effort for Kilo 
+<ul><li> <b>Led by:</b> hemna</li>
+<li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/129069/">https://review.openstack.org/#/c/129069/</a></li>
+<li> eharney has some input here as well (see review)</li></ul></li>
+<li> Discuss the volume type extra specs cinder-spec
+<ul><li> <b>Led by:</b> hemna</li>
+<li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/127646/">https://review.openstack.org/#/c/127646/</a></li></ul></li>
+<li> Discuss the differential backup patch (Murali)
+<ul><li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/110068/">https://review.openstack.org/#/c/110068/</a></li></ul></li>
+<li> Discuss updating <a rel="nofollow" class="external free" href="https://wiki.openstack.org/wiki/Cinder/tested-3rdParty-drivers">https://wiki.openstack.org/wiki/Cinder/tested-3rdParty-drivers</a>
+<ul><li> <b>Led by:</b> patrickeast</li></ul></li>
+<li> Project suggestions for OpenStack OPW
+<ul><li> <b>Led by:</b> thingee</li>
+<li> <a rel="nofollow" class="external free" href="https://wiki.openstack.org/wiki/OutreachProgramForWomen/Ideas">https://wiki.openstack.org/wiki/OutreachProgramForWomen/Ideas</a></li></ul></li>
+<li> Liaison for Cinder third party CI
+<ul><li> <b>Led by:</b> thingee</li>
+<li> Problem: The OpenStack Infra team has to deal with questions from all projects on how to setup a third party CI.</li>
+<li> Idea #1: Is anyone willing to help the Infra team?
+<ul><li> Ideally this person already has their third party ci.</li>
+<li> Will be pinged on IRC from infra when someone has a question with third party CI help in Cinder.</li>
+<li> Should watch infra mailing list for Cinder related CI questions.
+<ul><li> If there are requests to reenable a CI, this person should be able to verify that things have been more stable and give the OK so infra can turn things on.</li></ul></li></ul></li></ul></li></ul>
+<p><b>Oct 22nd, 2014 16:00 UTC</b>
+</p>
+<ul><li> Discuss kilo summit design session <a rel="nofollow" class="external text" href="https://etherpad.openstack.org/p/kilo-cinder-summit-topics">proposals</a> for the cinder track</li>
+<li> <b>Led by:</b> thingee</li></ul>
+<p><br />
+<b>Oct 14th, 2014 16:00 UTC</b>
+</p>
+<ul><li> Still Need Cross Project Oslo Liason
+<ul><li> <b>Signup:</b> <a rel="nofollow" class="external free" href="https://wiki.openstack.org/wiki/CrossProjectLiaisons">https://wiki.openstack.org/wiki/CrossProjectLiaisons</a></li></ul></li>
+<li> Thirdparty CI voting permissions
+<ul><li> <b>Led by:</b> patrickeast</li>
+<li> <b>Discussion:</b> <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/cinder-meeting-20141008">https://etherpad.openstack.org/p/cinder-meeting-20141008</a></li></ul></li>
+<li> State Machine
+<ul><li> <b>Led by:</b> thingee</li>
+<li> <b>Previous Discussion:</b> <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/juno-cinder-state-and-workflow-management">https://etherpad.openstack.org/p/juno-cinder-state-and-workflow-management</a></li>
+<li> <b>Spec:</b> <a rel="nofollow" class="external free" href="https://github.com/openstack/cinder-specs/blob/master/specs/juno/create-states.rst">https://github.com/openstack/cinder-specs/blob/master/specs/juno/create-states.rst</a></li>
+<li> <b>Outstanding Patches:</b>
+<ul><li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/110434/17">https://review.openstack.org/#/c/110434/17</a></li>
+<li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/124205/">https://review.openstack.org/#/c/124205/</a></li></ul></li></ul></li>
+<li> Update on Rolling Upgrades
+<ul><li> <b>Led by:</b> Duncan</li></ul></li>
+<li> Close off on design for NFS Security
+<ul><li> <b>Led by:</b> glenng</li>
+<li> <b>Review:</b> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/107693/">https://review.openstack.org/#/c/107693/</a></li></ul></li>
+<li> Cinder Kilo Stabilization
+<ul><li> <b>Led by:</b> hemna and thingee</li>
+<li> <b>Discussion:</b> <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/cinder-kilo-stabilisation-work">https://etherpad.openstack.org/p/cinder-kilo-stabilisation-work</a></li>
+<li> Still need volunteers for (in order of priority):
+<ul><li> Fix Database Abuse</li>
+<li> Fix TODOs: <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/cinder-kilo-todos-cleanup">https://etherpad.openstack.org/p/cinder-kilo-todos-cleanup</a></li></ul></li></ul></li>
+<li> Review Cinder specs for Kilo Release
+<ul><li> <b>Led by:</b> thingee</li></ul></li></ul>
+<p><br />
+<b>Oct 8th, 2014 16:00 UTC</b>
+</p>
+<ul><li> Thirdparty CI voting permissions (patrickeast)
+<ul><li> I wanted to discuss criteria for getting permission and the process for Cinder driver CI's to get there</li></ul></li>
+<li> Introduce a nice way of accessing up-to-date information on Cinder drivers
+<ul><li> I wanted to discuss a new workflow of updating drivers information for maintainers (irina_pov).</li></ul></li>
+<li> Oslo Project Liaison for Kilo Release <a rel="nofollow" class="external text" href="http://www.mail-archive.com/openstack-dev@lists.openstack.org/msg37015.html">Mailing List Post</a> |  <a rel="nofollow" class="external text" href="https://wiki.openstack.org/wiki/CrossProjectLiaisons">Signup</a> thingee</li>
+<li> <a rel="nofollow" class="external text" href="https://review.openstack.org/#/q/project:+openstack/cinder-specs+status:+open+label:Verified%253E%253D1%252Cjenkins+NOT+label:Code-Review%252Cself,n,z">Review Cinder specs for Kilo Release</a> thingee</li>
+<li> <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/cinder-kilo-stabilisation-work">https://etherpad.openstack.org/p/cinder-kilo-stabilisation-work</a></li>
+<li> Discussion and review of NFS Security: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/107693/">https://review.openstack.org/#/c/107693/</a></li></ul>
+<p><br />
+<b>Oct 1st, 2014 16:00 UTC</b>
+</p>
+<ul><li> Kilo Stabilization effort <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/cinder-kilo-stabilisation-work">https://etherpad.openstack.org/p/cinder-kilo-stabilisation-work</a></li>
+<li> Discussion and review of NFS Security: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/107693/">https://review.openstack.org/#/c/107693/</a></li></ul>
+<p><br />
+<b>Sep 24th, 2014 16:00 UTC</b>
+</p>
+<ul><li> Remove XenAPI driver (<a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/123162/">https://review.openstack.org/#/c/123162/</a>)  (DuncanT)
+<ul><li> Should we go through deprecation?</li>
+<li> There's an HP MSA driver that is unmaintained, unCIed and as far as we know unused, so we need a policy
+<ul><li> Might have found a maintainer (DuncanT)</li></ul></li></ul></li></ul>
+<ul><li> Please remember we're coming up to RC so lots of testing and bug fixing please, not just getting stuff ready for Kilo opening!</li></ul>
+<p><br />
+<b>Sep 17th, 2014 16:00 UTC</b>
+</p>
+<ul><li> FFEs - status (DuncanT or JGriffith)
+<ul><li> Are they all merged yet?
+<ul><li>Looks like yes according to the list on <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/juno-cinder-approved-ffes">https://etherpad.openstack.org/p/juno-cinder-approved-ffes</a></li></ul></li>
+<li> Are we going to go -2 things that need to wait now?</li>
+<li> Avoiding submarine features (AKA that's a feature not a bug)</li></ul></li>
+<li> Hot issues - what is really affecting people? (DuncanT or JGriffith)</li>
+<li> 3rd Party CI Status wiki (jungleboyj)
+<ul><li> <a rel="nofollow" class="external free" href="https://wiki.openstack.org/wiki/Cinder/third-party-ci-status">https://wiki.openstack.org/wiki/Cinder/third-party-ci-status</a></li>
+<li> Is this up to date?</li></ul></li></ul>
+<p><br />
+<b>Sep 10th, 2014 16:00 UTC</b>
+</p>
+<ul><li> Manage/Unmanage of non-integer GB size volumes (bswartz)</li>
+<li> Remove hard dep on osprofiler for services (eharney)
+<ul><li> Prefer for RC1 because waiting until Kilo misses some of the benefit</li>
+<li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/120455/">https://review.openstack.org/#/c/120455/</a></li></ul></li>
+<li> Kilo Stabilization work <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/cinder-kilo-stabilisation-work">https://etherpad.openstack.org/p/cinder-kilo-stabilisation-work</a> (hemna)</li>
+<li> Splitting the client into cinder-client and cinder-admin-client (DuncanT)</li></ul>
+<p><br />
+<b>Sep 3rd, 2014 16:00 UTC</b>
+</p>
+<ul><li> Moving Brick out of Cinder (e0ne)
+<ul><li> <a rel="nofollow" class="external free" href="http://lists.openstack.org/pipermail/openstack-dev/2014-September/044608.html">http://lists.openstack.org/pipermail/openstack-dev/2014-September/044608.html</a></li>
+<li>  <a rel="nofollow" class="external free" href="https://wiki.openstack.org/wiki/CinderBrick">https://wiki.openstack.org/wiki/CinderBrick</a></li></ul></li>
+<li> Cinder CI Tests Fibre Channel Passthrough &amp; Nodepool works! (asselin)
+<ul><li> Big thanks to Rahul Verma (HP, UC Berkeley) for working out the FC passthrough scripts &amp; Walter Boring (irc:hemna) for FC expertise &amp; debugging assistance.</li>
+<li> Still needs cleanup/documentation: <a rel="nofollow" class="external free" href="https://github.com/rasselin/os-ext-testing/blob/master/puppet/modules/os_ext_testing/templates/jenkins_job_builder/config/macros-fc.yaml.erb">https://github.com/rasselin/os-ext-testing/blob/master/puppet/modules/os_ext_testing/templates/jenkins_job_builder/config/macros-fc.yaml.erb</a></li></ul></li>
+<li> What are the cutoffs dates for Kilo? (jungleboyj)
+<ul><li> No new drivers after Kilo1?</li>
+<li> No new driver feature implementation?</li></ul></li>
+<li> <a rel="nofollow" class="external free" href="https://bugs.launchpad.net/cinder/+bug/1289931">https://bugs.launchpad.net/cinder/+bug/1289931</a> - DuncanT</li></ul>
+<p><br />
+<b>Aug 27th, 2014 16:00 UTC</b>
+(Some problems with the bot, so minutes are incomplete)
+</p>
+<ul><li> <a rel="nofollow" class="external free" href="https://review.openstack.org/111659">https://review.openstack.org/111659</a> - DuncanT
+<ul><li> Should cinder be doing this, or should cinder remain an API that does exactly what it says on the tin and let neutron/nova be 'smarter' if it wants?</li>
+<li> Should we be changing API behaviour? Should we be changing it just before milestone 3?</li></ul></li></ul>
+<p><br />
+<b>Aug 20th, 2014 16:00 UTC</b>
+</p>
+<ul><li> FPF Tomorrow Aug 21'st (jgriffith)</li>
+<li> Time to start thinking about the Summit and how to be more effective with our time there (jgriffith)</li>
+<li> The idea of a maintenance/ish release (jgriffith)</li>
+<li> Volume replication (ronenkat)
+<ul><li> The patch - <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/113054/11">https://review.openstack.org/#/c/113054/11</a></li>
+<li> Depends on <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/115078/">https://review.openstack.org/#/c/115078/</a> to fix pylint error</li>
+<li> Reference replication implementation for IBM Storwize as an example - <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/112224/4/">https://review.openstack.org/#/c/112224/4/</a></li></ul></li>
+<li> MAINTAINERS file (DuncanT)
+<ul><li> <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/cinder-driver-maintainers">https://etherpad.openstack.org/p/cinder-driver-maintainers</a></li></ul></li>
+<li> Simple CI
+<ul><li> <a rel="nofollow" class="external free" href="https://github.com/Funcan/kiss-ci">https://github.com/Funcan/kiss-ci</a> (Code will be up any moment now)</li></ul></li></ul>
+<p><br />
+<b>Aug 13th, 2014 16:00 UTC</b>
+</p><p>NO MEETING TODAY, MID CYCLE MEETUP
+</p><p><b>Aug 6th, 2014 16:00 UTC</b>
+</p>
+<ul><li> Cinder mid cycle meetup next week August 12-14 (scottda)
+<ul><li> <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/CinderMidCycleMeetupAug2014">https://etherpad.openstack.org/p/CinderMidCycleMeetupAug2014</a> </li>
+<li> HP site should be set. Ping scottda with any issues/problems/concerns</li>
+<li> Virtual meetup will need to be taken care of</li></ul></li>
+<li> Volume replication (ronenkat)
+<ul><li> Alternative approach based on jgriffith driver based replication: <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/juno-cinder-volume-replication-apparochs">https://etherpad.openstack.org/p/juno-cinder-volume-replication-apparochs</a></li></ul></li></ul>
+<p><b>July 30'th, 2014 16:00 UTC</b>
+</p>
+<ul><li> Planning cinderclient tag for Thursday morning July 31'st, let's catch up on client changes and testing prior to that (jgriffith)</li>
+<li> Breaking the inheritance between data and control path in Volume drivers <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/105923/">https://review.openstack.org/#/c/105923/</a> (jgriffith)</li>
+<li> Consistency groups <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/104732/">https://review.openstack.org/#/c/104732/</a> (xyang)</li>
+<li> Hitachi Block Storage cinder driver <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/90379/">https://review.openstack.org/#/c/90379/</a> (saguchi)</li>
+<li> Volume replication <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/106718/">https://review.openstack.org/#/c/106718/</a> (ronenkat)
+<ul><li> 17:00 UTC - Volume replication driver owner overview and Q &amp; A</li>
+<li> Callin information: passcode:  6406941    call-in numbers: <a rel="nofollow" class="external free" href="https://www.teleconference.att.com/servlet/glbAccess?process=1&amp;accessCode=6406941&amp;accessNumber=1809417783#C2">https://www.teleconference.att.com/servlet/glbAccess?process=1&amp;accessCode=6406941&amp;accessNumber=1809417783#C2</a></li></ul></li>
+<li> NFS secure option -- default to 666 vs 660 vs force admin choice (bswartz)</li>
+<li> It is code cleanup tag merge week (DuncanT)
+<ul><li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/q/project:openstack/cinder+comment:code_cleanup_batching+-status:merged,n,z">https://review.openstack.org/#/q/project:openstack/cinder+comment:code_cleanup_batching+-status:merged,n,z</a></li></ul></li></ul>
+<p><b>July 23th, 2014 16:00 UTC</b>
+</p>
+<ul><li> J2 Milestone (DuncanT)
+<ul><li> JGriffith favours a freeze exception for all drivers taht currently have code / BP up, but bouncing all new ones </li>
+<li> Review priorities
+<ul><li> Driver specs</li>
+<li> CG groups - a big change that requires driver changes, so needs lots of eyes and time for driver maintainers to do their thing too:  <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/104743/">https://review.openstack.org/#/c/104743/</a></li>
+<li> Pool scheduling - <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/98715/">https://review.openstack.org/#/c/98715/</a></li>
+<li> Others?</li></ul></li></ul></li>
+<li> Plug for weekly 3rd Party CI meeting (Mondays at 18:00 UTC [1 pm Central]) (jungelboyj)
+<ul><li> I attended this week's meeting and gave a high level status.  They are looking for more participation.</li></ul></li>
+<li> ProphetStor Cinder drivers (stevetan)
+<ul><li> Get feedback on progress of our DPL driver and documentation required <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/95829/">https://review.openstack.org/#/c/95829/</a></li>
+<li> Get direction from community for our Federator SDS driver <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/99616/">https://review.openstack.org/#/c/99616/</a></li></ul></li>
+<li> Volume replication - work in progress (ronenkat)
+<ul><li> <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/106718/2">https://review.openstack.org/#/c/106718/2</a></li></ul></li>
+<li> NFS Security, if there's time.
+<ul><li> <a rel="nofollow" class="external free" href="https://blueprints.launchpad.net/cinder/+spec/secure-nfs">https://blueprints.launchpad.net/cinder/+spec/secure-nfs</a></li></ul></li></ul>
+<p><b>July 16th, 2014 16:00 UTC</b>
+</p>
+<ul><li> Putting the fun back into cinder development.
+<ul><li>  There's been a mailing list thread recently about how nit-picky reviews are getting about typos, white space and the like, and how it is a motivation killer. I'm inclinded to agree - the formatting of the doc strings, fullstops at the end of comments etc doesn't actually improve the code much at all, and getting a -1 for it is a buzz kill of the highest order. Should we leave that sort of thing to the gate, and say that if there is no hacking check for it then it isn't important in general? (DuncanT)</li></ul></li></ul>
+<ul><li> How to proceed with cinder/openstack requirements? python-dbus for <a rel="nofollow" class="external free" href="https://review.openstack.org/99013">https://review.openstack.org/99013</a>, see mailing list conclusion <a rel="nofollow" class="external free" href="http://lists.openstack.org/pipermail/openstack-dev/2014-July/040182.html">http://lists.openstack.org/pipermail/openstack-dev/2014-July/040182.html</a> (flip214)</li>
+<li> code churn, not sure where/when to start, fear of merge conflicts (flip214)</li></ul>
+<ul><li> Hitachi Block Storage cinder driver (tsekiyama)
+<ul><li> We want to get some feedback about how we can make this forward</li>
+<li> Review: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/90379/">https://review.openstack.org/#/c/90379/</a></li></ul></li></ul>
+<ul><li> Log translations <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/105665/">https://review.openstack.org/#/c/105665/</a> is still stuck - any thoughts? Options I can see: (DuncanT)
+<ul><li> A better technical solution - should be possible where the message format is not expanded outside the logging call i.e.:</li></ul></li></ul>
+<p>Ok:
+</p>
+<pre>   
+    LOG.warning(&quot;The flubigar id %d exploded messily&quot;, flu_id)
+    
+</pre>
+<p>Not ok:
+</p>
+<pre>   
+    msg = _(&quot;The flubigar id %d exploded messily&quot;) % flu_id
+    LOG.warning(msg)
+    
+</pre>
+<ul><li><ul><li> We don't break up our message categories
+<ul><li> This makes life harder for the translation team, makes us inconsistent with Openstack in general but keeps the code from descending into ugliness</li></ul></li>
+<li> Related discussion on enabling translation (jungleboyj):
+<ul><li> Have two patches awaiting approval:  Explicit import of _() <a rel="nofollow" class="external free" href="https://review.openstack.org/105315">https://review.openstack.org/105315</a> and enable lazy translation:  <a rel="nofollow" class="external free" href="https://review.openstack.org/105561">https://review.openstack.org/105561</a></li>
+<li> Need to get these merged so we are running with the changes.</li></ul></li></ul></li>
+<li> 3rd Party CI (jungleboyj):
+<ul><li> Clarification on when drivers are going to be removed.</li></ul></li></ul>
+<h2><span class="mw-headline" id="Previous_meetings_2">Previous meetings</span></h2>
+<p><b>July 9, 2014 16:00 UTC</b>
+</p>
+<ul><li> flip214 to jgriffith: Status of Separation of Connectors from Driver/Device Interface?</li>
+<li> Quick check: Is everybody happy in principle with the text of <a rel="nofollow" class="external free" href="https://wiki.openstack.org/wiki/CinderCodeCleanupPatches">https://wiki.openstack.org/wiki/CinderCodeCleanupPatches</a>&#160;? (DuncanT)</li></ul>
+<p><br />
+<b>July 2nd, 2014 16:00 UTC</b>
+</p>
+<ul><li> Batching up mechanical code cleanup until the one week after each milestone (DuncanT)
+<ul><li> See <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/102872/">https://review.openstack.org/#/c/102872/</a> for example and <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/101847">https://review.openstack.org/#/c/101847</a></li>
+<li> Log translations and hacking fixes fall into this class</li>
+<li> Means you only take one bit hit per milestone for rebases</li>
+<li> Does require some tracking so they don't get missed (and I will suck at said tracking, enviably)</li></ul></li>
+<li> LVM: Support a volume-group on shared storage (mtanino)
+<ul><li> Want to quickly discuss the driver benefit, driver comparison, performance(P8-P14): <a rel="nofollow" class="external free" href="https://wiki.openstack.org/w/images/0/08/Cinder-Support_LVM_on_a_sharedLU.pdf">https://wiki.openstack.org/w/images/0/08/Cinder-Support_LVM_on_a_sharedLU.pdf</a></li>
+<li> Review comments? <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/92479/">https://review.openstack.org/#/c/92479/</a></li></ul></li>
+<li> Cinder Third Party CI Names (asselin)
+<ul><li> Online discussion of this thread: <a rel="nofollow" class="external free" href="http://lists.openstack.org/pipermail/openstack-dev/2014-July/039103.html">http://lists.openstack.org/pipermail/openstack-dev/2014-July/039103.html</a></li></ul></li></ul>
+<p><b>June 25th, 2014 16:00 UTC</b>
+</p>
+<ul><li> Consistency groups [xyang]
+<ul><li> Cinder spec review: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/96665/">https://review.openstack.org/#/c/96665/</a></li></ul></li>
+<li> CI status [xyang]
+<ul><li> <a rel="nofollow" class="external text" href="http://www.mail-archive.com/openstack-dev@lists.openstack.org/msg26258.html">Third-Party CI Issue (asselin): direct access to review.openstack.org port 29418 required</a>l</li></ul></li>
+<li> Pools implementation [navneet]
+<ul><li> Comparison etherpad <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/cinder-pool-impl-comparison">https://etherpad.openstack.org/p/cinder-pool-impl-comparison</a></li>
+<li> Decision to select implementation</li></ul></li>
+<li> keystoneclient integration with cinderclient [hrybacki / ayoung]
+<ul><li> Discuss integration and collaboration possibilities</li></ul></li></ul>
+<p><br />
+</p><p><b>June 18th, 2014 16:00 UTC</b>
+</p>
+<ul><li> It's review day&#160;!?! [jdg]</li>
+<li> Mid cycle meetup plans/updates [jdg]
+<ul><li> <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/CinderMidCycleMeetupAug2014">https://etherpad.openstack.org/p/CinderMidCycleMeetupAug2014</a></li></ul></li>
+<li> Separation of Connectors from Driver/Device Interface (status update) [jdg]</li>
+<li> Updates on 3'rd party CI [jdg]</li>
+<li> Things we need to decide upon (not today, but do your homework for next week)
+<ul><li> Software Define Storage layers/drivers</li>
+<li> Pools implementation</li></ul></li></ul>
+<p><b>June 11th, 2014 16:00 UTC</b>
+</p>
+<ul><li> Volume replication (ronenkat)
+<ul><li> Blueprint and spec review/comments? <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/98308">https://review.openstack.org/#/c/98308</a></li></ul></li>
+<li> oslo.db (jungleboyj)
+<ul><li> Want to quickly discuss the review out there for this: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/77125/">https://review.openstack.org/#/c/77125/</a></li>
+<li> Move to current oslo.db? Wait for library work?</li></ul></li>
+<li> oslo logging discussion (jungleboyj)
+<ul><li> Removing translation of debug messages</li>
+<li> Adding _LE, _LI, _LW</li></ul></li>
+<li> 3rd party cinder ci (asselin)
+<ul><li> Looking for volunteers to test out my fork of jaypipe's 3rd party ci setup which has support for nodepool &amp; http proxies.</li>
+<li> <a rel="nofollow" class="external free" href="https://github.com/rasselin/os-ext-testing">https://github.com/rasselin/os-ext-testing</a></li>
+<li> <a rel="nofollow" class="external free" href="https://github.com/rasselin/os-ext-testing-data">https://github.com/rasselin/os-ext-testing-data</a></li>
+<li> <a rel="nofollow" class="external text" href="http://www.mail-archive.com/openstack-dev@lists.openstack.org/msg26258.html">Third-Party CI Issue: direct access to review.openstack.org port 29418 required</a>l</li></ul></li>
+<li> HDS HNAS Cinder drivers (sombrafam)
+<ul><li> As we are trying check-in for quite a while, we want to get some feedback on the missing steps</li>
+<li> First thread: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/74371/">https://review.openstack.org/#/c/74371/</a></li>
+<li> Continuation: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/82505/">https://review.openstack.org/#/c/82505/</a></li>
+<li> Current thread in discussion: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/84244/">https://review.openstack.org/#/c/84244/</a></li></ul></li>
+<li> Mid-cyce Sprint (scottda)
+<ul><li> HP in Fort Collins, CO can host on site</li>
+<li> The thought was 10-20 developers</li>
+<li> Large room is available July 14,15,17,18, 21-25, 27-Aug 1 ... Other options exist</li></ul></li>
+<li> Backend Pools (navneet)
+<ul><li> which way to go? There are two WIPs.</li>
+<li> comparisons between the two approaches? Any wiki/etherpad present or to be prepared for documenting opinions?</li></ul></li></ul>
+<p><b>June 4th, 2014 16:00 UTC</b>
+</p>
+<ul><li> Volume backup modification (navneet)
+<ul><li> Blueprint and spec review/comments? <a rel="nofollow" class="external free" href="https://blueprints.launchpad.net/cinder/+spec/vol-backup-service-per-backend">https://blueprints.launchpad.net/cinder/+spec/vol-backup-service-per-backend</a></li></ul></li>
+<li> Dynamic multi pool (navneet)
+<ul><li> Review comments? <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/85760/">https://review.openstack.org/#/c/85760/</a></li>
+<li> Implementation approach comparison.</li></ul></li>
+<li> 3rd party ci (asselin)
+<ul><li> I have a conflict with another meeting, but my WIP to add nodepool into jaypipe's 3rd party ci solution is available here: <a rel="nofollow" class="external free" href="https://github.com/rasselin/os-ext-testing/tree/nodepool">https://github.com/rasselin/os-ext-testing/tree/nodepool</a></li></ul></li>
+<li> oslo.db (jungleboyj)
+<ul><li> Want to quickly discuss the review out there for this:  <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/77125/">https://review.openstack.org/#/c/77125/</a></li>
+<li> Move to current oslo.db?  Wait for library work?</li>
+<li> Need to drop off the meeting about 40 minutes in so if we can cover before then it would be appreciated. &#160;:-)</li></ul></li></ul>
+<p><b>May 28th, 2014 16:00 UTC</b>
+</p>
+<ul><li> 3rd Party CI (jungleboyj)
+<ul><li> What tempest test cases to run?</li>
+<li> iSCSI only?  What about for FC only drivers then?</li>
+<li> Progress on where to record results?</li></ul></li>
+<li> SSH host keys (jungleboyj)
+<ul><li> <a rel="nofollow" class="external free" href="https://launchpad.net/bugs/1320050">https://launchpad.net/bugs/1320050</a> and <a rel="nofollow" class="external free" href="https://bugs.launchpad.net/cinder/+bug/1320056">https://bugs.launchpad.net/cinder/+bug/1320056</a></li>
+<li> Need plan to get this addressed by all drivers using SSH. (New config options?)</li>
+<li> Way to get this backported to Havana?</li></ul></li>
+<li> Dynamic multi-pools (navneet)
+<ul><li> Status and WIP review (<a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/85760/">https://review.openstack.org/#/c/85760/</a>)</li>
+<li> Back manager design improvement/rewriting for better rpc message handling.</li>
+<li> Back up service for multi pools.</li></ul></li>
+<li> cinder-specs (jgriffith)
+<ul><li> Specs repo is live</li>
+<li> Process</li>
+<li> Reviews</li></ul></li></ul>
+<p><b>May 21st, 2014 16:00 UTC</b>
+</p>
+<ul><li> Consistency Groups (xyang)
+<ul><li> A few people have concerns on the restriction of one volume type per CG.  Should we allow one CG to have multiple volume types on the same backend?  Let's discuss about it.</li></ul></li>
+<li> Third-Party CI (jgriffith)
+<ul><li> Who's started, who's planning to and how can we help support each other to get this going smoothly</li></ul></li>
+<li> Moving GlusterFS snapshot code into the NFS RemoteFs driver (mberlin)
+<ul><li> The GlusterFS snapshot code using qcow2 snapshots is useful for all file based storage systems. I would volunteer to move the GlusterFS snapshot code into the general RemoteFs driver - making it easier to get <a rel="nofollow" class="external text" href="https://review.openstack.org/#/c/94186/">our driver</a> accepted&#160;;-)</li>
+<li> Eric Harney is fine with this and planned to do this for Juno anyway (<a rel="nofollow" class="external text" href="https://blueprints.launchpad.net/cinder/+spec/remotefs-snaps">see his blueprint</a>). I've put it on the agenda to make sure others also agree with this approach.</li></ul></li></ul>
+<p><b>May 7th, 2014 16:00 UTC</b>
+</p>
+<ul><li> Limit == 0 in API <a rel="nofollow" class="external text" href="https://review.openstack.org/#/c/86207/">patch review</a> - thingee</li></ul>
+<p><b>April 16th, 2014 16:00 UTC</b>
+</p>
+<ul><li> Release Status</li>
+<li> Summit Session Updates</li>
+<li> Next Stop ATL!!!</li>
+<li> Cinder resource status - thingee</li></ul>
+<p><b>April 9th, 2014 16:00 UTC</b>
+(Agenda entered retrospectively)
+</p>
+<ul><li> Cinder Spec (jgriffith) 
+<ul><li> Just a heads up that cinder blueprints will move to a gerrit based process shortly, a la nova. Details and wiki entry to follow.</li></ul></li>
+<li> RC2 status (jgriffith) 
+<ul><li> Just after cutting RC2, a bunch of bugs</li></ul></li>
+<li> Testing RC code (jgriffith)
+<ul><li> Get on it, folks!</li>
+<li>Looks like theres some serious, intermittent performance issues in the API somewhere...</li></ul></li></ul>
+<p><b>April 2, 2014 16:00 UTC</b>
+_Meeting cancelled and summary discussion held on #openstack-cinder_
+</p>
+<ul><li> Release status and bugs</li>
+<li> -2s left on reviews from before Junos opened - please check if they are still valid</li></ul>
+<pre>   - <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/73446/">https://review.openstack.org/#/c/73446/</a> (JGriffith)
+   - <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/80550/">https://review.openstack.org/#/c/80550/</a> (JBryant)
+   - <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/82100/">https://review.openstack.org/#/c/82100/</a> (Avishay)
+   - <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/74158/">https://review.openstack.org/#/c/74158/</a> (Avishay)
+   - + a whole bunch of stable branch stuff
+</pre>
+<h2><span class="mw-headline" id="Previous_meetings_3">Previous meetings</span></h2>
+<p><b>Mar 26, 2014 16:00 UTC</b>
+</p>
+<ul><li> RC1 updates (jgriffith)</li>
+<li> Design Summit Sessions (jgriffith)</li></ul>
+<p><a rel="nofollow" class="external free" href="http://eavesdrop.openstack.org/meetings/cinder/2014/cinder.2014-03-26-16.00.log.html">http://eavesdrop.openstack.org/meetings/cinder/2014/cinder.2014-03-26-16.00.log.html</a>
+</p><p><b>Mar 19, 2014 16:00 UTC</b>
+</p>
+<ul><li> ProphetStor Driver Exception request for Icehouse (jgriffith)</li>
+<li> Bug status/updates (jgriffith)</li>
+<li> What we should be punting to Juno (aka immediate -2 in Gerrit) (jgriffith)</li>
+<li> Continuous Integration for Cinder Certification (jungleboyj)</li></ul>
+<p><b>Mar 12, 2014 16:00 UTC</b>
+</p>
+<ul><li> Cancelled due to nothing on the agenda. Ad-hoc discussion on #openstack-cinder instead</li></ul>
+<p><b>Mar 5, 2014 16:00 UTC</b>
+</p>
+<ul><li> Volume replication - avishay</li>
+<li> <a rel="nofollow" class="external text" href="https://blueprints.launchpad.net/cinder/+spec/lvm-driver-for-shared-storage">New LVM-based driver for shared storage</a> - mtanino</li>
+<li> DRBD/drbdmanage driver for cinder - philr</li></ul>
+<p><b>Feb 19, 2014 16:00 UTC</b>
+</p>
+<ul><li> I3 Status check/updates</li>
+<li> Cert test</li>
+<li> <a rel="nofollow" class="external text" href="https://review.openstack.org/#/c/73745">Milestone Consideration for Drivers</a> -thingee</li>
+<li> <a rel="nofollow" class="external text" href="https://etherpad.openstack.org/p/cinder-hack-201402">Hack-a-thon details</a> -thingee</li>
+<li> <a rel="nofollow" class="external text" href="https://review.openstack.org/#/c/66737/">scheduling for local storage</a> -DuncanT</li></ul>
+<p><b>Feb 5, 2014 16:00 UTC</b>
+</p>
+<ul><li> I3 Status check/updates</li>
+<li> Cert test</li>
+<li> Multiple pools per backend (bswartz)</li></ul>
+<p><b>Jan 8, 2014 16:00 UTC</b>
+</p>
+<ul><li> I2 is just around the corner, blueprint updates</li>
+<li> Alternating meeting time proposal, results on feedback</li>
+<li> Driver cert test, it's there... use it</li>
+<li> Prioritizing patches and reviews</li></ul>
+<p><b>December 18, 2013 16:00 UTC</b>
+</p>
+<ul><li> Blueprint discussion <a rel="nofollow" class="external text" href="https://blueprints.launchpad.net/cinder/+spec/cinder-backup-recover-api">cinder backup recovery api - import/export backups</a> - avishay</li>
+<li> Blueprint discussion <a rel="nofollow" class="external autonumber" href="https://blueprints.launchpad.net/cinder/+spec/copy-volume-to-image-task-flow">[1]</a> - Griffith</li>
+<li> <a rel="nofollow" class="external text" href="https://blueprints.launchpad.net/cinder/+spec/admin-defined-capabilities">Admin-defined capabilities</a> - Ollie</li>
+<li> Why is type manage an extension? -Thingee</li></ul>
+<p><b>December 11, 2013 16:00 UTC</b>
+</p>
+<ul><li> Proposal of <a rel="nofollow" class="external text" href="https://etherpad.openstack.org/p/cinder-extensions">extension packages</a> -Thingee</li></ul>
+<p><b>December 4, 2013 16:00 UTC</b>
+</p>
+<ul><li> Progressing with <a rel="nofollow" class="external text" href="https://wiki.openstack.org/wiki/Cinder/blueprints/multi-attach-volume">multi-attach / shared-volume</a> - sgordon</li>
+<li> <a rel="nofollow" class="external text" href="https://etherpad.openstack.org/p/icehouse-cinder-acls-for-volumes">Access Control List design discussion</a> - alatynskaya</li></ul>
+<p><b>November 27, 2013 16:00 UTC</b>
+</p>
+<ul><li> <a rel="nofollow" class="external text" href="https://etherpad.openstack.org/p/icehouse-cinder-continuous-volume-replication-v2">Updated volume mirroring design</a> - avishay</li>
+<li> Start using only Mock for new tests... <a rel="nofollow" class="external text" href="http://lists.openstack.org/pipermail/openstack-dev/2013-November/018501.html">Related Nova Discussion</a> - Thingee</li>
+<li> Rate limiting came up in the summit, and <a rel="nofollow" class="external text" href="http://lists.openstack.org/pipermail/openstack-dev/2013-November/020291.html">on openstack-dev</a> - avishay</li>
+<li> Metadata backup (<a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/51900/">https://review.openstack.org/#/c/51900/</a>) progress RFC - dosaboy</li></ul>
+<p><br />
+<b>November 20, 2013 16:00 UTC</b>
+</p>
+<ul><li> I-1 scheduling - JGriffith</li></ul>
+<p><br />
+<b>November 13, 2013 16:00 UTC</b>
+</p>
+<ul><li> patches should update doc files where necessary to ease writing of release notes (Avishay?)</li>
+<li> fencing host from storage (Ehud Trainin)</li>
+<li> Summarize priority of tasks from summit discussions (<a rel="nofollow" class="external free" href="https://wiki.openstack.org/wiki/Summit/Icehouse/Etherpads#Cinder">https://wiki.openstack.org/wiki/Summit/Icehouse/Etherpads#Cinder</a> and   <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/cinder-icehouse-summary">https://etherpad.openstack.org/p/cinder-icehouse-summary</a>) Griff</li></ul>
+<p><br />
+<b>October 30, 2013 16:00 UTC</b>
+</p>
+<ul><li> cinder backup metadata support - <a rel="nofollow" class="external free" href="http://goo.gl/Jkg2FV">http://goo.gl/Jkg2FV</a> (dosaboy)</li>
+<li> fencing and unfencing host from storage - <a rel="nofollow" class="external free" href="https://blueprints.launchpad.net/cinder/+spec/fencing-and-unfencing">https://blueprints.launchpad.net/cinder/+spec/fencing-and-unfencing</a> (Ehud Trainin)</li></ul>
+<p><b>October 23, 2013 16:00 UTC</b>
+</p>
+<ul><li> Nexenta backup driver <a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/47005/">https://review.openstack.org/#/c/47005/</a> - DuncanT</li></ul>
+<p><br />
+<b>October 2, 2013 16:00 UTC</b>
+</p>
+<ul><li> What's still broken in Havana</li></ul>
+<dl><dd><ul><li> Backups and multibackend (<a rel="nofollow" class="external free" href="https://code.launchpad.net/bugs/1228223">https://code.launchpad.net/bugs/1228223</a>): Fix committed</li>
+<li> Configuration - Global CONF settings in brick don't belong, and a number of them break multi-backend (Bug #1230066): Fix committed</li>
+<li> TaskFlow retry mechanism - The majority felt this should be left as a white list, but no work has been done to fix it so we still have ugly failures/roll-backs (3 bugs logged here): <b>???</b></li>
+<li> Quotas - Don't know that anybody has gotten to the bottom of the quota syncing issue (Bug #1202896): <b>Still open</b></li>
+<li> iSCSI Target creation failures - This was thought to have been fixed but showed up last night (Bug #1223469): Probable fix committed</li>
+<li> Summary of gate issue pertaining to Cinder can be viewed here: <a rel="nofollow" class="external free" href="http://paste.openstack.org/show/47798/">http://paste.openstack.org/show/47798/</a></li>
+<li> Moving to taskflow - avishay</li></ul></dd></dl>
+<p><br />
+<b>Sept 25, 2013, 16:00 UTC</b>
+</p>
+<ul><li> PTL nomination process is open until the 26'th, if you want to run send your nomination proposal out to the dev ML</li>
+<li> What's broken in Havana</li></ul>
+<dl><dd><ul><li> Backups (specifically when configured with multi-backend volumes)</li>
+<li> Configuration - Global CONF settings in brick don't belong, and a number of them break multi-backend (Bug #1230066)</li>
+<li> TaskFlow retry mechanism - The majority felt this should be left as a white list, but no work has been done to fix it so we still have ugly failures/roll-backs (3 bugs logged here)</li>
+<li> Quotas - Don't know that anybody has gotten to the bottom of the quota syncing issue (Bug #1202896)</li>
+<li> iSCSI Target creation failures - This was thought to have been fixed but showed up last night (Bug #1223469)</li>
+<li>&#160;????</li></ul></dd></dl>
+<ul><li> Cinderclient release plans/status? (Eharney)</li>
+<li> OSLO imports (DuncanT)</li>
+<li> bp/cinder-backup-improvements (dosaboy)</li>
+<li> bp/multi-attach (zhiyan)</li></ul>
+<p><br />
+</p><p><b>Aug 21, 2013, 16:00 UTC</b>
+</p>
+<ol><li> No agenda, no meeting.</li></ol>
+<p><b>Aug 14, 2013, 16:00 UTC</b>
+</p>
+<ol><li> Volume migration status - avishay</li>
+<li> API extensions using metadata. This comes from the <a rel="nofollow" class="external text" href="https://review.openstack.org/#/c/38322/">readonly volume attach support</a>. - thingee</li></ol>
+<p><a rel="nofollow" class="external text" href="http://eavesdrop.openstack.org/meetings/cinder/2013/cinder.2013-08-14-16.00.log.html">IRC Log</a>
+</p><p><b>Aug 7, 2013, 16:00 UTC</b>
+</p>
+<ol><li> <a rel="nofollow" class="external text" href="https://bugs.launchpad.net/cinder/+bug/1209199">RFC - make all rbd clones copy-on-write</a> -- Dosaboy</li>
+<li> V1 API removal issues, plans and timescales - DuncanT</li></ol>
+<h2><span class="mw-headline" id="Meeting_Minutes">Meeting Minutes</span></h2>
+<p><a rel="nofollow" class="external free" href="http://eavesdrop.openstack.org/meetings/cinder/2015/">http://eavesdrop.openstack.org/meetings/cinder/2015/</a>
+</p><p><a rel="nofollow" class="external free" href="http://eavesdrop.openstack.org/meetings/cinder/2014/">http://eavesdrop.openstack.org/meetings/cinder/2014/</a>
+</p><p><a rel="nofollow" class="external free" href="http://eavesdrop.openstack.org/meetings/cinder/2013/">http://eavesdrop.openstack.org/meetings/cinder/2013/</a>
+</p><p><a rel="nofollow" class="external free" href="http://eavesdrop.openstack.org/meetings/cinder/2012/">http://eavesdrop.openstack.org/meetings/cinder/2012/</a>
+</p>
+
+
+
+</div><div id="page-secondary-actions"></div>			</div>
+							</div>
+						<div id="footer">
+							<ul class="footer-info">
+					<li id="footer-info-mobile-switcher"><h2>OpenStack</h2>
+<ul>
+	<li>Mobile&zwnj;</li><li><a id="mw-mf-display-toggle" href="https://wiki.openstack.org/w/index.php?title=CinderMeetings&amp;mobileaction=toggle_view_desktop">Desktop</a></li>
+</ul></li><li id="footer-info-mobile-license">Content is available under <a class="external" rel="nofollow" href="http://creativecommons.org/licenses/by/3.0/">Attribution 3.0 Unported (CC BY 3.0)</a> unless otherwise noted.</li>				</ul>
+							<ul class="footer-places">
+					<li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy</a></li>				</ul>
+					</div>
+					</div>
+		</div>
+		<script>if(window.mw){
+mw.config.set({"wgBackendResponseTime":395});
+}</script><script>/*<![CDATA[*/window.jQuery && jQuery.ready();/*]]>*/</script><script>if(window.mw){
+mw.loader.state({"user.groups":"ready"});
+}</script>
+<script>if(window.mw){
+mw.loader.load(["mediawiki.toc","mediawiki.user","mediawiki.hidpi","mobile.search","mobile.startup","mobile.stable","mobile.issues","mobile.editor","mobile.languages","mobile.newusers","mobile.toggling","mobile.loggingSchemas"],null,true);
+}</script>
+<script src="//bits.wikimedia.org/geoiplookup"></script>
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("UA-17511903-1");
+pageTracker._trackPageview();
+} catch(err) {}
+</script>		</body>
+		</html>
+		

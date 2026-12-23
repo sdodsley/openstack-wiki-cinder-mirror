@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>How to deploy cinder with GlusterFS - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">How to deploy cinder with GlusterFS</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2021-09-20 to 2023-08-19<span class="wa-sep">|</span><a href="https://web.archive.org/web/20210920094218/https://wiki.openstack.org/wiki/How_to_deploy_cinder_with_GlusterFS" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/How_to_deploy_cinder_with_GlusterFS<span class="wa-sep">|</span>Wiki revision 27893</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Scope"><span class="tocnumber">1</span> <span class="toctext">Scope</span></a></li>
+<li class="toclevel-1"><a href="#Setup"><span class="tocnumber">2</span> <span class="toctext">Setup</span></a></li>
+<li class="toclevel-1"><a href="#Configuration"><span class="tocnumber">3</span> <span class="toctext">Configuration</span></a></li>
+<li class="toclevel-1"><a href="#Testing"><span class="tocnumber">4</span> <span class="toctext">Testing</span></a></li>
+</ul>
+</div>
+
+<h3><span id="Scope" class="mw-headline">Scope</span></h3>
+<p>This document will guide trough the basic steps needed to configure the GlusterFS driver (backend) in Cinder.
+</p>
+<h3><span id="Setup" class="mw-headline">Setup</span></h3>
+<p>Ensure the glusterfs-fuse client is installed on the nodes running Cinder (the cinder-volume service) and the nodes running Nova.
+</p><p>It is not in the scope of this document to describe the options available when creating a new GlusterFS volume but assuming you just want a replica and have two GlusterFS storage nodes available, the following will do:
+</p>
+<pre># gluster vol create cindervol1 replica 2 xx.yy.zz.aa:/path/to/brick1/cindervol1 xx.yy.zz.bb:/path/to/brick1/cindervol1
+# gluster vol start cindervol1
+</pre>
+<h3><span id="Configuration" class="mw-headline">Configuration</span></h3>
+<p>The GlusterFS backend driver is a particular implementation of the NFS driver, they have similar configuration options indeed. The basic changes needed for it to work are:
+</p>
+<pre>volume_driver=cinder.volume.drivers.glusterfs.GlusterfsDriver
+glusterfs_shares_config=/etc/cinder/shares.conf
+</pre>
+<p>Populate the shares file by adding there the mount path to the GlusterFS volume:
+</p>
+<pre>xx.yy.zz.aa:/cindervol1 -o backupvolfile-server=xx.yy.zz.bb
+</pre>
+<p>Later restart the Cinder services:
+</p>
+<pre># for i in api scheduler volume; do service openstack-cinder-${i} restart; done
+</pre>
+<h3><span id="Testing" class="mw-headline">Testing</span></h3>
+<pre># source ~/.keystonerc_admin
+# cinder create --display-name test 2
+# cinder list
+</pre>
+<p>After the volume appears to be in <i>available</i> state, you should also see a corresponding raw file on the remote GlusterFS share (which is now mounted on the Cinder node):
+</p>
+<pre># ls -lah /var/lib/cinder/mnt/a3082d8779198266d36d261ff40ac12b/
+total 12K
+drwxr-xr-x. 3 root   root   4.0K Aug  5 12:12 .
+drwxr-xr-x. 3 cinder cinder 4.0K Aug  3 03:42 ..
+-rw-rw-rw-. 1 root   root   2.0G Aug  5 12:12 volume-05abeca8-9296-4493-8ea0-3e15a475dcaa
+</pre>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

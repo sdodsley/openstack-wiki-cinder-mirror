@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>ThirdPartySystems/Fujitsu iRMC CI - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../../index.html">wiki.openstack.org archive</a>
+<a href="../../../index.html">All pages</a>
+<a href="../../../ci-systems.html">CI systems</a>
+<a href="../../../files.html">Files</a>
+<form action="../../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../../index.html">All pages</a> / <a href="../../../pages/ThirdPartySystems.html">ThirdPartySystems</a></div>
+<h1 class="wa-title">ThirdPartySystems/Fujitsu iRMC CI</h1>
+<div class="wa-old">This is an older version of the page. <a href="../../../pages/ThirdPartySystems/Fujitsu_iRMC_CI~2.html">Go to the newest archived version</a>.</div><div class="wa-meta"><b>Archived copy.</b> This content was captured 2016-12-04<span class="wa-sep">|</span><a href="https://web.archive.org/web/20161204125219/https://wiki.openstack.org/wiki/ThirdPartySystems/Fujitsu_iRMC_CI" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/ThirdPartySystems/Fujitsu_iRMC_CI<span class="wa-sep">|</span>Wiki revision 136260<details><summary>2 archived versions of this page</summary><ol reversed><li><a href="../../../pages/ThirdPartySystems/Fujitsu_iRMC_CI~2.html">2019-08-24 (newest)</a> - revision 158684</li><li><b>2016-12-04</b> - revision 136260 - this version</li></ol></details></div>
+<article class="wa-content"><div class="wa-tablewrap"><table>
+<caption><b>3rd party system:</b> Fujitsu iRMC Driver</caption>
+<tr><td colspan="2" style="text-align:left"><b>Gerrit Account</b>: Fujitsu_iRMC_CI</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Contact Information</b>: fj-lsoft-irmcci@dl.jp.fujitsu.com<br>
+maintainer(s) in the above Mail-list: Isao, Watanabe; Naohiro, Tamura.</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Intent</b>: Ensure that OpenStack will run properly with Fujitsu iRMC Driver</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Structure</b>: Nodepool, Zuul, Jenkins, fully upstream components with local configuration, Tempest, Devstack</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Method</b>: Using Zuul to connect to Gerrit</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>OpenStack Programs</b>: Ironic</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Current Status</b>: testing in ci-sandbox</td></tr>
+</table></div>
+<hr>
+<p><br>
+<b>Recheck trigger:</b> "fujitsu-irmc-recheck" and "recheck"<br>
+</p><p>Patches we are not testing:
+</p>
+<pre>       all-files-match-any:
+         - ^.*\.rst$
+         - ^api-ref/.*$
+         - ^doc/.*$
+         - ^ironic/locale/.*$
+         - ^ironic/tests/.*$
+         - ^releasenotes/.*$
+         - ^tools/.*$
+         - ^tox.ini$
+</pre>
+<p><b>Maintenance plan:</b> "10/26 0:00am - 10/26 9:00am(UTC)"<br>
+Sorry for inconvenience.
+</p><p><b>Other Fujitsu CI systems:</b>
+</p>
+<ul><li> Fujitsu ETERNUS CI</li></ul>
+<p><a href="../../../pages/ThirdPartySystems/Fujitsu_ETERNUS_CI.html">https://wiki.openstack.org/wiki/ThirdPartySystems/Fujitsu_ETERNUS_CI</a>
+</p>
+<ul><li> Fujitsu C-Fabric CI</li></ul>
+<p><a href="../../../pages/ThirdPartySystems/Fujitsu_C-Fabric_CI.html">https://wiki.openstack.org/wiki/ThirdPartySystems/Fujitsu_C-Fabric_CI</a>
+</p>
+<ul><li> Fujitsu ISM CI</li></ul>
+<p><a href="../../../pages/ThirdPartySystems/Fujitsu_ISM_CI.html">https://wiki.openstack.org/wiki/ThirdPartySystems/Fujitsu_ISM_CI</a>
+</p>
+
+
+
+
+
+</article>
+<div class="wa-cats">Categories: <a href="../../../pages/Category_ThirdPartySystems.html">ThirdPartySystems</a></div>
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

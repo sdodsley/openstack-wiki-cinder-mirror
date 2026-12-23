@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CinderSteinPTGSummary - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">CinderSteinPTGSummary</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2019-07-21 to 2026-08-30<span class="wa-sep">|</span><a href="https://web.archive.org/web/20190721211427/https://wiki.openstack.org/wiki/CinderSteinPTGSummary" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CinderSteinPTGSummary<span class="wa-sep">|</span>Wiki revision 164947</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1"><a href="#Stein_Development_Priorities"><span class="tocnumber">2</span> <span class="toctext">Stein Development Priorities</span></a></li>
+<li class="toclevel-1"><a href="#Wednesday_9.2F12.2F2018"><span class="tocnumber">3</span> <span class="toctext">Wednesday 9/12/2018</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Rocky_Retrospective"><span class="tocnumber">3.1</span> <span class="toctext">Rocky Retrospective</span></a></li>
+<li class="toclevel-2"><a href="#Explore_Using_Placement_with_Cinder"><span class="tocnumber">3.2</span> <span class="toctext">Explore Using Placement with Cinder</span></a></li>
+<li class="toclevel-2"><a href="#Storyboard_Migration"><span class="tocnumber">3.3</span> <span class="toctext">Storyboard Migration</span></a></li>
+<li class="toclevel-2"><a href="#Revisit_the_ides_of_having_a_Cinder_Data_Service"><span class="tocnumber">3.4</span> <span class="toctext">Revisit the ides of having a Cinder Data Service</span></a></li>
+<li class="toclevel-2"><a href="#Discuss_Issues_Related_to_Privsep"><span class="tocnumber">3.5</span> <span class="toctext">Discuss Issues Related to Privsep</span></a></li>
+<li class="toclevel-2"><a href="#Driver_Capabilities_in_Cinder"><span class="tocnumber">3.6</span> <span class="toctext">Driver Capabilities in Cinder</span></a></li>
+<li class="toclevel-2"><a href="#Revisit_.27shared_targets.27_idea"><span class="tocnumber">3.7</span> <span class="toctext">Revisit 'shared_targets' idea</span></a></li>
+<li class="toclevel-2"><a href="#Process_for_ensuring_that_changes_make_it_from_python-cinderclient_to_openstackclient_and_Horizon"><span class="tocnumber">3.8</span> <span class="toctext">Process for ensuring that changes make it from python-cinderclient to openstackclient and Horizon</span></a></li>
+<li class="toclevel-2"><a href="#Remove_python-cinderclient_API_V1_support"><span class="tocnumber">3.9</span> <span class="toctext">Remove python-cinderclient API V1 support</span></a></li>
+<li class="toclevel-2"><a href="#Stein_Release_Schedule_and_Deadlines"><span class="tocnumber">3.10</span> <span class="toctext">Stein Release Schedule and Deadlines</span></a></li>
+<li class="toclevel-2"><a href="#Cross_Project_Discussion_time_with_Ironic"><span class="tocnumber">3.11</span> <span class="toctext">Cross Project Discussion time with Ironic</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Thursday_9.2F13.2F2018"><span class="tocnumber">4</span> <span class="toctext">Thursday 9/13/2018</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Nova_Cross_Project_Time"><span class="tocnumber">4.1</span> <span class="toctext">Nova Cross Project Time</span></a></li>
+<li class="toclevel-2"><a href="#Edge_Computing_Discussion"><span class="tocnumber">4.2</span> <span class="toctext">Edge Computing Discussion</span></a></li>
+<li class="toclevel-2"><a href="#Install_Documentation_Discussion"><span class="tocnumber">4.3</span> <span class="toctext">Install Documentation Discussion</span></a></li>
+<li class="toclevel-2"><a href="#Using_Cinder_drivers_outside_of_OpenStack"><span class="tocnumber">4.4</span> <span class="toctext">Using Cinder drivers outside of OpenStack</span></a></li>
+<li class="toclevel-2"><a href="#How_to_Handle_Merging_Policy_Changes"><span class="tocnumber">4.5</span> <span class="toctext">How to Handle Merging Policy Changes</span></a></li>
+<li class="toclevel-2"><a href="#Python_3_testing_for_3rd_Party_CIs"><span class="tocnumber">4.6</span> <span class="toctext">Python 3 testing for 3rd Party CIs</span></a></li>
+<li class="toclevel-2"><a href="#Core_Participation"><span class="tocnumber">4.7</span> <span class="toctext">Core Participation</span></a></li>
+<li class="toclevel-2"><a href="#How_to_Handle_No_Longer_Having_Mid-Cycle_PTGs"><span class="tocnumber">4.8</span> <span class="toctext">How to Handle No Longer Having Mid-Cycle PTGs</span></a></li>
+<li class="toclevel-2"><a href="#Untyped_Volumes.2FDefault_Volume_Type"><span class="tocnumber">4.9</span> <span class="toctext">Untyped Volumes/Default Volume Type</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Friday_9.2F14.2F2018"><span class="tocnumber">5</span> <span class="toctext">Friday 9/14/2018</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Barbican_with_Live_Migration_Issue"><span class="tocnumber">5.1</span> <span class="toctext">Barbican with Live Migration Issue</span></a></li>
+<li class="toclevel-2"><a href="#Cinder_API_for_Storage_Live_Migration"><span class="tocnumber">5.2</span> <span class="toctext">Cinder API for Storage Live Migration</span></a></li>
+<li class="toclevel-2"><a href="#Third_Party_CI"><span class="tocnumber">5.3</span> <span class="toctext">Third Party CI</span></a></li>
+<li class="toclevel-2"><a href="#Online_Extend_Support_on_Drivers"><span class="tocnumber">5.4</span> <span class="toctext">Online Extend Support on Drivers</span></a></li>
+<li class="toclevel-2"><a href="#Reinitialize_a_Failed_Volume_Driver"><span class="tocnumber">5.5</span> <span class="toctext">Reinitialize a Failed Volume Driver</span></a></li>
+<li class="toclevel-2"><a href="#Force_Deletion_of_Volumes"><span class="tocnumber">5.6</span> <span class="toctext">Force Deletion of Volumes</span></a></li>
+<li class="toclevel-2"><a href="#Priority_Setting_for_Stein"><span class="tocnumber">5.7</span> <span class="toctext">Priority Setting for Stein</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h3><span id="Introduction" class="mw-headline">Introduction</span></h3>
+<p>This page contains a summary of the subjects covered during the Stein PTG in Denver, Colorado Wednesday September 12th, through Friday September 14th, 2018.
+</p><p>The full planning etherpad and all associated notes may be found  <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-ptg-planning-denver-9-2018" class="wa-ext">here.</a>  Note that the detailed notes have been split out into etherpads for each day of our meetings.
+<br>
+<br>
+<br>
+</p>
+<h2><span id="Stein_Development_Priorities" class="mw-headline">Stein Development Priorities</span></h2>
+<p>For the Stein release we will continue to use an <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-spec-review-tracking" class="wa-ext">etherpad</a> to track execution towards our development priorities.
+</p>
+<pre>*<b>Update Scheduler to use Locking Methods from the Placement Service (for HA support)</b>
+*<b>Generic Backup Implementation</b>
+*<b>Deferred Deletion in RBD</b>
+*<b>Update Backup's Size when Backup is Created</b>
+*<b>Driver Capabilities Reporting</b>
+*<b>Parallel Attach and Detach of Volumes in os-brick</b>
+*<b>Cinder API to re-image an Attached Volume</b>
+*<b>shared_targets improvements</b>
+*<b>Adding Default volume_type to Avoid Untyped Volumes</b>
+*<b>Re-initialize Failed Volume Driver</b>
+*<b>Architect/Design Storyboard Usage with goal of Migration at the end of Stein</b>
+*<b>cinderlib inclusion into Cinder</b>
+*<b>Installation Documentation Improvements</b>
+*<b>Implementation of Privsep</b>
+*<b>Cinder API to Evacuate a Storage Backend</b>
+*<b>Adding tests for Policy Changes</b>
+*<b>Adding Ceph iSCSI Support</b>
+</pre>
+<hr>
+<h2><span id="Wednesday_9.2F12.2F2018" class="mw-headline">Wednesday 9/12/2018</span></h2>
+<p><a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-ptg-stein-wednesday" class="wa-ext">Etherpad with Detailed Notes</a>
+</p><p><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=yTY17AoQTIA&amp;feature=youtu.be" class="wa-ext">Wednesday Video Recording Part 1</a>
+</p>
+<h3><span id="Rocky_Retrospective" class="mw-headline">Rocky Retrospective</span></h3>
+<ul><li><b>Decision:</b>  We got better in a number of areas and agreed that we had some actions going into Stein to continue improvement.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Agreement:</b> We would like to be able to respond to user comments in the user survey.
+*<b>Agreement:</b> Team is glad that we are focusing on bug fixes rather than getting more features in place.
+*<b>Agreement:</b> We have issues in our security bug handling that will need to be resolved in the future.
+*<b>Agreement:</b> We should try to do more active bug triage during weekly meetings.
+*<b>Action (jungleboyj):</b> Follow up with Kendall Waters on a good way to respond to user survey comments.
+*<b>Action (team):</b> Review responses to the user survey, categorize the comments and respond accordingly.
+*<b>Action (smcginnis):</b> Look at how help text is displayed for microversions and hopefully improve the UX.
+*<b>Action (whoami-rajat):</b> Get a list of 2 to 3 bugs ready to discuss in our next weekly meeting.
+*<b>Action (team):</b> Try to use the bug review process as an opportunity to make sure we are backporting bug fixes.
+</pre>
+<h3><span id="Explore_Using_Placement_with_Cinder" class="mw-headline">Explore Using Placement with Cinder</span></h3>
+<ul><li><b>Decision:</b>  Trying to move to the placement service would introduce more problems than it would resolve.  We are instead going to pull in the locking technology from the Placement Service to our Scheduler.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (jaypipes)</b> Review the Cinder scheduler design and provide guidance on how to integrate better locking.
+*<b>Action (geguileo)</b> Work to implement the locking improvements recommended by Jay Pipes.
+</pre>
+<p><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=_b9tgzKE63c&amp;feature=youtu.be" class="wa-ext">Wednesday Video Recording Part 2</a>
+</p>
+<h3><span id="Storyboard_Migration" class="mw-headline">Storyboard Migration</span></h3>
+<ul><li><b>Decision:</b>  We will have to migrate at some point and it seems that this could be an opportunity to better document our processes and fix things about the current process that we do not like.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Agreement:</b> Most sensible to design our processes using Storyboard via documentation and then use that to prototype things in the tool.
+*<b>Action (jungleboyj)</b> Start writing documentation for Storyboard usage and prototyping in storyboard-dev.  This will serve as our design process.
+*<b>Action (team)</b> Team to review patches and collaboratively help design the new processes.
+*<b>Action (jungleboyj)</b> Figure out how we keep people from using Launchpad once we make the cut over to Storyboard.
+*<b>Goal:</b> Migrate to Storyboard by the end of the Stein release.
+</pre>
+<h3><span id="Revisit_the_ides_of_having_a_Cinder_Data_Service" class="mw-headline">Revisit the ides of having a Cinder Data Service</span></h3>
+<ul><li><b>Decision:</b>  We will do some investigation into this proposal but this is not a high priority.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (team):</b> Keep the data service in mind when we have Active/Active volume services fully functional.  They may solve this problem.
+*<b>Action (jungleboyj):</b> Propose this as a forum topic to get input as for as interest from the users.
+*<b>Action (smcginnis):</b> Look at the volume manager to see what functions might be able to be split out into a data service as an effort to see how feasible this idea is.
+</pre>
+<h3><span id="Discuss_Issues_Related_to_Privsep" class="mw-headline">Discuss Issues Related to Privsep</span></h3>
+<ul><li><b>Decision:</b>  Tommy Hu submitted a patch that resolves the threading issues with Privsep.  This makes it possible for us to move forward with Privsep.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (eharney and others):</b> Continue to work to get Cinder over to using Privsep instead of rootwrap.
+*<b>Action (team):</b> Reviewers can now approve Privsep patches.
+</pre>
+<p><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=uHCuF3Qpql4&amp;t=4s" class="wa-ext">Wednesday Video Recording Part 3</a>
+</p>
+<h3><span id="Driver_Capabilities_in_Cinder" class="mw-headline">Driver Capabilities in Cinder</span></h3>
+<ul><li><b>Decision:</b> This is a weak point in Cinder and our users are asking for improvements.  We should work on getting capabilities reporting from drivers to be more useful.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (eharney):</b> Write a spec that makes a more solid proposal of what the functionality should be.
+*<b>Action (eharney):</b> Fix the current default capabilities in driver.py .  What is in there currently should be opt-in capabilities rather than default.
+</pre>
+<h3><span id="Revisit_.27shared_targets.27_idea" class="mw-headline">Revisit 'shared_targets' idea</span></h3>
+<ul><li><b>Decision:</b> Changes to the latest Open iSCSI Code make it necessary to handle 'shared_targets' differently than we currently have been.  </li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (geguileo):</b> Propose handling 'shared_target' locking to the Nova team in os-brick instead of in Nova.
+*<b>Action (geguileo):</b> To ensure that there are no upgrade implications with the change being made to os-brick/nova.
+</pre>
+<h3><span id="Process_for_ensuring_that_changes_make_it_from_python-cinderclient_to_openstackclient_and_Horizon" class="mw-headline">Process for ensuring that changes make it from python-cinderclient to openstackclient and Horizon</span></h3>
+<ul><li><b>Decision:</b> We have an opportunity to improve the process of tracking changes into OSC and Horizon as we move to using Storyboard.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (jungleboyj):</b> Consider creating tags for this when creating the workflow for Storyboard.
+*<b>Action (jungleboyj):</b> Working on getting changes into OSC and Horizon could be a work opportunity for an outreachy intern.
+*<b>Action (jungleboyj):</b> Look at the current gap analysis for functionality and create tasks to implement missing functions.
+</pre>
+<h3><span id="Remove_python-cinderclient_API_V1_support" class="mw-headline">Remove python-cinderclient API V1 support</span></h3>
+<ul><li><b>Decision:</b> We would like to remove V1 API support if possible but it will take more investigation to determine if we can.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (smcginnis):</b> Talk to the OSC team and see what their though is on removing the V1 API.
+*<b>Action (e0ne):</b> To check if the OpenStack SDK is using the V1 API.  That will also inform our decision.
+</pre>
+<h3><span id="Stein_Release_Schedule_and_Deadlines" class="mw-headline">Stein Release Schedule and Deadlines</span></h3>
+<ul><li><b>Decision:</b> The team is ok with sticking to our regular release cadence and deadlines for Stein.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (jungleboyj):</b> Add target driver proposal freeze date to the schedule.
+*<b>Action (jungleboyj):</b> To propose the release deadlines to the release website.
+</pre>
+<p><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=ycpxB2-Tq9I&amp;feature=youtu.be" class="wa-ext">Wednesday Video Recording Part 4</a>
+</p>
+<h3><span id="Cross_Project_Discussion_time_with_Ironic" class="mw-headline">Cross Project Discussion time with Ironic</span></h3>
+<ul><li><b>Decision:</b> Cross project time with Ironic was helpful and we agreed on a few things that we could work together upon.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (jungleboyj):</b> Given Ironic's interest in having iSCSI support for Ceph Jay will work on getting people from his Shanghai development team to help with this.
+*<b>Action (eharney):</b> To check with the Ceph team at RedHat about any possible issues with going forward with this.
+*<b>Action (jungleboyj):</b>  To work with TheJulia to figure out how both Ironic and Cinder can respond to questions/requests in the User Survey feedback.
+</pre>
+<p><br>
+</p>
+<h2><span id="Thursday_9.2F13.2F2018" class="mw-headline">Thursday 9/13/2018</span></h2>
+<p><a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-ptg-stein-thursday-rebuild" class="wa-ext">Etherpad with Detailed Notes</a>
+</p>
+<h3><span id="Nova_Cross_Project_Time" class="mw-headline">Nova Cross Project Time</span></h3>
+<ul><li><b>Decision:</b>  Nova was agreeable to the changes to shared_targets and an API to re-image an attached volume.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (geguileo):</b> Will start implementing the change to get locking for shared_targets into os-brick instead of Nova.
+*<b>Action (tommylikehu):</b> Will start implementing a new API to enable re-imaging an attached volume.
+</pre>
+<p><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=_tzmgQX_vxQ&amp;feature=youtu.be" class="wa-ext">Thursday Video Recording Part 1</a>
+</p>
+<h3><span id="Edge_Computing_Discussion" class="mw-headline">Edge Computing Discussion</span></h3>
+<ul><li><b>Decision:</b>  CInder is already on track to support what is needed for edge computing purposes.  Further discussion may be needed in the future once they have better defined what level of high availability is needed at the far edge.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (geguileo):</b> Implement new scheduler locking mechanism to make Active/Active HA volume services possible.
+*<b>Action (jungleboyj):</b> To follow up with Ildiko about a forum session in Berlin to better understand use cases.
+</pre>
+<h3><span id="Install_Documentation_Discussion" class="mw-headline">Install Documentation Discussion</span></h3>
+<ul><li><b>Decision:</b>  This continues to be a place where we need to make improvements.  One place to start is by getting documentation in place that explains how to do Standalone Cinder and Containerized Cinder installation.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (datasundae):</b> Start implementing documentation updates for containerized deployment, Standalone installation with NOAUTH set and installation of Cinder with Kubernetes.
+*<b>Action (jungleboyj):</b> To get datasundae in touch with someone who can help with the Kubernetes deployment discussion.
+</pre>
+<p><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=3ufafyIHXe8&amp;feature=youtu.be" class="wa-ext">Thursday Video Recording Part 2</a>
+</p>
+<h3><span id="Using_Cinder_drivers_outside_of_OpenStack" class="mw-headline">Using Cinder drivers outside of OpenStack</span></h3>
+<ul><li><b>Decision:</b>  Given that this is functionality that is clearly wanted by RedHat and others, the best user experience will come from keeping this integrated in Cinder's code tree.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Agreement:</b> The cinderlib should live in Cinder.  (possibly in cinder/contrib).
+*<b>Agreement:</b> Cinderlib should be gate tested. Gorka will do it against LVM and Ceph.  Initially the job will be non-voting and can be made voting in the future.
+*<b>Agreement:</b> The test won't be a completely separate job as time can be saved by not spinning up a separate devstack instance.
+*<b>Action (geguileo):</b> The limitations of cinderlib will be clearly documented so that people think about using Standalone Cinder instead.
+*<b>Action (geguileo):</b> In the future we will need tomake sure that we verify which drivers work with cinderlib and include it in our documentation (support matrix?)
+*<b>Action (geguileo):</b> Clearly document the fact that this is a tech preview with now commitment of future support.
+*<b>Action (geguileo):</b> Investigate adding this to our 3rd Party CI requirements.
+</pre>
+<p><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=nBzS1JJr_Eg&amp;feature=youtu.be" class="wa-ext">Thursday Video Recording Part 3</a>
+</p>
+<h3><span id="How_to_Handle_Merging_Policy_Changes" class="mw-headline">How to Handle Merging Policy Changes</span></h3>
+<ul><li><b>Decision:</b>  We can take steps towards resolving this by improving our test coverage.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (eharney):</b> Need to work with lbragstad and see what can be done to test policy changes.
+*<b>Action (eharney):</b> Checking to see if his test coverage person that may be joining his team could help with this.
+*<b>Action (team):</b> Need to be careful about merging policy changes late in the release until we have test coverage improved.
+</pre>
+<h3><span id="Python_3_testing_for_3rd_Party_CIs" class="mw-headline">Python 3 testing for 3rd Party CIs</span></h3>
+<ul><li><b>Decision:</b>  To go along with the move to Python3 for OpenStack, the 3rd Party CI testing should change as well.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (3rd Party CI Maintainers):</b> Everyone should start working on moving their testing to use Python 3.
+*<b>Action (jungleboyj):</b> Send an e-mail to the mailing making people aware that they need to start making this change.
+</pre>
+<h3><span id="Core_Participation" class="mw-headline">Core Participation</span></h3>
+<ul><li><b>Decision:</b>  Team was in agreement that we had a problem but didn't have recommendations for a solution.  Decided that we can just be more efficient with our reviews.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (jungleboyj):</b> Propose adding Gorka to stable core.
+*<b>Action (jungleboyj):</b> Send an e-mail to the mailing list proposing removal of cores that have been inactive for a while.
+*<b>Action (team):</b> Work on getting more new people involved in reviews.
+</pre>
+<h3><span id="How_to_Handle_No_Longer_Having_Mid-Cycle_PTGs" class="mw-headline">How to Handle No Longer Having Mid-Cycle PTGs</span></h3>
+<ul><li><b>Decision:</b>  A majority agreed that we should still meet at some point between Berlin and the Summit in Denver.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action (jungleboyj):</b> Start an etherpad to get a list of who would be interested/able to do a mid-cycle PTG.
+*<b>Action (jungleboyj):</b> Try to get the team to converge on a date that works for the most people.
+*<b>Action (team):</b> Check with employers for possible hosts.
+</pre>
+<h3><span id="Untyped_Volumes.2FDefault_Volume_Type" class="mw-headline">Untyped Volumes/Default Volume Type</span></h3>
+<ul><li><b>Decision:</b>  The current approach doesn't provide a good user experience and should be improved.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Agreement</b> We want to create a default type at Cinder database migration time.
+*<b>Agreement</b> We want an online data migration that changes all volume with volume_type=none to use the default type created.
+*<b>Agreement</b> Admins can go into cinder.conf and change the default volume type to something other than the default we create.
+*<b>Agreement</b> The default_volume_type will be set by default now to use the default that is created if it hasn't already been set.
+*<b>Agreement</b> We will not enable admins to configure Cinder in a way that results in untyped volumes.
+*<b>Action (eharney):</b> Spec to be written to propose this functionality.
+</pre>
+<h2><span id="Friday_9.2F14.2F2018" class="mw-headline">Friday 9/14/2018</span></h2>
+<p><a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-ptg-stein-friday" class="wa-ext">Etherpad with Detailed Notes</a>
+</p><p><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=-82uL1FZMl8&amp;feature=youtu.be" class="wa-ext">Friday Video Recording Part 1</a>
+</p>
+<h3><span id="Barbican_with_Live_Migration_Issue" class="mw-headline">Barbican with Live Migration Issue</span></h3>
+<ul><li><b>Decision:</b>  This issue does need to be investigated but we need more information to be able to effectively debug this.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action: (eharney)</b> Will work on looking at the problem when he returns from vacation.
+*<b>Action: (Michael McAleer)</b> To re-run the operation and update the bug with additional debug information.
+</pre>
+<h3><span id="Cinder_API_for_Storage_Live_Migration" class="mw-headline">Cinder API for Storage Live Migration</span></h3>
+<ul><li><b>Decision:</b>  This feature sounds like the complement to Nova's evacuate command.  As such it is worth investigating implementing it.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Agreement:</b> This could be a useful feature for the future.
+*<b>Action: (hoangcx)</b> Fujitsu to create a spec proposing this functionality.
+*<b>Action: (hoangcx)</b> Fujitsu will get an engineer to work on implementing the future once we reach agreement on the design.
+</pre>
+<h3><span id="Third_Party_CI" class="mw-headline">Third Party CI</span></h3>
+<ul><li><b>Decision:</b>  We need to be paying more attention to 3rd Party CI testing.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action:(jungleboyj)</b> Follow up with TheJulia on how we can document the jobs for running testing of Cinder in a shared location used by everyone.
+*<b>Action: (jungleboyj)</b> Submit patches for the drivers that are not properly running 3rd Party CI as per our process.
+*<b>Action: (jungleboyj)</b> Spot check running CIs to make sure it appears they are running the right tests.
+*<b>Action: (jungleboyj)</b> Work with the team in the future to see if there is something we could do to create some containers to help people get 3rd Party CI running properly.
+</pre>
+<p><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=XBCe04kx93Y&amp;feature=youtu.be" class="wa-ext">Friday Video Recording Part 2</a>
+</p>
+<h3><span id="Online_Extend_Support_on_Drivers" class="mw-headline">Online Extend Support on Drivers</span></h3>
+<ul><li><b>Decision:</b>  We should be testing this functionality but want to make sure we implement it in such a way that doesn't cause a bunch of 3rd Party CI failures.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action:(team)</b> Merge the following patch:  <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/578463/" class="wa-ext">https://review.openstack.org/#/c/578463/</a>  We need to do that first and give people time to set the appropriate variable depending on whether they support it or not.
+*<b>Action:(erlon)</b> Notify the mailing list about the above change merging.
+*<b>Action:(team)</b> Merge the change to tests:  <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/572188/" class="wa-ext">https://review.openstack.org/#/c/572188/</a>
+</pre>
+<h3><span id="Reinitialize_a_Failed_Volume_Driver" class="mw-headline">Reinitialize a Failed Volume Driver</span></h3>
+<ul><li><b>Decision:</b> The team was ok with this idea for cases like a backend failure where doing retries could result in success but not for cases where the config is bad or something like that.</li></ul>
+<p><br>
+</p>
+<pre>*<b>Action:(lixiaoy1)</b> Update the spec based on team discussion.  The team will review it.
+</pre>
+<h3><span id="Force_Deletion_of_Volumes" class="mw-headline">Force Deletion of Volumes</span></h3>
+<ul><li><b>Decision:</b> No action needed as there is code in the new attach code created by John that should handle this situation.</li></ul>
+<p><br>
+</p>
+<h3><span id="Priority_Setting_for_Stein" class="mw-headline">Priority Setting for Stein</span></h3>
+<pre>*<b>Action:(jungleboyj)</b> Updated the priority etherpad for Stein.
+</pre>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

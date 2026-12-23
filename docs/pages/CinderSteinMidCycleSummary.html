@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CinderSteinMidCycleSummary - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">CinderSteinMidCycleSummary</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2019-07-23 to 2024-01-21<span class="wa-sep">|</span><a href="https://web.archive.org/web/20190723003100/https://wiki.openstack.org/wiki/CinderSteinMidCycleSummary" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CinderSteinMidCycleSummary<span class="wa-sep">|</span>Wiki revision 169015</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1"><a href="#Tuesday_2.2F5.2F2019"><span class="tocnumber">2</span> <span class="toctext">Tuesday 2/5/2019</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Stein_Cycle_Goals"><span class="tocnumber">2.1</span> <span class="toctext">Stein Cycle Goals</span></a></li>
+<li class="toclevel-2"><a href="#Cinderlib_Discussion"><span class="tocnumber">2.2</span> <span class="toctext">Cinderlib Discussion</span></a></li>
+<li class="toclevel-2"><a href="#Follow_up_on_os-brick_bug_related_to_connection_not_being_cleaned_up"><span class="tocnumber">2.3</span> <span class="toctext">Follow up on os-brick bug related to connection not being cleaned up</span></a></li>
+<li class="toclevel-2"><a href="#Support_Revert_to_Any_Snapshot"><span class="tocnumber">2.4</span> <span class="toctext">Support Revert to Any Snapshot</span></a></li>
+<li class="toclevel-2"><a href="#Continued_Improvement_of_Support_Matrix"><span class="tocnumber">2.5</span> <span class="toctext">Continued Improvement of Support Matrix</span></a></li>
+<li class="toclevel-2"><a href="#What_to_do_about_the_FCZM"><span class="tocnumber">2.6</span> <span class="toctext">What to do about the FCZM</span></a></li>
+<li class="toclevel-2"><a href="#Discuss_the_state_of_3rd_Party_CI_Systems"><span class="tocnumber">2.7</span> <span class="toctext">Discuss the state of 3rd Party CI Systems</span></a></li>
+<li class="toclevel-2"><a href="#Consistency_Group_Cleanup"><span class="tocnumber">2.8</span> <span class="toctext">Consistency Group Cleanup</span></a></li>
+<li class="toclevel-2"><a href="#OpenStack_Client_Gaps"><span class="tocnumber">2.9</span> <span class="toctext">OpenStack Client Gaps</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Wednesday_2.2F6.2F2019"><span class="tocnumber">3</span> <span class="toctext">Wednesday 2/6/2019</span></a>
+<ul>
+<li class="toclevel-2"><a href="#API_V2_removal"><span class="tocnumber">3.1</span> <span class="toctext">API V2 removal</span></a></li>
+<li class="toclevel-2"><a href="#Active.2FActive_HA_Locking_Implementation_Update"><span class="tocnumber">3.2</span> <span class="toctext">Active/Active HA Locking Implementation Update</span></a></li>
+<li class="toclevel-2"><a href="#Process_for_addressing_gate_failures"><span class="tocnumber">3.3</span> <span class="toctext">Process for addressing gate failures</span></a></li>
+<li class="toclevel-2"><a href="#iSCSI_Support_for_Ceph_Volumes"><span class="tocnumber">3.4</span> <span class="toctext">iSCSI Support for Ceph Volumes</span></a></li>
+<li class="toclevel-2"><a href="#Avoid_Untyped_Volumes"><span class="tocnumber">3.5</span> <span class="toctext">Avoid Untyped Volumes</span></a></li>
+<li class="toclevel-2"><a href="#Driver_Capabilities_Improvements"><span class="tocnumber">3.6</span> <span class="toctext">Driver Capabilities Improvements</span></a></li>
+<li class="toclevel-2"><a href="#Fall_mid-cycle_planning_time"><span class="tocnumber">3.7</span> <span class="toctext">Fall mid-cycle planning time</span></a></li>
+<li class="toclevel-2"><a href="#Moving_Cinder_to_Using_Storyboard"><span class="tocnumber">3.8</span> <span class="toctext">Moving Cinder to Using Storyboard</span></a></li>
+<li class="toclevel-2"><a href="#Migration_from_sqlalchemy-migrate_to_Alembic"><span class="tocnumber">3.9</span> <span class="toctext">Migration from sqlalchemy-migrate to Alembic</span></a></li>
+<li class="toclevel-2"><a href="#Stable_Releases"><span class="tocnumber">3.10</span> <span class="toctext">Stable Releases</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Thursday_2.2F7.2F2019"><span class="tocnumber">4</span> <span class="toctext">Thursday 2/7/2019</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Cinder-lib_repo_Discussion"><span class="tocnumber">4.1</span> <span class="toctext">Cinder-lib repo Discussion</span></a></li>
+<li class="toclevel-2"><a href="#How_to_keep_track_of_features.2Fcode_Affecting_Other_Projects"><span class="tocnumber">4.2</span> <span class="toctext">How to keep track of features/code Affecting Other Projects</span></a></li>
+<li class="toclevel-2"><a href="#Prepare_for_a_python-cinderclient_major_release"><span class="tocnumber">4.3</span> <span class="toctext">Prepare for a python-cinderclient major release</span></a></li>
+<li class="toclevel-2"><a href="#Mid-Cycle_Post_Mortem"><span class="tocnumber">4.4</span> <span class="toctext">Mid-Cycle Post Mortem</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h3><span id="Introduction" class="mw-headline">Introduction</span></h3>
+<p>This page contains a summary of the subjects covered during the Stein Mid-Cycle in Raleigh/Durham, USA Tuesday February 5th, through Thursday February 7th, 2019.
+</p><p>The full etherpad and all associated notes may be found  <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-stein-mid-cycle-planning" class="wa-ext">here.</a>
+<br>
+<br>
+<br>
+</p>
+<h2><span id="Tuesday_2.2F5.2F2019" class="mw-headline">Tuesday 2/5/2019</span></h2>
+<p><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=yqu88SvzSJ8" class="wa-ext">Video Recording Part 1</a>
+</p>
+<h3><span id="Stein_Cycle_Goals" class="mw-headline">Stein Cycle Goals</span></h3>
+<ul><li><b>Summary:</b> We are making good progress towards the Steing goals.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action (vendors):</b> Vendors need to be preparing to move their drivers and 3rd Party CIs to Python 3.</li>
+<li><b>Action (jungleboyj):</b> Add a reference and appropriate information for upgrade checks to our documentation.</li>
+<li><b>Action (whole team):</b> Take a look at changes that are out there for Stein and add upgrade checks where appropriate.</li></ul>
+<p><br>
+<a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=skPDHBdFMHE" class="wa-ext">Video Recording Part 2</a>
+</p>
+<h3><span id="Cinderlib_Discussion" class="mw-headline">Cinderlib Discussion</span></h3>
+<ul><li><b>Summary:</b> Cinderlib has been accepted and is close to being merged.  Problem is with figuring out how to pacakge/distribute it.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action (geguileo):</b> Figure out how to move the pypi package generation to a new location once it has been installed or figure out how to make it its own library.</li>
+<li><b>Action (jungleboyj):</b> Create an etherpad for continued discussion on drivers testing Cinderlib.</li>
+<li><b>Action (geguileo):</b> Set up a periodic job that runs testing against the latest pypi code to make sure it is note broken with the latest code.</li></ul>
+<h3><span id="Follow_up_on_os-brick_bug_related_to_connection_not_being_cleaned_up" class="mw-headline">Follow up on os-brick bug related to connection not being cleaned up</span></h3>
+<ul><li><b>Summary:</b> Concern is that this is a notable change that is difficult to test.  Need to ensure this is well tested before being released.  It is a problem that needs to be addressed.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action (geguileo and avishay):</b> Working on testing the fix and keeping the work moving forward.</li>
+<li><b>Action (walshh):</b> Offered systems with FC for testing.  Need to coordinate with Helen to do this.</li></ul>
+<h3><span id="Support_Revert_to_Any_Snapshot" class="mw-headline">Support Revert to Any Snapshot</span></h3>
+<ul><li><b>Summary:</b>  We agreed that having a spec for this is ok to do.  The problem is that for some backends this is easy and not for others.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action:</b> A spec will be written and the core team will review it.</li></ul>
+<p><br>
+<a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=laZlKBOkWfw" class="wa-ext">Video Recording Part 3</a>
+</p>
+<h3><span id="Continued_Improvement_of_Support_Matrix" class="mw-headline">Continued Improvement of Support Matrix</span></h3>
+<ul><li><b>Summary:</b> The new matrix is an improvement, but more improvement is needed.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action (jungleboyj):</b> Update the driver removal history information.</li>
+<li><b>Action (jungleboyj):</b> Update the QoS description to indicate that this is backend QoS.  Others can use frontend QoS</li>
+<li><b>Action (jungleboyj):</b> Thin provisioning support for CEPH needs to be updated.</li>
+<li><b>Action (jungleboyj):</b> Add a Active/Active HA support row.</li>
+<li><b>Action (jungleboyj):</b> May need to add a row for the re-image attached and optimized revert to snapshot support.</li>
+<li><b>Action (jungleboyj):</b> Add a note to the notes section about accuracy.</li>
+<li><b>Action (smcginnis):</b> Fixing the fact that the drivers are not listed in alphabetical order.</li></ul>
+<h3><span id="What_to_do_about_the_FCZM" class="mw-headline">What to do about the FCZM</span></h3>
+<ul><li><b>Summary:</b> Cisco and Brocade are back to having working CIs, so we decided to celebrate this success and move on.</li></ul>
+<h3><span id="Discuss_the_state_of_3rd_Party_CI_Systems" class="mw-headline">Discuss the state of 3rd Party CI Systems</span></h3>
+<ul><li><b>Summary:</b> There are always issues and questions around how things are running.  We should be a bit more proactive in auditing:</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action:</b> Update <a href="Cinder/tested-3rdParty-drivers.html#Third_Party_CI_Requirements">https://wiki.openstack.org/wiki/Cinder/tested-3rdParty-drivers#Third_Party_CI_Requirements</a></li>
+<li><b>Action (jungleboyj):</b> Audit the CI systems and make sure they are running the right tests.  Poke them if they are not.</li>
+<li><b>Action (jungleboyj):</b> Communicate that we have a goal by the end of the Train release to have python3 and cinder-tempest-plugin running for all CIs.</li>
+<li><b>Action (rosmaita):</b> Going to work on pulling together the documentation we have for 3rd Party CI systems and make sure that it accurately reflects expectations now.</li>
+<li><b>Action (jungleboyj):</b> Need to start moving some of our Wiki content over to the doc repo.</li></ul>
+<p><br>
+<a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=O-Vn_qIFpS8" class="wa-ext">Video Recording Part 4</a>
+</p>
+<h3><span id="Consistency_Group_Cleanup" class="mw-headline">Consistency Group Cleanup</span></h3>
+<ul><li><b>Summary:</b> We have removed consistency groups in favor of generic groups.  We need to make sure that everything has been cleaned up.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action (smcginnis):</b> Look at the state of consistency groups and figure out what is deprecated and what may or may not need to be removed.</li></ul>
+<h3><span id="OpenStack_Client_Gaps" class="mw-headline">OpenStack Client Gaps</span></h3>
+<ul><li><b>Summary:</b> There is a possible cycle goal to get all python-clients removed.  Making this happen for Cinder will take some time.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action (team):</b> Needs to keep an eye on the ethercalc of OSC gaps and try to help get fixes in place where possible.</li></ul>
+<h2><span id="Wednesday_2.2F6.2F2019" class="mw-headline">Wednesday 2/6/2019</span></h2>
+<p><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=ZgtIrZpYzPU" class="wa-ext">Video Recording Part 5</a>
+</p>
+<h3><span id="API_V2_removal" class="mw-headline">API V2 removal</span></h3>
+<ul><li><b>Summary:</b> V2 has been deprecated for some time now.  It would be really nice to get it removed so we can move on with just V3.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action (e0ne):</b> Check Horizon to make sure there is nothing hard coded to the old API version.</li>
+<li><b>Action (e0ne):</b> Check Vitrage to make sure they aren't using an old API version.</li></ul>
+<h3><span id="Active.2FActive_HA_Locking_Implementation_Update" class="mw-headline">Active/Active HA Locking Implementation Update</span></h3>
+<ul><li><b>Summary:</b> The work for this has been taken over by Jon Bernard.  It is making progress as this is a goal for Red Hat's next release.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action: (eharney/geguileo):</b> Going to be testing this functionality in their product.</li>
+<li><b>Action: (jungleboyj):</b> Schedule follow-up discussion at the Denver PTG.</li></ul>
+<h3><span id="Process_for_addressing_gate_failures" class="mw-headline">Process for addressing gate failures</span></h3>
+<ul><li><b>Summary:</b> We have seen an increase in gate failures and it is also starting to frustrate other projects.  Need to get better dealing with these.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action (team):</b> Start creating elastic recheck bugs.</li></ul>
+<p><br>
+<a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=FAtYRtjEuKw" class="wa-ext">Video Recording Part 6</a>
+</p>
+<h3><span id="iSCSI_Support_for_Ceph_Volumes" class="mw-headline">iSCSI Support for Ceph Volumes</span></h3>
+<ul><li><b>Summary:</b> There is great interest in getting this functionality added.  Need to continue forward trying to get this driver in.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action: (jungleboyj):</b> Follow up with Jon Bernard on how we can see existing volumes in a pool through gwcli.</li>
+<li><b>Action: (jungleboyj):</b> Work with my team to get a spec proposed.</li></ul>
+<h3><span id="Avoid_Untyped_Volumes" class="mw-headline">Avoid Untyped Volumes</span></h3>
+<ul><li><b>Summary:</b> That is still something we want to do.  Just need to get it started.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action (eharney):</b> Create a spec to better define the problem and solutions.</li></ul>
+<h3><span id="Driver_Capabilities_Improvements" class="mw-headline">Driver Capabilities Improvements</span></h3>
+<ul><li><b>Summary:</b> This is an area where we know we need improvements and that we continue to fail to improve.  We really should work on this.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action (eharney):</b> Write up a spec to propose how we can do this.</li></ul>
+<h3><span id="Fall_mid-cycle_planning_time" class="mw-headline">Fall mid-cycle planning time</span></h3>
+<ul><li><b>Summary:</b> The time to meet face to face in the middle of the cycle is still beneficial and we want to continue to do it.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action (jungleboyj):</b> Create an etherpad to start proposing a time late in August or early in September to do another mid-cycle.</li></ul>
+<p><br>
+<a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=rldoVsRyt1c" class="wa-ext">Video Recording Part 7</a>
+</p>
+<h3><span id="Moving_Cinder_to_Using_Storyboard" class="mw-headline">Moving Cinder to Using Storyboard</span></h3>
+<ul><li><b>Summary:</b> We are supposed to be working on moving Cinder to Storyboard.  The team is still hesitant to make this move.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action (jungleboyj):</b> Continue working on an etherpad to design our use of Storyboard.</li>
+<li><b>Action (jungleboyj):</b> Talk about this again at the PTG in Denver.</li></ul>
+<h3><span id="Migration_from_sqlalchemy-migrate_to_Alembic" class="mw-headline">Migration from sqlalchemy-migrate to Alembic</span></h3>
+<ul><li><b>Summary:</b> Sqlalchemy-migrate has been deprecated for some time now.  We need to come up with a plan going forward to move to Alembic.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action:</b> Someone eventually needs to pick up this work and do it.</li>
+<li><b>Action:</b> Should roll up some of our older migrations so that we have fewer migration in place before migrating.</li></ul>
+<h3><span id="Stable_Releases" class="mw-headline">Stable Releases</span></h3>
+<ul><li><b>Summary:</b> We don't have anyone who has been paying close attention to getting stable releases out and we should be more pro-active.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action (rosmaita):</b> Brian has volunteered to put time into doing stable releases and making sure that we stay on top of them.</li></ul>
+<h2><span id="Thursday_2.2F7.2F2019" class="mw-headline">Thursday 2/7/2019</span></h2>
+<p>Note:  No video recordings for the last day.
+</p>
+<h3><span id="Cinder-lib_repo_Discussion" class="mw-headline">Cinder-lib repo Discussion</span></h3>
+<ul><li><b>Summary:</b> After futher discussion it was decided that cinderlib was going to need to go into its own repo.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action (geguileo):</b> Need to get cinder-lib into a new repo.</li>
+<li><b>Action (geguileo):</b> To undertake the process of getting cinder-lib proposed as its own repo.</li>
+<li><b>Action (jungleboyj):</b> Add the new repo as an official Cinder deliverable.</li></ul>
+<h3><span id="How_to_keep_track_of_features.2Fcode_Affecting_Other_Projects" class="mw-headline">How to keep track of features/code Affecting Other Projects</span></h3>
+<ul><li><b>Summary:</b> Implementation of schema validation broke Ironic.  We should try to avoid such issues in the future.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action:</b> Reach out to the Ironic team to see if they have ideas as to how to avoid this in the future.</li>
+<li><b>Action:</b> Core reviewers to keep an eye out for changes that may impact other projects.</li>
+<li><b>Action:</b> Glance doesn't have a job for Cinder Store.  That seems like something we should resolve.</li></ul>
+<h3><span id="Prepare_for_a_python-cinderclient_major_release" class="mw-headline">Prepare for a python-cinderclient major release</span></h3>
+<ul><li><b>Summary:</b> It has been a while since we have done a major release of python-cinderclient.  We should do this soon.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action:</b> Team to review Sean's patch and work to merge it.  <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/609439/" class="wa-ext">https://review.openstack.org/#/c/609439/</a></li>
+<li><b>Action (smcginnis):</b> Figure out a way to remove the requirement of having to alway specify a microversion.</li></ul>
+<h3><span id="Mid-Cycle_Post_Mortem" class="mw-headline">Mid-Cycle Post Mortem</span></h3>
+<ul><li><b>Summary:</b> The team felt the time was worthwhile and we would like to plan to do this again in the fall.</li></ul>
+<p><br>
+</p>
+<ul><li><b>Action (jungleboyj):</b> Put together mid-cycle summary wiki.</li>
+<li><b>Action (jungleboyj):</b> Start planning etherpad for the next mid-cycle.</li>
+<li><b>Action (jungleboyj):</b> Write a summary blog article.</li></ul>
+
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

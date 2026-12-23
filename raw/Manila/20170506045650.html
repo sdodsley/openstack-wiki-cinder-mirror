@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html class="client-nojs" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<title>Manila - OpenStack</title>
+<script>document.documentElement.className = document.documentElement.className.replace( /(^|\s)client-nojs(\s|$)/, "$1client-js$2" );</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"Manila","wgTitle":"Manila","wgCurRevisionId":132372,"wgRevisionId":132372,"wgArticleId":2650,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["Manila"],"wgBreakFrames":true,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"Manila","wgRelevantArticleId":2650,"wgRequestId":"083ff56c4c9a96658a5b4987","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"preview":false,"publish":false},"wgULSAcceptLanguageList":[],"wgULSCurrentAutonym":"English","wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}"});mw.loader.state({"site.styles":"ready","noscript":"ready","user.styles":"ready","user.cssprefs":"ready","user":"ready","user.options":"loading","user.tokens":"loading","mediawiki.special":"ready","ext.uls.pt":"ready","mediawiki.legacy.shared":"ready","mediawiki.legacy.commonPrint":"ready","mediawiki.sectionAnchor":"ready","skins.strapping":"loading"});mw.loader.implement("user.options@0j3lz3q",function($,jQuery,require,module){mw.user.options.set({"variant":"en"});});mw.loader.implement("user.tokens@1s7arvx",function ( $, jQuery, require, module ) {
+mw.user.tokens.set({"editToken":"+\\","patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});/*@nomin*/;
+
+});mw.loader.load(["mediawiki.page.startup","ext.uls.interface"]);});</script>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=ext.uls.pt%7Cmediawiki.legacy.commonPrint%2Cshared%7Cmediawiki.sectionAnchor%2Cspecial&amp;only=styles&amp;skin=strapping"/>
+<script async="" src="/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=strapping"></script>
+<link rel="stylesheet" href="/w/skins/strapping/bootstrap/css/bootstrap.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/bootstrap/awesome/css/font-awesome.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/screen.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/theme.css?303" media="screen"/>
+<meta name="ResourceLoaderDynamicStyles" content=""/>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=strapping"/>
+<meta name="generator" content="MediaWiki 1.28.2"/>
+<link rel="shortcut icon" href="/favicon.ico"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)"/>
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd"/>
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/"/>
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom"/>
+<style type='text/css'>
+li#pt-openidlogin {
+background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+padding-left: 20px;
+text-transform: none;
+}
+</style>
+<!--[if lt IE 7]><style type="text/css">body{behavior:url("/w/skins/strapping/csshover.min.htc")}</style><![endif]-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-Manila rootpage-Manila skin-strapping action-view">
+<div id="userbar" class="navbar navbar-static">
+  <div class="navbar-inner">
+    <div style="width: auto;" class="container">
+
+      <div class="pull-left">
+                          <ul class="nav logo-container" role="navigation"><li id="p-logo"><a href="/wiki/Main_Page"  title="Visit the main page"><img src="https://wiki.openstack.org/w/images/thumb/c/c4/OpenStack_Logo_-_notext.png/30px-OpenStack_Logo_-_notext.png" alt="OpenStack"></a><li></ul>
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+            <li class="dropdown" id="p-namespaces" class="vectorMenu">
+                            <a data-toggle="dropdown" class="dropdown-toggle brand" role="menu">Page <b class="caret"></b></a>
+                                                                                                      <ul aria-labelledby="Namespaces" role="menu" class="dropdown-menu" >
+
+                <li id="ca-nstab-main" class="selected"><a href="/wiki/Manila"  title="View the content page [c]" accesskey="c" tabindex="-1">Page</a></li><li id="ca-talk" class="new"><a href="/w/index.php?title=Talk:Manila&amp;action=edit&amp;redlink=1"  title="Discussion about the content page [t]" accesskey="t" tabindex="-1">Discussion</a></li><li id="ca-viewsource"><a href="/w/index.php?title=Manila&amp;action=edit"  title="This page is protected.&#10;You can view its source [e]" accesskey="e" tabindex="-1">View source</a></li><li id="ca-history" class="collapsible"><a href="/w/index.php?title=Manila&amp;action=history"  title="Past revisions of this page [h]" accesskey="h" tabindex="-1">History</a></li></ul></li></ul>
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+          <li class="dropdown" id="p-Print/export" class="vectorMenu">
+          <a data-toggle="dropdown" class="dropdown-toggle" role="menu">Print/export <b class="caret"></b></a>
+          <ul aria-labelledby="Print/export" role="menu" class="dropdown-menu" >
+                <li class=""><a id="coll-create_a_book" href="/w/index.php?title=Special:Book&amp;bookcmd=book_creator&amp;referer=Manila">Create a book</a></li>
+                <li class=""><a id="coll-download-as-rl" href="/w/index.php?title=Special:Book&amp;bookcmd=render_article&amp;arttitle=Manila&amp;returnto=Manila&amp;oldid=132372&amp;writer=rl">Download as PDF</a></li>
+                <li class=""><a id="t-print" href="/w/index.php?title=Manila&amp;printable=yes" title="Printable version of this page [p]" accesskey="p">Printable version</a></li>         </li>
+         </ul></ul>
+<!-- /Print/export -->
+
+<!-- 0 -->
+
+          <ul class="nav" role="navigation">
+
+            <li class="dropdown" id="p-toolbox" class="vectorMenu">
+
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">Tools <b class="caret"></b></a>
+
+              <ul aria-labelledby="Tools" role="menu" class="dropdown-menu" >
+
+                <li id="t-info"><a href="/w/index.php?title=Manila&amp;action=info" title="More information about this page">Page information</a></li><li id="t-permalink"><a href="/w/index.php?title=Manila&amp;oldid=132372" title="Permanent link to this revision of the page">Permanent link</a></li><li class="divider"></li><li id="t-specialpages"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q">Special pages</a></li><li id="t-recentchangeslinked"><a href="/wiki/Special:RecentChangesLinked/Manila" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k">Related changes</a></li><li class="divider"></li><li id="t-whatlinkshere"><a href="/wiki/Special:WhatLinksHere/Manila" title="A list of all wiki pages that link here [j]" accesskey="j">What links here</a></li>              </ul>
+
+            </li>
+
+          </ul>
+          
+<!-- /0 -->
+      </div>
+
+      <div class="pull-right">
+        
+<!-- 0 -->
+            <form class="navbar-search" action="/w/index.php" id="searchform">
+              <input id="searchInput" class="search-query" type="search" accesskey="f" title="Special:Search" placeholder="Search" name="search" value="">
+              <input type="submit" name="fulltext" value="Search" title="Search the pages for this text" id="mw-searchButton" class="searchButton btn hidden"/>            </form>
+
+          
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav pull-right" role="navigation">
+            <li class="dropdown" id="p-notifications" class="vectorMenu">
+                        </li>
+                        <li class="dropdown" id="p-createaccount" class="vectorMenu">
+              <li id="pt-createaccount"><a href="/w/index.php?title=Special:CreateAccount&amp;returnto=Manila" title="You are encouraged to create an account and log in; however, it is not mandatory">Create account</a></li>            </li>
+            <li class="dropdown" id="p-login" class="vectorMenu">
+            <li id="pt-login"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Manila" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o">Log in</a></li>            </li>
+            <li class="dropdown" id="p-openidlogin" class="vectorMenu">
+            <li id="pt-openidlogin"><a href="/w/index.php?title=Special:OpenIDLogin&amp;returnto=Manila">Log in / create account with OpenID</a></li>            </li>
+                                    <li class="dropdown" id="p-personaltools" class="vectorMenu">
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">
+                <i class="icon-user"></i>
+                 <b class="caret"></b></a>
+              <ul aria-labelledby="Personal tools" role="menu" class="dropdown-menu" >
+              <li id="pt-uls" class="active"><a href="#" class="uls-trigger autonym">English</a></li>              </ul>
+            </li>
+                      </ul>
+          
+<!-- /0 -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <div id="mw-page-base" class="noprint"></div>
+    <div id="mw-head-base" class="noprint"></div>
+
+    <!-- Header -->
+    <div id="page-header" class="container signed-out">
+      <section class="span12">
+
+      
+      <ul class="navigation nav nav-pills pull-right searchform-disabled">
+
+      
+<!-- 0 -->
+
+                <li class=""><a href="http://www.openstack.org" id="n-Home" rel="nofollow">Home</a></li>
+                <li class=""><a href="http://www.openstack.org/software" id="n-Software" rel="nofollow">Software</a></li>
+                <li class=""><a href="http://www.openstack.org/user-stories" id="n-User-Stories" rel="nofollow">User Stories</a></li>
+                <li class=""><a href="http://www.openstack.org/community" id="n-Community" rel="nofollow">Community</a></li>
+                <li class=""><a href="http://www.openstack.org/profile" id="n-Profile" rel="nofollow">Profile</a></li>
+                <li class=""><a href="http://www.openstack.org/blog" id="n-Blog" rel="nofollow">Blog</a></li>
+                <li class=""><a href="http://wiki.openstack.org" id="n-Wiki" rel="nofollow">Wiki</a></li>
+                <li class=""><a href="http://docs.openstack.org" id="n-Documentation" rel="nofollow">Documentation</a></li>
+<!-- /coll-print_export -->
+
+      </ul>
+
+    </section>
+    </div>
+
+    
+    
+    <!-- content -->
+    <section id="content" class="mw-body container 0">
+      <div id="top"></div>
+      <div id="mw-js-message" style="display:none;"></div>
+            <!-- bodyContent -->
+      <div id="bodyContent">
+                        <!-- jumpto -->
+        <div id="jump-to-nav" class="mw-jump">
+          Jump to: <a href="#mw-head">navigation</a>,
+          <a href="#p-search">search</a>
+        </div>
+        <!-- /jumpto -->
+        
+        <!-- innerbodycontent -->
+                  <div id="innerbodycontent" class="row nolayout"><div class="offset1 span10">
+            <h1 id="firstHeading" class="firstHeading page-header">
+              <span dir="auto">Manila</span>
+            </h1>
+            <!-- subtitle -->
+            <div id="contentSub" ></div>
+            <!-- /subtitle -->
+                        <div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#Projects"><span class="tocnumber">2</span> <span class="toctext">Projects</span></a>
+<ul>
+<li class="toclevel-2 tocsection-3"><a href="#Manila"><span class="tocnumber">2.1</span> <span class="toctext">Manila</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#Python_Manila_Client"><span class="tocnumber">2.2</span> <span class="toctext">Python Manila Client</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#Core_Team"><span class="tocnumber">2.3</span> <span class="toctext">Core Team</span></a></li>
+<li class="toclevel-2 tocsection-6"><a href="#Meetings"><span class="tocnumber">2.4</span> <span class="toctext">Meetings</span></a></li>
+<li class="toclevel-2 tocsection-7"><a href="#Getting_Started_with_Manila"><span class="tocnumber">2.5</span> <span class="toctext">Getting Started with Manila</span></a></li>
+<li class="toclevel-2 tocsection-8"><a href="#Project_Plan_.26_Progress"><span class="tocnumber">2.6</span> <span class="toctext">Project Plan &amp; Progress</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-9"><a href="#Design_.26_Use_Cases"><span class="tocnumber">3</span> <span class="toctext">Design &amp; Use Cases</span></a></li>
+<li class="toclevel-1 tocsection-10"><a href="#Known_issues"><span class="tocnumber">4</span> <span class="toctext">Known issues</span></a></li>
+<li class="toclevel-1 tocsection-11"><a href="#Subpages"><span class="tocnumber">5</span> <span class="toctext">Subpages</span></a></li>
+</ul>
+</div>
+
+<h2><span class="mw-headline" id="Introduction">Introduction</span></h2>
+<p>This page documents the concept and vision for establishing a shared file system service for OpenStack.  The development name for this project is Manila.  We propose and are in the process of implementing a new OpenStack service (originally based on Cinder).  Cinder presently functions as the canonical storage provisioning control plane in <a href="/wiki/OpenStack" title="OpenStack">OpenStack</a> for block storage as well as delivering a persistence model for instance storage.  The File Share Service prototype, in a similar manner, provides coordinated access to shared or distributed file systems.  While the primary consumption of file shares would be across OpenStack Compute instances, the service is also intended to be accessible as an independent capability in line with the modular design established by other OpenStack services.  The design and prototype implementation provide extensibility for multiple backends (to support vendor or file system specific nuances / capabilities) but is intended to be sufficiently abstract to accommodate any of a variety of shared or distributed file system types.  The team's intention is to introduce the capability as an OpenStack incubated project in the Juno timeframe, graduate it and submit for consideration as a core service as early as the Kilo release.
+</p><p><a href="/wiki/File:Shares_Service.png" class="image"><img alt="Shares Service.png" src="/w/images/4/43/Shares_Service.png" width="640" height="480" /></a>
+</p><p>According to IDC in its “<a rel="nofollow" class="external text" href="http://www.idc.com/getdoc.jsp?containerId=235910">Worldwide File-Based Storage 2012-2016 Forecast</a>", file-based storage continues to be a thriving market, with spending on File-based storage solutions to reach north of $34.6 billion in 2016. Of the 27 Exabyte’s (EB) of total disk capacity estimated to have shipped in 2012, IDC projected that nearly 18 EB were file-based capacity, accounting for over 65% of all disk shipped by capacity. A diversity of applications, from server virtualization to relational or distributed databases to collaborative content creation, often depend on the performance, scalability and simplicity of management associated with file-based systems, and the large ecosystem of supporting software products.  OpenStack, as the leading open IaaS capability, is increasingly contemplated as an option for deploying classic infrastructure in an "as a Service" model, but without specific accommodation for shared file systems represents an incomplete solution.
+</p>
+<h2><span class="mw-headline" id="Projects">Projects</span></h2>
+<h3><span class="mw-headline" id="Manila">Manila</span></h3>
+<table border="1" cellpadding="2">
+<tr>
+<td> Source code
+</td>
+<td> <a rel="nofollow" class="external free" href="https://github.com/openstack/manila">https://github.com/openstack/manila</a>
+</td></tr>
+<tr>
+<td> Bug tracker
+</td>
+<td> <a rel="nofollow" class="external free" href="https://bugs.launchpad.net/manila">https://bugs.launchpad.net/manila</a>
+</td></tr>
+<tr>
+<td> Feature tracker
+</td>
+<td> <a rel="nofollow" class="external free" href="https://blueprints.launchpad.net/manila">https://blueprints.launchpad.net/manila</a>
+</td></tr></table>
+<h3><span class="mw-headline" id="Python_Manila_Client">Python Manila Client</span></h3>
+<table border="1" cellpadding="2">
+<tr>
+<td> Source code
+</td>
+<td> <a rel="nofollow" class="external free" href="https://github.com/openstack/python-manilaclient">https://github.com/openstack/python-manilaclient</a>
+</td></tr>
+<tr>
+<td> Bug tracker
+</td>
+<td> <a rel="nofollow" class="external free" href="https://bugs.launchpad.net/python-manilaclient">https://bugs.launchpad.net/python-manilaclient</a>
+</td></tr>
+<tr>
+<td> Feature tracker
+</td>
+<td> <a rel="nofollow" class="external free" href="https://blueprints.launchpad.net/python-manilaclient">https://blueprints.launchpad.net/python-manilaclient</a>
+</td></tr></table>
+<h3><span class="mw-headline" id="Core_Team">Core Team</span></h3>
+<p><a rel="nofollow" class="external text" href="https://review.openstack.org/#/admin/groups/213,members">Current Core Team members</a>
+</p>
+<h3><span class="mw-headline" id="Meetings">Meetings</span></h3>
+<p><a href="/wiki/Manila/Meetings" title="Manila/Meetings">Project Agenda &amp; Meetings</a>
+</p><p><a href="/wiki/Manila/JunoSummitPresentation" title="Manila/JunoSummitPresentation">Overview Presentation from Juno (Atlanta) Summit</a>
+</p>
+<h3><span class="mw-headline" id="Getting_Started_with_Manila">Getting Started with Manila</span></h3>
+<p>Instructions for getting started with Manila using Devstack are available at: <a href="/wiki/Manila/KiloDevstack" class="mw-redirect" title="Manila/KiloDevstack">Manila on Devstack</a>
+</p><p>Developer documentation is still in progress, but is available in a draft state: <a href="/wiki/Manila/docs" title="Manila/docs">Manila Documentation</a>
+</p><p>For general installation instructions, see the <a rel="nofollow" class="external text" href="http://docs.openstack.org/developer/manila/adminref/">Manila Administrator Reference</a>.
+</p><p>Learn more about Shared File Systems from an <a rel="nofollow" class="external text" href="http://docs.openstack.org/admin-guide-cloud/shared_file_systems.html">Administration</a> and <a rel="nofollow" class="external text" href="http://docs.openstack.org/security-guide/shared-file-systems.html">Security</a> perspective.
+</p>
+<h3><span class="mw-headline" id="Project_Plan_.26_Progress">Project Plan &amp; Progress</span></h3>
+<p><a href="/wiki/Manila/ProjectPlan" title="Manila/ProjectPlan">Manila Project Plan</a><br />
+Track progress towards <a href="/wiki/Manila/Graduation" title="Manila/Graduation">Manila Incubation &amp; Graduation</a>.
+</p>
+<h2><span class="mw-headline" id="Design_.26_Use_Cases">Design &amp; Use Cases</span></h2>
+<p><a href="/wiki/Manila/design" title="Manila/design">Manila Component Design</a><br />
+<a href="/wiki/Manila/usecases" title="Manila/usecases">Manila Use Cases</a>
+</p>
+<div class="mw-prefixindex-body"><ul class="mw-prefixindex-list"><li><a href="/wiki/Manila/design" title="Manila/design">Manila/design</a></li>
+<li><a href="/wiki/Manila/design/" title="Manila/design/">Manila/design/</a></li>
+<li><a href="/wiki/Manila/design/access_groups" title="Manila/design/access groups">Manila/design/access groups</a></li>
+<li><a href="/wiki/Manila/design/manila-auth-access-keys" title="Manila/design/manila-auth-access-keys">Manila/design/manila-auth-access-keys</a></li>
+<li><a href="/wiki/Manila/design/manila-ceph-native-driver" title="Manila/design/manila-ceph-native-driver">Manila/design/manila-ceph-native-driver</a></li>
+<li><a href="/wiki/Manila/design/manila-generic-groups" title="Manila/design/manila-generic-groups">Manila/design/manila-generic-groups</a></li>
+<li><a href="/wiki/Manila/design/manila-liberty-consistency-groups" title="Manila/design/manila-liberty-consistency-groups">Manila/design/manila-liberty-consistency-groups</a></li>
+<li><a href="/wiki/Manila/design/manila-liberty-consistency-groups/api-schema" title="Manila/design/manila-liberty-consistency-groups/api-schema">Manila/design/manila-liberty-consistency-groups/api-schema</a></li>
+<li><a href="/wiki/Manila/design/manila-mitaka-data-replication" title="Manila/design/manila-mitaka-data-replication">Manila/design/manila-mitaka-data-replication</a></li>
+<li><a href="/wiki/Manila/design/manila-newton-hpb-support" title="Manila/design/manila-newton-hpb-support">Manila/design/manila-newton-hpb-support</a></li>
+</ul></div>
+<h2><span class="mw-headline" id="Known_issues">Known issues</span></h2>
+<p><a href="/wiki/Manila/issue-neutron-on-localhost-ipv6" title="Manila/issue-neutron-on-localhost-ipv6">Connection to neutron failed.</a>
+</p>
+<h2><span class="mw-headline" id="Subpages">Subpages</span></h2>
+<div class="mw-prefixindex-body"><ul class="mw-prefixindex-list"><li><a href="/wiki/Manila/API" title="Manila/API">Manila/API</a></li>
+<li><a href="/wiki/Manila/Concepts" title="Manila/Concepts">Manila/Concepts</a></li>
+<li><a href="/wiki/Manila/Debugging" title="Manila/Debugging">Manila/Debugging</a></li>
+<li><a href="/wiki/Manila/Graduation" title="Manila/Graduation">Manila/Graduation</a></li>
+<li><a href="/wiki/Manila/IPv6" title="Manila/IPv6">Manila/IPv6</a></li>
+<li><a href="/wiki/Manila/IcehouseDevstack" title="Manila/IcehouseDevstack">Manila/IcehouseDevstack</a></li>
+<li><a href="/wiki/Manila/Incubation_Application" title="Manila/Incubation Application">Manila/Incubation Application</a></li>
+<li><a href="/wiki/Manila/JunoSummitPresentation" title="Manila/JunoSummitPresentation">Manila/JunoSummitPresentation</a></li>
+<li><a href="/wiki/Manila/Kilo_Network_Changes" title="Manila/Kilo Network Changes">Manila/Kilo Network Changes</a></li>
+<li><a href="/wiki/Manila/Kilo_Network_Spec" title="Manila/Kilo Network Spec">Manila/Kilo Network Spec</a></li>
+<li><a href="/wiki/Manila/ManilaDevstack" title="Manila/ManilaDevstack">Manila/ManilaDevstack</a></li>
+<li><a href="/wiki/Manila/ManilaFileShareAccessOfAD" title="Manila/ManilaFileShareAccessOfAD">Manila/ManilaFileShareAccessOfAD</a></li>
+<li><a href="/wiki/Manila/ManilaWithGREtunnels" title="Manila/ManilaWithGREtunnels">Manila/ManilaWithGREtunnels</a></li>
+<li><a href="/wiki/Manila/ManilaWithVXLANtunnels" title="Manila/ManilaWithVXLANtunnels">Manila/ManilaWithVXLANtunnels</a></li>
+<li><a href="/wiki/Manila/Manila_Storage_Integration_Patterns" title="Manila/Manila Storage Integration Patterns">Manila/Manila Storage Integration Patterns</a></li>
+<li><a href="/wiki/Manila/Meetings" title="Manila/Meetings">Manila/Meetings</a></li>
+<li><a href="/wiki/Manila/MountAutomation" title="Manila/MountAutomation">Manila/MountAutomation</a></li>
+<li><a href="/wiki/Manila/Networking" title="Manila/Networking">Manila/Networking</a></li>
+<li><a href="/wiki/Manila/Networking/Gateway_mediated" title="Manila/Networking/Gateway mediated">Manila/Networking/Gateway mediated</a></li>
+<li><a href="/wiki/Manila/Program_Application" title="Manila/Program Application">Manila/Program Application</a></li>
+<li><a href="/wiki/Manila/ProjectPlan" title="Manila/ProjectPlan">Manila/ProjectPlan</a></li>
+<li><a href="/wiki/Manila/Provide_private_data_storage_API_for_drivers" title="Manila/Provide private data storage API for drivers">Manila/Provide private data storage API for drivers</a></li>
+<li><a href="/wiki/Manila/QoS" title="Manila/QoS">Manila/QoS</a></li>
+<li><a href="/wiki/Manila/Quobyte" title="Manila/Quobyte">Manila/Quobyte</a></li>
+<li><a href="/wiki/Manila/Replication_Design_Notes" title="Manila/Replication Design Notes">Manila/Replication Design Notes</a></li>
+<li><a href="/wiki/Manila/Replication_Use_Cases" title="Manila/Replication Use Cases">Manila/Replication Use Cases</a></li>
+<li><a href="/wiki/Manila/SAP_enterprise_team" title="Manila/SAP enterprise team">Manila/SAP enterprise team</a></li>
+<li><a href="/wiki/Manila/design" title="Manila/design">Manila/design</a></li>
+<li><a href="/wiki/Manila/design/" title="Manila/design/">Manila/design/</a></li>
+<li><a href="/wiki/Manila/design/access_groups" title="Manila/design/access groups">Manila/design/access groups</a></li>
+<li><a href="/wiki/Manila/design/manila-auth-access-keys" title="Manila/design/manila-auth-access-keys">Manila/design/manila-auth-access-keys</a></li>
+<li><a href="/wiki/Manila/design/manila-ceph-native-driver" title="Manila/design/manila-ceph-native-driver">Manila/design/manila-ceph-native-driver</a></li>
+<li><a href="/wiki/Manila/design/manila-generic-groups" title="Manila/design/manila-generic-groups">Manila/design/manila-generic-groups</a></li>
+<li><a href="/wiki/Manila/design/manila-liberty-consistency-groups" title="Manila/design/manila-liberty-consistency-groups">Manila/design/manila-liberty-consistency-groups</a></li>
+<li><a href="/wiki/Manila/design/manila-liberty-consistency-groups/api-schema" title="Manila/design/manila-liberty-consistency-groups/api-schema">Manila/design/manila-liberty-consistency-groups/api-schema</a></li>
+<li><a href="/wiki/Manila/design/manila-mitaka-data-replication" title="Manila/design/manila-mitaka-data-replication">Manila/design/manila-mitaka-data-replication</a></li>
+<li><a href="/wiki/Manila/design/manila-newton-hpb-support" title="Manila/design/manila-newton-hpb-support">Manila/design/manila-newton-hpb-support</a></li>
+<li><a href="/wiki/Manila/docs" title="Manila/docs">Manila/docs</a></li>
+<li><a href="/wiki/Manila/docs/API-roadmap" title="Manila/docs/API-roadmap">Manila/docs/API-roadmap</a></li>
+<li><a href="/wiki/Manila/docs/HOWTO_use_manila_with_horizon" title="Manila/docs/HOWTO use manila with horizon">Manila/docs/HOWTO use manila with horizon</a></li>
+<li><a href="/wiki/Manila/docs/HOWTO_use_tempest_with_manila" title="Manila/docs/HOWTO use tempest with manila">Manila/docs/HOWTO use tempest with manila</a></li>
+<li><a href="/wiki/Manila/docs/Manila_Developer_Setup_Fedora19" title="Manila/docs/Manila Developer Setup Fedora19">Manila/docs/Manila Developer Setup Fedora19</a></li>
+<li><a href="/wiki/Manila/docs/Setting_up_DevStack_with_Manila_on_Fedora_20" title="Manila/docs/Setting up DevStack with Manila on Fedora 20">Manila/docs/Setting up DevStack with Manila on Fedora 20</a></li>
+<li><a href="/wiki/Manila/docs/db" title="Manila/docs/db">Manila/docs/db</a></li>
+<li><a href="/wiki/Manila/issue-neutron-on-localhost-ipv6" title="Manila/issue-neutron-on-localhost-ipv6">Manila/issue-neutron-on-localhost-ipv6</a></li>
+<li><a href="/wiki/Manila/specs/scenario-tests" title="Manila/specs/scenario-tests">Manila/specs/scenario-tests</a></li>
+<li><a href="/wiki/Manila/specs/split-storage-actions-computing-and-networking" title="Manila/specs/split-storage-actions-computing-and-networking">Manila/specs/split-storage-actions-computing-and-networking</a></li>
+<li><a href="/wiki/Manila/usecases" title="Manila/usecases">Manila/usecases</a></li>
+</ul></div>
+<p><br />
+<a href="/wiki/Manila/ManilaWithGREtunnels" title="Manila/ManilaWithGREtunnels">Manila/ManilaWithGREtunnels</a>
+</p><p><a href="/wiki/Manila/ManilaWithVXLANtunnels" title="Manila/ManilaWithVXLANtunnels">Manila/ManilaWithVXLANtunnels</a>
+</p><p><a href="/wiki/Manila_devstack_script" class="mw-redirect" title="Manila devstack script">Manila/Manila Devstack Script</a>
+</p><p><a href="/wiki/Setting_up_Manila_Network_Plugins" title="Setting up Manila Network Plugins">Manila/Setting up Manila Network Plugins</a>
+</p>
+<!-- 
+NewPP limit report
+Cached time: 20170506045650
+Cache expiry: 0
+Dynamic content: true
+CPU time usage: 0.057 seconds
+Real time usage: 0.058 seconds
+Preprocessor visited node count: 52/1000000
+Preprocessor generated node count: 92/1000000
+Post‐expand include size: 52/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+-->
+
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%   24.057      1 - -total
+ 64.71%   15.567      1 - Special:PrefixIndex/:Manila/
+ 33.72%    8.112      1 - Special:PrefixIndex/:Manila/design
+-->
+</div>          </div></div>
+                <!-- /innerbodycontent -->
+
+                <!-- printfooter -->
+        <div class="printfooter">
+        Retrieved from "<a dir="ltr" href="https://wiki.openstack.org/w/index.php?title=Manila&amp;oldid=132372">https://wiki.openstack.org/w/index.php?title=Manila&amp;oldid=132372</a>"        </div>
+        <!-- /printfooter -->
+                        <!-- catlinks -->
+        <div id="catlinks" class="catlinks" data-mw="interface"><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="/wiki/Special:Categories" title="Special:Categories">Category</a>: <ul><li><a href="/wiki/Category:Manila" title="Category:Manila">Manila</a></li></ul></div></div>        <!-- /catlinks -->
+                        <div class="visualClear"></div>
+        <!-- debughtml -->
+                <!-- /debughtml -->
+      </div>
+      <!-- /bodyContent -->
+    </section>
+    <!-- /content -->
+
+      <!-- footer -->
+
+      
+      <div id="footer" class="footer container">
+        <div class="row">
+    
+            <ul id="footer-places">
+                              <li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy policy</a></li>
+                              <li id="footer-places-about"><a href="/wiki/OpenStack:About" title="OpenStack:About">About OpenStack</a></li>
+                              <li id="footer-places-disclaimer"><a href="/wiki/OpenStack:General_disclaimer" title="OpenStack:General disclaimer">Disclaimers</a></li>
+                                        </ul>
+                                <ul id="footer-icons" class="noprint">
+                  <li id="footer-copyrightico">
+                    <a href="http://creativecommons.org/licenses/by/3.0/"><img src="/w/resources/assets/licenses/cc-by.png" alt="Attribution 3.0 Unported (CC BY 3.0)" width="88" height="31"/></a>
+                  </li>
+                  <li id="footer-poweredbyico">
+                    <a href="//www.mediawiki.org/"><img src="/w/resources/assets/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" srcset="/w/resources/assets/poweredby_mediawiki_132x47.png 1.5x, /w/resources/assets/poweredby_mediawiki_176x62.png 2x" width="88" height="31"/></a>
+                  </li>
+                </ul>
+                  </div>
+      </div>
+      <!-- /footer -->
+
+
+    <script>(window.RLQ=window.RLQ||[]).push(function(){mw.loader.load("/w/load.php?debug=false\u0026lang=en\u0026modules=skins.strapping\u0026only=scripts\u0026skin=strapping");mw.loader.load(["mediawiki.toc","mediawiki.action.view.postEdit","site","mediawiki.user","mediawiki.hidpi","mediawiki.page.ready","mediawiki.searchSuggest","ext.uls.init","ext.uls.geoclient"]);});</script><script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-17511903-5', 'auto');
+  ga('set', 'anonymizeIp', true);
+  ga('send', 'pageview');
+
+</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":184});});</script>
+  </body>
+</html>

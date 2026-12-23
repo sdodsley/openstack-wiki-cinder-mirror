@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>MigrateToCinder - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a></div>
+<h1 class="wa-title">MigrateToCinder</h1>
+<div class="wa-old">This is an older version of the page. <a href="../../pages/MigrateToCinder.html">Go to the newest archived version</a>.</div><div class="wa-meta"><b>Archived copy.</b> This content was captured 2013-12-04<span class="wa-sep">|</span><a href="https://web.archive.org/web/20131204151834/https://wiki.openstack.org/wiki/MigrateToCinder" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/MigrateToCinder<details><summary>2 archived versions of this page</summary><ol reversed><li><a href="../../pages/MigrateToCinder.html">2014-08-23 to 2026-08-30 (newest)</a> - revision 17681</li><li><b>2013-12-04</b> - this version</li></ol></details></div>
+<article class="wa-content">
+				<div></div><h2><span id="Migrate_From_Nova-Volumes_to_Cinder" class="mw-headline">Migrate From Nova-Volumes to Cinder</span></h2><div>
+<p>The process for migrating from nova-volumes to cinder is as follows.
+</p>
+<ol><li> upgrade nova install to folsom
+</li><li> upgrade nova database using `nova-manage db sync`
+</li><li> install folsom version of Cinder
+</li><li> create a cinder user in keystone as an admin in services tenant and edit '/etc/cinder/api-past.ini' to reflect the correct `admin_user`,`admin_tenant_name`, and `admin_password`
+</li><li> create Cinder database and database user
+</li><li> check that `sql_connection` in `/etc/cinder/cinder.conf` is correct
+</li><li> create empty database tables with <code>cinder-manage db sync</code>
+</li><li> copy over volume tables using `cinder-manage migrate import_db --src=$NOVA_SQL_CONN --dest=$CINDER_SQL_CONN`
+</li></ol><pre>   <b>NOTE:</b> Do not include the database names in --src or --dest; cinder-manage assumes your source database is named "nova" and that your destination database is named "cinder", and appends these to the strings you supply.
+</pre>
+<ol><li> copy over iSCSI target information with <code> cinder-manage migrate copy_ptgt_files --src=/var/lib/nova-volume/volumes --dest=/var/lib/cinder/volumes </code>
+</li><li> set the correct volume api class in nova.conf `volume_api_class=nova.volume.cinder.API`
+</li><li> disable the nova-volume-api in enabled apis in /etc/nova/nova.conf <code>sed -i "s/osapi_volume,// /etc/nova/nova.conf"</code>, if you do not have enabled_apis set explicitly set it to `enabled_apis=ec2,osapi_compute,metadata` as osapi_volume is included by default
+</li><li> restart nova-api
+</li><li> start cinder-api
+</li><li> be sure that `/etc/tgt/conf.d/cinder.conf` exists and has an include line that matches <code>volumes_dir</code> option in `cinder.conf` in the default case this is `include /var/lib/cinder/volumes/*`, if you edit this file restart the tgtd service
+</li></ol></div><a id="mw-mf-last-modified" title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/w/index.php?title=MigrateToCinder&amp;action=history" class="wa-wb">Last modified on 17 February 2013, at 23:31</a>			</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

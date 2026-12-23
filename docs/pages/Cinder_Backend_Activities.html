@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Cinder Backend Activities - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">Cinder Backend Activities</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2026-08-31<span class="wa-sep">|</span><a href="https://web.archive.org/web/20260831050830/https://wiki.openstack.org/wiki/Cinder_Backend_Activities" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Cinder_Backend_Activities<span class="wa-sep">|</span>Wiki revision 34611</div>
+<article class="wa-content"><h1><span id="Cinder_Backend_Activities" class="mw-headline">Cinder Backend Activities</span></h1>
+<p>This is part of the Cinder Enhancements for Replication (and more) using Stateless Snapshots. <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/CERSS" class="wa-wb">CERSS</a>
+</p><p>The Cinder Volume Driver enables storage vendors to adapt Cinder to their specific storage solution by implementing specific actions
+(such as Create Volume, Snapshot, Clone Snapshot, Backup, Restore, etc.) on the terms that are most efficient for that storage target.
+</p><p>This is especially important when the storage solution the customer has selected is a Storage Appliance, rather than merely
+using DAS in the Openstack host.
+</p><p>The first round implementation achieves a lot of freedom for the appliance backends, but the interface
+still imposes several performance penalties:
+</p>
+<ul><li> The Volume State</li></ul>
+<pre>  Backend progress is indicated by updating the 'state' attribute of the Volume object.
+  The Volume is placed in a "backing up", or "replicating" state. The Volume Driver interface
+  allows the target to remain in use while backup-up/replicating/whatever when it can do so
+  safely. For example, storage appliances with efficient snapshot mechanisms will generally
+  take a snapshot, backup the snapshot and then delete the snapshot. The volume can remain
+  active without impeding use by the compute node that has attached it.
+</pre>
+<pre>   While that is good, the Volume is still blocked from taking other control plane actions. You
+   cannot initiate another backup until the first one is complete. This would also mean that you
+   could not re-launch the user, or reassign the volume to a different VM until the operation
+   completed.
+</pre>
+<pre>    The proposals that will be presented will allow the Volume Driver to report progress through
+    a taskflow status variable, rather than Volume status variable.
+</pre>
+<pre>    Modifying a task status, rather than the Volume status, will be an option only available to
+    Volume Drivers that indicate that they implement stateless actions (see "capabilities" later
+     on this page). Volume Drivers which are stateful can continue to modify the Volume status
+     as is currently done.
+</pre>
+<ul><li> Direct Copy</li></ul>
+<pre>  Current Cinder backup is very inefficient when the Cinder Backend is external to openstack.
+  The current code very inefficiently reads the content over the network from the backend target
+  and then puts it to the Object Server after optionally compressing it.
+</pre>
+<pre>  Having the target put the content directly to the Object Server is far more efficient, even if there
+  is no compression.
+</pre>
+<ul><li> Continuous/Ongoing Replication</li></ul>
+<pre>  Setting up an ongoing replication relationship between a master and one or more slaves is
+  an efficient way of providing a hot standby of a volume on another server.
+</pre>
+<pre>  One specific mechanism that will be proposed is to allow replication of a snapshot from one
+  backend target to another target managed by the same Volume Manager. This can be optimized
+  to take advantage of available vendor enhancements such as incremental snapshots.
+</pre>
+<pre>   The methods to support continuous/ongoing replication will include snapshot replication. They
+    will be optional capabilities which existing Volume Drivers will not have to implement.
+</pre>
+<ul><li> Durability across connection loss</li></ul>
+<pre>  A Volume Driver can recover from a connection loss. But doing so automatically might not be the
+  optimum response as that it might delay diagnosis of a network problem unrelated to the actual
+  target device.
+</pre>
+<pre>   A mechanism to allow the volume driver to report a lost connection while still trying to retry that
+    connection will be considered.
+</pre>
+<pre>   This should be a capability reported in the "capabilities" section described later on this page.
+</pre>
+<p>Volume Driver Capabilities
+</p>
+<hr>
+<p>To properly utilize Volume Driver abilities, the taskflow code will need to be able to read a list of
+Volume Driver attributes that document these capabilities. These are discussed in <a href="Cinder_Backend_Activity_Attributes.html">Cinder_Backend_Activity_Attributes</a>.
+</p>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

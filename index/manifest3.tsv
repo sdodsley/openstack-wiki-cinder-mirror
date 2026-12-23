@@ -1,0 +1,45 @@
+_oldstyle/AutoCreateBootVolumes	20260826163902	https://wiki.openstack.org/AutoCreateBootVolumes	S5XKXKEZ25KOJ6P4FUQP25VZLKWDKICS
+_oldstyle/BootFromVolume	20120114103134	http://wiki.openstack.org/BootFromVolume	EJNNYA64Q2SZ22B4BVE7QJKVKNRGD42T
+_oldstyle/CreateVolumesFromImages	20120629053113	http://wiki.openstack.org:80/CreateVolumesFromImages	IAHBEKXI5HPUV36QHRRPCZE6USM3T3F3
+_oldstyle/CreateVolumesFromImages	20121211064757	http://wiki.openstack.org:80/CreateVolumesFromImages	NFVF7U2URWENNWZGXLEVGYJAMJAWZIH6
+_oldstyle/Extend volume notifications to include usage statistics	20120727010324	http://wiki.openstack.org:80/Extend%20volume%20notifications%20to%20include%20usage%20statistics	LOJBMK6RCCOAJONJ45WJFODE76JWL3US
+_oldstyle/Extend volume notifications to include usage statistics	20121213111453	http://wiki.openstack.org:80/Extend%20volume%20notifications%20to%20include%20usage%20statistics	5BXZSMWGQ5R5BFVGK5WXBM4YVFGNTFB2
+_oldstyle/Extend volume notifications to include usage statistics	20130114070315	http://wiki.openstack.org:80/Extend%20volume%20notifications%20to%20include%20usage%20statistics	WQZRCYHXTFGODWCAB3MLFA22QSXNYV3O
+_oldstyle/Extend volume notifications to include usage statistics	20130216030348	http://wiki.openstack.org:80/Extend%20volume%20notifications%20to%20include%20usage%20statistics	6XATU5JDXMBFWTMZSCGOYJLFP6NYDZFT
+_oldstyle/LocalStorageVolume	20121029191613	http://wiki.openstack.org:80/LocalStorageVolume	NY2FANTNYUVSIN7KESQHU52TLKBQYXGK
+_oldstyle/MigrateToCinder	20130105033730	http://wiki.openstack.org:80/MigrateToCinder	4D4T3PSE4YWLPAKX7DHZMYU4FA2E6NLE
+_oldstyle/MigrateToCinder	20130208200141	http://wiki.openstack.org:80/MigrateToCinder	2NQSJXGZQAFZOQFVTVGYV6ILQ4U5VFBE
+_oldstyle/NexentaVolumeDriver	20111116020714	http://wiki.openstack.org:80/NexentaVolumeDriver	OPWFMP5VOP7XRUTXT5ESSQZYGGD7RABA
+_oldstyle/NexentaVolumeDriver	20111216102710	http://wiki.openstack.org:80/NexentaVolumeDriver	JWACGTQJCOG2EBIW72CJCTIIL6TAWJMQ
+_oldstyle/NexentaVolumeDriver	20121110175520	http://wiki.openstack.org:80/NexentaVolumeDriver	7WJAOP3T3QH2NH4UE2UDDEMCFTYDX7VZ
+_oldstyle/NexentaVolumeDriver	20121215085106	http://wiki.openstack.org:80/NexentaVolumeDriver	MZKZRWL4ZBCS5FQLBCK65BDKI5ZYMBAG
+_oldstyle/NexentaVolumeDriver	20130115163712	http://wiki.openstack.org:80/NexentaVolumeDriver	663M2B2BIMJSRMSFN4RZ4NG5VGGQDLTF
+_oldstyle/NovaVolumeMeetings	20111026033207	http://wiki.openstack.org:80/NovaVolumeMeetings	J3IQKXKSXFQQ5IQ2J5NV2C3IYLCOY4XY
+_oldstyle/NovaVolumeMeetings	20111120181321	http://wiki.openstack.org:80/NovaVolumeMeetings	FMGJXA3FKJOUVJQAC4EXKG4IRQHYKGZU
+_oldstyle/NovaVolumeMeetings	20120323130342	http://wiki.openstack.org:80/NovaVolumeMeetings	3VK5DGVQFQAV6BB27YVZM4PHBZZVDSLZ
+_oldstyle/NovaVolumeMeetings	20120423124049	http://wiki.openstack.org:80/NovaVolumeMeetings	DAHXYPYXSBMZUJ56HWU4CU2BZOKBMZTI
+_oldstyle/NovaVolumeMeetings	20120625123058	http://wiki.openstack.org:80/NovaVolumeMeetings	BYQRK4737ZRZJJVNNVWHD2ELRLGKXAB4
+_oldstyle/NovaVolumeMeetings	20120803033807	http://wiki.openstack.org/NovaVolumeMeetings	QXD6Y7ATUNBQ7I3K6PHXSY4F364MNOR4
+_oldstyle/NovaVolumeMeetings	20120805000155	http://wiki.openstack.org:80/NovaVolumeMeetings	ZLXC3I2ICX57GOWR4H2XSWVEQATDKGZ2
+_oldstyle/NovaVolumeMeetings	20120904133019	http://wiki.openstack.org:80/NovaVolumeMeetings	RJBTEIJ64Z7VV3JHXZP2NSHCWDGPEDV4
+_oldstyle/NovaVolumeMeetings	20121007034503	http://wiki.openstack.org:80/NovaVolumeMeetings	LGC7T2RAC42MJA6NA33NRI62BSG2GIAV
+_oldstyle/NovaVolumeMeetings	20121107083026	http://wiki.openstack.org:80/NovaVolumeMeetings	VW7MDP43RUSUBBKDSJUAVIGGG2QDNL5U
+_oldstyle/NovaVolumeMeetings	20121219212111	http://wiki.openstack.org:80/NovaVolumeMeetings	XZ7HMPKTEBKCTHKBRYM6KFZQQCRXW7JO
+_oldstyle/NovaXenPluginSupportforVolumeStorageRepositories	20120203130646	http://wiki.openstack.org/NovaXenPluginSupportforVolumeStorageRepositories	AZKY27TMK3TC2AXOOMVVFKDUV7M2JPMY
+_oldstyle/NovaXenPluginSupportforVolumeStorageRepositories	20120224033046	http://wiki.openstack.org:80/NovaXenPluginSupportforVolumeStorageRepositories	RCNJ4VBUSSYQ6DMSNBY66VA2FGHKPNNI
+_oldstyle/NovaXenPluginSupportforVolumeStorageRepositories	20120625203625	http://wiki.openstack.org:80/NovaXenPluginSupportforVolumeStorageRepositories?	KPEE2FFXY5IKMGVDTIMCIWKEGUI6BSVZ
+_oldstyle/NovaXenPluginSupportforVolumeStorageRepositories	20121109004143	http://wiki.openstack.org:80/NovaXenPluginSupportforVolumeStorageRepositories	6BRAD6ZGQ3ACEI757UNV6QCWP4LMJI5B
+_oldstyle/NovaXenPluginSupportforVolumeStorageRepositories	20130116123738	http://wiki.openstack.org:80/NovaXenPluginSupportforVolumeStorageRepositories	PVUCFSQDUQ2ZXEEQDU2XS37B2EJYJRQ7
+_oldstyle/SnapshotVolume	20121112000822	http://wiki.openstack.org:80/SnapshotVolume	KYZWORSS3P5OS2FRNX2KZFN4ELQ43GO3
+_oldstyle/SnapshottingInstanceVolume	20110427231740	http://wiki.openstack.org:80/SnapshottingInstanceVolume	R4W6EUBF5MILNMMSRWL5MVKFUD2IB4A7
+_oldstyle/SnapshottingInstanceVolume	20110830215637	http://wiki.openstack.org:80/SnapshottingInstanceVolume	4O3EP2BFANVKADPHWIHMVO2NQIRK4L74
+_oldstyle/SnapshottingInstanceVolume	20120519054828	http://wiki.openstack.org:80/SnapshottingInstanceVolume	MBXXWOFGJ6BYLOGX6GJQXFLMRVB4QKG7
+_oldstyle/SnapshottingInstanceVolume	20120905181715	http://wiki.openstack.org:80/SnapshottingInstanceVolume	LRCFGZV3IQLSJGLL6RBHTI73SCV2DGP2
+_oldstyle/SnapshottingInstanceVolume	20121213095840	http://wiki.openstack.org:80/SnapshottingInstanceVolume	JJXOPFFCE5IB3HW2PSBBUAX5M5HM4QYT
+_oldstyle/SnapshottingInstanceVolume	20130215124604	http://wiki.openstack.org:80/SnapshottingInstanceVolume	JBXBZJWC63NB7N7PDEVP3WNF5X4QFUNH
+_oldstyle/VolumeEncryption	20260921171127	https://wiki.openstack.org/VolumeEncryption	HKEG7D77DRMY6VVXTTRJ3XLZTCVOO7LB
+_oldstyle/xenapi-sm-volume-driver	20110325072128	http://wiki.openstack.org:80/xenapi-sm-volume-driver	VWI46G7R7MNTVEEC54CYPP3XSYC332XD
+_oldstyle/xenapi-sm-volume-driver	20110403001504	http://wiki.openstack.org:80/xenapi-sm-volume-driver	7WNXSS4BU4Q7GT3BIQYBXWYB4TKWSVJK
+_oldstyle/xenapi-sm-volume-driver	20110505160738	http://wiki.openstack.org:80/xenapi-sm-volume-driver	KGG4RWLJAHQGEEIGWJKC6YHG3BUKICCT
+_oldstyle/xenapi-sm-volume-driver	20120420002510	http://wiki.openstack.org:80/xenapi-sm-volume-driver	EQRN4UCHRVLZVT3FHPV3BS3LFYVPA3UA
+_oldstyle/xenapi-sm-volume-driver	20121206021444	http://wiki.openstack.org:80/xenapi-sm-volume-driver	R37D7HX3YFRX2MTWG5TB4JTOZOFD5T3G

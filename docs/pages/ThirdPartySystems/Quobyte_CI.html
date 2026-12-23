@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>ThirdPartySystems/Quobyte CI - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / <a href="../ThirdPartySystems.html">ThirdPartySystems</a></div>
+<h1 class="wa-title">ThirdPartySystems/Quobyte CI</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2026-08-29<span class="wa-sep">|</span><a href="https://web.archive.org/web/20260829133143/https://wiki.openstack.org/wiki/ThirdPartySystems/Quobyte_CI" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/ThirdPartySystems/Quobyte_CI<span class="wa-sep">|</span>Wiki revision 186979<details><summary>5 archived versions of this page</summary><ol reversed><li><b>2026-08-29 (newest)</b> - revision 186979 - this version</li><li><a href="../../history/ThirdPartySystems/Quobyte_CI/20190917232108.html">2019-09-17</a> - revision 172461</li><li><a href="../../history/ThirdPartySystems/Quobyte_CI/20190717032741.html">2019-07-17</a> - revision 171002</li><li><a href="../../history/ThirdPartySystems/Quobyte_CI/20161007032449.html">2016-10-07</a> - revision 134382</li><li><a href="../../history/ThirdPartySystems/Quobyte_CI/20150913215732.html">2015-09-13</a></li></ol></details></div>
+<article class="wa-content"><div class="wa-tablewrap"><table>
+<caption><b>3rd party system:</b> Quobyte CI</caption>
+<tr><td colspan="2" style="text-align:left"><b>Gerrit Account</b>: quobyteci</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Contact Information</b>: primary contact: silvan@quobyte.com (kaisers@IRC); backup contacts (in order): robert@quobyte.com (mrlarkin@IRC), felix@quobyte.com, bjoern@quobyte.com,</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Intent</b>: Test Cinder, OS-Brick, and Nova changes against <a href="../Quobyte.html">Quobyte</a> drivers</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Structure</b>: Single host with Jenkins &amp; local Quobyte installation</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Method</b>: Jenkins Gerrit plugin monitors the Gerrit event stream and triggers test builds, ansible based installation in DevStack instances, running volume related tempest as well as cinder-plugin tests vs. Cinder, OS-Brick, and Nova changes on a Quobyte backend based setup.</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>OpenStack Programs</b>: Cinder, OS-Brick, and Nova</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Current Status</b>: enabled</td></tr>
+</table></div>
+<hr>
+<p><br>
+</p>
+<h4><span id="Quobyte_CI_Specific_Rechecks" class="mw-headline">Quobyte CI Specific Rechecks</span></h4>
+<p>All CI systems run by Quobyte support rechecking by adding the comment 'run-Quobyte CI' to the patch set in question.
+<br>
+<b>Recheck trigger:</b> "run-Quobyte CI"
+<br>
+</p>
+
+
+
+
+
+</article>
+<div class="wa-cats">Categories: <a href="../Category_ThirdPartySystems.html">ThirdPartySystems</a></div>
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

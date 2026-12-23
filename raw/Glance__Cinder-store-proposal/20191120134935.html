@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html class="client-nojs" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<title>Glance/Cinder-store-proposal - OpenStack</title>
+<script>document.documentElement.className = document.documentElement.className.replace( /(^|\s)client-nojs(\s|$)/, "$1client-js$2" );</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"Glance/Cinder-store-proposal","wgTitle":"Glance/Cinder-store-proposal","wgCurRevisionId":49183,"wgRevisionId":49183,"wgArticleId":4166,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":[],"wgBreakFrames":false,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"Glance/Cinder-store-proposal","wgRelevantArticleId":4166,"wgRequestId":"81011d8282e73ae5afc62477","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"preview":false,"publish":false},"wgULSAcceptLanguageList":["en-us","en"],"wgULSCurrentAutonym":"English","wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}"});mw.loader.state({"site.styles":"ready","noscript":"ready","user.styles":"ready","user.cssprefs":"ready","user":"ready","user.options":"loading","user.tokens":"loading","ext.uls.pt":"ready","mediawiki.legacy.shared":"ready","mediawiki.legacy.commonPrint":"ready","mediawiki.sectionAnchor":"ready","skins.strapping":"loading"});mw.loader.implement("user.options@0j3lz3q",function($,jQuery,require,module){mw.user.options.set({"variant":"en"});});mw.loader.implement("user.tokens@1s7arvx",function ( $, jQuery, require, module ) {
+mw.user.tokens.set({"editToken":"+\\","patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});/*@nomin*/;
+
+});mw.loader.load(["mediawiki.page.startup","ext.uls.interface"]);});</script>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=ext.uls.pt%7Cmediawiki.legacy.commonPrint%2Cshared%7Cmediawiki.sectionAnchor&amp;only=styles&amp;skin=strapping"/>
+<script async="" src="/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=strapping"></script>
+<link rel="stylesheet" href="/w/skins/strapping/bootstrap/css/bootstrap.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/bootstrap/awesome/css/font-awesome.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/screen.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/theme.css?303" media="screen"/>
+<meta name="ResourceLoaderDynamicStyles" content=""/>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=strapping"/>
+<meta name="generator" content="MediaWiki 1.28.2"/>
+<link rel="shortcut icon" href="/favicon.ico"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)"/>
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd"/>
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/"/>
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom"/>
+<style type='text/css'>
+li#pt-openidlogin {
+background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+padding-left: 20px;
+text-transform: none;
+}
+</style>
+<!--[if lt IE 7]><style type="text/css">body{behavior:url("/w/skins/strapping/csshover.min.htc")}</style><![endif]-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-Glance_Cinder-store-proposal rootpage-Glance skin-strapping action-view">
+<div id="userbar" class="navbar navbar-static">
+  <div class="navbar-inner">
+    <div style="width: auto;" class="container">
+
+      <div class="pull-left">
+                          <ul class="nav logo-container" role="navigation"><li id="p-logo"><a href="/wiki/Main_Page"  title="Visit the main page"><img src="https://wiki.openstack.org/w/images/thumb/c/c4/OpenStack_Logo_-_notext.png/30px-OpenStack_Logo_-_notext.png" alt="OpenStack"></a><li></ul>
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+            <li class="dropdown" id="p-namespaces" class="vectorMenu">
+                            <a data-toggle="dropdown" class="dropdown-toggle brand" role="menu">Page <b class="caret"></b></a>
+                                                                                                      <ul aria-labelledby="Namespaces" role="menu" class="dropdown-menu" >
+
+                <li id="ca-nstab-main" class="selected"><a href="/wiki/Glance/Cinder-store-proposal"  title="View the content page [c]" accesskey="c" tabindex="-1">Page</a></li><li id="ca-talk" class="new"><a href="/w/index.php?title=Talk:Glance/Cinder-store-proposal&amp;action=edit&amp;redlink=1"  title="Discussion about the content page [t]" accesskey="t" tabindex="-1">Discussion</a></li><li id="ca-viewsource"><a href="/w/index.php?title=Glance/Cinder-store-proposal&amp;action=edit"  title="This page is protected.&#10;You can view its source [e]" accesskey="e" tabindex="-1">View source</a></li><li id="ca-history" class="collapsible"><a href="/w/index.php?title=Glance/Cinder-store-proposal&amp;action=history"  title="Past revisions of this page [h]" accesskey="h" tabindex="-1">History</a></li></ul></li></ul>
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+          <li class="dropdown" id="p-Print/export" class="vectorMenu">
+          <a data-toggle="dropdown" class="dropdown-toggle" role="menu">Print/export <b class="caret"></b></a>
+          <ul aria-labelledby="Print/export" role="menu" class="dropdown-menu" >
+                <li class=""><a id="coll-create_a_book" href="/w/index.php?title=Special:Book&amp;bookcmd=book_creator&amp;referer=Glance%2FCinder-store-proposal">Create a book</a></li>
+                <li class=""><a id="coll-download-as-rl" href="/w/index.php?title=Special:Book&amp;bookcmd=render_article&amp;arttitle=Glance%2FCinder-store-proposal&amp;returnto=Glance%2FCinder-store-proposal&amp;oldid=49183&amp;writer=rl">Download as PDF</a></li>
+                <li class=""><a id="t-print" href="/w/index.php?title=Glance/Cinder-store-proposal&amp;printable=yes" title="Printable version of this page [p]" accesskey="p">Printable version</a></li>         </li>
+         </ul></ul>
+<!-- /Print/export -->
+
+<!-- 0 -->
+
+          <ul class="nav" role="navigation">
+
+            <li class="dropdown" id="p-toolbox" class="vectorMenu">
+
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">Tools <b class="caret"></b></a>
+
+              <ul aria-labelledby="Tools" role="menu" class="dropdown-menu" >
+
+                <li id="t-info"><a href="/w/index.php?title=Glance/Cinder-store-proposal&amp;action=info" title="More information about this page">Page information</a></li><li id="t-permalink"><a href="/w/index.php?title=Glance/Cinder-store-proposal&amp;oldid=49183" title="Permanent link to this revision of the page">Permanent link</a></li><li class="divider"></li><li id="t-specialpages"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q">Special pages</a></li><li id="t-recentchangeslinked"><a href="/wiki/Special:RecentChangesLinked/Glance/Cinder-store-proposal" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k">Related changes</a></li><li class="divider"></li><li id="t-whatlinkshere"><a href="/wiki/Special:WhatLinksHere/Glance/Cinder-store-proposal" title="A list of all wiki pages that link here [j]" accesskey="j">What links here</a></li>              </ul>
+
+            </li>
+
+          </ul>
+          
+<!-- /0 -->
+      </div>
+
+      <div class="pull-right">
+        
+<!-- 0 -->
+            <form class="navbar-search" action="/w/index.php" id="searchform">
+              <input id="searchInput" class="search-query" type="search" accesskey="f" title="Special:Search" placeholder="Search" name="search" value="">
+              <input type="submit" name="fulltext" value="Search" title="Search the pages for this text" id="mw-searchButton" class="searchButton btn hidden"/>            </form>
+
+          
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav pull-right" role="navigation">
+            <li class="dropdown" id="p-notifications" class="vectorMenu">
+                        </li>
+                        <li class="dropdown" id="p-createaccount" class="vectorMenu">
+              <li id="pt-createaccount"><a href="/w/index.php?title=Special:CreateAccount&amp;returnto=Glance%2FCinder-store-proposal" title="You are encouraged to create an account and log in; however, it is not mandatory">Create account</a></li>            </li>
+            <li class="dropdown" id="p-login" class="vectorMenu">
+            <li id="pt-login"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Glance%2FCinder-store-proposal" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o">Log in</a></li>            </li>
+            <li class="dropdown" id="p-openidlogin" class="vectorMenu">
+            <li id="pt-openidlogin"><a href="/w/index.php?title=Special:OpenIDLogin&amp;returnto=Glance/Cinder-store-proposal">Log in / create account with OpenID</a></li>            </li>
+                                    <li class="dropdown" id="p-personaltools" class="vectorMenu">
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">
+                <i class="icon-user"></i>
+                 <b class="caret"></b></a>
+              <ul aria-labelledby="Personal tools" role="menu" class="dropdown-menu" >
+              <li id="pt-uls" class="active"><a href="#" class="uls-trigger autonym">English</a></li>              </ul>
+            </li>
+                      </ul>
+          
+<!-- /0 -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <div id="mw-page-base" class="noprint"></div>
+    <div id="mw-head-base" class="noprint"></div>
+
+    <!-- Header -->
+    <div id="page-header" class="container signed-out">
+      <section class="span12">
+
+      
+      <ul class="navigation nav nav-pills pull-right searchform-disabled">
+
+      
+<!-- 0 -->
+
+                <li class=""><a href="http://www.openstack.org" id="n-Home" rel="nofollow">Home</a></li>
+                <li class=""><a href="http://www.openstack.org/software" id="n-Software" rel="nofollow">Software</a></li>
+                <li class=""><a href="http://www.openstack.org/user-stories" id="n-User-Stories" rel="nofollow">User Stories</a></li>
+                <li class=""><a href="http://www.openstack.org/community" id="n-Community" rel="nofollow">Community</a></li>
+                <li class=""><a href="http://www.openstack.org/profile" id="n-Profile" rel="nofollow">Profile</a></li>
+                <li class=""><a href="http://www.openstack.org/blog" id="n-Blog" rel="nofollow">Blog</a></li>
+                <li class=""><a href="http://wiki.openstack.org" id="n-Wiki" rel="nofollow">Wiki</a></li>
+                <li class=""><a href="http://docs.openstack.org" id="n-Documentation" rel="nofollow">Documentation</a></li>
+<!-- /coll-print_export -->
+
+      </ul>
+
+    </section>
+    </div>
+
+    
+    
+    <!-- content -->
+    <section id="content" class="mw-body container 0">
+      <div id="top"></div>
+      <div id="mw-js-message" style="display:none;"></div>
+            <!-- bodyContent -->
+      <div id="bodyContent">
+                        <!-- jumpto -->
+        <div id="jump-to-nav" class="mw-jump">
+          Jump to: <a href="#mw-head">navigation</a>,
+          <a href="#p-search">search</a>
+        </div>
+        <!-- /jumpto -->
+        
+        <!-- innerbodycontent -->
+                  <div id="innerbodycontent" class="row nolayout"><div class="offset1 span10">
+            <h1 id="firstHeading" class="firstHeading page-header">
+              <span dir="auto">Glance/Cinder-store-proposal</span>
+            </h1>
+            <!-- subtitle -->
+            <div id="contentSub" ><span class="subpages">&lt; <a href="/wiki/Glance" title="Glance">Glance</a></span></div>
+            <!-- /subtitle -->
+                        <div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Glance_Cinder_Driver"><span class="tocnumber">1</span> <span class="toctext">Glance Cinder Driver</span></a>
+<ul>
+<li class="toclevel-2 tocsection-2"><a href="#What_are_the_benefits_of_this_approach.3F"><span class="tocnumber">1.1</span> <span class="toctext">What are the benefits of this approach?</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#How_do_you_configure_Glance_on_Cinder.3F"><span class="tocnumber">1.2</span> <span class="toctext">How do you configure Glance on Cinder?</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#How_would_an_image_upload_work.3F"><span class="tocnumber">1.3</span> <span class="toctext">How would an image upload work?</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#How_would_an_image_download_work.3F"><span class="tocnumber">1.4</span> <span class="toctext">How would an image download work?</span></a></li>
+<li class="toclevel-2 tocsection-6"><a href="#How_would_a_Nova_boot_work.3F"><span class="tocnumber">1.5</span> <span class="toctext">How would a Nova boot work?</span></a></li>
+<li class="toclevel-2 tocsection-7"><a href="#Single_tenant_vs_Multi_tenant.3F_How_do_we_prevent_the_volume_being_deleted.2Fchanged_out_from_under_Glance.3F"><span class="tocnumber">1.6</span> <span class="toctext">Single tenant vs Multi tenant? How do we prevent the volume being deleted/changed out from under Glance?</span></a>
+<ul>
+<li class="toclevel-3 tocsection-8"><a href="#Single-tenant"><span class="tocnumber">1.6.1</span> <span class="toctext">Single-tenant</span></a></li>
+<li class="toclevel-3 tocsection-9"><a href="#Multi-tenant"><span class="tocnumber">1.6.2</span> <span class="toctext">Multi-tenant</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-10"><a href="#How_do_we_allow_for_Image_Sharing.3F"><span class="tocnumber">1.7</span> <span class="toctext">How do we allow for Image Sharing?</span></a></li>
+<li class="toclevel-2 tocsection-11"><a href="#What_are_the_dependencies_for_this_change.3F"><span class="tocnumber">1.8</span> <span class="toctext">What are the dependencies for this change?</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-12"><a href="#Example_Configuration"><span class="tocnumber">2</span> <span class="toctext">Example Configuration</span></a></li>
+<li class="toclevel-1 tocsection-13"><a href="#Subsequent_Features"><span class="tocnumber">3</span> <span class="toctext">Subsequent Features</span></a>
+<ul>
+<li class="toclevel-2 tocsection-14"><a href="#Bootable_Volumes_via_Glance"><span class="tocnumber">3.1</span> <span class="toctext">Bootable Volumes via Glance</span></a></li>
+<li class="toclevel-2 tocsection-15"><a href="#Boot_from_Volume_via_Image"><span class="tocnumber">3.2</span> <span class="toctext">Boot from Volume via Image</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h2><span class="mw-headline" id="Glance_Cinder_Driver">Glance Cinder Driver</span></h2>
+<p>There is currently a Cinder store in Glance, however it does not support uploads and downloads. This is a proposal to allow Cinder to act as a data store for Glance images that supports upload and download by using Cinder volumes as containers for image data. There would be a 1-to-1 mapping of Glance images to Cinder volumes.
+</p>
+<h4><span class="mw-headline" id="What_are_the_benefits_of_this_approach.3F">What are the benefits of this approach?</span></h4>
+<p>This will allow Glance to store images on the large and diverse array of SAN and NAS storage systems supported by Cinder. It also allows for storing images as block devices to enable the features mentioned in the "Subsequent Features" section of this wiki page.<br />
+<br />
+Glance and Cinder using common backend storage will allow for storage optimizations when creating volumes from images or storing images as volumes. Some examples are deduplication and fast replication (create-volume-from-image).
+</p>
+<h4><span class="mw-headline" id="How_do_you_configure_Glance_on_Cinder.3F">How do you configure Glance on Cinder?</span></h4>
+<p>These new configuration options will need to be added to the current Cinder store options:
+</p>
+<ul><li> <b>cinder_store_tenant</b> - string - The Cinder tenant in which to store images</li>
+<li> <b>cinder_store_user</b> - string - The Cinder user used to access Cinder</li>
+<li> <b>cinder_store_key</b> - string - The Cinder key used to access Cinder</li>
+<li> <b>cinder_volume_type</b> - string (optional)- The uuid of the volume type to assign to volumes created by Glance</li></ul>
+<h4><span class="mw-headline" id="How_would_an_image_upload_work.3F">How would an image upload work?</span></h4>
+<div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:605px;"><a href="/wiki/File:Glance-cinder-upload.png" class="image"><img alt="Glance-cinder-upload.png" src="/w/images/b/bb/Glance-cinder-upload.png" width="603" height="467" class="thumbimage" /></a>  <div class="thumbcaption"></div></div></div></div><br />
+<p>1. The user begins streaming the image data to Glance as usual.<br />
+2. Make a request to the Cinder API to create a new volume with the configured <i>volume type</i> with the volume size being the smallest possible volume size that is greater than the image size.<br />
+3. Attach the newly created volume to the Glance node using the Brick library.<br />
+4. Stream the incoming bits into the volume.<br />
+5. Detach the volume from the Glance node using the Brick library, set the image location to "cinder://&lt;volume-uuid&gt;',  and return image details to the user.<br />
+</p>
+<h4><span class="mw-headline" id="How_would_an_image_download_work.3F">How would an image download work?</span></h4>
+<div class="center"><div class="thumb tnone"><div class="thumbinner" style="width:605px;"><a href="/wiki/File:Glance-cinder-download.png" class="image"><img alt="Glance-cinder-download.png" src="/w/images/d/d9/Glance-cinder-download.png" width="603" height="467" class="thumbimage" /></a>  <div class="thumbcaption"></div></div></div></div>
+<p>1. The user sends a request to download the image<br />
+2. Retrieve the backend volume id from the image location and attach the volume to the Glance node using Brick library<br />
+3. Stream the bits from the volume to the user<br />
+4. Detach the volume from the glance node using Brick library<br />
+</p>
+<h4><span class="mw-headline" id="How_would_a_Nova_boot_work.3F">How would a Nova boot work?</span></h4>
+<p>Nova would download the image via Glance without needing knowledge that Cinder is storing the images.
+</p>
+<h4><span class="mw-headline" id="Single_tenant_vs_Multi_tenant.3F_How_do_we_prevent_the_volume_being_deleted.2Fchanged_out_from_under_Glance.3F">Single tenant vs Multi tenant? How do we prevent the volume being deleted/changed out from under Glance?</span></h4>
+<h5><span class="mw-headline" id="Single-tenant">Single-tenant</span></h5>
+<p>The Cinder store will only allow for 'single-tenant' use. Glance will use the credentials and tenant provided in glance-api.conf to create and attach to volumes. Credentials will not be stored in the image location. Volumes cannot be deleted without the Glance service knowing since only the glance user will have access to it's volumes in Cinder.<br />
+</p>
+<h5><span class="mw-headline" id="Multi-tenant">Multi-tenant</span></h5>
+<p>Multi-tenant, I.E. storing volumes in the users tenant, should not be supported because:
+</p>
+<ul><li> There is no way to support image sharing</li>
+<li> Reauthentication due to the user token expiring would present problems</li>
+<li> There is no way to prevent users from deleting/modifying volumes without Glance having knowledge.</li></ul>
+<h4><span class="mw-headline" id="How_do_we_allow_for_Image_Sharing.3F">How do we allow for Image Sharing?</span></h4>
+<p>This is trivial because the service user will have access to all image volumes in cinder.
+</p>
+<h4><span class="mw-headline" id="What_are_the_dependencies_for_this_change.3F">What are the dependencies for this change?</span></h4>
+<ul><li> <a rel="nofollow" class="external text" href="https://github.com/openstack/cinder/tree/master/cinder/brick">Brick library</a></li>
+<li> <a href="/wiki/Cinder/blueprints/multi-attach-volume" title="Cinder/blueprints/multi-attach-volume">Cinder multi-attach</a></li></ul>
+<h2><span class="mw-headline" id="Example_Configuration">Example Configuration</span></h2>
+<ul><li> TODO: configure stores in cinder.conf</li>
+<li> TODO: Setup Service user</li>
+<li> TODO: configure cinder quotas</li>
+<li> TODO: Ensure Glance node has network access to volumes</li>
+<li> TODO: Add options to glance-api.conf</li></ul>
+<h2><span class="mw-headline" id="Subsequent_Features">Subsequent Features</span></h2>
+<h3><span class="mw-headline" id="Bootable_Volumes_via_Glance">Bootable Volumes via Glance</span></h3>
+<p>This proposal is to allow Glance to create bootable volumes when using Cinder as a backend store.
+</p><p>When set, all images that are uploaded to cinder of the following formats will be set as bootable volumes:
+Example configuration:
+bootable_volume_formats = ‘raw’, ‘qcow2’
+</p>
+<h3><span class="mw-headline" id="Boot_from_Volume_via_Image">Boot from Volume via Image</span></h3>
+<p>This proposal is to allow nova to use boot from volume functionality when booting from an image stored as a bootable volume. This allows for the speed of boot-from-volume combined with the features of images in glance.
+</p>
+<!-- 
+NewPP limit report
+Cached time: 20191120134935
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.027 seconds
+Real time usage: 0.041 seconds
+Preprocessor visited node count: 72/1000000
+Preprocessor generated node count: 90/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+-->
+
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+
+<!-- Saved in parser cache with key openstack_wiki:pcache:idhash:4166-0!*!0!!en!5!* and timestamp 20191120134935 and revision id 49183
+ -->
+</div>          </div></div>
+                <!-- /innerbodycontent -->
+
+                <!-- printfooter -->
+        <div class="printfooter">
+        Retrieved from "<a dir="ltr" href="https://wiki.openstack.org/w/index.php?title=Glance/Cinder-store-proposal&amp;oldid=49183">https://wiki.openstack.org/w/index.php?title=Glance/Cinder-store-proposal&amp;oldid=49183</a>"        </div>
+        <!-- /printfooter -->
+                        <!-- catlinks -->
+        <div id="catlinks" class="catlinks catlinks-allhidden" data-mw="interface"></div>        <!-- /catlinks -->
+                        <div class="visualClear"></div>
+        <!-- debughtml -->
+                <!-- /debughtml -->
+      </div>
+      <!-- /bodyContent -->
+    </section>
+    <!-- /content -->
+
+      <!-- footer -->
+
+      
+      <div id="footer" class="footer container">
+        <div class="row">
+    
+            <ul id="footer-places">
+                              <li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy policy</a></li>
+                              <li id="footer-places-about"><a href="/wiki/OpenStack:About" title="OpenStack:About">About OpenStack</a></li>
+                              <li id="footer-places-disclaimer"><a href="/wiki/OpenStack:General_disclaimer" title="OpenStack:General disclaimer">Disclaimers</a></li>
+                                        </ul>
+                                <ul id="footer-icons" class="noprint">
+                  <li id="footer-copyrightico">
+                    <a href="http://creativecommons.org/licenses/by/3.0/"><img src="/w/resources/assets/licenses/cc-by.png" alt="Attribution 3.0 Unported (CC BY 3.0)" width="88" height="31"/></a>
+                  </li>
+                  <li id="footer-poweredbyico">
+                    <a href="//www.mediawiki.org/"><img src="/w/resources/assets/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" srcset="/w/resources/assets/poweredby_mediawiki_132x47.png 1.5x, /w/resources/assets/poweredby_mediawiki_176x62.png 2x" width="88" height="31"/></a>
+                  </li>
+                </ul>
+                  </div>
+      </div>
+      <!-- /footer -->
+
+
+    <script>(window.RLQ=window.RLQ||[]).push(function(){mw.loader.load("/w/load.php?debug=false\u0026lang=en\u0026modules=skins.strapping\u0026only=scripts\u0026skin=strapping");mw.loader.load(["mediawiki.toc","mediawiki.action.view.postEdit","site","mediawiki.user","mediawiki.hidpi","mediawiki.page.ready","mediawiki.searchSuggest","ext.uls.init","ext.uls.geoclient"]);});</script><script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-17511903-5', 'auto');
+  ga('set', 'anonymizeIp', true);
+  ga('send', 'pageview');
+
+</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":137});});</script>
+  </body>
+</html>

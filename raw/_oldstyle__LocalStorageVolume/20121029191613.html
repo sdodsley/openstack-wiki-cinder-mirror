@@ -1,0 +1,230 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+
+    <link rel="shortcut icon" href="/favicon.ico">
+    <script type="text/javascript">
+
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-17511903-5']);
+      _gaq.push(['_setDomainName', '.openstack.org']);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+
+     </script>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<meta name="robots" content="index,nofollow">
+
+<title>LocalStorageVolume - Wiki</title>
+<script type="text/javascript" src="/moin_static192/common/js/common.js"></script>
+
+<script type="text/javascript">
+<!--
+var search_hint = "Search";
+//-->
+</script>
+
+
+<link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static192/OpenStack/css/common.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="/moin_static192/OpenStack/css/screen.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="print" href="/moin_static192/OpenStack/css/print.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="projection" href="/moin_static192/OpenStack/css/projection.css">
+
+<!-- css only for MS IE6/IE7 browsers -->
+<!--[if lt IE 8]>
+   <link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static192/OpenStack/css/msie.css">
+<![endif]-->
+
+
+
+
+
+<link rel="Start" href="/StartingPage">
+<link rel="Alternate" title="Wiki Markup" href="/LocalStorageVolume?action=raw">
+<link rel="Alternate" media="print" title="Print View" href="/LocalStorageVolume?action=print">
+<link rel="Appendix" title="03-ebs_snapshot2.gif" href="/LocalStorageVolume?action=AttachFile&amp;do=view&amp;target=03-ebs_snapshot2.gif">
+<link rel="Search" href="/FindPage">
+<link rel="Index" href="/TitleIndex">
+<link rel="Glossary" href="/WordIndex">
+<link rel="Help" href="/HelpOnFormatting">
+</head>
+
+<body  lang="en" dir="ltr">
+
+<div id="header">
+
+<form id="searchform" method="get" action="/LocalStorageVolume">
+<div>
+<input type="hidden" name="action" value="fullsearch">
+<input type="hidden" name="context" value="180">
+<label for="searchinput">Search:</label>
+<input id="searchinput" type="text" name="value" value="" size="20"
+    onfocus="searchFocus(this)" onblur="searchBlur(this)"
+    onkeyup="searchChange(this)" onchange="searchChange(this)" alt="Search">
+<input id="titlesearch" name="titlesearch" type="submit"
+    value="Titles" alt="Search Titles">
+<input id="fullsearch" name="fullsearch" type="submit"
+    value="Text" alt="Search Full Text">
+</div>
+</form>
+<script type="text/javascript">
+<!--// Initialize search form
+var f = document.getElementById('searchform');
+f.getElementsByTagName('label')[0].style.display = 'none';
+var e = document.getElementById('searchinput');
+searchChange(e);
+searchBlur(e);
+//-->
+</script>
+
+
+<div id="locationline">
+<div id="interwiki"><span><a href="/StartingPage" rel="nofollow">Wiki</a></span></div>
+
+<ul id="pagelocation">
+<li><a class="backlink" href="/LocalStorageVolume?action=fullsearch&amp;context=180&amp;value=linkto%3A%22LocalStorageVolume%22" rel="nofollow" title="Click to do a full-text search for this title">LocalStorageVolume</a></li>
+</ul>
+
+</div>
+
+<ul id="pagetrail">
+<li><a href="/LocalStorageVolume">LocalStorageVolume</a></li>
+</ul>
+</div>
+
+<div id="sidebar">
+<div class="sidepanel">
+<h1>Wiki</h1>
+
+<ul id="navibar">
+<li class="wikilink"><a href="/StartingPage">StartingPage</a></li><li class="wikilink"><a href="/RecentChanges">RecentChanges</a></li><li class="wikilink"><a href="/FindPage">FindPage</a></li><li class="wikilink"><a href="/HelpContents">HelpContents</a></li><li class="current"><a href="/LocalStorageVolume">LocalStorageVolume</a></li>
+</ul>
+
+</div>
+<div class="sidepanel">
+<h1>Page</h1>
+<ul class="editbar"><li><span class="disabled">Immutable Page</span></li><li class="toggleCommentsButton" style="display:none;"><a href="#" class="nbcomment" onClick="toggleComments();return false;">Comments</a></li><li><a class="nbinfo" href="/LocalStorageVolume?action=info" rel="nofollow">Info</a></li><li><a class="nbattachments" href="/LocalStorageVolume?action=AttachFile" rel="nofollow">Attachments</a></li><li>
+<form class="actionsmenu" method="GET" action="/LocalStorageVolume">
+<div>
+    <label>More Actions:</label>
+    <select name="action"
+        onchange="if ((this.selectedIndex != 0) &&
+                      (this.options[this.selectedIndex].disabled == false)) {
+                this.form.submit();
+            }
+            this.selectedIndex = 0;">
+        <option value="raw">Raw Text</option>
+<option value="print">Print View</option>
+<option value="refresh">Delete Cache</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="SpellCheck">Check Spelling</option>
+<option value="LikePages">Like Pages</option>
+<option value="LocalSiteMap">Local Site Map</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="RenamePage" disabled class="disabled">Rename Page</option>
+<option value="DeletePage" disabled class="disabled">Delete Page</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Subscribe User</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Remove Spam</option>
+<option value="show" disabled class="disabled">Revert to this revision</option>
+<option value="PackagePages">Package Pages</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="Load">Load</option>
+<option value="Save">Save</option>
+<option value="SlideShow">SlideShow</option>
+    </select>
+    <input type="submit" value="Do">
+    
+</div>
+<script type="text/javascript">
+<!--// Init menu
+actionsMenuInit('More Actions:');
+//-->
+</script>
+</form>
+</li></ul>
+
+</div>
+<div class="sidepanel">
+<h1>User</h1>
+<ul id="username"><li><a href="/LocalStorageVolume?action=login&amp;login=1" id="login" rel="nofollow">Login</a></li></ul>
+</div>
+</div>
+
+<div id="page" lang="en" dir="ltr">
+<div dir="ltr" id="content" lang="en"><span class="anchor" id="top"></span>
+<span class="anchor" id="line-1"></span><p class="line867"><hr class="hr6" /><p class="line874"> <span class="anchor" id="line-2"></span><span class="anchor" id="line-3"></span><ul><li><p class="line891"><strong>Launchpad Cinder blueprint</strong>:  <a class="https" href="https://blueprints.launchpad.net/cinder/+spec/local-storage-volume">local-storage-volume</a> <span class="anchor" id="line-4"></span></li><li><p class="line891"><strong>Created</strong>: 19 September 2012 <span class="anchor" id="line-5"></span></li><li><p class="line891"><strong>Last updated</strong>: 09 October 2012 <span class="anchor" id="line-6"></span></li><li><p class="line891"><strong>Drafter</strong>: <a class="https" href="https://launchpad.net/~zrzhit">Rongze Zhu</a> <a class="https" href="https://launchpad.net/~freedomhui">Hui Cheng</a> <span class="anchor" id="line-7"></span></li><li><p class="line891"><strong>Contributor</strong>: <a class="https" href="https://launchpad.net/~zrzhit">Rongze Zhu</a> <a class="https" href="https://launchpad.net/~freedomhui">Hui Cheng</a> <span class="anchor" id="line-8"></span><span class="anchor" id="line-9"></span></li></ul><p class="line867"><div class="table-of-contents"><p class="table-of-contents-heading">Contents<ol><li>
+<a href="#Glossary">Glossary</a></li><li>
+<a href="#Summary">Summary</a></li><li>
+<a href="#Rationale">Rationale</a></li><li>
+<a href="#Use_cases">Use cases</a><ol><li>
+<a href="#Use_case_1:_Create_volume">Use case 1: Create volume</a></li><li>
+<a href="#Use_case_2:_Create_volume_from_snapshot">Use case 2: Create volume from snapshot</a></li><li>
+<a href="#Use_case_3:_Delete_volume">Use case 3: Delete volume</a></li><li>
+<a href="#Use_case_4:_Create_snapshot">Use case 4: Create snapshot</a></li><li>
+<a href="#Use_case_5:_Delete_snapshot">Use case 5: Delete snapshot</a></li><li>
+<a href="#Use_case_6:_Attach_volume">Use case 6: Attach volume</a></li><li>
+<a href="#Use_case_7:_Detach_volume">Use case 7: Detach volume</a></li></ol></li><li>
+<a href="#Requirements">Requirements</a></li><li>
+<a href="#Design_Ideas">Design Ideas</a></li><li>
+<a href="#Pre-requisites">Pre-requisites</a></li><li>
+<a href="#Development_Resources">Development Resources</a></li><li>
+<a href="#Work_in_Progress">Work in Progress</a></li><li>
+<a href="#Discussion">Discussion</a></li></ol></li></ol></div> <span class="anchor" id="line-10"></span><span class="anchor" id="line-11"></span><p class="line867">
+<h2 id="Glossary">Glossary</h2>
+<span class="anchor" id="line-12"></span><span class="anchor" id="line-13"></span><p class="line867"><strong>Qcow2</strong>: The QCOW2 image format is one of the disk image formats supported by the QEMU processor emulator. <span class="anchor" id="line-14"></span><span class="anchor" id="line-15"></span><p class="line867"><strong>Incremental Snapshot</strong>: This snapshots are incremental backups, meaning that only the blocks on the device that have changed since your last snapshot will be saved. <span class="anchor" id="line-16"></span><span class="anchor" id="line-17"></span><p class="line867"><strong>Pointer Table</strong>: The pointer in table is point to a data block. Pointer table is used by the implementation of incremental snapshot. <span class="anchor" id="line-18"></span><span class="anchor" id="line-19"></span><span class="anchor" id="line-20"></span><span class="anchor" id="line-21"></span><p class="line867">
+<h2 id="Summary">Summary</h2>
+<span class="anchor" id="line-22"></span><span class="anchor" id="line-23"></span><p class="line874">The goal of this blueprint is to implement a plugin for cinder. This will allow to create volume in local storage and back up point-in-time snapshots of your data to Swift for durable recovery. This snapshots are incremental backups, meaning that only the blocks on the volume that have changed since your last snapshot will be saved.  <span class="anchor" id="line-24"></span><span class="anchor" id="line-25"></span><p class="line874">Even though the snapshots are saved incrementally, when you delete a snapshot, only the data not needed for any other snapshot is removed. So regardless of which prior snapshots have been deleted, all active snapshots will contain all the information needed to restore the volume. In addition, the time to restore the volume is the same for all snapshots, offering the restore time of full backups with the space savings of incremental. <span class="anchor" id="line-26"></span><span class="anchor" id="line-27"></span><p class="line862">All in a word, our solutions is local storage + qcow2 image + dependent snapshot + swift. This is like <a class="http" href="http://wiki.cloudstack.org/display/RelOps/Local+storage+for+data+volumes">cloudstack:local storage for data volumes</a>, but we have incremental snapshot than cloundstack. <span class="anchor" id="line-28"></span><span class="anchor" id="line-29"></span><p class="line862">The name of the plugin is <em><strong>island</strong></em>. <span class="anchor" id="line-30"></span><span class="anchor" id="line-31"></span><span class="anchor" id="line-32"></span><span class="anchor" id="line-33"></span><p class="line867">
+<h2 id="Rationale">Rationale</h2>
+<span class="anchor" id="line-34"></span><span class="anchor" id="line-35"></span><ul><li>high speed and low latency in local disk I/O <span class="anchor" id="line-36"></span></li><li>point-in-time snapshot <span class="anchor" id="line-37"></span></li><li>incremental snapshot <span class="anchor" id="line-38"></span></li><li>cost reduction from using inexpensive local disks <span class="anchor" id="line-39"></span></li><li>raid 10 in local storage have a better reliability. <span class="anchor" id="line-40"></span></li><li>user create snapshot in A region, he can create volume in B region from the snapshot. <span class="anchor" id="line-41"></span></li><li>the qcow2 image of volume will really created when the volume was attaching. <span class="anchor" id="line-42"></span><span class="anchor" id="line-43"></span></li></ul><p class="line867">
+<h2 id="Use_cases">Use cases</h2>
+<span class="anchor" id="line-44"></span><span class="anchor" id="line-45"></span><p class="line867">
+<h3 id="Use_case_1:_Create_volume">Use case 1: Create volume</h3>
+<span class="anchor" id="line-46"></span><span class="anchor" id="line-47"></span><span class="anchor" id="line-48"></span><ol type="1"><li>cinder-api create a new volume DB item; <span class="anchor" id="line-49"></span></li><li>island do noting. <span class="anchor" id="line-50"></span><span class="anchor" id="line-51"></span></li></ol><p class="line867"><em>NOTE</em>: It create the qcow2 image of the volume when the volume is attaching. <span class="anchor" id="line-52"></span><span class="anchor" id="line-53"></span><p class="line867">
+<h3 id="Use_case_2:_Create_volume_from_snapshot">Use case 2: Create volume from snapshot</h3>
+<span class="anchor" id="line-54"></span><span class="anchor" id="line-55"></span><span class="anchor" id="line-56"></span><ol type="1"><li>cinder-api create a new volume DB item and set volume['snapshot_id']; <span class="anchor" id="line-57"></span></li><li>island do nothing. <span class="anchor" id="line-58"></span><span class="anchor" id="line-59"></span><span class="anchor" id="line-60"></span></li></ol><p class="line867">
+<h3 id="Use_case_3:_Delete_volume">Use case 3: Delete volume</h3>
+<span class="anchor" id="line-61"></span><span class="anchor" id="line-62"></span><ol type="1"><li>island check the status of snapshots of the volume. <span class="anchor" id="line-63"></span></li><li>cinder-api destroy volume DB item. <span class="anchor" id="line-64"></span><span class="anchor" id="line-65"></span></li></ol><p class="line867">
+<h3 id="Use_case_4:_Create_snapshot">Use case 4: Create snapshot</h3>
+<span class="anchor" id="line-66"></span><span class="anchor" id="line-67"></span><ol type="1"><li>island use qemu monitor command to create snapshot in image; <span class="anchor" id="line-68"></span></li><li>island upload incremental snapshot to swift; <span class="anchor" id="line-69"></span></li><li>island delete old snapshot in image. <span class="anchor" id="line-70"></span><span class="anchor" id="line-71"></span></li></ol><p class="line867"><em>NOTE</em>: snapshot can be created when the volume state is attached. When the volume is detached, there are not changes in volume, so it don't need to create snapshot. <span class="anchor" id="line-72"></span><span class="anchor" id="line-73"></span><p class="line867">
+<h3 id="Use_case_5:_Delete_snapshot">Use case 5: Delete snapshot</h3>
+<span class="anchor" id="line-74"></span><span class="anchor" id="line-75"></span><ol type="1"><li>island delete snapshot in swift.  <span class="anchor" id="line-76"></span><span class="anchor" id="line-77"></span></li></ol><p class="line867">
+<h3 id="Use_case_6:_Attach_volume">Use case 6: Attach volume</h3>
+<span class="anchor" id="line-78"></span><span class="anchor" id="line-79"></span><ol type="1"><li>island create the qcow2 image of the volume. <span class="anchor" id="line-80"></span></li><li>if the volume is new volume, goto (5); <span class="anchor" id="line-81"></span></li><li>if the volume is new volume from snapshot, download the snapshot and write it to the qcow2 image, goto (5); <span class="anchor" id="line-82"></span></li><li>if the volume is old volume, download the last snapshot and write it to the qcow2 image;  <span class="anchor" id="line-83"></span></li><li>update volume['host'] to new host which the instance besides. the volume is attached to the instance. <span class="anchor" id="line-84"></span><span class="anchor" id="line-85"></span><span class="anchor" id="line-86"></span></li></ol><p class="line867">
+<h3 id="Use_case_7:_Detach_volume">Use case 7: Detach volume</h3>
+<span class="anchor" id="line-87"></span><span class="anchor" id="line-88"></span><ol type="1"><li>island create a new snapshot DB item, set snapshot['volume_id'] to the volume. <span class="anchor" id="line-89"></span></li><li>island use qemu monitor command to create snapshot in image; <span class="anchor" id="line-90"></span></li><li>island upload incremental snapshot to swift; <span class="anchor" id="line-91"></span></li><li>island delete the qcow2 image of the volume; <span class="anchor" id="line-92"></span><span class="anchor" id="line-93"></span><span class="anchor" id="line-94"></span><span class="anchor" id="line-95"></span><span class="anchor" id="line-96"></span><span class="anchor" id="line-97"></span></li></ol><p class="line867">
+<h2 id="Requirements">Requirements</h2>
+<span class="anchor" id="line-98"></span><span class="anchor" id="line-99"></span><p class="line874">R1. Support qcow2 image. <span class="anchor" id="line-100"></span><span class="anchor" id="line-101"></span><p class="line874">R2. Modify qemu-kvm, add tow new monitor command to support point-in-time snapshot when the volume was attached. <span class="anchor" id="line-102"></span><span class="anchor" id="line-103"></span><p class="line874">R3. Install swift, upload snapshot in qcow2 image to swift. <span class="anchor" id="line-104"></span><span class="anchor" id="line-105"></span><p class="line862">R4. modify attach_volume API, add <em>host</em> parameter. <span class="anchor" id="line-106"></span><span class="anchor" id="line-107"></span><p class="line867">
+<h2 id="Design_Ideas">Design Ideas</h2>
+<span class="anchor" id="line-108"></span><span class="anchor" id="line-109"></span><p class="line862">The qcow2 image format can store all incremental snapshots in one image. Its implementation detail is in <a class="http" href="http://people.gnome.org/~markmc/qcow-image-format.html">The QCOW2 Image Format</a>. We copy the <em>design idea</em> and use <em>the idea</em> to store all incremental snapshots of a volume in swift. All active snapshots will contain all the information needed to restore the volume. <span class="anchor" id="line-110"></span><span class="anchor" id="line-111"></span><span class="anchor" id="line-112"></span><p class="line874">Our design is like the follow picture. <span class="anchor" id="line-113"></span><span class="anchor" id="line-114"></span><span class="anchor" id="line-115"></span><p class="line867"><img alt="03-ebs_snapshot2.gif" class="attachment" src="/LocalStorageVolume?action=AttachFile&amp;do=get&amp;target=03-ebs_snapshot2.gif" title="03-ebs_snapshot2.gif" /> <span class="anchor" id="line-116"></span><span class="anchor" id="line-117"></span><span class="anchor" id="line-118"></span><span class="anchor" id="line-119"></span><p class="line867">
+<h2 id="Pre-requisites">Pre-requisites</h2>
+<span class="anchor" id="line-120"></span><span class="anchor" id="line-121"></span><span class="anchor" id="line-122"></span><p class="line867">
+<h2 id="Development_Resources">Development Resources</h2>
+<span class="anchor" id="line-123"></span><span class="anchor" id="line-124"></span><span class="anchor" id="line-125"></span><span class="anchor" id="line-126"></span><p class="line867">
+<h2 id="Work_in_Progress">Work in Progress</h2>
+<span class="anchor" id="line-127"></span><span class="anchor" id="line-128"></span><span class="anchor" id="line-129"></span><span class="anchor" id="line-130"></span><p class="line867">
+<h2 id="Discussion">Discussion</h2>
+<span class="anchor" id="line-131"></span><span class="anchor" id="line-132"></span><p class="line867"><hr /><p class="line874"> <span class="anchor" id="line-133"></span><a href="/CategorySpec">CategorySpec</a> <a href="/CategorySpec">CategorySpec</a> <span class="anchor" id="line-134"></span><span class="anchor" id="bottom"></span></div><p id="pageinfo" class="info" lang="en" dir="ltr">Wiki: LocalStorageVolume  (last edited 2012-10-10 13:51:03 by <span title="zrzhit @ 74.125.184.17[74.125.184.17]"><a class="nonexistent" href="/zrzhit" title="zrzhit @ 74.125.184.17[74.125.184.17]">zrzhit</a></span>)</p>
+
+<div id="pagebottom"></div>
+</div>
+
+
+<div id="footer">
+
+    <ul id="credits">
+    <li>The OpenStack project is provided under the Apache 2.0 license.
+    wiki.openstack.org is powered by <a href="http://moinmo.in">MoinMoin</a> and  <a href="http://www.rackspacecloud.com/">Rackspace Cloud Computing</a>.
+    </li>
+    </ul> 
+
+</div>
+</body>
+</html>
+

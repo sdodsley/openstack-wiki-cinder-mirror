@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Ironic/blueprints/cinder-integration - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../../../index.html">wiki.openstack.org archive</a>
+<a href="../../../../index.html">All pages</a>
+<a href="../../../../ci-systems.html">CI systems</a>
+<a href="../../../../files.html">Files</a>
+<form action="../../../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../../../index.html">All pages</a> / Ironic / blueprints</div>
+<h1 class="wa-title">Ironic/blueprints/cinder-integration</h1>
+<div class="wa-old">This is an older version of the page. <a href="../../../../pages/Ironic/blueprints/cinder-integration.html">Go to the newest archived version</a>.</div><div class="wa-meta"><b>Archived copy.</b> This content was captured 2015-10-31 to 2019-12-14<span class="wa-sep">|</span><a href="https://web.archive.org/web/20151031054956/https://wiki.openstack.org/wiki/Ironic/blueprints/cinder-integration" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Ironic/blueprints/cinder-integration<details><summary>2 archived versions of this page</summary><ol reversed><li><a href="../../../../pages/Ironic/blueprints/cinder-integration.html">2023-10-10 (newest)</a> - revision 179559</li><li><b>2015-10-31 to 2019-12-14</b> - this version</li></ol></details></div>
+<article class="wa-content">			<div><p>[ DRAFT ]
+</p>
+<ul><li> Blueprints / Etherpad: 
+<ul><li> Ironic:
+<ul><li> <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/ironic/+spec/cinder-integration" class="wa-ext">https://blueprints.launchpad.net/ironic/+spec/cinder-integration</a></li>
+<li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/IronicCinderIntegration" class="wa-ext">https://etherpad.openstack.org/p/IronicCinderIntegration</a></li></ul></li>
+<li> Cinder:
+<ul><li> TBD</li></ul></li></ul></li>
+<li> Created: 12th December 2013                                                      </li>
+<li> Author: <a rel="noopener noreferrer" href="https://launchpad.net/~walter-boring" class="wa-ext">Walter Boring</a></li></ul>
+
+</div><h1><span id="Summary" class="mw-headline">Summary</span></h1><div>
+<p>Currently, Ironic has no integration with OpenStack's block storage project called Cinder.  Ironic assumes that the bare metal node has it's own block storage device that Ironic deploys a bootable image onto.  Cinder is the block storage project that knows how to provision volumes and create bootable volumes from images that live in Glance.   What we would like is to have Ironic use Cinder bootable volumes as the block storage root device on bare metal.  
+</p>
+</div><h1><span id="User_Story" class="mw-headline">User Story</span></h1><div>
+<p>A user wants to deploy a bare metal node as a compute instance from a volume that they have provisioned using Cinder.   The user creates the bootable volume from Cinder's create volume from image.   Then the user asks Ironic to deploy a  node using the newly created Cinder bootable volume.  
+</p><p><br>
+</p>
+</div><h1><span id="Detailed_Design" class="mw-headline">Detailed Design</span></h1><div>
+<p>High level overview of what is needed to integrate with Cinder. Have Nova continue to orchestrate the communication with Cinder and use the Ironic driver (still in review 
+<a rel="noopener noreferrer" href="https://review.openstack.org/#/c/51328" class="wa-ext">https://review.openstack.org/#/c/51328</a>).  
+</p>
+<h2><span id="Requirements" class="mw-headline">Requirements</span></h2>
+<ul><li> Cinder has been deployed, configured and is running.</li>
+<li> User/Admin creates a Cinder bootable Volume and can get the cinder volume uuid</li>
+<li> Ironic has been deployed, configured and is running.</li>
+<li> Ironic has been setup with nodes that can be deployed.</li>
+<li> Ironic can create an iscsi initiator to set as the iqn on the BIOS</li>
+<li> <b>For FC support, Ironic can query the BIOS to fetch the FC HBA WWN/WWPN information</b></li>
+<li> <b>Ironic can ask the node BIOS to configure itself to boot from SAN (iSCSI/FC)</b></li></ul>
+<h2><span id="Assumptions" class="mw-headline">Assumptions</span></h2>
+<ul><li> The node can have it's BIOS configured remotely</li>
+<li> Ironic has an abstracted BIOS communication layer.</li>
+<li> The volume created in Cinder has a bootable OS on it.  It's outside the scope of Ironic to verify this.</li></ul>
+</div><h1><span id="Work_Flow_for_Boot_from_Cinder_Volume" class="mw-headline">Work Flow for Boot from Cinder Volume</span></h1><div>
+<ul><li> User asks nova to boot a node from a cinder volume (--boot-from-volume &lt;uuid&gt;)</li>
+<li> Nova calls ironic to collect iSCSI/FC initiator information.  (iscsi iqn, FC WWNS/WWPNS)
+<ul><li> iSCSI
+<ul><li> Ironic creates a new iSCSI initiator name (iqn) for the node BIOS</li></ul></li>
+<li> Fibre Channel
+<ul><li> Ironic calls the BIOS layer to fetch the node's FibreChannel HBA WWN (world wide names)</li></ul></li></ul></li>
+<li> Nova calls Cinder to attach the volume to the host, passing in the connection information</li>
+<li> Cinder calls the volume driver associated with the volume, initialize_connection()
+<ul><li> This informs the cinder backend array to export the volume to the node.</li>
+<li> Cinder returns the target connection information to Nova
+<ul><li> driver_volume_type ('fibre_channel', 'iscsi')</li>
+<li> iSCSI
+<ul><li> target_iqn</li>
+<li> target_lun</li>
+<li> target_portal
+<ul><li> ip</li>
+<li> port</li></ul></li>
+<li> auth_method (CHAP - optional)</li>
+<li> auth_username</li>
+<li> auth_password</li></ul></li>
+<li> Fibre Channel
+<ul><li> target_lun</li>
+<li> target_wwn (list of world wide names for the target)</li></ul></li></ul></li></ul></li>
+<li> Ironic calls the BIOS layer to configure the BIOS to boot from SAN
+<ul><li> passing the connection information based upon the volume protocol type (iSCSI/FC)
+<ul><li> for iSCSI volumes, the BIOS will also need the node connection information
+<ul><li> initiator isci name (iqn)</li></ul></li></ul></li></ul></li>
+<li> Ironic powers on the node</li></ul>
+<h2><span id="Example_node_connector_info" class="mw-headline">Example node connector info</span></h2>
+<p>This is the information that Ironic needs to acquire/build prior to calling Cinder to attach.  This is the connector object that Nova currently populates for calls into Cinder's driver initialize_connection.  Since Nova doesn't know if the request is for iSCSI or FC, it collects all the information it can prior to calling Cinder.  Cinder decides which type of volume protocol to use for the attachment.
+</p>
+<pre>
+{'ip': '10.50.129.1', 'host': 'walt-stack1', 
+ 'wwnns': ['200010604b010459', '200010604b01045d'], 
+ 'initiator': 'iqn.1993-08.org.debian:01:fc9284aaa6f7', 
+ 'wwpns': ['100010604b010459', '100010604b01045d']}
+</pre>
+<h2><span id="Example_Cinder_attach_return_value" class="mw-headline">Example Cinder attach return value</span></h2>
+<p>This is the information that comes back from the Cinder attach call.  This needs to be
+passed to the BIOS layer to configure boot from SAN
+</p>
+<h4><span id="iSCSI" class="mw-headline">iSCSI</span></h4>
+<pre>
+{'driver_volume_type': 'iscsi', 
+ 'data':   { 'target_lun': 0, 'target_iqn': 'iqn.2000-05.com.3pardata:21810002ac00383d', 
+             'target_portal': '10.10.220.253:3260', 'target_discovered': True}
+}</pre>
+<h4><span id="Fibre_Channel" class="mw-headline">Fibre Channel</span></h4>
+<pre>
+{'driver_volume_type': 'fibre_channel', 
+ 'data': {'target_lun': 0, 'target_wwn': ['20210002AC00383D', '20240002AC00383D', 
+                                          '21210002AC00383D', '21240002AC00383D'],
+          'target_discovered': True}
+}
+</pre>
+<h2><span id="Issues" class="mw-headline">Issues</span></h2>
+<ul><li> The node BIOS needs an iSCSI initiator name (iqn) for iSCSI boot from SAN
+<ul><li> The ironic node can create a new initiator iqn using the open-iscsi util iscsi-iname and use that for the initiator
+<ul><li> Once the host os is up and running on the node, it may get it's own iSCSI initiator iqn for volume attaches, which will be different, that the entry in the BIOS.</li>
+<li> This shouldn't be a problem.  For example, on 3PAR arrays, you have 1 initiator host that can declare it uses multiple initiator iqns.  </li></ul></li></ul></li>
+<li> Ironic needs to talk to the node BIOS for a few things
+<ul><li> List of Fibre Channel HBA World wide names, if any</li>
+<li> configure BIOS to boot from SAN for iSCSI/FC remotely.</li></ul></li></ul>
+</div><h1><span id="Implementation_Details" class="mw-headline">Implementation Details</span></h1><div>
+<ul><li> Implement a new Ironic deploy driver that creates an iscsi initiator and fetches BIOS FC WWN information</li>
+<li> driver would use the BIOS abstraction layer to query and configure the BIOS</li></ul>
+
+
+
+
+</div><div id="page-secondary-actions"></div>			</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

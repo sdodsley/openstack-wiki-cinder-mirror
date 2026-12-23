@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>How to deploy cinder with EMC plug-in - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">How to deploy cinder with EMC plug-in</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2019-06-24 to 2024-06-24<span class="wa-sep">|</span><a href="https://web.archive.org/web/20190624140516/https://wiki.openstack.org/wiki/How_to_deploy_cinder_with_EMC_plug-in" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/How_to_deploy_cinder_with_EMC_plug-in<span class="wa-sep">|</span>Wiki revision 32891</div>
+<article class="wa-content"><div><div><div><a href="../files/Cinder_emc_ver2.jpeg"><img src="../files/Cinder_emc_ver2.jpeg" alt="Cinder emc ver2.jpeg" loading="lazy" width="938" height="553"></a>  <div></div></div></div></div>
+<div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Intro:"><span class="tocnumber">1</span> <span class="toctext"><b>Intro:</b></span></a></li>
+<li class="toclevel-1"><a href="#Setup:"><span class="tocnumber">2</span> <span class="toctext"><b>Setup:</b></span></a>
+<ul>
+<li class="toclevel-2"><a href="#Example_Details:"><span class="tocnumber">2.1</span> <span class="toctext">Example Details:</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Configuration:"><span class="tocnumber">3</span> <span class="toctext"><b>Configuration:</b></span></a>
+<ul>
+<li class="toclevel-2"><a href="#Storage_.28EMC.29_machine:"><span class="tocnumber">3.1</span> <span class="toctext">Storage (EMC) machine:</span></a></li>
+<li class="toclevel-2"><a href="#SMI-S_Server:"><span class="tocnumber">3.2</span> <span class="toctext">SMI-S Server:</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Cinder_machine:"><span class="tocnumber">4</span> <span class="toctext">Cinder machine:</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Pre_Requirements"><span class="tocnumber">4.1</span> <span class="toctext">Pre Requirements</span></a></li>
+<li class="toclevel-2"><a href="#Configuration_Changes"><span class="tocnumber">4.2</span> <span class="toctext">Configuration Changes</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Testing:"><span class="tocnumber">5</span> <span class="toctext"><b>Testing:</b></span></a></li>
+</ul>
+</div>
+
+<h3><span id="Intro:" class="mw-headline"><b>Intro:</b></span></h3>
+<p>Cinder is responsible for the management of block storage in OpenStack, and handles volume management related tasks. 
+Cinder supports different volume drivers, those drivers allows creation, modification and removal of volumes directly on related storage Vendor (type), 
+in our case, EMC driver.
+</p>
+<ul><li><b>Note:</b> that configuration is not that strait-forward, so please make sure to follow all steps required.</li></ul>
+<h3><span id="Setup:" class="mw-headline"><b>Setup:</b></span></h3>
+<ul><li>Cinder machine installed with RHEL6.4
+<ul><li> Note: we are using basic AIO topology </li></ul></li></ul>
+<ul><li>Dedicated physical machine installed with RHEL6.4 (64bit)
+<ul><li> Note: this machine will be used to host the SMI-S server</li></ul></li></ul>
+<ul><li> EMC storage (we are using EMC VNX5300)
+<ul><li> Address of both SPA and SPB controllers </li>
+<li> User and password for both controllers </li>
+<li> Dedicated storage pool (in our example: call it - "OpenStack")</li></ul></li></ul>
+<h4><span id="Example_Details:" class="mw-headline">Example Details:</span></h4>
+<ul><li> Cinder machine IP address : <b>1.1.1.1</b></li>
+<li> SMI-S Provider machine IP address : <b>1.1.1.10</b> </li>
+<li> SPA IP address : <b>1.1.1.102</b></li>
+<li> SPB IP address : <b>1.1.1.103</b></li>
+<li> ISCSI target IP address: <b>1.1.1.104</b></li></ul>
+<h3><span id="Configuration:" class="mw-headline"><b>Configuration:</b></span></h3>
+<h5><span id="Storage_.28EMC.29_machine:" class="mw-headline">Storage (EMC) machine:</span></h5>
+<p>Using Unisphere, create a new storage pool with name "OpenStack" (make sure pool is a thin-pool).
+</p>
+<h5><span id="SMI-S_Server:" class="mw-headline">SMI-S Server:</span></h5>
+<p>Install the following packages:
+</p>
+<pre>   # yum install -y libgcc_s.so.1 glibc.i686 *pywbem* compat-libstdc++-33.x86_64  libstdc++-devel-*
+</pre>
+<p>Download SMI-S (solution provider) from EMC site and install it (<b>kit name:</b> se7510-Linux-i386-SMI.tar)
+Unpack and install SMI-S server:
+</p>
+<pre>   # <b>tar -xvf se7510-Linux-i386-SMI.tar</b>
+   # <b>./se7510_install.sh -install -host</b>
+</pre>
+<p>Deploy SMI-S server and configure storage Array
+</p>
+<pre>  # <b>cd /opt/emc/ECIM/ECOM/bin/</b>
+  #  <b>./TestSmiProvider</b> 
+     (localhost:5988) ? <b>addsys</b>
+     Add System {y|n} [n]: y
+     ArrayType (1=Clar, 2=Symm) [1]: 
+     One or more IP address or Hostname or Array ID
+     Elements for Addresses
+     IP address or hostname or array id 0 (blank to quit): <b>1.1.1.102</b>
+     IP address or hostname or array id 1 (blank to quit): <b>1.1.1.103</b>
+     IP address or hostname or array id 2 (blank to quit): 
+     Address types corresponding to addresses specified above.
+     (1=URL, 2=IP/Nodename, 3=Array ID) 
+     Address Type (0) [default=2]: 
+     Address Type (1) [default=2]: 
+     User [null]: <b>sysadmin</b> 
+     Password [null]: <b>sysadmin</b>
+     ++++ EMCAddSystem ++++
+</pre>
+<h3><span id="Cinder_machine:" class="mw-headline">Cinder machine:</span></h3>
+<h4><span id="Pre_Requirements" class="mw-headline">Pre Requirements</span></h4>
+<pre> # yum install -y libgcc_s.so.1 glibc.i686 *pywbem* compat-libstdc++-33.x86_64  libstdc++-devel-*
+</pre>
+<h4><span id="Configuration_Changes" class="mw-headline">Configuration Changes</span></h4>
+<pre>  # Edit <b>/etc/cinder/cinder.conf</b> and append the following configuration:
+       iscsi_target_prefix = <b>iqn.1992-04.com.emc</b>
+       iscsi_ip_address = <b>1.1.1.104</b>
+       volume_driver = <b>cinder.volume.drivers.emc.emc_smis_iscsi.EMCSMISISCSIDriver</b>
+       cinder_emc_config_file = <b>/etc/cinder/cinder_emc_config.xml</b>
+  # <b>touch  /etc/cinder/cinder_emc_config.xml</b>
+  # Edit  <b>/etc/cinder/cinder_emc_config.xml</b> and append the following configuration:
+      &lt;?xml version='1.0' encoding='UTF-8'?&gt;
+      &lt;EMC&gt;
+      &lt;StorageType&gt;<b>OpenStack</b>&lt;/StorageType&gt;
+      &lt;EcomServerIp&gt;<b>1.1.1.10</b>&lt;/EcomServerIp&gt;
+      &lt;EcomServerPort&gt;<b>5985</b>&lt;/EcomServerPort&gt;
+      &lt;EcomUserName&gt;<b>admin</b>&lt;/EcomUserName&gt;
+      &lt;EcomPassword&gt;<b>#1Password</b>&lt;/EcomPassword&gt;
+      &lt;/EMC&gt;
+</pre>
+<p>Restart cinder volume service:
+</p>
+<pre>    # <b>/etc/init.d/openstack-cinder-volume restart</b>
+</pre>
+<h3><span id="Testing:" class="mw-headline"><b>Testing:</b></span></h3>
+<pre>   # . ~/keystonerc_admin
+   #   cinder create --display-name test 10
+   #   cinder list
+   +--------------------------------------+-----------+--------------+------+-------------+----------+-------------+
+   |                  ID            |   Status  | Display Name | Size | Volume Type | Bootable | Attached to |
+   +--------------------------------------+-----------+--------------+------+-------------+----------+-------------+
+   | bbc2cc41-5a05-4524-a31f-e6ed76ddab0b | available |    test     |  10   |     None    |  false      |   
+   +--------------------------------------+-----------+--------------+------+-------------+----------+-------------+
+</pre>
+<p>For more information, please refer to the SMI-S Provider Release Notes
+</p>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

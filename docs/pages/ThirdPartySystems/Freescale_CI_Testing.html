@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>ThirdPartySystems/Freescale CI Testing - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / <a href="../ThirdPartySystems.html">ThirdPartySystems</a></div>
+<h1 class="wa-title">ThirdPartySystems/Freescale CI Testing</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2019-09-20<span class="wa-sep">|</span><a href="https://web.archive.org/web/20190920201345/https://wiki.openstack.org/wiki/ThirdPartySystems/Freescale_CI_Testing" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/ThirdPartySystems/Freescale_CI_Testing<span class="wa-sep">|</span>Wiki revision 61008</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Freescale_CI_Testing_System"><span class="tocnumber">1</span> <span class="toctext">Freescale CI Testing System</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Introduction"><span class="tocnumber">1.1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-2"><a href="#Requirements"><span class="tocnumber">1.2</span> <span class="toctext">Requirements</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Test_Requirements"><span class="tocnumber">1.2.1</span> <span class="toctext">Test Requirements</span></a></li>
+<li class="toclevel-3"><a href="#Tests_executed"><span class="tocnumber">1.2.2</span> <span class="toctext">Tests executed</span></a></li>
+<li class="toclevel-3"><a href="#Logging"><span class="tocnumber">1.2.3</span> <span class="toctext">Logging</span></a></li>
+<li class="toclevel-3"><a href="#Voting"><span class="tocnumber">1.2.4</span> <span class="toctext">Voting</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#System_Setup"><span class="tocnumber">1.3</span> <span class="toctext">System Setup</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h1><span id="Freescale_CI_Testing_System" class="mw-headline">Freescale CI Testing System</span></h1>
+<h2><span id="Introduction" class="mw-headline">Introduction</span></h2>
+<p>The intent of Third party testing is to ensure that any new patch that is submitted for review by the
+OpenStack Neutron community does not break vendor plugins or drivers.
+</p><p>Freescale testing ensures that any patch that modifies certain specific code branches in neutron that
+could directly or indirectly impact Freescale SDN ML2 mechanism driver are tested and exercised with
+Freescale SDN ML2 mechanism driver codebase and Cloud Resource Discovery (CRD) service enabled.
+</p>
+<h2><span id="Requirements" class="mw-headline">Requirements</span></h2>
+<p>The test system is designed to meet the following requirements that are set by the Openstack Neutron core team.
+</p>
+<h3><span id="Test_Requirements" class="mw-headline">Test Requirements</span></h3>
+<p>Freescale testing system is designed to respond the following Gerrit events:
+</p>
+<ul><li> 'patchset-created’ : Whenever a new patch set is submitted to gerrit for review.</li>
+<li> ‘comment-added’: Whenever a comment is added with “recheck no bug” or “recheck freescale” or “recheck bug ####” in order to trigger a new test run without submitting a new patch.</li>
+<li>  ‘change-restored’: Whenever a abandoned change is restored for review.</li></ul>
+<h3><span id="Tests_executed" class="mw-headline">Tests executed</span></h3>
+<p>The tests proposed in <a href="../NeutronThirdPartyTesting.html">Neutron Third Party Testing</a>
+</p>
+<h3><span id="Logging" class="mw-headline">Logging</span></h3>
+<p>Each change and patch set, individual directories are maintained to store the logs, like, &lt;change&gt;/&lt;patchset&gt;/
+Each patch set directory holds the Jenkins console.txt, localrc.txt.gz and logs directory.
+</p><p>Contents of ‘logs’ directory include:
+</p>
+<ul><li>        Devstack generated logs.</li>
+<li>         HTML formatted test report.</li>
+<li>         CRD service log.</li></ul>
+<h3><span id="Voting" class="mw-headline">Voting</span></h3>
+<p>Freescale CI testing system currently doesn’t vote +1/-1 on SUCCESS or FAILURE.
+But a detailed comment is submitted regarding the test results.
+</p>
+<h2><span id="System_Setup" class="mw-headline">System Setup</span></h2>
+<p>Initial setup consists of two physical machines, running Ubuntu 14.04 LTS Server.
+</p><p>These machines are used as follows:
+</p>
+<ul><li>         Jenkins master node – running Zuul, Gearman and Jenkins.</li>
+<li>         Jenkins slave node – running Devstack, CRD service and Devstack-gate.</li></ul>
+
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

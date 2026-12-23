@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html class="client-nojs" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<title>Cinder/VMwareVmdkDriver/blueprint-full-spec - OpenStack</title>
+<script>document.documentElement.className = document.documentElement.className.replace( /(^|\s)client-nojs(\s|$)/, "$1client-js$2" );</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"Cinder/VMwareVmdkDriver/blueprint-full-spec","wgTitle":"Cinder/VMwareVmdkDriver/blueprint-full-spec","wgCurRevisionId":30545,"wgRevisionId":30545,"wgArticleId":2422,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":[],"wgBreakFrames":false,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"Cinder/VMwareVmdkDriver/blueprint-full-spec","wgRelevantArticleId":2422,"wgRequestId":"6fe685a4a5c1842f2e339830","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"preview":false,"publish":false},"wgULSAcceptLanguageList":["en-us","en"],"wgULSCurrentAutonym":"English","wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}"});mw.loader.state({"site.styles":"ready","noscript":"ready","user.styles":"ready","user.cssprefs":"ready","user":"ready","user.options":"loading","user.tokens":"loading","ext.uls.pt":"ready","mediawiki.legacy.shared":"ready","mediawiki.legacy.commonPrint":"ready","mediawiki.sectionAnchor":"ready","skins.strapping":"loading"});mw.loader.implement("user.options@0j3lz3q",function($,jQuery,require,module){mw.user.options.set({"variant":"en"});});mw.loader.implement("user.tokens@1s7arvx",function ( $, jQuery, require, module ) {
+mw.user.tokens.set({"editToken":"+\\","patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});/*@nomin*/;
+
+});mw.loader.load(["mediawiki.page.startup","ext.uls.interface"]);});</script>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=ext.uls.pt%7Cmediawiki.legacy.commonPrint%2Cshared%7Cmediawiki.sectionAnchor&amp;only=styles&amp;skin=strapping"/>
+<script async="" src="/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=strapping"></script>
+<link rel="stylesheet" href="/w/skins/strapping/bootstrap/css/bootstrap.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/bootstrap/awesome/css/font-awesome.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/screen.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/theme.css?303" media="screen"/>
+<meta name="ResourceLoaderDynamicStyles" content=""/>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=strapping"/>
+<meta name="generator" content="MediaWiki 1.28.2"/>
+<link rel="shortcut icon" href="/favicon.ico"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)"/>
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd"/>
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/"/>
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom"/>
+<style type='text/css'>
+li#pt-openidlogin {
+background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+padding-left: 20px;
+text-transform: none;
+}
+</style>
+<!--[if lt IE 7]><style type="text/css">body{behavior:url("/w/skins/strapping/csshover.min.htc")}</style><![endif]-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-Cinder_VMwareVmdkDriver_blueprint-full-spec rootpage-Cinder skin-strapping action-view">
+<div id="userbar" class="navbar navbar-static">
+  <div class="navbar-inner">
+    <div style="width: auto;" class="container">
+
+      <div class="pull-left">
+                          <ul class="nav logo-container" role="navigation"><li id="p-logo"><a href="/wiki/Main_Page"  title="Visit the main page"><img src="https://wiki.openstack.org/w/images/thumb/c/c4/OpenStack_Logo_-_notext.png/30px-OpenStack_Logo_-_notext.png" alt="OpenStack"></a><li></ul>
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+            <li class="dropdown" id="p-namespaces" class="vectorMenu">
+                            <a data-toggle="dropdown" class="dropdown-toggle brand" role="menu">Page <b class="caret"></b></a>
+                                                                                                      <ul aria-labelledby="Namespaces" role="menu" class="dropdown-menu" >
+
+                <li id="ca-nstab-main" class="selected"><a href="/wiki/Cinder/VMwareVmdkDriver/blueprint-full-spec"  title="View the content page [c]" accesskey="c" tabindex="-1">Page</a></li><li id="ca-talk" class="new"><a href="/w/index.php?title=Talk:Cinder/VMwareVmdkDriver/blueprint-full-spec&amp;action=edit&amp;redlink=1"  title="Discussion about the content page [t]" accesskey="t" tabindex="-1">Discussion</a></li><li id="ca-viewsource"><a href="/w/index.php?title=Cinder/VMwareVmdkDriver/blueprint-full-spec&amp;action=edit"  title="This page is protected.&#10;You can view its source [e]" accesskey="e" tabindex="-1">View source</a></li><li id="ca-history" class="collapsible"><a href="/w/index.php?title=Cinder/VMwareVmdkDriver/blueprint-full-spec&amp;action=history"  title="Past revisions of this page [h]" accesskey="h" tabindex="-1">History</a></li></ul></li></ul>
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+          <li class="dropdown" id="p-Print/export" class="vectorMenu">
+          <a data-toggle="dropdown" class="dropdown-toggle" role="menu">Print/export <b class="caret"></b></a>
+          <ul aria-labelledby="Print/export" role="menu" class="dropdown-menu" >
+                <li class=""><a id="coll-create_a_book" href="/w/index.php?title=Special:Book&amp;bookcmd=book_creator&amp;referer=Cinder%2FVMwareVmdkDriver%2Fblueprint-full-spec">Create a book</a></li>
+                <li class=""><a id="coll-download-as-rl" href="/w/index.php?title=Special:Book&amp;bookcmd=render_article&amp;arttitle=Cinder%2FVMwareVmdkDriver%2Fblueprint-full-spec&amp;returnto=Cinder%2FVMwareVmdkDriver%2Fblueprint-full-spec&amp;oldid=30545&amp;writer=rl">Download as PDF</a></li>
+                <li class=""><a id="t-print" href="/w/index.php?title=Cinder/VMwareVmdkDriver/blueprint-full-spec&amp;printable=yes" title="Printable version of this page [p]" accesskey="p">Printable version</a></li>         </li>
+         </ul></ul>
+<!-- /Print/export -->
+
+<!-- 0 -->
+
+          <ul class="nav" role="navigation">
+
+            <li class="dropdown" id="p-toolbox" class="vectorMenu">
+
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">Tools <b class="caret"></b></a>
+
+              <ul aria-labelledby="Tools" role="menu" class="dropdown-menu" >
+
+                <li id="t-info"><a href="/w/index.php?title=Cinder/VMwareVmdkDriver/blueprint-full-spec&amp;action=info" title="More information about this page">Page information</a></li><li id="t-permalink"><a href="/w/index.php?title=Cinder/VMwareVmdkDriver/blueprint-full-spec&amp;oldid=30545" title="Permanent link to this revision of the page">Permanent link</a></li><li class="divider"></li><li id="t-specialpages"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q">Special pages</a></li><li id="t-recentchangeslinked"><a href="/wiki/Special:RecentChangesLinked/Cinder/VMwareVmdkDriver/blueprint-full-spec" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k">Related changes</a></li><li class="divider"></li><li id="t-whatlinkshere"><a href="/wiki/Special:WhatLinksHere/Cinder/VMwareVmdkDriver/blueprint-full-spec" title="A list of all wiki pages that link here [j]" accesskey="j">What links here</a></li>              </ul>
+
+            </li>
+
+          </ul>
+          
+<!-- /0 -->
+      </div>
+
+      <div class="pull-right">
+        
+<!-- 0 -->
+            <form class="navbar-search" action="/w/index.php" id="searchform">
+              <input id="searchInput" class="search-query" type="search" accesskey="f" title="Special:Search" placeholder="Search" name="search" value="">
+              <input type="submit" name="fulltext" value="Search" title="Search the pages for this text" id="mw-searchButton" class="searchButton btn hidden"/>            </form>
+
+          
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav pull-right" role="navigation">
+            <li class="dropdown" id="p-notifications" class="vectorMenu">
+                        </li>
+                        <li class="dropdown" id="p-createaccount" class="vectorMenu">
+              <li id="pt-createaccount"><a href="/w/index.php?title=Special:CreateAccount&amp;returnto=Cinder%2FVMwareVmdkDriver%2Fblueprint-full-spec" title="You are encouraged to create an account and log in; however, it is not mandatory">Create account</a></li>            </li>
+            <li class="dropdown" id="p-login" class="vectorMenu">
+            <li id="pt-login"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Cinder%2FVMwareVmdkDriver%2Fblueprint-full-spec" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o">Log in</a></li>            </li>
+            <li class="dropdown" id="p-openidlogin" class="vectorMenu">
+            <li id="pt-openidlogin"><a href="/w/index.php?title=Special:OpenIDLogin&amp;returnto=Cinder/VMwareVmdkDriver/blueprint-full-spec">Log in / create account with OpenID</a></li>            </li>
+                                    <li class="dropdown" id="p-personaltools" class="vectorMenu">
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">
+                <i class="icon-user"></i>
+                 <b class="caret"></b></a>
+              <ul aria-labelledby="Personal tools" role="menu" class="dropdown-menu" >
+              <li id="pt-uls" class="active"><a href="#" class="uls-trigger autonym">English</a></li>              </ul>
+            </li>
+                      </ul>
+          
+<!-- /0 -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <div id="mw-page-base" class="noprint"></div>
+    <div id="mw-head-base" class="noprint"></div>
+
+    <!-- Header -->
+    <div id="page-header" class="container signed-out">
+      <section class="span12">
+
+      
+      <ul class="navigation nav nav-pills pull-right searchform-disabled">
+
+      
+<!-- 0 -->
+
+                <li class=""><a href="http://www.openstack.org" id="n-Home" rel="nofollow">Home</a></li>
+                <li class=""><a href="http://www.openstack.org/software" id="n-Software" rel="nofollow">Software</a></li>
+                <li class=""><a href="http://www.openstack.org/user-stories" id="n-User-Stories" rel="nofollow">User Stories</a></li>
+                <li class=""><a href="http://www.openstack.org/community" id="n-Community" rel="nofollow">Community</a></li>
+                <li class=""><a href="http://www.openstack.org/profile" id="n-Profile" rel="nofollow">Profile</a></li>
+                <li class=""><a href="http://www.openstack.org/blog" id="n-Blog" rel="nofollow">Blog</a></li>
+                <li class=""><a href="http://wiki.openstack.org" id="n-Wiki" rel="nofollow">Wiki</a></li>
+                <li class=""><a href="http://docs.openstack.org" id="n-Documentation" rel="nofollow">Documentation</a></li>
+<!-- /coll-print_export -->
+
+      </ul>
+
+    </section>
+    </div>
+
+    
+    
+    <!-- content -->
+    <section id="content" class="mw-body container 0">
+      <div id="top"></div>
+      <div id="mw-js-message" style="display:none;"></div>
+            <!-- bodyContent -->
+      <div id="bodyContent">
+                        <!-- jumpto -->
+        <div id="jump-to-nav" class="mw-jump">
+          Jump to: <a href="#mw-head">navigation</a>,
+          <a href="#p-search">search</a>
+        </div>
+        <!-- /jumpto -->
+        
+        <!-- innerbodycontent -->
+                  <div id="innerbodycontent" class="row nolayout"><div class="offset1 span10">
+            <h1 id="firstHeading" class="firstHeading page-header">
+              <span dir="auto">Cinder/VMwareVmdkDriver/blueprint-full-spec</span>
+            </h1>
+            <!-- subtitle -->
+            <div id="contentSub" ><span class="subpages">&lt; <a href="/wiki/Cinder" title="Cinder">Cinder</a></span></div>
+            <!-- /subtitle -->
+                        <div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Description"><span class="tocnumber">1</span> <span class="toctext">Description</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#Work_Items"><span class="tocnumber">2</span> <span class="toctext">Work Items</span></a>
+<ul>
+<li class="toclevel-2 tocsection-3"><a href="#Driver_configuration"><span class="tocnumber">2.1</span> <span class="toctext">Driver configuration</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#Driver_details"><span class="tocnumber">2.2</span> <span class="toctext">Driver details</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#get_volume_stats"><span class="tocnumber">2.3</span> <span class="toctext">get_volume_stats</span></a></li>
+<li class="toclevel-2 tocsection-6"><a href="#create_volume"><span class="tocnumber">2.4</span> <span class="toctext">create_volume</span></a></li>
+<li class="toclevel-2 tocsection-7"><a href="#delete_volume"><span class="tocnumber">2.5</span> <span class="toctext">delete_volume</span></a></li>
+<li class="toclevel-2 tocsection-8"><a href="#nova.23get_volume_connector"><span class="tocnumber">2.6</span> <span class="toctext">nova#get_volume_connector</span></a></li>
+<li class="toclevel-2 tocsection-9"><a href="#initialize_connection"><span class="tocnumber">2.7</span> <span class="toctext">initialize_connection</span></a>
+<ul>
+<li class="toclevel-3 tocsection-10"><a href="#Datastore_selection"><span class="tocnumber">2.7.1</span> <span class="toctext">Datastore selection</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-11"><a href="#nova.23attach_volume"><span class="tocnumber">2.8</span> <span class="toctext">nova#attach_volume</span></a>
+<ul>
+<li class="toclevel-3 tocsection-12"><a href="#Mount_point"><span class="tocnumber">2.8.1</span> <span class="toctext">Mount point</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-13"><a href="#nova.23detach_volume"><span class="tocnumber">2.9</span> <span class="toctext">nova#detach_volume</span></a></li>
+<li class="toclevel-2 tocsection-14"><a href="#terminate_connection"><span class="tocnumber">2.10</span> <span class="toctext">terminate_connection</span></a></li>
+<li class="toclevel-2 tocsection-15"><a href="#create_snapshot"><span class="tocnumber">2.11</span> <span class="toctext">create_snapshot</span></a></li>
+<li class="toclevel-2 tocsection-16"><a href="#delete_snapshot"><span class="tocnumber">2.12</span> <span class="toctext">delete_snapshot</span></a></li>
+<li class="toclevel-2 tocsection-17"><a href="#create_volume_from_snapshot"><span class="tocnumber">2.13</span> <span class="toctext">create_volume_from_snapshot</span></a></li>
+<li class="toclevel-2 tocsection-18"><a href="#clone_image"><span class="tocnumber">2.14</span> <span class="toctext">clone_image</span></a></li>
+<li class="toclevel-2 tocsection-19"><a href="#copy_volume_to_image"><span class="tocnumber">2.15</span> <span class="toctext">copy_volume_to_image</span></a></li>
+<li class="toclevel-2 tocsection-20"><a href="#copy_image_to_volume"><span class="tocnumber">2.16</span> <span class="toctext">copy_image_to_volume</span></a></li>
+<li class="toclevel-2 tocsection-21"><a href="#nova.23spawn_-_booting_from_a_volume_workflow"><span class="tocnumber">2.17</span> <span class="toctext">nova#spawn - booting from a volume workflow</span></a></li>
+<li class="toclevel-2 tocsection-22"><a href="#devstack_support"><span class="tocnumber">2.18</span> <span class="toctext">devstack support</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h1><span class="mw-headline" id="Description">Description</span></h1>
+<p>VMware VMDK cinder driver
+</p><p>The goal of this blueprint is to implement VMDK driver for cinder. The driver will allow management of cinder volume on any VMware vCenter Server or ESX managed datastore. In this project, we are essentially mapping the Cinder Volume construct to VMDK file(s) that form the persistent block storage for virtual machines within the VMware stack. Today, there is no cinder driver implementation for the VMware stack and the nova driver allows only attaching/detaching discovered iSCSI targets as RDM. This driver will allow life cycle management for a cinder volume that is backed by a VMDK file(s) within a VMware datastore. This project also positions Cinder to take advantage of features provided by VMFS and upcoming technologies such as vSAN, vVol and others.
+</p><p>Because of the design of vCenter, each VMDK needs to be a "child" object of one or more VM's. In this implementation, we use a "shadow" VM to back the Cinder Volume. This ensures that VMware specific features such as snapshots, fast cloning, vMotion, etc. will continue to work without breaking any of the Cinder Volume constructs or abstractions. This virtual machine backing a volume will never be powered on and is only an abstraction for performing operations such as snapshots or cloning of the cinder volume. By using virtual machine as a representation for cinder volume we can perform any operation on a cinder volume that can be done on the corresponding virtual machine using the public SDK.
+</p>
+<h1><span class="mw-headline" id="Work_Items">Work Items</span></h1>
+<h2><span class="mw-headline" id="Driver_configuration">Driver configuration</span></h2>
+<ul><li> The following are mandatory properties, specific to the driver and are to be specified in the /etc/cinder/cinder.conf file.</li></ul>
+<pre>
+volume_driver=cinder.volume.drivers.vmware.vmdk.VMwareVcVmdkDriver (for vCenter server)
+volume_driver=cinder.volume.drivers.vmware.vmdk.VMwareEsxVmdkDriver (for ESX/ESXi server)
+vmware_host_ip=10.10.10.9
+vmware_host_username=myuser
+vmware_host_password=mypass
+</pre>
+<ul><li> The following are optional properties, specific to the driver and are to be specified in the /etc/cinder/cinder.conf file.</li></ul>
+<pre>
+vmware_wsdl_location=http://127.0.0.1:8080/wsdl/vim25/vimService.wsdl
+vmware_api_retry_count=3
+vmware_task_poll_time=5
+vmware_volume_folder=cinder-volumes
+</pre>
+<ul><li> Assumption is cinder and nova are configured to the same server.</li>
+<li> There is restriction to the nova driver(s) while using VMDK driver. Use the appropriate nova driver as shown while using VMDK driver.</li></ul>
+<pre>
+vCenter server:
+compute_driver=vmwareapi.VMwareVCDriver
+volume_driver=cinder.volume.drivers.vmware.vmdk.VMwareVcVmdkDriver
+
+ESX/ESXi server:
+compute_driver=vmwareapi.VMwareESXDriver
+volume_driver=cinder.volume.drivers.vmware.vmdk.VMwareEsxVmdkDriver
+</pre>
+<h2><span class="mw-headline" id="Driver_details">Driver details</span></h2>
+<ul><li> Name: VMwareVcVmdkDriver and VMwareEsxVmdkDriver</li>
+<li> Root: cinder/volume/drivers/vmware/*</li></ul>
+<pre>
+class VMwareEsxVmdkDriver(driver.VolumeDriver)
+class VMwareVcVmdkDriver(VMwareEsxVmdkDriver)
+</pre>
+<h2><span class="mw-headline" id="get_volume_stats">get_volume_stats</span></h2>
+<ul><li> Collect stats of datastores being managed by the VMware server. Stats will be used by schedulers such as filter_scheduler for filtering (e.g. CapacityFilter) and weighing (e.g. CapacityWeigher).</li>
+<li> VMware server uses aggregates of datastores. Using an aggregated capacity/free space or that of a randomly chosen datastore may not be the right metric.</li>
+<li> 'unknown' will be used for total and free capacity.</li></ul>
+<h2><span class="mw-headline" id="create_volume">create_volume</span></h2>
+<ul><li> This is creation of volume from scratch.
+<ul><li> Backing is not created for the empty volume in the inventory. A backing will be created when the empty volume is being attached to an instance for the first time.</li></ul></li>
+<li> VMDK type can be specified for the backing. This type will be used at the time of creating backing for the volume.
+<ul><li> Thin provisioning - extra spec vmware:vmdk_type=thin.</li>
+<li> Thick provisioning - extra spec vmware:vmdk_type=thick.</li>
+<li> Eager zeroed thick provisioning - extra spec vmware:vmdk_type=eagerZeroedThick.</li>
+<li> Default is thin provisioning.</li></ul></li></ul>
+<h2><span class="mw-headline" id="delete_volume">delete_volume</span></h2>
+<ul><li> This operation deletes the volume from inventory if present.</li></ul>
+<h2><span class="mw-headline" id="nova.23get_volume_connector">nova#get_volume_connector</span></h2>
+<ul><li> This is a <span style="color:red">contract</span> between nova and driver.</li>
+<li> This method is called before initializing/terminating connections to the volume service.</li>
+<li> Must return moref of the virtual machine if it is already created.</li>
+<li> See <b><a href="/wiki/Cinder/VMwareVmdkDriver/blueprint-full-spec#initialize_connection" title="Cinder/VMwareVmdkDriver/blueprint-full-spec">initialize_connection</a></b> how the connector info is used.</li></ul>
+<h2><span class="mw-headline" id="initialize_connection">initialize_connection</span></h2>
+<ul><li> This method is called when nova decides to initialize connection to the volume service.</li>
+<li> The driver decides where to create or relocate volume. This is a <span style="color:red">contract</span> between nova and driver.</li></ul>
+<p>Case - 1
+</p><p>If the virtual machine instance to which the volume is being attached is already present.
+</p>
+<ul><li> If the volume does not have a backing in the inventory.
+<ul><li> Create volume backing with the specified vmdk_type (see <b><a href="/wiki/Cinder/VMwareVmdkDriver/blueprint-full-spec#create_volume" title="Cinder/VMwareVmdkDriver/blueprint-full-spec">create_volume</a></b>) on appropriate datastore.</li></ul></li>
+<li> If the volume has a backing and its datastore is not visible to the ESX managing the virtual machine instance.
+<ul><li> Relocate the volume onto one of datastores that is visible to the ESX managing the virtual machine instance.</li></ul></li>
+<li> At this point the virtual machine instance and volume are under a common ESX.</li>
+<li> Returns the volume's moref so that nova can attach it as a new disk device to the virtual machine instance.</li></ul>
+<p>Case - 2
+</p><p>If the virtual machine instance does not exist. This is the case of booting a virtual machine instance from a volume.
+</p>
+<ul><li> If the volume does not have a backing. (Ideally we do not expect user to use a fresh volume as a bootable device)
+<ul><li> We create backing for volume in the inventory on appropriate datastore.</li></ul></li>
+<li> At this point we have volume with backing in the inventory.</li>
+<li> We return the volume's moref.</li></ul>
+<ul><li> See <b><a href="/wiki/Cinder/VMwareVmdkDriver/blueprint-full-spec#nova.23get_volume_connector" title="Cinder/VMwareVmdkDriver/blueprint-full-spec">get_volume_connector</a></b> how the input connector is formed.</li>
+<li> See <b><a href="/wiki/Cinder/VMwareVmdkDriver/blueprint-full-spec#nova.23attach_volume" title="Cinder/VMwareVmdkDriver/blueprint-full-spec">attach_volume</a></b> how the returned data is used.</li></ul>
+<h3><span class="mw-headline" id="Datastore_selection">Datastore selection</span></h3>
+<ul><li> Datastore with highest (free_space/total_space) and that can accommodate the volume is chosen for creation.</li></ul>
+<h2><span class="mw-headline" id="nova.23attach_volume">nova#attach_volume</span></h2>
+<ul><li> Reconfigure the existing virtual machine instance by creating a new disk device backed by the volume's VMDK.</li>
+<li> At this point, the virtual machine instance's ESX can view the volume's datastore.</li>
+<li> Save the volume's VMDK uuid as part of instance's extraConfig.
+<ul><li> See <b><a href="/wiki/Cinder/VMwareVmdkDriver/blueprint-full-spec#nova.23detach_volume" title="Cinder/VMwareVmdkDriver/blueprint-full-spec">detach_volume</a></b> how the extraConfig entry is used.</li></ul></li>
+<li> See <b><a href="/wiki/Cinder/VMwareVmdkDriver/blueprint-full-spec#initialize_connection" title="Cinder/VMwareVmdkDriver/blueprint-full-spec">initialize_connection</a></b> how the input connection_info is formed.</li></ul>
+<h3><span class="mw-headline" id="Mount_point">Mount point</span></h3>
+<ul><li> The volume is not mounted at the specified mount point. The guest OS user must manually mount the discovered disk device.</li></ul>
+<h2><span class="mw-headline" id="nova.23detach_volume">nova#detach_volume</span></h2>
+<ul><li> Reconfigure the virtual machine instance by removing volume's disk device.
+<ul><li> See <b><a href="/wiki/Cinder/VMwareVmdkDriver/blueprint-full-spec#nova.23attach_volume" title="Cinder/VMwareVmdkDriver/blueprint-full-spec">attach_volume</a></b> how we set extraConfig entry to identify the volume device.</li></ul></li>
+<li> The virtual machine instance may have been moved to another datastore by SDRS by copying the volume's VMDK chain along. Consolidation of disk chains must be done before detach.</li></ul>
+<h2><span class="mw-headline" id="terminate_connection">terminate_connection</span></h2>
+<ul><li>This method is called when nova decides to terminate connection with volume service. </li>
+<li>At this point, the volume's VMDK is either moved to a new datastore or not moved by SDRS. </li>
+<li>If the volume's VMDK has been moved to a new datastore. (See <b><a href="/wiki/Cinder/VMwareVmdkDriver/blueprint-full-spec#nova.23get_volume_connector" title="Cinder/VMwareVmdkDriver/blueprint-full-spec">get_volume_connector</a></b> how connector data is collected.) 
+<ul><li>We relocate the existing volume to the new datastore with VirtualMachineRelocateDiskMoveOptions=moveAllDiskBackingsAndAllowSharing so that we share the read only disks that are part of the volume's VMDK chain (the chain could be due to snapshotting the volume, see <b><a href="/wiki/Cinder/VMwareVmdkDriver/blueprint-full-spec#create_snapshot" title="Cinder/VMwareVmdkDriver/blueprint-full-spec">create_snapshot</a></b>) </li>
+<li>At this point we have two writable VMDK deltas with a common parent VMDK chain. We need to delete the VMDK child that is connected to the volume's backing VM and then add the child VMDK that is attached to or has been detached from the virtual machine instance to the volume's backing VM.</li></ul></li></ul>
+<pre>
+def terminate_connection(self, volume, connector, force=False, **kwargs):
+    """Consolidate volume state if possible.
+    """
+
+    if not connector['volume_datastore_moref']:
+        # The volume is not being detached from the virtual machine instance
+        return
+
+    volume_moref = get_volume_by_name(volume['name'])
+    datastore_path = get_vmdk_path(volume_moref)
+    if datastore_path == connector['volume_datastore_path']:
+        # The volume is not moved from its original location.
+        # No consolidation is required.
+        return
+
+    # The volume has been moved from its original location.
+    # We first relocate volume to the new datastore.
+    # Delete the existing disk device.
+    # Add disk device with connector['volume_datastore_path'] as file backing.
+
+    # Move the volume to the new datastore.
+    relocate_volume(volume_moref, connector['volume_datastore'])
+
+    # Create volume_group folder and register volume to that folder
+    create_volume_group_folder_register_volume(volume_moref)
+
+    # Delete disk device.
+    delete_disk_device(volume_moref)
+
+    # Add new disk with connector['volume_datastore_path'] as file backing.
+    add_disk_device(volume_moref, connector['volume_datastore_path'])
+</pre>
+<p><a href="/wiki/File:Terminate_connection.png" class="image"><img alt="Terminate connection.png" src="/w/images/2/2c/Terminate_connection.png" width="825" height="637" /></a>
+</p>
+<h2><span class="mw-headline" id="create_snapshot">create_snapshot</span></h2>
+<ul><li> Here we create snapshot of the volume's VM backing. We use the snapshot ID as name.</li>
+<li> Note openstack allows snapshoting only detached or available volume.</li></ul>
+<pre>
+def create_snapshot(self, snapshot):
+    """Snapshot the volume.
+    """
+
+    volume_moref = get_volume_by_name(snapshot['volume_name'])
+    snapshot_vm(volume_moref, snapshot['name'])
+
+</pre>
+<h2><span class="mw-headline" id="delete_snapshot">delete_snapshot</span></h2>
+<ul><li> Delete the snapshot uniquely identified by name.</li></ul>
+<pre>
+def delete_snapshot(self, snapshot):
+    """Delete snapshot of the volume.
+    """
+
+    volume_moref = get_volume_by_name(snapshot['volume_name'])
+    delete_snapshot_by_name(volume_moref, snapshot['name'])
+
+</pre>
+<h2><span class="mw-headline" id="create_volume_from_snapshot">create_volume_from_snapshot</span></h2>
+<p>Case 1:
+</p>
+<ul><li> This is the default case, where we perform full clone from a snapshot point.</li>
+<li> We create a new VM backing the new volume. We use VirtualMachineRelocateDiskMoveOptions='moveAllDiskBackingsAndDisallowSharing' as part of clone spec.</li></ul>
+<p>Case 2:
+</p>
+<ul><li> This is a case where we perform linked clone from snapshot point provided, volume type has extra spec clone_type=fast.</li>
+<li> We create a new VM backing the new volume. We use VirtualMachineRelocateDiskMoveOptions='createNewChildDiskBacking' as part of clone spec.</li></ul>
+<pre>
+def create_volume_from_snapshot(self, volume, snapshot):
+    """ Creates volume from given snapshot """
+
+    volume_moref = get_volume_by_name(snapshot['volume_name'])
+    snapshot_moref = get_snapshot_by_name(volume_moref, snapshot['volume_name'])
+    clone_type = volume_types.get_volume_type(volume['volume_type_id'])
+
+    if clone_type == 'fast':
+        relocate_option = 'createNewChildDiskBacking'
+    else:
+        relocate_option = 'moveAllDiskBackingsAndDisallowSharing'
+
+    new_volume_moref = clone_vm_from_snapshot(volume_moref, snapshot_moref, relocate_option)
+
+    return {'metadata':
+                {'volume_moref': new_volume_moref}
+           }
+</pre>
+<h2><span class="mw-headline" id="clone_image">clone_image</span></h2>
+<ul><li> <span style="color:red">TODO</span></li></ul>
+<h2><span class="mw-headline" id="copy_volume_to_image">copy_volume_to_image</span></h2>
+<ul><li> <span style="color:red">TODO</span></li></ul>
+<h2><span class="mw-headline" id="copy_image_to_volume">copy_image_to_volume</span></h2>
+<ul><li> <span style="color:red">TODO</span></li></ul>
+<h2><span class="mw-headline" id="nova.23spawn_-_booting_from_a_volume_workflow">nova#spawn - booting from a volume workflow</span></h2>
+<ul><li> <span style="color:red">TODO</span></li></ul>
+<h2><span class="mw-headline" id="devstack_support">devstack support</span></h2>
+<p>The following code will need to be added to devstack (lib/cinder)
+</p>
+<pre>   elif [ "$CINDER_DRIVER" == "vsphere" ]; then
+       echo_summary "Using VMware vCenter driver"
+       iniset $CINDER_CONF DEFAULT enabled_backends vmware
+       iniset $CINDER_CONF vmware host_ip "$VMWAREAPI_IP"
+       iniset $CINDER_CONF vmware host_username "$VMWAREAPI_USER"
+       iniset $CINDER_CONF vmware host_password "$VMWAREAPI_PASSWORD"
+       iniset $CINDER_CONF vmware volume_driver "cinder.volume.drivers.vmware.vmdk.VMwareVcVmdkDriver"
+   fi
+</pre>
+<!-- 
+NewPP limit report
+Cached time: 20220924163332
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.037 seconds
+Real time usage: 0.037 seconds
+Preprocessor visited node count: 164/1000000
+Preprocessor generated node count: 264/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+-->
+
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+
+<!-- Saved in parser cache with key openstack_wiki:pcache:idhash:2422-0!*!0!!en!5!* and timestamp 20220924163332 and revision id 30545
+ -->
+</div>          </div></div>
+                <!-- /innerbodycontent -->
+
+                <!-- printfooter -->
+        <div class="printfooter">
+        Retrieved from "<a dir="ltr" href="https://wiki.openstack.org/w/index.php?title=Cinder/VMwareVmdkDriver/blueprint-full-spec&amp;oldid=30545">https://wiki.openstack.org/w/index.php?title=Cinder/VMwareVmdkDriver/blueprint-full-spec&amp;oldid=30545</a>"        </div>
+        <!-- /printfooter -->
+                        <!-- catlinks -->
+        <div id="catlinks" class="catlinks catlinks-allhidden" data-mw="interface"></div>        <!-- /catlinks -->
+                        <div class="visualClear"></div>
+        <!-- debughtml -->
+                <!-- /debughtml -->
+      </div>
+      <!-- /bodyContent -->
+    </section>
+    <!-- /content -->
+
+      <!-- footer -->
+
+      
+      <div id="footer" class="footer container">
+        <div class="row">
+    
+            <ul id="footer-places">
+                              <li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy policy</a></li>
+                              <li id="footer-places-about"><a href="/wiki/OpenStack:About" title="OpenStack:About">About OpenStack</a></li>
+                              <li id="footer-places-disclaimer"><a href="/wiki/OpenStack:General_disclaimer" title="OpenStack:General disclaimer">Disclaimers</a></li>
+                                        </ul>
+                                <ul id="footer-icons" class="noprint">
+                  <li id="footer-copyrightico">
+                    <a href="http://creativecommons.org/licenses/by/3.0/"><img src="/w/resources/assets/licenses/cc-by.png" alt="Attribution 3.0 Unported (CC BY 3.0)" width="88" height="31"/></a>
+                  </li>
+                  <li id="footer-poweredbyico">
+                    <a href="//www.mediawiki.org/"><img src="/w/resources/assets/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" srcset="/w/resources/assets/poweredby_mediawiki_132x47.png 1.5x, /w/resources/assets/poweredby_mediawiki_176x62.png 2x" width="88" height="31"/></a>
+                  </li>
+                </ul>
+                  </div>
+      </div>
+      <!-- /footer -->
+
+
+    <script>(window.RLQ=window.RLQ||[]).push(function(){mw.loader.load("/w/load.php?debug=false\u0026lang=en\u0026modules=skins.strapping\u0026only=scripts\u0026skin=strapping");mw.loader.load(["mediawiki.toc","mediawiki.action.view.postEdit","site","mediawiki.user","mediawiki.hidpi","mediawiki.page.ready","mediawiki.searchSuggest","ext.uls.init","ext.uls.geoclient"]);});</script><script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-17511903-5', 'auto');
+  ga('set', 'anonymizeIp', true);
+  ga('send', 'pageview');
+
+</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":140});});</script>
+  </body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CinderWallabyMidCycleSummary - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">CinderWallabyMidCycleSummary</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2022-08-07 to 2026-08-29<span class="wa-sep">|</span><a href="https://web.archive.org/web/20220807200454/https://wiki.openstack.org/wiki/CinderWallabyMidCycleSummary" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CinderWallabyMidCycleSummary<span class="wa-sep">|</span>Wiki revision 177627</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1"><a href="#Session_One:_R-18:_9_December_2020"><span class="tocnumber">2</span> <span class="toctext">Session One: R-18: 9 December 2020</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Cinder_Project_Updates"><span class="tocnumber">2.1</span> <span class="toctext">Cinder Project Updates</span></a>
+<ul>
+<li class="toclevel-3"><a href="#upcoming_deadlines"><span class="tocnumber">2.1.1</span> <span class="toctext">upcoming deadlines</span></a></li>
+<li class="toclevel-3"><a href="#stable_releases"><span class="tocnumber">2.1.2</span> <span class="toctext">stable releases</span></a></li>
+<li class="toclevel-3"><a href="#end_of_year_meetings"><span class="tocnumber">2.1.3</span> <span class="toctext">end of year meetings</span></a></li>
+<li class="toclevel-3"><a href="#requirements.2Flower-constraints_update"><span class="tocnumber">2.1.4</span> <span class="toctext">requirements/lower-constraints update</span></a>
+<ul>
+<li class="toclevel-4"><a href="#actions"><span class="tocnumber">2.1.4.1</span> <span class="toctext">actions</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Block_Storage_API_v2_removal"><span class="tocnumber">2.2</span> <span class="toctext">Block Storage API v2 removal</span></a>
+<ul>
+<li class="toclevel-3"><a href="#other_projects_using_v2"><span class="tocnumber">2.2.1</span> <span class="toctext">other projects using v2</span></a>
+<ul>
+<li class="toclevel-4"><a href="#tempest"><span class="tocnumber">2.2.1.1</span> <span class="toctext">tempest</span></a>
+<ul>
+<li class="toclevel-5"><a href="#action"><span class="tocnumber">2.2.1.1.1</span> <span class="toctext">action</span></a></li>
+</ul>
+</li>
+<li class="toclevel-4"><a href="#grenade"><span class="tocnumber">2.2.1.2</span> <span class="toctext">grenade</span></a>
+<ul>
+<li class="toclevel-5"><a href="#action_2"><span class="tocnumber">2.2.1.2.1</span> <span class="toctext">action</span></a></li>
+</ul>
+</li>
+<li class="toclevel-4"><a href="#devstack"><span class="tocnumber">2.2.1.3</span> <span class="toctext">devstack</span></a>
+<ul>
+<li class="toclevel-5"><a href="#actions_2"><span class="tocnumber">2.2.1.3.1</span> <span class="toctext">actions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-4"><a href="#other_services"><span class="tocnumber">2.2.1.4</span> <span class="toctext">other services</span></a>
+<ul>
+<li class="toclevel-5"><a href="#actions_3"><span class="tocnumber">2.2.1.4.1</span> <span class="toctext">actions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-4"><a href="#openstackclient.2C_openstackSDK"><span class="tocnumber">2.2.1.5</span> <span class="toctext">openstackclient, openstackSDK</span></a>
+<ul>
+<li class="toclevel-5"><a href="#actions_4"><span class="tocnumber">2.2.1.5.1</span> <span class="toctext">actions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-4"><a href="#others.3F"><span class="tocnumber">2.2.1.6</span> <span class="toctext">others?</span></a>
+<ul>
+<li class="toclevel-5"><a href="#actions_5"><span class="tocnumber">2.2.1.6.1</span> <span class="toctext">actions</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-3"><a href="#how_much_v2_code_must_be_removed_from_Cinder_in_Wallaby.3F"><span class="tocnumber">2.2.2</span> <span class="toctext">how much v2 code must be removed from Cinder in Wallaby?</span></a></li>
+<li class="toclevel-3"><a href="#cinder-tempest-plugin"><span class="tocnumber">2.2.3</span> <span class="toctext">cinder-tempest-plugin</span></a>
+<ul>
+<li class="toclevel-4"><a href="#actions_6"><span class="tocnumber">2.2.3.1</span> <span class="toctext">actions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-3"><a href="#python-cinderclient"><span class="tocnumber">2.2.4</span> <span class="toctext">python-cinderclient</span></a>
+<ul>
+<li class="toclevel-4"><a href="#actions_7"><span class="tocnumber">2.2.4.1</span> <span class="toctext">actions</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#consistent_and_secure_policies"><span class="tocnumber">2.3</span> <span class="toctext">consistent and secure policies</span></a>
+<ul>
+<li class="toclevel-3"><a href="#actions_8"><span class="tocnumber">2.3.1</span> <span class="toctext">actions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Windows_RBD_os-brick_connector"><span class="tocnumber">2.4</span> <span class="toctext">Windows RBD os-brick connector</span></a></li>
+<li class="toclevel-2"><a href="#review_of_proposed_specs"><span class="tocnumber">2.5</span> <span class="toctext">review of proposed specs</span></a>
+<ul>
+<li class="toclevel-3"><a href="#migration_support_for_a_volume_with_replication_status_enabled"><span class="tocnumber">2.5.1</span> <span class="toctext">migration support for a volume with replication status enabled</span></a></li>
+<li class="toclevel-3"><a href="#storing_volume_format_info"><span class="tocnumber">2.5.2</span> <span class="toctext">storing volume format info</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Session_Two:_R-9:_10_February_2021"><span class="tocnumber">3</span> <span class="toctext">Session Two: R-9: 10 February 2021</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Cinder_Project_Business"><span class="tocnumber">3.1</span> <span class="toctext">Cinder Project Business</span></a></li>
+<li class="toclevel-2"><a href="#FS_backend_format_info_documentation_brainstorming"><span class="tocnumber">3.2</span> <span class="toctext">FS backend format info documentation brainstorming</span></a></li>
+<li class="toclevel-2"><a href="#Avoid_raw_to_raw_conversions_when_creating_volume_from_raw_image"><span class="tocnumber">3.3</span> <span class="toctext">Avoid raw to raw conversions when creating volume from raw image</span></a></li>
+<li class="toclevel-2"><a href="#.22ospurge.22_via_openstackclient_via_openstacksdk"><span class="tocnumber">3.4</span> <span class="toctext">"ospurge" via openstackclient via openstacksdk</span></a></li>
+<li class="toclevel-2"><a href="#Refactoring_cinder.utils_.2F_volume_utils"><span class="tocnumber">3.5</span> <span class="toctext">Refactoring cinder.utils / volume_utils</span></a></li>
+<li class="toclevel-2"><a href="#Block_Storage_API_v2_removal_2"><span class="tocnumber">3.6</span> <span class="toctext">Block Storage API v2 removal</span></a></li>
+<li class="toclevel-2"><a href="#Backup_drivers_issue_with_the_container_parameter"><span class="tocnumber">3.7</span> <span class="toctext">Backup drivers issue with the container parameter</span></a></li>
+<li class="toclevel-2"><a href="#Consistent_.26_Secure_RBAC_status"><span class="tocnumber">3.8</span> <span class="toctext">Consistent &amp; Secure RBAC status</span></a></li>
+<li class="toclevel-2"><a href="#mypy"><span class="tocnumber">3.9</span> <span class="toctext">mypy</span></a></li>
+<li class="toclevel-2"><a href="#Test_with_current_versions_of_Ceph"><span class="tocnumber">3.10</span> <span class="toctext">Test with current versions of Ceph</span></a></li>
+<li class="toclevel-2"><a href="#Reviewing_XS_patches"><span class="tocnumber">3.11</span> <span class="toctext">Reviewing XS patches</span></a></li>
+<li class="toclevel-2"><a href="#CI_failures_unittest"><span class="tocnumber">3.12</span> <span class="toctext">CI failures unittest</span></a></li>
+<li class="toclevel-2"><a href="#R-9_Bug_Review"><span class="tocnumber">3.13</span> <span class="toctext">R-9 Bug Review</span></a></li>
+<li class="toclevel-2"><a href="#Hacking_update"><span class="tocnumber">3.14</span> <span class="toctext">Hacking update</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h2><span id="Introduction" class="mw-headline">Introduction</span></h2>
+<p>At the Wallaby Virtual PTG we decided to hold two mid-cycle meetings, each two hours long.  The first meeting would be before the Cinder Spec Freeze, and the second would be around the New Feature Status Checkpoint.  So the mid-cycle meetings will be the week of R-18 and the week of R-9.
+</p><p>What follows is a brief summary of what was discussed.  Full details are on the etherpad:
+<a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/cinder-wallaby-mid-cycles" class="wa-ext">https://etherpad.opendev.org/p/cinder-wallaby-mid-cycles</a>
+</p>
+<h2><span id="Session_One:_R-18:_9_December_2020" class="mw-headline">Session One: R-18: 9 December 2020</span></h2>
+<p>We met in BlueJeans from 1400 to 1600 UTC.<br>
+etherpad: <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-wallaby-mid-cycles" class="wa-ext">https://etherpad.openstack.org/p/cinder-wallaby-mid-cycles</a><br>
+recording: <a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=rKmlpBTIDGA" class="wa-ext">https://www.youtube.com/watch?v=rKmlpBTIDGA</a>
+</p>
+<h3><span id="Cinder_Project_Updates" class="mw-headline">Cinder Project Updates</span></h3>
+<h4><span id="upcoming_deadlines" class="mw-headline">upcoming deadlines</span></h4>
+<ul><li> 18 December - spec freeze</li>
+<li> 21 January - Wallaby Milestone-2 and new driver merge deadline</li>
+<li> 1 March - os-brick wallaby release</li>
+<li> 8 March - python-cinderclient wallaby release</li></ul>
+<h4><span id="stable_releases" class="mw-headline">stable releases</span></h4>
+<p>Our current release cadence on the stable branches is (roughly) every two months.  We've recently released:
+</p>
+<ul><li> os-brick: 4.1.0 (wallaby), 3.0.4 (ussuri)</li>
+<li> cinder: 17.0.1 (victoria), 16.2.1 (ussuri), 15.4.1 (train)</li></ul>
+<p>We managed to slip a critical fix past the Train gate, but three or four other patches that had been approved and targeted for 15.4.1 are stuck in the gate.  Once we get the Train gate sorted out, we'll most likely do an extra release from stable/train out of cadence.
+</p>
+<h4><span id="end_of_year_meetings" class="mw-headline">end of year meetings</span></h4>
+<p>The last meeting of the year will be 23 December.  Being also the last meeting of the month, it will be held in videoconference.  We won't meet on 30 December.
+</p>
+<h4><span id="requirements.2Flower-constraints_update" class="mw-headline">requirements/lower-constraints update</span></h4>
+<p>The lower-constraints job was broken recently by a pip update that included a new dependencies resolver that is apparently more strict than the old one, and as a result, it was detecting incompatible constraints from cinder specifying a lower constraint for some libraries than its dependencies allowed as a minimum.  We started to change the values in lower-constraints.txt one by one, and it became pretty obvious that a larger change was needed.  So we merged this patch yesterday: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/766085" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/766085</a>
+</p><p>That patch raised the minimums in requirements.txt to the versions in a pip freeze of a recent py38 testenv and raised the values in lower-constraints.txt accordingly.  This included some big jumps in major versions for some libraries, but it does bring our lower-constraints.txt much closer to reality.  The lower-constraints job just uses the lower-constraints.txt as constraints and basically checks to make sure the requirements can be satisfied and runs unit tests.  Since functional and tempest tests and the third party CIs are using versions of libraries much closer to the openstack upper-constraints, that left a big gap between what we were claiming as lower constraints and what was actually being tested.
+</p>
+<h5><span id="actions" class="mw-headline">actions</span></h5>
+<ul><li> rosmaita - look into what exactly is the function of lower-constraints; it was supposed to be a guideline for packagers, but we need to keep a balance between what's claimed and what's actually being tested</li>
+<li> driver maintainers - check the values in setup.cfg for dependencies used by your driver and make sure that the minimum isn't too low; also make sure the values in driver-requirements.txt are consistent with setup.cfg (setup.cfg is what's actually used; the driver-requirements.txt is a legacy convenience file for packagers)</li></ul>
+<h3><span id="Block_Storage_API_v2_removal" class="mw-headline">Block Storage API v2 removal</span></h3>
+<p>The goal of this session was to make a list of task/owner/completion dates so we can move this along and get it done during this cycle.
+Ivan (e0ne) is acting as v2 removal coordinator.
+</p>
+<h4><span id="other_projects_using_v2" class="mw-headline">other projects using v2</span></h4>
+<h5><span id="tempest" class="mw-headline">tempest</span></h5>
+<p>Whether tempest uses v2 or not is controlled by a variable.  Tempest has a tempest-cinder-v2-api job: <a rel="noopener noreferrer" href="https://opendev.org/openstack/tempest/src/commit/dd84940a81316129bb6adccf7ae4b5cdcbb37382/zuul.d/project.yaml#L123" class="wa-ext">https://opendev.org/openstack/tempest/src/commit/dd84940a81316129bb6adccf7ae4b5cdcbb37382/zuul.d/project.yaml#L123</a>
+At some point during Wallaby, tempest will no longer be able to run this job against cinder master.
+</p>
+<h6><span id="action" class="mw-headline">action</span></h6>
+<ul><li> rosmaita - talk to gmann about this and figure out how he wants to handle the change</li></ul>
+<h5><span id="grenade" class="mw-headline">grenade</span></h5>
+<h6><span id="action_2" class="mw-headline">action</span></h6>
+<ul><li> e0ne - is looking into this</li></ul>
+<h5><span id="devstack" class="mw-headline">devstack</span></h5>
+<h6><span id="actions_2" class="mw-headline">actions</span></h6>
+<ul><li> e0ne has a WIP patch that will remove v2 endpoint creation from devstack: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/devstack/+/766017" class="wa-ext">https://review.opendev.org/c/openstack/devstack/+/766017</a></li></ul>
+<h5><span id="other_services" class="mw-headline">other services</span></h5>
+<p>Ivan pointed out that when we removed the v1 API, several other services broke even though all the cinder tests were passing.  So we need to test horizon, nova, glance, and heat gates when v2 is disabled.
+</p>
+<h6><span id="actions_3" class="mw-headline">actions</span></h6>
+<ul><li> e0ne - will put up an empty patch for each of the other services with Depends-on: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/554372" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/554372</a></li>
+<li> e0ne - will look into whether this should also be done for rally and vitrage</li></ul>
+<h5><span id="openstackclient.2C_openstackSDK" class="mw-headline">openstackclient, openstackSDK</span></h5>
+<p>Give them a heads-up that if they plan to continue Block Storage API v2 support, they'll have to make arrangements to test against an older cinder release.
+</p>
+<h6><span id="actions_4" class="mw-headline">actions</span></h6>
+<ul><li> rosmaita - contact [osc][sdk] on the ML</li></ul>
+<h5><span id="others.3F" class="mw-headline">others?</span></h5>
+<h6><span id="actions_5" class="mw-headline">actions</span></h6>
+<ul><li> rosmaita - general announcement to the ML</li></ul>
+<h4><span id="how_much_v2_code_must_be_removed_from_Cinder_in_Wallaby.3F" class="mw-headline">how much v2 code must be removed from Cinder in Wallaby?</span></h4>
+<ul><li> We need to remove the v2 endpoint.</li>
+<li> v3 uses a lot of v2 classes, which we'll eventually want to refactor.  Before doing this, though, we need to verify that there is good v3 test coverage.</li>
+<li> documentation
+<ul><li> remove the v2 api-ref</li>
+<li> refactor the api-ref functional tests to handle only v3</li>
+<li> make sure the general documentation does not contain references to any v2-specific stuff</li></ul></li></ul>
+<h4><span id="cinder-tempest-plugin" class="mw-headline">cinder-tempest-plugin</span></h4>
+<h5><span id="actions_6" class="mw-headline">actions</span></h5>
+<p>rosmaita - tag if necessary and then patch to make sure it only runs v3
+</p>
+<h4><span id="python-cinderclient" class="mw-headline">python-cinderclient</span></h4>
+<p>We already announced on the ML that we'd be removing v2 support in Wallaby:
+</p>
+<ul><li> <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-discuss/2020-November/018531.html" class="wa-ext">http://lists.openstack.org/pipermail/openstack-discuss/2020-November/018531.html</a></li>
+<li> <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-discuss/2020-November/018697.html" class="wa-ext">http://lists.openstack.org/pipermail/openstack-discuss/2020-November/018697.html</a></li>
+<li> <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-discuss/2020-November/018876.html" class="wa-ext">http://lists.openstack.org/pipermail/openstack-discuss/2020-November/018876.html</a></li></ul>
+<p><br>
+This has to happen before the client library freeze, which is the week of 8 March.
+</p><p>The cinderclient is structured similar to the Block Storage API in that a lot of v2 classes are reused for v3 functionality.  This may make removing v2 functionality from the CLI tricky.
+</p>
+<h5><span id="actions_7" class="mw-headline">actions</span></h5>
+<p>somebody - needs to dig in and see what needs to happen
+</p>
+<h3><span id="consistent_and_secure_policies" class="mw-headline">consistent and secure policies</span></h3>
+<p>Keystone made some changes back in Queens (enhanced scoping) and Rocky (default roles).  Combining roles and scoping provides common "personas" that can be supported by openstack services in the default policy configuration.
+</p><p>There's a patch up that describes what personas cinder will support, and which provides a matrix of cinder policies and how each of the supported personas should behave by default: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/763306" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/763306</a>
+</p><p>This will give us a document under version control that describes the expected behavior and which will make it easier to verify that the new policies are doing the correct thing.
+</p><p>In reviewing the permissions matrix, Rajat noticed that the default policy to reset the status of a group snapshot is currently admin-or-owner, which seemed weird.  A bit of digging revealed that this may have been a mistake when the old policy.json was converted to policies-in-code:
+</p>
+<ul><li> policy.json (admin only): <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/507812/6/etc/cinder/policy.json#b108" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/507812/6/etc/cinder/policy.json#b108</a></li>
+<li> policy-in-code (admin or owner): <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/507812/6/cinder/policies/group_snapshot_actions.py#27" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/507812/6/cinder/policies/group_snapshot_actions.py#27</a></li></ul>
+<p>We had a quick discussion over whether anyone remembered if this was an intentional change (nobody remembered).  Eric pointed out that exposing this to end-users can be dangerous if they set the state to something like 'CREATING'.  The consensus was that this should really be an administrative action by default, and we should treat the current value as a bug, and backport it as far as possible.
+</p><p>We discussed a few other possible changes, but the key takeaway is that even though the "project-admin" persona has "admin" in its name, such a person is *not* an admin in the way we're used to thinking of an "admin".  This is discussed in more detail on the permissions matrix patch: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/763306" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/763306</a>
+</p>
+<h5><span id="actions_8" class="mw-headline">actions</span></h5>
+<ul><li> everyone - review (or at least look over) <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/763306" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/763306</a></li>
+<li> rosmaita - file a bug about the default value for the group:reset_group_snapshot_status policy</li></ul>
+<h3><span id="Windows_RBD_os-brick_connector" class="mw-headline">Windows RBD os-brick connector</span></h3>
+<p>Lucian (lpetrut) led a followup discussion of a topic he brought up at last week's Cinder meeting, namely adding a mixin class to os-brick to provide a simplified RBD connector for Windows given that Ceph Pacific will support mounting RBD images on Windows.
+</p>
+<ul><li> patch <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/os-brick/+/718403" class="wa-ext">https://review.opendev.org/c/openstack/os-brick/+/718403</a></li>
+<li> bp <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/cinder/+spec/os-brick-windows-rbd" class="wa-ext">https://blueprints.launchpad.net/cinder/+spec/os-brick-windows-rbd</a></li>
+<li> weekly meeting discussion <a rel="noopener noreferrer" href="http://eavesdrop.openstack.org/meetings/cinder/2020/cinder.2020-12-02-14.00.log.html#l-161" class="wa-ext">http://eavesdrop.openstack.org/meetings/cinder/2020/cinder.2020-12-02-14.00.log.html#l-161</a></li></ul>
+<p><br>
+There was a concern that the windows RBD connector would have to be version aware, or should maybe pass version info through the connection properties.  We discussed this a bit, and it wasn't clear that having this information would actually be helpful, and it might expose information via the connector that we don't want exposed.  Also, Nova might use cached connector properties that contain old ceph version info.  The consensus was that we don't need to be passing the ceph version in the connection info at the current time.
+</p>
+<h3><span id="review_of_proposed_specs" class="mw-headline">review of proposed specs</span></h3>
+<h4><span id="migration_support_for_a_volume_with_replication_status_enabled" class="mw-headline">migration support for a volume with replication status enabled</span></h4>
+<p><a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/766130" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/766130</a>
+</p><p>The problem is that the current workflow disallows a migration of a volume that's got replication enabled too high in the stack.   The way cinder currently handles multiattach isn't a good model for what needs to be done here.  Gorka suggested that this should probably be done the way snapshots are currently handled to go through the scheduler to find out if the operation will be allowed.  He dug up two old patches from when snapshots were changed to work this way:
+</p>
+<ul><li> Manage snapshot: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/538413" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/538413</a></li>
+<li> Create snapshot: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/509011" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/509011</a></li></ul>
+<p>This looks like a promising model for the new spec.
+</p>
+<h4><span id="storing_volume_format_info" class="mw-headline">storing volume format info</span></h4>
+<p><a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/760999" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/760999</a>
+</p><p>The format info will be stored as admin metadata, but shouldn't be exposed in the volume-show call; instead, it should show up in the Attachments API.
+</p><p>We had a brief discussion over what "admin metadata" is supposed to be, because it's ambiguous over whether it's arbitrary info that administrators can add to volumes, or whether it's required for administrating the volume.  The consensus was that it should be more like the latter; some drivers use admin metadata to hold useful info for themselves.  So the general idea is:
+</p>
+<ul><li> drivers can add stuff in the admin metadata</li>
+<li> system-admins can see it for troubleshooting</li>
+<li> system-admins should not touch the fields that they themselves don't create</li></ul>
+<h2><span id="Session_Two:_R-9:_10_February_2021" class="mw-headline">Session Two: R-9: 10 February 2021</span></h2>
+<p>We met in BlueJeans from 1400 to 1600 UTC.<br>
+etherpad: <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-wallaby-mid-cycles" class="wa-ext">https://etherpad.openstack.org/p/cinder-wallaby-mid-cycles</a><br>
+recordings:
+</p>
+<ul><li> part 1 (2 hours) <a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=HCcJFGQdOmg" class="wa-ext">https://www.youtube.com/watch?v=HCcJFGQdOmg</a></li>
+<li> part 2 (15 minutes) <a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=BaQAsOSD41M" class="wa-ext">https://www.youtube.com/watch?v=BaQAsOSD41M</a></li></ul>
+<h3><span id="Cinder_Project_Business" class="mw-headline">Cinder Project Business</span></h3>
+<ul><li> stable releases
+<ul><li> planning stable releases in 2 weeks; tracking on <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/stable-releases-review-tracker-22-02-2021" class="wa-ext">https://etherpad.opendev.org/p/stable-releases-review-tracker-22-02-2021</a></li></ul></li>
+<li> new drivers status
+<ul><li> community drivers: s3 backup, ceph iSCSI
+<ul><li> CI-related patches have not merged yet</li>
+<li> ceph-iscsi: <a rel="noopener noreferrer" href="https://review.opendev.org/q/topic:%22ceph-iscsi%22+(status:open%20OR%20status:merged)" class="wa-ext">https://review.opendev.org/q/topic:%22ceph-iscsi%22+(status:open%20OR%20status:merged)</a></li>
+<li> s3 backup: <a rel="noopener noreferrer" href="https://review.opendev.org/q/topic:%22feature%252Fsupport-s3-backup-driver%22+(status:open%20OR%20status:merged)" class="wa-ext">https://review.opendev.org/q/topic:%22feature%252Fsupport-s3-backup-driver%22+(status:open%20OR%20status:merged)</a></li></ul></li>
+<li> third-party merged: open-e jovian dss, DellEMC PowerVault, TOYOU</li>
+<li> third-party unmerged: kioxia kumoscale (proposed merge deadline of Friday 12 Feb)
+<ul><li> <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-discuss/2021-February/020362.html" class="wa-ext">http://lists.openstack.org/pipermail/openstack-discuss/2021-February/020362.html</a></li>
+<li> everyone seems OK with the extension, though we hope not to have this happen in non-pandemic times</li></ul></li>
+<li> proposal: release cinder 18.0.0.0b1 after all drivers have merged to give people an opportunity to consume &amp; test the new drivers
+<ul><li> will require:
+<ul><li> release os-brick 4.2.0 from master (to make the nvmeof connector changes available)</li>
+<li> update cinder requirements to use latest brick</li>
+<li> release cinder 18.0.0.0b1</li></ul></li></ul></li></ul></li>
+<li> rbd-iscsi-client
+<ul><li> all governance, project-config patches accepted</li>
+<li> outstanding patches
+<ul><li> reformat as a Cinder project: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/rbd-iscsi-client/+/774748" class="wa-ext">https://review.opendev.org/c/openstack/rbd-iscsi-client/+/774748</a></li>
+<li> update Cinder docs: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/773158" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/773158</a></li></ul></li></ul></li></ul>
+<h3><span id="FS_backend_format_info_documentation_brainstorming" class="mw-headline">FS backend format info documentation brainstorming</span></h3>
+<p>Background: in NFS-based backends, volume data may be stored as raw or qcow2 files, thought this is supposed to be transparent to the user.   Cinder uses qemu-img info to figure out what format the volume is stored in before it does operations on the volume.  The problem is that it's possible for a volume consumer to store a qcow2 file in their volume, and in that case, Cinder is fooled into thinking that the *volume* is itself in qcow2 format and acts accordingly, whereas Cinder should be treating this as a raw format file.
+</p><p>The wallaby spec to address this issue is <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/760999" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/760999</a>, which addresses this issue by adding volume-admin-metadata specifying the "real" format of the file representing a volume on an NFS-based backend.  The question here is: What do we do about legacy volumes on an NFS-based backend?
+</p>
+<ul><li> we could execute qemu-img info on the volume and store the result as the volume's format.  The problem with this idea is that qemu-img info is giving us innaccurate info now (which is why we have a bug), and we might store the incorrect result, which will lead to incorrect behavior when cinder operates on that volume</li>
+<li> the agreement is that the current behavior is probably OK for legacy volumes</li>
+<li> there is a question about what to do when managing volumes on an NFS-based backend.  We need to have a way to get the format info into cinder</li>
+<li> one way to avoid the problem completely is to set the nfs_qcow2_volumes option to True, and then Cinder will assume that all volumes on an NFS-based backend are qcow2 files, and will treat them correctly no matter what's the volume contents are.</li></ul>
+<p><br>
+Eric mentioned that we need to make sure that this doesn't impact encrypted volumes (probably not, but we should make sure).
+Some current NFS encryption patches:
+</p>
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/597148" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/597148</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/749155" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/749155</a></li></ul>
+<h3><span id="Avoid_raw_to_raw_conversions_when_creating_volume_from_raw_image" class="mw-headline">Avoid raw to raw conversions when creating volume from raw image</span></h3>
+<p>Rajat wanted to discuss this part of the code: <a rel="noopener noreferrer" href="https://github.com/openstack/cinder/blob/master/cinder/image/image_utils.py#L716-L720" class="wa-ext">https://github.com/openstack/cinder/blob/master/cinder/image/image_utils.py#L716-L720</a>
+</p><p>When creating a volume from an image, we download the volume and convert it to raw format (because Glance can store images in various formats) before writing it into the volume.  Obviously, this is wasteful when the Glance image is in raw format already--not just in CPU power to do the conversion, but also with respect to the tmp space where the downloaded image is stored.  Operators have encountered problems when the tmp space fills up.
+</p><p>On that note, Eric has a WIP patch up that would use sparse files in tmp space so that more images can fit before running out of disk space.  But another issue is that cinder currently doesn't check how much space is available before it tries to do the download-and-convert process.  We could do a check first before filling up the tmp space and crashing. (This is an open task for someone interested.)
+</p><p>This is a well-defined task that could maybe a starter for google summer of code.  (Deadline for GSOC proposals from the mentor side is 19 Feb.)
+</p>
+<h3><span id=".22ospurge.22_via_openstackclient_via_openstacksdk" class="mw-headline">"ospurge" via openstackclient via openstacksdk</span></h3>
+<p>There's a patch up adding a purge command to openstackclient using functionality that has already merged into openstacksdk.  Would be nice for the Cinder team to review what this does and list what enhancements it needs so that operators using it will get a thorough purge of the resources consumed by a project that's being deleted.
+</p><p>This came up on the ML: <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-discuss/2021-January/019874.html" class="wa-ext">http://lists.openstack.org/pipermail/openstack-discuss/2021-January/019874.html</a>
+The use case in the email is: "I was wondering what the right approach to clean up all resources of a project was in order for it to be deleted?"
+</p><p>There's currently code in openstacksdk that does a purge operation for cinder: <a rel="noopener noreferrer" href="https://opendev.org/openstack/openstacksdk/src/branch/master/openstack/block_storage/v3/_proxy.py#L547" class="wa-ext">https://opendev.org/openstack/openstacksdk/src/branch/master/openstack/block_storage/v3/_proxy.py#L547</a>
+</p><p>There's a patch up to openstackclient that exposes this functionality in OSC:
+<a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/python-openstackclient/+/734485" class="wa-ext">https://review.opendev.org/c/openstack/python-openstackclient/+/734485</a>
+</p><p>We took a quick look at the code to see what else would need to be added to delete all cinder resources and database records associated with a project.  Some missing items are:
+</p>
+<ul><li> quotas</li>
+<li> groups</li>
+<li> transfers</li>
+<li> private volume type with only this project having access</li>
+<li> group snapshots</li>
+<li> qos</li>
+<li> attachments</li></ul>
+<p>Additionally, the SDK code is doing the right thing by deleting backups and snapshots first and then deleting volumes, but it could use the cascading delete feature for volumes, and then cinder would handle the backup and snapshot deletion for each volume.  This functionality has been available in Cinder for a long time (it's in v2, so it's also in v3.0, so doesn't require a microversion to use it).
+</p><p>A question came up about whether the sequencing (with respect to other services) is correct, for example, you need to delete instances first so that any attached volumes can be released.  Similarly, if Glance is using the cinder glance_store, you should delete the images first (which would then delete the volumes).  This brought up another question, namely, what do you want to do if some of those images are public or shared with other projects?  It's possible that the current strategy only addresses one use case really well, but could leave an operator in a bad situation for other use cases.
+</p><p>The conclusion of the discussion is that there is an opportunity for someone in the cinder community to "interface" with the OSC, OSDK team to work out a useful roject-purge functionality, and also to figure out what the feature gaps are between python-cinderclient and OSC, and also what exactly is being implemented in the OpenStack SDK.
+</p>
+<h3><span id="Refactoring_cinder.utils_.2F_volume_utils" class="mw-headline">Refactoring cinder.utils / volume_utils</span></h3>
+<p>Eric wanted to raise this issue that has been discussed at previous cinder meetings, reminding us that we agreed this was a good idea, and that there are patches that need to be reviewed, to wit:
+</p>
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/771290" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/771290</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/771290" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/771290</a></li></ul>
+<p><br>
+Note that there may be a race condition between these patches and the new driver patches which may require some changes.
+</p>
+<h3><span id="Block_Storage_API_v2_removal_2" class="mw-headline">Block Storage API v2 removal</span></h3>
+<p>We are still committed to doing this.
+</p><p>rosmaita will post a patch removing v2 support from the python-cinderclient.
+</p><p>e0ne will report on the status of removing v2 from cinder at the next cinder meeting.
+</p>
+<h3><span id="Backup_drivers_issue_with_the_container_parameter" class="mw-headline">Backup drivers issue with the container parameter</span></h3>
+<p>Gorka discussed this on the ML: <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-discuss/2021-January/020124.html" class="wa-ext">http://lists.openstack.org/pipermail/openstack-discuss/2021-January/020124.html</a>
+</p><p>The consensus is that Gorka has identified a real problem here, and that his proposed solution makes sense, namely:
+</p>
+<ul><li> Create a policy for accepting the `container` parameter on the API  (defaulting to allow for backward compatibility).
+<ul><li> maybe drop this param and introduce a new one: --backup-options which will have backend-specific options</li></ul></li>
+<li> Add a new configuration option `backup_container_regex` to control  acceptable values for the `container` (defaults to `.*` for backward compatibility).
+<ul><li> can error out right at the API level; can include the regex in the response to say "your container must be named like this"</li>
+<li> this would happen *after* the policy check to see if the user is even allowed to specify a container</li></ul></li></ul>
+<h3><span id="Consistent_.26_Secure_RBAC_status" class="mw-headline">Consistent &amp; Secure RBAC status</span></h3>
+<ul><li> it turns out that the URL structure of the Block Storage API (containing a project_id in the path) is a problem for using system-scoped tokens</li>
+<li> we need to get agreement on what the behavior should be for each of the 'personas' for each policy</li>
+<li> question: should a project-reader be able to see the password in an attachment?</li>
+<li> question: is a 'reader' role supposed to only "see" the same data, regardless of scope?</li></ul>
+<h3><span id="mypy" class="mw-headline">mypy</span></h3>
+<p>Eric reminded us that we previously agreed to add type annotations to the cinder code, but the patches are still sitting there.
+</p><p>We tried to move this along by getting people to volunteer to be responsible to particular patches:
+<a rel="noopener noreferrer" href="http://eavesdrop.openstack.org/meetings/cinder/2020/cinder.2020-11-18-14.00.log.html#l-50" class="wa-ext">http://eavesdrop.openstack.org/meetings/cinder/2020/cinder.2020-11-18-14.00.log.html#l-50</a>
+</p><p>That was in November 2020 (!).  We agreed that everyone should honor their commitments and try to get these patches merged soon.
+</p>
+<h3><span id="Test_with_current_versions_of_Ceph" class="mw-headline">Test with current versions of Ceph</span></h3>
+<p>Eric noted that Red Hat has begun testing with Ceph Pacific (currently in RC) and a few bugs have been reported.  We need a way in upstream Cinder to make sure we are testing against the updated Ceph early enough to catch problems.
+</p><p>Ceph releases once a year, with the latest ceph RC being published around openstack spring cycle M-2.  So it would be good to do some kind of testing around this time to run some tests to see if anything breaks, because around the time of the OpenStack coordinated release, the latest Ceph will have been available for about one month already.
+</p>
+<ul><li>  need to figure out how easy it is to configure a job to use Ceph $VERSION
+<ul><li> it may be as simple as this: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/devstack-plugin-ceph/+/748245/2/devstack/lib/ceph" class="wa-ext">https://review.opendev.org/c/openstack/devstack-plugin-ceph/+/748245/2/devstack/lib/ceph</a></li></ul></li>
+<li> if it really is that simple, should we have a periodic job for all cinder-supported ceph versions? (we support Ceph+2, which is the current supported ceph releases (2 of them) plus the next 2 older releases -- but we currently only test with one version (usually the most recent).  Or is that overkill?</li>
+<li> short term action: add a note about this to the release cycle tasks</li>
+<li> longer term: figure out something more specific</li></ul>
+<h3><span id="Reviewing_XS_patches" class="mw-headline">Reviewing XS patches</span></h3>
+<p>Eric pointed out that the new Gerrit interface does T-shirt sizing of patches, and that there are a whole bunch of extra-small patches sitting around that we could get reviewed fairly quickly if the team commits to reviewing them.  For example:
+<a rel="noopener noreferrer" href="https://review.opendev.org/q/project:openstack/cinder+AND+status:open+AND+size:%253C%253D10" class="wa-ext">https://review.opendev.org/q/project:openstack/cinder+AND+status:open+AND+size:%253C%253D10</a>
+</p><p>Further, some of these patches, though small, address some serious bugs that we really should fix ASAP.
+Everyone agreed that we should address this soon, but that good intentions to look at the reviews in the above link aren't sufficient.
+So we decided that we could have some kind of review session where we get together in a videoconference at some specific time and do the reviews.
+The first meeting will be a week from Friday (that is, on 19 February) for 2 hours.  We'll see how it goes and set a frequency for these meetings after we've done the first one.
+</p><p>announcement: <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-discuss/2021-February/020433.html" class="wa-ext">http://lists.openstack.org/pipermail/openstack-discuss/2021-February/020433.html</a>
+</p>
+<h3><span id="CI_failures_unittest" class="mw-headline">CI failures unittest</span></h3>
+<p>Sofia pointed out that a recent change (that has already been backported) has introduced instability into the unit tests.  She's got a patch up to address this: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/774496/" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/774496/</a>
+</p><p>We'll probably see job failures in master until the fix is merged.  So it needs a quick review, with backports to follow the original patch into the stable branches.
+</p>
+<h3><span id="R-9_Bug_Review" class="mw-headline">R-9 Bug Review</span></h3>
+<p>Sofia noted that for week R-9, there are 6 new bugs in total: 5 for Cinder (all driver related) and one from os-brick:
+<a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/cinder-wallaby-r9-bug-review" class="wa-ext">https://etherpad.opendev.org/p/cinder-wallaby-r9-bug-review</a>
+</p><p>The bug against os-brick looked kind of concerning:
+<a rel="noopener noreferrer" href="https://bugs.launchpad.net/os-brick/+bug/1915196" class="wa-ext">https://bugs.launchpad.net/os-brick/+bug/1915196</a>
+</p><p>But Eric thinks that it might be a speculative bug, because it looks like we already have code in place to address the issue:
+<a rel="noopener noreferrer" href="https://opendev.org/openstack/os-brick/src/branch/master/os_brick/initiator/linuxscsi.py#L635" class="wa-ext">https://opendev.org/openstack/os-brick/src/branch/master/os_brick/initiator/linuxscsi.py#L635</a>
+</p>
+<h3><span id="Hacking_update" class="mw-headline">Hacking update</span></h3>
+<p>Eric has patches up to update the version of hacking that Cinder is using:
+<a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/770145" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/770145</a>
+</p><p>He thinks there may already be similar patches for the other cinder deliverable repositories.
+</p><p>Eric also has a patch up to update the version of pylint we use with cinder:
+<a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/771508" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/771508</a>
+</p><p>It's a good idea to keep pylint up to date; the updated version of pylint located a few bugs waiting to happen.
+</p>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

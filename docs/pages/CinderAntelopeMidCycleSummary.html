@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CinderAntelopeMidCycleSummary - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">CinderAntelopeMidCycleSummary</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2024-01-21 to 2026-08-27<span class="wa-sep">|</span><a href="https://web.archive.org/web/20240121083811/https://wiki.openstack.org/wiki/CinderAntelopeMidCycleSummary" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CinderAntelopeMidCycleSummary<span class="wa-sep">|</span>Wiki revision 183614</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1"><a href="#Session_Two:_R-9:_18_January_2023"><span class="tocnumber">2</span> <span class="toctext">Session Two: R-9: 18 January 2023</span></a>
+<ul>
+<li class="toclevel-2"><a href="#recordings"><span class="tocnumber">2.1</span> <span class="toctext">recordings</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Session_One:_R-16:_30_November_2022"><span class="tocnumber">3</span> <span class="toctext">Session One: R-16: 30 November 2022</span></a>
+<ul>
+<li class="toclevel-2"><a href="#recordings_2"><span class="tocnumber">3.1</span> <span class="toctext">recordings</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h2><span id="Introduction" class="mw-headline">Introduction</span></h2>
+<p>Welcome to the Cinder Antelope midcycle summary page!
+</p><p>We conduct 2 midcycles every 6 months (OpenStack release) that acts as a checkpoint for the following:
+</p>
+<ul><li> Revisiting/following up the topics discussed at PTG</li>
+<li> Discuss topics that were missed during PTG due to author's unavailability or lack of time or any other reason</li>
+<li> Status of work items based on the milestone</li></ul>
+<p>There could be more reasons but the above highlighted are the major ones.
+</p><p>For Antelope, the Midcycle will happen at:
+</p>
+<ol><li> R-16: 30th November, 2022 (Wednesday) 1400-1600 UTC</li>
+<li> R-9: 18th January, 2022 (Wednesday) 1400-1600 UTC</li></ol>
+<p>Etherpad: <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/cinder-antelope-midcycles" class="wa-ext">https://etherpad.opendev.org/p/cinder-antelope-midcycles</a>
+</p>
+<h2><span id="Session_Two:_R-9:_18_January_2023" class="mw-headline">Session Two: R-9: 18 January 2023</span></h2>
+<h3><span id="recordings" class="mw-headline">recordings</span></h3>
+<ul><li> Recording for Midcycle 2 (YouTube): <a rel="noopener noreferrer" href="https://youtu.be/ZYMgvZbi2Dc" class="wa-ext">https://youtu.be/ZYMgvZbi2Dc</a></li></ul>
+<p><br>
+</p><p>We held our second mid cycle of the 2023.1 (Antelope) development Cycle on 18th January (R-9 week) between 1400-1600 UTC.
+</p><p>There were a lot of topics discussed but two important cinder policies to keep in mind for active/new contributors is as follows:
+</p>
+<ul><li> Do reviews to get reviews
+<ul><li> The idea is to promote opensource contribution in terms of reviews and not just code commits</li>
+<li> Contributors should actively review and also make their organization understand the importance of reviews in OpenStack contribution</li>
+<li> For starting out with your code review journey, here is a guide proposed to efficiently do reviews
+<ul><li> <a rel="noopener noreferrer" href="https://docs.openstack.org/cinder/latest/contributor/gerrit.html#efficient-review-guidelines" class="wa-ext">https://docs.openstack.org/cinder/latest/contributor/gerrit.html#efficient-review-guidelines</a></li></ul></li></ul></li></ul>
+<ul><li> Avoid bare rechecks
+<ul><li> Although not intentional, sometimes we skip the reason for rechecking which in general is not a good practice, see our guidelines regarding rechecks
+<ul><li> <a rel="noopener noreferrer" href="https://docs.openstack.org/cinder/latest/contributor/gerrit.html#ci-job-rechecks" class="wa-ext">https://docs.openstack.org/cinder/latest/contributor/gerrit.html#ci-job-rechecks</a></li></ul></li>
+<li> There is also a "bare recheck" thread that keeps track of number of bare rechecks per project, we should try to keep that minimal
+<ul><li> <a rel="noopener noreferrer" href="https://lists.openstack.org/pipermail/openstack-discuss/2022-December/031534.html" class="wa-ext">https://lists.openstack.org/pipermail/openstack-discuss/2022-December/031534.html</a></li></ul></li></ul></li></ul>
+<p><br>
+Coming to the topics, following are the topics discussed and their conclusions:
+</p>
+<ul><li> Driver status: We've 4 new drivers this cycle
+<ul><li> HPE XP driver: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/815582" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/815582</a>
+<ul><li> Rebranding of Hitachi driver, Once CI reports fine should be good to merge</li></ul></li>
+<li> Fungible NVMe TCP:  <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/849143" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/849143</a>
+<ul><li> Need some changes regarding clone in-use volume functionality but looks almost complete</li></ul></li>
+<li> Lustre:  <a rel="noopener noreferrer" href="https://review.opendev.org/q/topic:bp%252Fadd-lustre-driver" class="wa-ext">https://review.opendev.org/q/topic:bp%252Fadd-lustre-driver</a>
+<ul><li> Currently missing CI but can be addressed with an upstream CI like nfs one</li>
+<li> Might require a new devstack plugin for the CI to work</li>
+<li> Planned to postpone this to next cycle</li></ul></li>
+<li> NetApp NVME TCP: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/870004" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/870004</a>
+<ul><li> Recently proposed and a big code change</li>
+<li> Due to review bandwidth shortage, might need to postpone is to next cycle</li></ul></li></ul></li></ul>
+<ul><li> Cinderclient to OSC migration update
+<ul><li> There are few concerns regarding storyboard as the bug tracker and the review bandwidth issue that might take long time to get things merged in OSC</li>
+<li> We will stop accepting new CLI changes into cinderclient from Bobcat</li></ul></li></ul>
+<ul><li> tox4 update
+<ul><li> Apart from cinderlib and python-cinderclient, other cinder projects have adapted to tox4 and gate is working fine</li>
+<li> for cinderlib and python-cinderclient, we will pin it to tox3 until tox4 is stable for these branches</li></ul></li></ul>
+<ul><li> python-six
+<ul><li> The last cycle using python2 as a runtime is Train and we still have six compatibility code in cinder codebase</li>
+<li> General consensus of team is to move forward with removing six</li>
+<li> We also don't have a backport problem since the last active stable branch is Xena</li>
+<li> Driver vendors are recommended to remove six code from their drivers</li></ul></li></ul>
+<h2><span id="Session_One:_R-16:_30_November_2022" class="mw-headline">Session One: R-16: 30 November 2022</span></h2>
+<h3><span id="recordings_2" class="mw-headline">recordings</span></h3>
+<p>YouTube Recording for Midcycle 1:  <a rel="noopener noreferrer" href="https://youtu.be/fKulY7whZlo" class="wa-ext">https://youtu.be/fKulY7whZlo</a>
+</p><p>We held our first mid cycle of the 2023.1 (Antelope) development Cycle on 30th November (R-16 week) between 1400-1600 UTC.
+</p><p>We started out with specification status. we currently have 3 active specs:
+</p>
+<ul><li> Encrypted backups: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/862601" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/862601</a></li>
+<li> Use assisted volume extend API: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/864020" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/864020</a></li>
+<li> New backup state: (A new spec will be proposed, old discussion at <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/818551" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/818551</a>)</li></ul>
+<p><br>
+We continued with drivers proposed/targeted for this cycle:
+</p>
+<ul><li> HPE XP driver: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/815582" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/815582</a></li>
+<li> Fungible NVMe TCP:  <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/849143" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/849143</a></li></ul>
+<p><br>
+Other topics (following) can be found in the etherpad as well as in the recording.
+</p>
+<ul><li> remove Xenserver image support</li>
+<li> cinderlib Recursion Error</li>
+<li> Infinidat driver improvements</li></ul>
+
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

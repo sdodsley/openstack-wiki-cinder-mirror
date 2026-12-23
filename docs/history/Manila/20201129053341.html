@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Manila - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a></div>
+<h1 class="wa-title">Manila</h1>
+<div class="wa-old">This is an older version of the page. <a href="../../pages/Manila.html">Go to the newest archived version</a>.</div><div class="wa-meta"><b>Archived copy.</b> This content was captured 2020-11-29<span class="wa-sep">|</span><a href="https://web.archive.org/web/20201129053341/https://wiki.openstack.org/wiki/Manila" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Manila<span class="wa-sep">|</span>Wiki revision 175774<details><summary>9 archived versions of this page</summary><ol reversed><li><a href="../../pages/Manila.html">2023-12-12 to 2025-11-25 (newest)</a> - revision 182894</li><li><a href="20211215171800.html">2021-12-15 to 2022-10-03</a> - revision 178418</li><li><b>2020-11-29</b> - revision 175774 - this version</li><li><a href="20191116014528.html">2019-11-16</a> - revision 169657</li><li><a href="20181118122928.html">2018-11-18</a> - revision 165234</li><li><a href="20170506045650.html">2017-05-06</a> - revision 132372</li><li><a href="20161220135558.html">2016-12-20</a> - revision 132372</li><li><a href="20151225085756.html">2015-12-25</a> - revision 96419</li><li><a href="20141101112814.html">2014-11-01</a></li></ol></details></div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1"><a href="#Projects"><span class="tocnumber">2</span> <span class="toctext">Projects</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Manila"><span class="tocnumber">2.1</span> <span class="toctext">Manila</span></a></li>
+<li class="toclevel-2"><a href="#Python_Manila_Client"><span class="tocnumber">2.2</span> <span class="toctext">Python Manila Client</span></a></li>
+<li class="toclevel-2"><a href="#Manila_UI_Plugin"><span class="tocnumber">2.3</span> <span class="toctext">Manila UI Plugin</span></a></li>
+<li class="toclevel-2"><a href="#People"><span class="tocnumber">2.4</span> <span class="toctext">People</span></a></li>
+<li class="toclevel-2"><a href="#Meetings"><span class="tocnumber">2.5</span> <span class="toctext">Meetings</span></a></li>
+<li class="toclevel-2"><a href="#Documentation"><span class="tocnumber">2.6</span> <span class="toctext">Documentation</span></a></li>
+<li class="toclevel-2"><a href="#Project_Etherpads"><span class="tocnumber">2.7</span> <span class="toctext">Project Etherpads</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Design_.26_Use_Cases"><span class="tocnumber">3</span> <span class="toctext">Design &amp; Use Cases</span></a></li>
+<li class="toclevel-1"><a href="#Known_issues"><span class="tocnumber">4</span> <span class="toctext">Known issues</span></a></li>
+<li class="toclevel-1"><a href="#Subpages"><span class="tocnumber">5</span> <span class="toctext">Subpages</span></a></li>
+</ul>
+</div>
+
+<h2><span id="Introduction" class="mw-headline">Introduction</span></h2>
+<p>This page introduces the shared file system service for OpenStack -- Manila.  Manila derived from the Cinder project and provides a canonical storage provisioning control plane in <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/OpenStack" class="wa-wb">OpenStack</a> for shared or distributed file systems similarly to the way Cinder provides such a canonical control plane for block storage.
+</p><p>The design and implementation of Manila provide extensibility for multiple backends (to support vendor or file system specific nuances / capabilities) but is sufficiently abstract to accommodate any of a variety of shared or distributed file system types.
+</p><p><a href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/File:Shares_Service.png"><img src="https://web.archive.org/web/2026im_/https://wiki.openstack.org/w/images/4/43/Shares_Service.png" alt="Shares Service.png" loading="lazy" width="640" height="480"></a>
+</p><p>File-based storage continues to be a thriving market.   Diverse applications, from server virtualization to relational or distributed databases to collaborative content creation, can leverage the performance, scalability and simplicity of management associated with file-based systems, and the large ecosystem of supporting software products.  
+</p><p>While manila was designed to provide self-service provisioning and access control of file-shares to compute instances in multi-tenant OpenStack clouds, since it serves up storage over the network it can provide file-share infrastructure for clients running in other clouds or for bare-metal, VM hosts or containerized workloads.
+</p>
+<h2><span id="Projects" class="mw-headline">Projects</span></h2>
+<h3><span id="Manila" class="mw-headline">Manila</span></h3>
+<div class="wa-tablewrap"><table>
+<tr>
+<td> Source code
+</td>
+<td> <a rel="noopener noreferrer" href="https://opendev.org/openstack/manila" class="wa-ext">https://opendev.org/openstack/manila</a>
+</td></tr>
+<tr>
+<td> Bug tracker
+</td>
+<td> <a rel="noopener noreferrer" href="https://bugs.launchpad.net/manila" class="wa-ext">https://bugs.launchpad.net/manila</a>
+</td></tr>
+<tr>
+<td> Feature tracker
+</td>
+<td> <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/manila" class="wa-ext">https://blueprints.launchpad.net/manila</a>
+</td></tr>
+<tr>
+<td> Documentation
+</td>
+<td> <a rel="noopener noreferrer" href="https://docs.openstack.org/manila/latest/" class="wa-ext">https://docs.openstack.org/manila/latest/</a>
+</td></tr></table></div>
+<h3><span id="Python_Manila_Client" class="mw-headline">Python Manila Client</span></h3>
+<div class="wa-tablewrap"><table>
+<tr>
+<td> Source code
+</td>
+<td> <a rel="noopener noreferrer" href="https://opendev.org/openstack/python-manilaclient" class="wa-ext">https://opendev.org/openstack/python-manilaclient</a>
+</td></tr>
+<tr>
+<td> Bug tracker
+</td>
+<td> <a rel="noopener noreferrer" href="https://bugs.launchpad.net/python-manilaclient" class="wa-ext">https://bugs.launchpad.net/python-manilaclient</a>
+</td></tr>
+<tr>
+<td> Feature tracker
+</td>
+<td> <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/python-manilaclient" class="wa-ext">https://blueprints.launchpad.net/python-manilaclient</a>
+</td></tr>
+<tr>
+<td> Documentation
+</td>
+<td> <a rel="noopener noreferrer" href="https://docs.openstack.org/python-manilaclient/latest/" class="wa-ext">https://docs.openstack.org/python-manilaclient/latest/</a>
+</td></tr></table></div>
+<h3><span id="Manila_UI_Plugin" class="mw-headline">Manila UI Plugin</span></h3>
+<div class="wa-tablewrap"><table>
+<tr>
+<td> Source code
+</td>
+<td> <a rel="noopener noreferrer" href="https://opendev.org/openstack/manila-ui" class="wa-ext">https://opendev.org/openstack/manila-ui</a>
+</td></tr>
+<tr>
+<td> Bug tracker
+</td>
+<td> <a rel="noopener noreferrer" href="https://bugs.launchpad.net/manila-ui" class="wa-ext">https://bugs.launchpad.net/manila-ui</a>
+</td></tr>
+<tr>
+<td> Feature tracker
+</td>
+<td> <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/manila-ui" class="wa-ext">https://blueprints.launchpad.net/manila-ui</a>
+</td></tr>
+<tr>
+<td> Documentation
+</td>
+<td> <a rel="noopener noreferrer" href="https://docs.openstack.org/manila-ui/latest/" class="wa-ext">https://docs.openstack.org/manila-ui/latest/</a>
+</td></tr></table></div>
+<h3><span id="People" class="mw-headline">People</span></h3>
+<p><a rel="noopener noreferrer" href="https://review.openstack.org/#/admin/groups/213,members" class="wa-ext">Current Core Team members</a>
+</p><p><a rel="noopener noreferrer" href="https://launchpad.net/~manila-bug-supervisors" class="wa-ext">Launchpad Bug Supervisors</a>
+</p><p><a href="../../pages/CrossProjectLiaisons.html">Cross Project Liaisons (CPLs)</a>
+</p>
+<div class="wa-tablewrap"><table class="wikitable">
+
+<tr>
+<th> Role </th>
+<th> Person </th>
+<th> IRC Nick
+</th></tr>
+<tr>
+<td> Project Team Lead </td>
+<td> Goutham Pacha Ravi </td>
+<td> gouthamr
+</td></tr>
+<tr>
+<td rowspan="6"> Core Reviewers </td>
+<td> Carlos Eduardo </td>
+<td> carloss
+</td></tr>
+<tr>
+<td>  Douglas Viroel </td>
+<td> dviroel
+</td></tr>
+<tr>
+<td>  Rodrigo Barbieri </td>
+<td> ganso
+</td></tr>
+<tr>
+<td> Thomas Bechtold </td>
+<td> toabctl
+</td></tr>
+<tr>
+<td>  Tom Barron </td>
+<td> tbarron
+</td></tr>
+<tr>
+<td>  Victoria Martinez de la Cruz </td>
+<td> vkmc
+</td></tr>
+<tr>
+<td> Bug Czar </td>
+<td> Vida Haririan </td>
+<td> vhari
+</td></tr></table></div>
+<h3><span id="Meetings" class="mw-headline">Meetings</span></h3>
+<p><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/Meetings" class="wa-wb">Project Agenda &amp; Meetings</a>
+</p>
+<h3><span id="Documentation" class="mw-headline">Documentation</span></h3>
+<ul><li> <a rel="noopener noreferrer" href="https://docs.openstack.org/manila/latest/contributor/index.html" class="wa-ext">Contributor Guide</a></li>
+<li> <a rel="noopener noreferrer" href="https://docs.openstack.org/manila/latest/install/index.html" class="wa-ext">Installation Guide</a></li>
+<li> <a rel="noopener noreferrer" href="https://docs.openstack.org/manila/latest/user/index.html" class="wa-ext">User Guide</a></li>
+<li> <a rel="noopener noreferrer" href="https://docs.openstack.org/manila/latest/admin/index.html" class="wa-ext">Administrator Guide</a></li>
+<li> <a rel="noopener noreferrer" href="https://developer.openstack.org/api-ref/shared-file-system/" class="wa-ext">API Reference</a></li>
+<li> <a rel="noopener noreferrer" href="https://docs.openstack.org/manila/latest/configuration/index.html" class="wa-ext">Configuration Reference</a></li>
+<li> <a rel="noopener noreferrer" href="http://docs.openstack.org/security-guide/shared-file-systems.html" class="wa-ext">Security Guide</a></li></ul>
+<h3><span id="Project_Etherpads" class="mw-headline">Project Etherpads</span></h3>
+<p><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/Etherpads" class="wa-wb">Etherpads</a>
+</p>
+<h2><span id="Design_.26_Use_Cases" class="mw-headline">Design &amp; Use Cases</span></h2>
+<p>The following wiki documents are design specifications. They should not be treated as documentation. Since the Newton release, design specifications are hosted <a rel="noopener noreferrer" href="http://specs.openstack.org/openstack/manila-specs/" class="wa-ext">here</a>
+</p>
+<ul><li> <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/JunoSummitPresentation" class="wa-wb">Overview Presentation from Juno (Atlanta) Summit</a></li>
+<li> <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design" class="wa-wb">Manila Component Design</a></li>
+<li> <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/usecases" class="wa-wb">Manila Use Cases</a></li></ul>
+<div><ul><li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design" class="wa-wb">Manila/design</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design/" class="wa-wb">Manila/design/</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design/access_groups" class="wa-wb">Manila/design/access groups</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design/manila-auth-access-keys" class="wa-wb">Manila/design/manila-auth-access-keys</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design/manila-ceph-native-driver" class="wa-wb">Manila/design/manila-ceph-native-driver</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design/manila-generic-groups" class="wa-wb">Manila/design/manila-generic-groups</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design/manila-liberty-consistency-groups" class="wa-wb">Manila/design/manila-liberty-consistency-groups</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design/manila-liberty-consistency-groups/api-schema" class="wa-wb">Manila/design/manila-liberty-consistency-groups/api-schema</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design/manila-mitaka-data-replication" class="wa-wb">Manila/design/manila-mitaka-data-replication</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design/manila-newton-hpb-support" class="wa-wb">Manila/design/manila-newton-hpb-support</a></li>
+</ul></div>
+<h2><span id="Known_issues" class="mw-headline">Known issues</span></h2>
+<p><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/issue-neutron-on-localhost-ipv6" class="wa-wb">Connection to neutron failed.</a>
+</p>
+<h2><span id="Subpages" class="mw-headline">Subpages</span></h2>
+<div><ul><li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/API" class="wa-wb">Manila/API</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/Concepts" class="wa-wb">Manila/Concepts</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/Debugging" class="wa-wb">Manila/Debugging</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/Etherpads" class="wa-wb">Manila/Etherpads</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/Graduation" class="wa-wb">Manila/Graduation</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/IPv6" class="wa-wb">Manila/IPv6</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/IcehouseDevstack" class="wa-wb">Manila/IcehouseDevstack</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/Incubation_Application" class="wa-wb">Manila/Incubation Application</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/JunoSummitPresentation" class="wa-wb">Manila/JunoSummitPresentation</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/Kilo_Network_Changes" class="wa-wb">Manila/Kilo Network Changes</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/Kilo_Network_Spec" class="wa-wb">Manila/Kilo Network Spec</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/ManilaFileShareAccessOfAD" class="wa-wb">Manila/ManilaFileShareAccessOfAD</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/ManilaWithGREtunnels" class="wa-wb">Manila/ManilaWithGREtunnels</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/ManilaWithVXLANtunnels" class="wa-wb">Manila/ManilaWithVXLANtunnels</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/Manila_Storage_Integration_Patterns" class="wa-wb">Manila/Manila Storage Integration Patterns</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/Meetings" class="wa-wb">Manila/Meetings</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/MountAutomation" class="wa-wb">Manila/MountAutomation</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/Networking" class="wa-wb">Manila/Networking</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/Networking/Gateway_mediated" class="wa-wb">Manila/Networking/Gateway mediated</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/Program_Application" class="wa-wb">Manila/Program Application</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/ProjectPlan" class="wa-wb">Manila/ProjectPlan</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/Provide_private_data_storage_API_for_drivers" class="wa-wb">Manila/Provide private data storage API for drivers</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/QoS" class="wa-wb">Manila/QoS</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/Quobyte" class="wa-wb">Manila/Quobyte</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/Replication_Design_Notes" class="wa-wb">Manila/Replication Design Notes</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/Replication_Use_Cases" class="wa-wb">Manila/Replication Use Cases</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/SAP_enterprise_team" class="wa-wb">Manila/SAP enterprise team</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/SteinCycle" class="wa-wb">Manila/SteinCycle</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/TrainCycle" class="wa-wb">Manila/TrainCycle</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design" class="wa-wb">Manila/design</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design/" class="wa-wb">Manila/design/</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design/access_groups" class="wa-wb">Manila/design/access groups</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design/manila-auth-access-keys" class="wa-wb">Manila/design/manila-auth-access-keys</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design/manila-ceph-native-driver" class="wa-wb">Manila/design/manila-ceph-native-driver</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design/manila-generic-groups" class="wa-wb">Manila/design/manila-generic-groups</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design/manila-liberty-consistency-groups" class="wa-wb">Manila/design/manila-liberty-consistency-groups</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design/manila-liberty-consistency-groups/api-schema" class="wa-wb">Manila/design/manila-liberty-consistency-groups/api-schema</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design/manila-mitaka-data-replication" class="wa-wb">Manila/design/manila-mitaka-data-replication</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/design/manila-newton-hpb-support" class="wa-wb">Manila/design/manila-newton-hpb-support</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/docs" class="wa-wb">Manila/docs</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/docs/API-roadmap" class="wa-wb">Manila/docs/API-roadmap</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/docs/HOWTO_use_manila_with_horizon" class="wa-wb">Manila/docs/HOWTO use manila with horizon</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/docs/HOWTO_use_tempest_with_manila" class="wa-wb">Manila/docs/HOWTO use tempest with manila</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/docs/Manila_Developer_Setup_Fedora19" class="wa-wb">Manila/docs/Manila Developer Setup Fedora19</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/docs/Setting_up_DevStack_with_Manila_on_Fedora_20" class="wa-wb">Manila/docs/Setting up DevStack with Manila on Fedora 20</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/docs/db" class="wa-wb">Manila/docs/db</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/issue-neutron-on-localhost-ipv6" class="wa-wb">Manila/issue-neutron-on-localhost-ipv6</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/specs/scenario-tests" class="wa-wb">Manila/specs/scenario-tests</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/specs/split-storage-actions-computing-and-networking" class="wa-wb">Manila/specs/split-storage-actions-computing-and-networking</a></li>
+<li><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/usecases" class="wa-wb">Manila/usecases</a></li>
+</ul></div>
+<p><br>
+<a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/ManilaWithGREtunnels" class="wa-wb">Manila/ManilaWithGREtunnels</a>
+</p><p><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila/ManilaWithVXLANtunnels" class="wa-wb">Manila/ManilaWithVXLANtunnels</a>
+</p><p><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Manila_devstack_script" class="wa-wb">Manila/Manila Devstack Script</a>
+</p><p><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Setting_up_Manila_Network_Plugins" class="wa-wb">Manila/Setting up Manila Network Plugins</a>
+</p>
+
+
+
+</article>
+<div class="wa-cats">Categories: <a href="../../pages/Category_Manila.html">Manila</a></div>
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

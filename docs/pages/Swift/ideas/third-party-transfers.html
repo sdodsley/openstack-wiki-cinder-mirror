@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Swift/ideas/third-party-transfers - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../../index.html">wiki.openstack.org archive</a>
+<a href="../../../index.html">All pages</a>
+<a href="../../../ci-systems.html">CI systems</a>
+<a href="../../../files.html">Files</a>
+<form action="../../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../../index.html">All pages</a> / Swift / ideas</div>
+<h1 class="wa-title">Swift/ideas/third-party-transfers</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2020-02-07 to 2026-07-20<span class="wa-sep">|</span><a href="https://web.archive.org/web/20200207111502/https://wiki.openstack.org/wiki/Swift/ideas/third-party-transfers" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Swift/ideas/third-party-transfers<span class="wa-sep">|</span>Wiki revision 167101</div>
+<article class="wa-content"><h2><span id="Problem" class="mw-headline">Problem</span></h2>
+<p>A user who wants to transfer big amounts of data between two different Swift servers needs to download all the objects with this client, and re-upload them to the remote site. This is potentially slow (based on the client network bandwidth) and requires the client to be online for all the time of the transfer.
+</p>
+<h2><span id="Proposed_solution" class="mw-headline">Proposed solution</span></h2>
+<p>A swift client should be able to initiate a 'third party transfers' between two different Swift installations. This would allow to transfer big amounts of data between Swift installations without having the user to download and re-upload the objects from his client. The third party transfer operation should be unattended. There is something similar called container sync <a rel="noopener noreferrer" href="https://docs.openstack.org/swift/latest/overview_container_sync.html" class="wa-ext">https://docs.openstack.org/swift/latest/overview_container_sync.html</a> but this duplicates all the data, which is not the wanted behavior. This should be similar to what can be done with other tools such as GridFTP. 
+</p><p>Contact: mpasserini on IRC
+</p><p>[tdasilva] mpasserini, I haven't had a chance to catch you on IRC, but the 1space project might be helfpul to you: <a rel="noopener noreferrer" href="https://github.com/swiftstack/1space" class="wa-ext">https://github.com/swiftstack/1space</a>.
+</p><p>[mpasserini] tdasilva, thanks for the link! This seems to only work for Swift&gt;S3 but not Swift&gt;Swift.
+</p><p>[tdasilva] mpasserini. It works Swift &gt; Swift too, but thanks for the feedback, we probably need to make that more clear. If you need help with testing it out you can find me in the Swift channel on IRC.
+</p>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

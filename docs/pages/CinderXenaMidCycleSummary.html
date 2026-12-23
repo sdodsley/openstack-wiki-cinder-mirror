@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CinderXenaMidCycleSummary - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">CinderXenaMidCycleSummary</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2021-09-27 to 2026-08-29<span class="wa-sep">|</span><a href="https://web.archive.org/web/20210927172744/https://wiki.openstack.org/wiki/CinderXenaMidCycleSummary" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CinderXenaMidCycleSummary<span class="wa-sep">|</span>Wiki revision 179189</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1"><a href="#Session_One:_R-18:_2_June_2021"><span class="tocnumber">2</span> <span class="toctext">Session One: R-18: 2 June 2021</span></a>
+<ul>
+<li class="toclevel-2"><a href="#General_Cinder_Project_Business"><span class="tocnumber">2.1</span> <span class="toctext">General Cinder Project Business</span></a></li>
+<li class="toclevel-2"><a href="#Block_Storage_API_v2_Removal_Update"><span class="tocnumber">2.2</span> <span class="toctext">Block Storage API v2 Removal Update</span></a>
+<ul>
+<li class="toclevel-3"><a href="#what_about_the_enable_v3_api_option.3F"><span class="tocnumber">2.2.1</span> <span class="toctext">what about the enable_v3_api option?</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#cgroupv1_-.3E_cgroupv2_update"><span class="tocnumber">2.3</span> <span class="toctext">cgroupv1 -&gt; cgroupv2 update</span></a></li>
+<li class="toclevel-2"><a href="#Xena_Specs_Review"><span class="tocnumber">2.4</span> <span class="toctext">Xena Specs Review</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Update_original_volume_az"><span class="tocnumber">2.4.1</span> <span class="toctext">Update original volume az</span></a></li>
+<li class="toclevel-3"><a href="#Support_revert_any_snapshot_to_the_volume"><span class="tocnumber">2.4.2</span> <span class="toctext">Support revert any snapshot to the volume</span></a></li>
+<li class="toclevel-3"><a href="#Migration_support_for_a_volume_with_replication_status_enabled"><span class="tocnumber">2.4.3</span> <span class="toctext">Migration support for a volume with replication status enabled</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Session_Two:_R-9:_4_August_2021"><span class="tocnumber">3</span> <span class="toctext">Session Two: R-9: 4 August 2021</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Reset_state_robustification_for_snapshot"><span class="tocnumber">3.1</span> <span class="toctext">Reset state robustification for snapshot</span></a>
+<ul>
+<li class="toclevel-3"><a href="#action"><span class="tocnumber">3.1.1</span> <span class="toctext">action</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#what_to_do_about_the_enable_v3_api_option.3F"><span class="tocnumber">3.2</span> <span class="toctext">what to do about the enable_v3_api option?</span></a>
+<ul>
+<li class="toclevel-3"><a href="#action_2"><span class="tocnumber">3.2.1</span> <span class="toctext">action</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#python-cinderclient_next_steps"><span class="tocnumber">3.3</span> <span class="toctext">python-cinderclient next steps</span></a>
+<ul>
+<li class="toclevel-3"><a href="#action_3"><span class="tocnumber">3.3.1</span> <span class="toctext">action</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#os-brick_Xena_release"><span class="tocnumber">3.4</span> <span class="toctext">os-brick Xena release</span></a>
+<ul>
+<li class="toclevel-3"><a href="#action_4"><span class="tocnumber">3.4.1</span> <span class="toctext">action</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#sqlalchemy-migrate_-.3E_alembic"><span class="tocnumber">3.5</span> <span class="toctext">sqlalchemy-migrate -&gt; alembic</span></a>
+<ul>
+<li class="toclevel-3"><a href="#action_5"><span class="tocnumber">3.5.1</span> <span class="toctext">action</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#what_to_do_about_qcow2-v2_support_being_yanked_from_various_linux_distros"><span class="tocnumber">3.6</span> <span class="toctext">what to do about qcow2-v2 support being yanked from various linux distros</span></a>
+<ul>
+<li class="toclevel-3"><a href="#action_6"><span class="tocnumber">3.6.1</span> <span class="toctext">action</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#keystone_.22trusts.22_support_in_cinder"><span class="tocnumber">3.7</span> <span class="toctext">keystone "trusts" support in cinder</span></a>
+<ul>
+<li class="toclevel-3"><a href="#action_7"><span class="tocnumber">3.7.1</span> <span class="toctext">action</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#surfacing_backend_info_to_operators"><span class="tocnumber">3.8</span> <span class="toctext">surfacing backend info to operators</span></a>
+<ul>
+<li class="toclevel-3"><a href="#action_8"><span class="tocnumber">3.8.1</span> <span class="toctext">action</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#general_project_maintenance_issues"><span class="tocnumber">3.9</span> <span class="toctext">general project maintenance issues</span></a>
+<ul>
+<li class="toclevel-3"><a href="#action_9"><span class="tocnumber">3.9.1</span> <span class="toctext">action</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h2><span id="Introduction" class="mw-headline">Introduction</span></h2>
+<p>At the Xena Virtual PTG we decided to continue the practice of holding two mid-cycle meetings, each two hours long, during weeks R-18 and R-9.
+</p><p>What follows is a brief summary of what was discussed.  Full details are on the etherpad:
+<a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/cinder-xena-mid-cycles" class="wa-ext">https://etherpad.opendev.org/p/cinder-xena-mid-cycles</a>
+</p>
+<h2><span id="Session_One:_R-18:_2_June_2021" class="mw-headline">Session One: R-18: 2 June 2021</span></h2>
+<p>We met in BlueJeans from 1400 to 1600 UTC.<br>
+etherpad: <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-xena-mid-cycles" class="wa-ext">https://etherpad.openstack.org/p/cinder-xena-mid-cycles</a><br>
+recording: <a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=bSs5AHz2Iq8" class="wa-ext">https://www.youtube.com/watch?v=bSs5AHz2Iq8</a>
+</p>
+<h3><span id="General_Cinder_Project_Business" class="mw-headline">General Cinder Project Business</span></h3>
+<p>Quick discussion of the following issues:
+</p>
+<ul><li> Reminder that we are in OFTC now for <b>#openstack-cinder</b> and <b>#openstack-meeting-alt</b>.  There are 69 people showing in the old Freenode cinder room, but no one has said anything in there, so it looks like people have made the transition.</li>
+<li> The TC has asked teams to consider holding their team meetings in their project channel instead of one of the dedicated <b>#openstack-meeting*</b> rooms.  Sounded like most people are OK with that or have no opinion.   Since we already have one change people need to be aware of right now (our next meeting will be the first in OFTC), we'll continue to meet in <b>#openstack-meeting-alt</b> for now and take a vote about moving in the next meeting or so.
+<ul><li> also, see this short email thread on this issue: <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-discuss/2021-June/022865.html" class="wa-ext">http://lists.openstack.org/pipermail/openstack-discuss/2021-June/022865.html</a></li></ul></li>
+<li> The release team likes to make sure libraries have a released early in the cycle so that changes that have accumulated in master since the most recent stable branch was cut can get a workout and we can find out if we've broken anyone.  We did a quick review of unmerged os-brick patches and picked two that should be included in this early release.  Rajat will update the release patch when the changes have been merged.  (We will wait to release an early python-cinderclient until after v2 support has been removed; see below.)
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/os-brick/+/792118" class="wa-ext">https://review.opendev.org/c/openstack/os-brick/+/792118</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/os-brick/+/789289" class="wa-ext">https://review.opendev.org/c/openstack/os-brick/+/789289</a></li>
+<li> release patch: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/releases/+/792921" class="wa-ext">https://review.opendev.org/c/openstack/releases/+/792921</a></li></ul></li>
+<li> A question came up about a backport proposed to stable/queens: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/760362" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/760362</a>.  The issue is that it's a pretty big patch (on the order of 1K lines, though half of that is unit tests) and that it's not a clean backport from rocky (and hence will require more careful reviewing).  On the other hand, the change is isolated to a single driver.  The general feeling was that since we've already allowed backporting from victoria (where it was introduced) back to rocky, we should be consistent and allow it to be backported to queens.  Plus, it's a significant bugfix, and people are still using queens.</li>
+<li> It turns out that os-brick is not tagged <a rel="noopener noreferrer" href="https://governance.openstack.org/tc/reference/tags/vulnerability_managed.html" class="wa-ext">'vulnerability:managed'</a>, which was a surprise to me.  The question for the team was: did anyone remember this being done intentionally, or was it simply an oversight (and we didn't notice because most people file security bugs directly against cinder)?  No one thought this had been done intentionally, and the team agreed that it makes sense for private security bugs for os-brick to be managed by the VMT, as is currently done for cinder and the cinderclient.
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/governance/+/794680" class="wa-ext">https://review.opendev.org/c/openstack/governance/+/794680</a></li>
+<li> <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-discuss/2021-June/022880.html" class="wa-ext">http://lists.openstack.org/pipermail/openstack-discuss/2021-June/022880.html</a></li></ul></li>
+<li> A discussion about the default envlist in tox.ini for cinder project repos was prompted by a proposed patch to os-brick: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/os-brick/+/793221" class="wa-ext">https://review.opendev.org/c/openstack/os-brick/+/793221</a>.  We're inconsistent about this across repos, although to a certain extent it doesn't matter because no one present admitted to ever using the default tox environment when running tests locally.  The default environment is aimed at new contributors, and the general consensus is that we'd like them to run both (a) the unit tests with the latest python version we support, plus (b) pep8.
+<ul><li> We should put a statement of this in an appropriate place.</li>
+<li> We may need to think about this some more.  See the discussion on <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/794661" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/794661</a>.</li></ul></li></ul>
+<h3><span id="Block_Storage_API_v2_Removal_Update" class="mw-headline">Block Storage API v2 Removal Update</span></h3>
+<p>Patches have been posted cinder and the cinderclient, but they aren't seeing much review action.  So we'll take an adopt-a-patch strategy so people have responsibility for reviewing a specific patch.  For each patch, we need two core reviewers (as usual), and it would be nice to have another reviewer (doesn't have to be core) to do a sanity check review, since most of the patches are large.
+</p>
+<ul><li> "Remove v2 support from the shell"
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/python-cinderclient/+/791834" class="wa-ext">https://review.opendev.org/c/openstack/python-cinderclient/+/791834</a></li>
+<li> core 1: e0ne (reviewed!)</li>
+<li> core 2: hemna</li>
+<li> sanity checker: eharney</li></ul></li>
+<li> "Remove v2 classes"
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/python-cinderclient/+/792959" class="wa-ext">https://review.opendev.org/c/openstack/python-cinderclient/+/792959</a></li>
+<li> core 1: e0ne (reviewed!)</li>
+<li> core 2: jungleboyj</li>
+<li> sanity checker: </li>
+<li> rajat: glance DNM patch to run the glance with cinder store tests with no v2 available</li></ul></li>
+<li> "Remove Block Storage API v2"
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/792299" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/792299</a></li>
+<li> core 1: whoami-rajat</li>
+<li> core 2: eharney</li>
+<li> sanity checker:</li></ul></li>
+<li> "Update Block Storage API v2 api-ref"
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/793244" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/793244</a></li>
+<li> core 1: jungleboyj (reviewed!)</li>
+<li> core 2:hemna</li>
+<li> sanity checker:</li></ul></li></ul>
+<h4><span id="what_about_the_enable_v3_api_option.3F" class="mw-headline">what about the enable_v3_api option?</span></h4>
+<p>We discussed what to do about the cinder <b>enable_v3_api</b> option.  See:
+</p>
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/792299/4/cinder/api/versions.py#101" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/792299/4/cinder/api/versions.py#101</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/792299/4/cinder/common/config.py#50" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/792299/4/cinder/common/config.py#50</a></li></ul>
+<p><br>
+Some options are:
+</p>
+<ol><li> Deprecate in Xena for removal in Y; and honor it in Xena.  This means that if it's enabled, the only Block Storage API call available on nodes running cinder-api will be the /versions request, which will return an empty list of available versions.  Not sure there's any utility in that.  (This is what's done in the current patch.)</li>
+<li> Deprecate it in Xena for removal in Y, but ignore it in Xena (that is, act as if  <b>enable_v3_api=true</b> even if it's actually set <b>false</b> in cinder.conf).</li>
+<li> Just go ahead and remove it in Xena, because if it's ignored, there's no point in it being there at all.  On the other hand, option 2 would log a deprecation message that could explain that the option is now a no-op, so there would be the log message available to people who didn't read the release notes carefully.</li></ol>
+<p><br>
+We decided to think about this some more and handle it in a follow up patch.
+</p>
+<h3><span id="cgroupv1_-.3E_cgroupv2_update" class="mw-headline">cgroupv1 -&gt; cgroupv2 update</span></h3>
+<p>Follow up from the PTG: libcgroup v2.0, which supports cgroup v2, and provides 'cgexec' which cinder uses,  was released May 6, 2021.
+This would allow us to use the current code with minimal changes.  However, it won't be packaged for some distros, so we need to switch to Plan B.
+</p><p>The alternative is to use systemd, where we would define drop-in slice files that set the io throttling, and then use systemd-run to run the copy/convert commands currently being run with cgexec from libcgroup.  Eric pointed out that we could have cinder would generate the files on-demand, as we do elsewhere in the code.  That way we could continue to use the config option that sets the io throttling value, which would preserve backward compatibility with current config files.
+</p><p>Just for the record, here are the places where throttling is handled in the current code:
+</p>
+<ul><li> options: <a rel="noopener noreferrer" href="https://opendev.org/openstack/cinder/src/commit/d5f0e51879c03654db4bf89564695e01af593350/cinder/volume/driver.py#L116-L123" class="wa-ext">https://opendev.org/openstack/cinder/src/commit/d5f0e51879c03654db4bf89564695e01af593350/cinder/volume/driver.py#L116-L123</a></li>
+<li> set throttle:  <a rel="noopener noreferrer" href="https://opendev.org/openstack/cinder/src/commit/d5f0e51879c03654db4bf89564695e01af593350/cinder/volume/driver.py#L560-L576" class="wa-ext">https://opendev.org/openstack/cinder/src/commit/d5f0e51879c03654db4bf89564695e01af593350/cinder/volume/driver.py#L560-L576</a></li>
+<li> copy volume: <a rel="noopener noreferrer" href="https://opendev.org/openstack/cinder/src/commit/d5f0e51879c03654db4bf89564695e01af593350/cinder/volume/volume_utils.py#L665-L669" class="wa-ext">https://opendev.org/openstack/cinder/src/commit/d5f0e51879c03654db4bf89564695e01af593350/cinder/volume/volume_utils.py#L665-L669</a></li>
+<li> convert image: <a rel="noopener noreferrer" href="https://opendev.org/openstack/cinder/src/commit/d5f0e51879c03654db4bf89564695e01af593350/cinder/image/image_utils.py#L394-L406" class="wa-ext">https://opendev.org/openstack/cinder/src/commit/d5f0e51879c03654db4bf89564695e01af593350/cinder/image/image_utils.py#L394-L406</a></li></ul>
+<h3><span id="Xena_Specs_Review" class="mw-headline">Xena Specs Review</span></h3>
+<p>(Note: even though the R-18 midcycle is timed so that spec proposers can get feedback in advance of the spec freeze at the end of week R-15, the word apparently hasn't gotten out and we need to figure out a better way to communicate this, both so that proposers know to show up at the midcycle, but also so that they realize they should participate in the midcycle scheduling process very early in the cycle if the current times are preventing attendance.)
+</p><p>Here's a summary of the specs we discussed.  Anyone with a spec proposal that wasn't discussed, and who needs more feedback than is currently on the Gerrit review, should reach out to the Cinder team for help (by putting a topic on the weekly meeting agenda, asking in the OFTC <b>#openstack-cinder</b> channel, or via the openstack-discuss mailing list).
+</p><p>Also, here's a link to the midcycle recording for more context to the summaries that follow: <a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=bSs5AHz2Iq8" class="wa-ext">https://www.youtube.com/watch?v=bSs5AHz2Iq8</a>
+</p>
+<h4><span id="Update_original_volume_az" class="mw-headline">Update original volume az</span></h4>
+<p>spec proposal: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/778437" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/778437</a>
+</p>
+<ul><li> The team is generally supportive of this idea, but we need more details.</li>
+<li> This spec could use a more accurate title, because it's more like "Migrate all the stuff associated with a backend to a new availability zone when the backend has been moved to a new AZ", which gives the reader a better idea of the complexity of the issue being addressed.</li>
+<li> The question came up of what about in-use volumes?  Will this only work for available volumes?  What steps does an operator need to take before running this cinder-manage operation?</li>
+<li> We need a clear description of how other resources that are AZ-aware will be handled, for example:
+<ul><li> snapshots</li>
+<li> backups</li>
+<li> groups</li></ul></li>
+<li> Need to add a documentation note that an operator will have to update any volume_types that include an availability zone.</li></ul>
+<h4><span id="Support_revert_any_snapshot_to_the_volume" class="mw-headline">Support revert any snapshot to the volume</span></h4>
+<p>spec proposal: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/736111" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/736111</a>
+</p>
+<ul><li> The team remains supportive of this idea, but continues to stress that we need a much more thorough proposal, especially with respect to:
+<ul><li> Vendors need to be aware of the implications of this functionality, especially for deletion</li>
+<li> It would be extremely helpful to have an outline of tempest test scenarios sketched out in the spec, because it will give a clear statement of the expected pre-conditions and post-conditions of various applications of this operation
+<ul><li> It must be clear that all the normal Cinder API semantics are respected when this operation is added</li>
+<li> A suite of tests in the cinder-tempest-plugin (that can be implemented from the outline) will help driver maintainers assess the impact of this change on their drivers</li></ul></li></ul></li>
+<li> A question came up about the 'safe_revert_middle_snapshot' property.  Is it a static property that can be defined for each driver, or does it depend on other factors (for example, licensing, backend API version, etc.) that must be determined dynamically from the driver?</li>
+<li> Please explain clearly what happens to the more recent snapshots under this proposal.  For example,
+<ul><li> volume -&gt; snap A -&gt; snap B -&gt; snap C</li>
+<li> revert the volume to snap B and then write data to the volume</li>
+<li> what effect does this have on snap C?</li></ul></li>
+<li> All the normal cinder API semantics should still work.  For example,
+<ul><li> if you revert volume v1 to A, you should still be able to delete A</li>
+<li> if you then revert volume v2 to A, you should have the original data from A (that is, it shouldn't contain anything that v1 has changed after its revert)</li></ul></li></ul>
+<h4><span id="Migration_support_for_a_volume_with_replication_status_enabled" class="mw-headline">Migration support for a volume with replication status enabled</span></h4>
+<p>spec proposal: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/766130" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/766130</a>
+</p>
+<ul><li> A key question here is: What happens to the old replica?</li>
+<li> There will need to be some documentation making operators aware of what questions to ask vendors about their specific backend.  For example, if replication is async, there will be a time when the migrated volume is not replicated.  There are probably some other issues that you can think of.</li>
+<li> There's a comment at the end of the spec: "We could follow the multiattach implementation for this spec proposal".  Could you please explain in what way multiattach is helpful to your implementation?  It's not clear to us what you're thinking here, and an explanation will help us understand your proposal better.</li></ul>
+<h2><span id="Session_Two:_R-9:_4_August_2021" class="mw-headline">Session Two: R-9: 4 August 2021</span></h2>
+<p>We met in BlueJeans from 1400 to 1600 UTC.<br>
+etherpad: <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-xena-mid-cycles" class="wa-ext">https://etherpad.openstack.org/p/cinder-xena-mid-cycles</a><br>
+recording:  <a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=9Aj8FzqFuHM" class="wa-ext">https://www.youtube.com/watch?v=9Aj8FzqFuHM</a>
+</p>
+<h3><span id="Reset_state_robustification_for_snapshot" class="mw-headline">Reset state robustification for snapshot</span></h3>
+<ul><li> see questions on <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Reset_State_Robustification" class="wa-wb">https://wiki.openstack.org/wiki/Reset_State_Robustification</a></li>
+<li> spreadsheet of cases: <a rel="noopener noreferrer" href="https://docs.google.com/spreadsheets/d/1cd3auGYk1xlushNA2kwK-nVAEE3p2nloAMNfC0km_3A/edit#gid=106594995" class="wa-ext">https://docs.google.com/spreadsheets/d/1cd3auGYk1xlushNA2kwK-nVAEE3p2nloAMNfC0km_3A/edit#gid=106594995</a></li>
+<li> cinder reset state command: <a rel="noopener noreferrer" href="https://paste.opendev.org/show/807889/" class="wa-ext">https://paste.opendev.org/show/807889/</a> &lt;-- see --type option</li></ul>
+<p>The issue is that there are a *lot* of state transitions to consider, it looks unfeasible to account for them all.  So what to do?
+</p><p>Eric mentioned that an alternative would be to just remove this capability from the REST API and make it only available to cinder-manage, where presumably it would be used only by people who know the implications of what they're doing.  But the problem with that is that you have to have access to a cinder node to run cinder-manage from, and that would mean only top-tier support would have access to it, which probably isn't what we want.
+</p><p>Recommendation is to pick a small, clear case (for example, the 2 in the spec) and implement this to at least get started.  Also, there are some destination states (particularly those ending in "-ing") that should *never* be transferred to, so we can also block those.  (These states are used by cinder to mark the middle of a workflow, and you don't want to allow someone to pretend to put the volume into the middle of a desired workflow simply by changing the state in the DB, because that's not really going to do anything.)
+</p>
+<h4><span id="action" class="mw-headline">action</span></h4>
+<p>TusharTgite: do the implementation along the lines discussed above
+</p>
+<h3><span id="what_to_do_about_the_enable_v3_api_option.3F" class="mw-headline">what to do about the enable_v3_api option?</span></h3>
+<p>This is a follow up from xena R-18 midcycle, discussed here: <a href="#what_about_the_enable_v3_api_option.3F">https://wiki.openstack.org/wiki/CinderXenaMidCycleSummary#what_about_the_enable_v3_api_option.3F</a>
+Asked the TC about this on the ML: <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-discuss/2021-July/023898.html" class="wa-ext">http://lists.openstack.org/pipermail/openstack-discuss/2021-July/023898.html</a>
+</p>
+<h4><span id="action_2" class="mw-headline">action</span></h4>
+<p>rosmaita: put up a patch removing the option: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/803533" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/803533</a>
+</p>
+<h3><span id="python-cinderclient_next_steps" class="mw-headline">python-cinderclient next steps</span></h3>
+<ul><li> short-term (meaning, "immediate")
+<ul><li> seeing a lot of failures in py36 functional tests due to timeouts.  Need to merge this to master and then backport: Unset tempest.lib timeout in functional tests: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/python-cinderclient/+/802966" class="wa-ext">https://review.opendev.org/c/openstack/python-cinderclient/+/802966</a></li>
+<li> victoria: this had been stalled, but the dependency to enable building devstack on centos-8 (where we can run python 3.6) has merged.  So need to merge this one so that the python-cinderclient-functional-py36 Zuul job will actually test something: Remove skip_missing_interpreters: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/python-cinderclient/+/800635" class="wa-ext">https://review.opendev.org/c/openstack/python-cinderclient/+/800635</a></li>
+<li> wallaby and then backport (probably): Add missing classes to cinderclient.v3: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/python-cinderclient/+/802904" class="wa-ext">https://review.opendev.org/c/openstack/python-cinderclient/+/802904</a></li>
+<li> occasional functional test failures due to quotas issues (default volume quota too low, and the tempest user is facing the quota limit of 10 volumes, at which point the tests fail).  We discussed some options:
+<ul><li> glance approach: <a rel="noopener noreferrer" href="https://opendev.org/openstack/devstack/src/commit/ba68a49598309c5f6c5e4a0ec9d2b13b8229eee0/lib/cinder#L569-L575" class="wa-ext">https://opendev.org/openstack/devstack/src/commit/ba68a49598309c5f6c5e4a0ec9d2b13b8229eee0/lib/cinder#L569-L575</a></li>
+<li> expose quota config in devstack (which ones?)</li>
+<li> simply raise default quotas: <a rel="noopener noreferrer" href="https://opendev.org/openstack/cinder/src/commit/4896811eab0b80e0acd23654a1a36df1b2fdda7c/cinder/quota.py#L36-L58" class="wa-ext">https://opendev.org/openstack/cinder/src/commit/4896811eab0b80e0acd23654a1a36df1b2fdda7c/cinder/quota.py#L36-L58</a></li></ul></li></ul></li>
+<li> long-term
+<ul><li> let's discuss at the PTG (unless someone here knows of someone just dying to work on cinderclient right now)</li></ul></li></ul>
+<h4><span id="action_3" class="mw-headline">action</span></h4>
+<p>rosmaita: put up a patch adjusting the config: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/python-cinderclient/+/803522" class="wa-ext">https://review.opendev.org/c/openstack/python-cinderclient/+/803522</a>
+</p>
+<h3><span id="os-brick_Xena_release" class="mw-headline">os-brick Xena release</span></h3>
+<p>This is coming up fast: os-brick Xena release is at R-7 (week of 16 August)
+</p><p>Priorities:
+</p>
+<ul><li> NVMeoF connection agent
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/os-brick/+/802691" class="wa-ext">https://review.opendev.org/c/openstack/os-brick/+/802691</a></li>
+<li> CI doesn't test the agent. We need tempest integration for this because it's a complete new scope of work. </li>
+<li> discussion: this is a priority for os-brick for Xena ... need reviews this week to give Zohar and team time to revise</li></ul></li>
+<li> LVM-related segfaults patches
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/os-brick/+/798743" class="wa-ext">https://review.opendev.org/c/openstack/os-brick/+/798743</a></li>
+<li> discussion: this is a squash of the cinder-side fixes, so only 1 patch to review!</li></ul></li></ul>
+<h4><span id="action_4" class="mw-headline">action</span></h4>
+<p>everyone: review the 2 above patches pronto
+</p>
+<h3><span id="sqlalchemy-migrate_-.3E_alembic" class="mw-headline">sqlalchemy-migrate -&gt; alembic</span></h3>
+<p>Stephen Finucane put up a bunch of patches to get this moving.  He probably won't be able to help further due to a job switch.
+</p>
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/q/topic:%2522bp/remove-sqlalchemy-migrate%2522+project:openstack/cinder+(status:open+OR+status:merged)" class="wa-ext">https://review.opendev.org/q/topic:%2522bp/remove-sqlalchemy-migrate%2522+project:openstack/cinder+(status:open+OR+status:merged)</a></li></ul>
+<p>Luigi pointed out that sqlalchemy-migrate could be unsupported already. We could propose a festival to make this happen since we need it asap. 
+</p>
+<h4><span id="action_5" class="mw-headline">action</span></h4>
+<p>rosmaita: organize a review festival or something around this
+</p>
+<h3><span id="what_to_do_about_qcow2-v2_support_being_yanked_from_various_linux_distros" class="mw-headline">what to do about qcow2-v2 support being yanked from various linux distros</span></h3>
+<p>"Yanked" may be a bit strong; the proposal in RHEL, for example, is to have read-only support.
+</p><p>Not really a cinder problem because qcow-v3 has been the default for qcow2 creation in qemu-img since QEMU-1.7 (Dec 2013), so for anyone running openstack since Icehouse (spring 2014), cinder has only been creating qcow2-v3 images for remotefs-based drivers.
+</p><p>The issue for cinder is if an operator manages a qcow2-v2 format image.
+</p><p>Eric asked: does the cinder manage API even support managing qcow2 using the NFS drivers?  He suspects that maybe we don't.  So, if not, we should continue not to support this!
+</p>
+<h4><span id="action_6" class="mw-headline">action</span></h4>
+<p>rosmaita: look into whether we already don't allow an operator to manage a NFS driver volume that's a qcow and report back
+</p>
+<h3><span id="keystone_.22trusts.22_support_in_cinder" class="mw-headline">keystone "trusts" support in cinder</span></h3>
+<p>The context for this is that there's an etherpad collecting operator pain points to assess the feasibility of having a "fix some pain points in your project" community goal (that is, each project fixes its own pain points instead of trying to find an openstack-wide pain point to address).  This patch is on the list: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/785362" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/785362</a>
+</p><p>It's still not clear that the problem reported requires trusts.  I'd rather use service tokens, which we already support, and are less complicated.
+</p>
+<h4><span id="action_7" class="mw-headline">action</span></h4>
+<p>rosmaita: leave a comment on the patch and/or associated bug explaining this and asking for a reason why what's proposed *cannot* be accomplished via service tokens
+</p>
+<h3><span id="surfacing_backend_info_to_operators" class="mw-headline">surfacing backend info to operators</span></h3>
+<p>The context for this one is a patch that is using the 'disabled_reason' field of the volume service to explain why replication is disabled on the backend, which seems to be an unintended use of that field: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/791281/5/cinder/volume/manager.py#636" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/791281/5/cinder/volume/manager.py#636</a>
+</p><p>GirishChilukuri explained: During initialization of replicated backend's because of some reason any of the site may be down and we are setting service replication_status as disabled. So to give info to user we are using disabled_reason to explain why replication is disabled.  We could see "disabled_reason" is used during failover to update the reason, So we have used the disabled_reason field to update replication status.
+</p><p>Some points that came up during discussion:
+</p>
+<ul><li> this is not an appropriate use of disabled_reason on a service</li>
+<li> surfacing this info (particularly about replication status) is a common use case across drivers</li>
+<li> not clear that the service object is the place this should be recorded, though</li></ul>
+<h4><span id="action_8" class="mw-headline">action</span></h4>
+<p>Girish and team will make a proposal for how to surface this info, consulting with other driver developers (simondodsley from Pure expressed some interest)
+</p>
+<h3><span id="general_project_maintenance_issues" class="mw-headline">general project maintenance issues</span></h3>
+<ul><li> We have some small patches addressing mostly testing infrastructure that need to be reviewed and merged, the sooner the better:
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/q/topic:%22drop-l-c%22+(status:open%20OR%20status:merged)" class="wa-ext">https://review.opendev.org/q/topic:%22drop-l-c%22+(status:open%20OR%20status:merged)</a></li></ul></li>
+<li> third-party CI
+<ul><li> Request: looking for anyone interested in helping to monitor third-party CI.  This could be ideas, follow-ups, managing, and more. </li>
+<li> issues noted
+<ul><li> no one seems to have followed up on adding the 'autogenerated' tag to Gerrit comments so that they can be easily filtered in the "new" gerrit interface: <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-discuss/2021-May/022733.html" class="wa-ext">http://lists.openstack.org/pipermail/openstack-discuss/2021-May/022733.html</a></li>
+<li> the third-party CIs seem flakier than ever in terms of reliability and responsiveness</li>
+<li> need to enforce 'supported' status more carefully</li></ul></li></ul></li>
+<li> mypy patches need review
+<ul><li> Eric's not going to stop, so you might as well review these so we can get them merged and start taking advantage of the type-checking goodness mypy will give us</li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/q/project:openstack/cinder+and+topic:mypy+and+status:open+and+not+-workflow+and+is:mergeable" class="wa-ext">https://review.opendev.org/q/project:openstack/cinder+and+topic:mypy+and+status:open+and+not+-workflow+and+is:mergeable</a></li></ul></li>
+<li> Xena features!
+<ul><li> This week is R-9; feature freeze is R-5</li>
+<li> we are tracking them via Launchpad blueprints: <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/cinder/xena" class="wa-ext">https://blueprints.launchpad.net/cinder/xena</a></li>
+<li> if you're working on a feature, make sure you have a BP filed to help prioritize reviews</li>
+<li> if you have a BP filed and it's not showing up in the list, contact rosmaita to get it included</li></ul></li></ul>
+<h4><span id="action_9" class="mw-headline">action</span></h4>
+<p>everyone: read through and act on the above!
+</p>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

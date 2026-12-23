@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Cinder/Contributing - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / <a href="../Cinder.html">Cinder</a></div>
+<h1 class="wa-title">Cinder/Contributing</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2019-08-22 to 2026-08-31<span class="wa-sep">|</span><a href="https://web.archive.org/web/20190822002455/https://wiki.openstack.org/wiki/Cinder/Contributing" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Cinder/Contributing<span class="wa-sep">|</span>Wiki revision 162342</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Contributing_to_Cinder"><span class="tocnumber">1</span> <span class="toctext">Contributing to Cinder</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Setting-up_cinder_via_devstack"><span class="tocnumber">1.1</span> <span class="toctext">Setting-up cinder via devstack</span></a></li>
+<li class="toclevel-2"><a href="#Possible_tasks"><span class="tocnumber">1.2</span> <span class="toctext">Possible tasks</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Update_documentation"><span class="tocnumber">1.2.1</span> <span class="toctext">Update documentation</span></a></li>
+<li class="toclevel-3"><a href="#Close_old_fixed_bugs"><span class="tocnumber">1.2.2</span> <span class="toctext">Close old fixed bugs</span></a></li>
+<li class="toclevel-3"><a href="#Fix_bugs"><span class="tocnumber">1.2.3</span> <span class="toctext">Fix bugs</span></a></li>
+<li class="toclevel-3"><a href="#Review_patches"><span class="tocnumber">1.2.4</span> <span class="toctext">Review patches</span></a></li>
+<li class="toclevel-3"><a href="#Triage_incoming_bugs"><span class="tocnumber">1.2.5</span> <span class="toctext">Triage incoming bugs</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h1><span id="Contributing_to_Cinder" class="mw-headline">Contributing to Cinder</span></h1>
+<p>The project team hangs out on Freenode in the #openstack-cinder channel, feel free to drop by and stay as long as you want to discuss your future implementation. We use the <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/OpenStack" class="wa-wb">OpenStack</a> General Mailing List for our email discussions tagging the the subject with [cinder].
+</p><p>The project team officially meets once a week, see <a href="../CinderMeetings.html">Cinder's Meeting Agenda</a>
+</p>
+<h2><span id="Setting-up_cinder_via_devstack" class="mw-headline">Setting-up cinder via devstack</span></h2>
+<p>The easiest way to develop on Cinder is to use <a rel="noopener noreferrer" href="http://devstack.org" class="wa-ext">devstack</a>.
+</p>
+<h2><span id="Possible_tasks" class="mw-headline">Possible tasks</span></h2>
+<h3><span id="Update_documentation" class="mw-headline">Update documentation</span></h3>
+<p>Try following the <a rel="noopener noreferrer" href="https://docs.openstack.org/cinder/latest/contributor/index.html" class="wa-ext">documentation to set-up and configuring Cinder</a> to see if the documention is not wrong or out-dated would be a good first step.
+</p><p>Once everything's working, the next step would be to read the rest of the documentation to see if everything that's written is still true. Anything that's not clear or might be missing should be <a rel="noopener noreferrer" href="https://github.com/openstack/openstack-manuals" class="wa-ext">fixed and updated</a>.
+</p><p>To update the documentation, the best way is to <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Documentation/HowTo" class="wa-wb">send a patch</a>. But notifying the team via the <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/MailingLists#Development_List" class="wa-wb">development mailing list</a> or via IRC is fine too.
+</p>
+<h3><span id="Close_old_fixed_bugs" class="mw-headline">Close old fixed bugs</span></h3>
+<p>Old bugs are nasty. Even when they are long dead, they clog bug views and render the lists unusable. Just look at old bugs and check if they still apply! If they don't, close them as <i>FixReleased</i> (if you can pinpoint when they were fixed) or <i>Invalid</i> (if you can't).
+</p>
+<h3><span id="Fix_bugs" class="mw-headline">Fix bugs</span></h3>
+<p>The best thing you can do is to kill a living bug. Just look at the list of <i>Confirmed</i> or <i>Triaged</i> and pick your target. Submit a change that fixes it. Ask for review help on the channel. A good place to start with fixing bugs is looking at bugs that are tagged with <a rel="noopener noreferrer" href="https://bugs.launchpad.net/cinder/+bugs?field.tag=low-hanging-fruit" class="wa-ext">low hanging fruit</a>.
+</p>
+<h3><span id="Review_patches" class="mw-headline">Review patches</span></h3>
+<p>You can review patches on the Gerrit platform for <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/status:open+project:openstack/cinder,n,z" class="wa-ext">cinder</a> and for <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/status:open+project:openstack/python-cinderclient,n,z" class="wa-ext">python-cinderclient</a>.
+</p><p>We also have a <a rel="noopener noreferrer" href="http://status.openstack.org/reviews/#cinder" class="wa-ext">list</a> of prioritized reviews that are targeted for the current milestone.
+</p>
+<h3><span id="Triage_incoming_bugs" class="mw-headline">Triage incoming bugs</span></h3>
+<p>It's sometimes hard to distinguish fresh bugs from false alarms. You can help by using your expertise or reproduction skills on <i>New</i> bugs. If you can confirm the issue, set the bug to <i>Confirmed</i>. If you can fix it, read the previous entry. If you need more info from the reporter, set it to <i>Incomplete</i>. And if it happens to not really be valid, set it to <i>Invalid</i>!
+</p><p>You can read more information about <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/BugTriage" class="wa-wb">how to do bug triaging for OpenStack</a>.
+</p>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

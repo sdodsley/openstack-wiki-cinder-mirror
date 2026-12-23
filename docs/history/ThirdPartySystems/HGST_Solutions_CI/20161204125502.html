@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>ThirdPartySystems/HGST Solutions CI - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../../index.html">wiki.openstack.org archive</a>
+<a href="../../../index.html">All pages</a>
+<a href="../../../ci-systems.html">CI systems</a>
+<a href="../../../files.html">Files</a>
+<form action="../../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../../index.html">All pages</a> / <a href="../../../pages/ThirdPartySystems.html">ThirdPartySystems</a></div>
+<h1 class="wa-title">ThirdPartySystems/HGST Solutions CI</h1>
+<div class="wa-old">This is an older version of the page. <a href="../../../pages/ThirdPartySystems/HGST_Solutions_CI.html">Go to the newest archived version</a>.</div><div class="wa-meta"><b>Archived copy.</b> This content was captured 2016-12-04<span class="wa-sep">|</span><a href="https://web.archive.org/web/20161204125502/https://wiki.openstack.org/wiki/ThirdPartySystems/HGST_Solutions_CI" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/ThirdPartySystems/HGST_Solutions_CI<span class="wa-sep">|</span>Wiki revision 127902<details><summary>2 archived versions of this page</summary><ol reversed><li><a href="../../../pages/ThirdPartySystems/HGST_Solutions_CI.html">2019-08-22 to 2026-08-15 (newest)</a> - revision 151747</li><li><b>2016-12-04</b> - revision 127902 - this version</li></ol></details></div>
+<article class="wa-content"><div class="wa-tablewrap"><table>
+<caption><b>3rd party system:</b> HGST Solutions CI</caption>
+<tr><td colspan="2" style="text-align:left"><b>Gerrit Account</b>: hgst-solutions-ci</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Contact Information</b>: Earle F. Philhower, III &lt;earle.philhower.iii@hgst.com&gt;</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Intent</b>: CI system running HGST Flash Software Suite to verify OpenStack Cinder and OS-Brick.</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Structure</b>: OpenStack Mitaka 1-node box under Ubuntu 16.04, 32 cores, 32GB DRAM, 550GB FlashMAX II SSD for Nova instances.  Tempest concurrency of 3.</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Method</b>: Standard os-ext-testing setup courtesy of rasselin.  VMs start up, create a loopback SSD inside them, the HGST driver software is installed, devstack-gate run using TEMPEST_DRIVER=hgst, regex="volume" and appropriate options.</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>OpenStack Programs</b>: Cinder, OS-Brick</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Current Status</b>: enabled</td></tr>
+</table></div>
+<hr>
+<p><b>Recheck trigger</b>="rerun-HGST" (no quotes)
+</p>
+
+
+
+
+
+</article>
+<div class="wa-cats">Categories: <a href="../../../pages/Category_ThirdPartySystems.html">ThirdPartySystems</a></div>
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

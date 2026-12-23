@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html class="client-nojs" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<title>NexentaVolumeDriver - OpenStack</title>
+<script>document.documentElement.className = document.documentElement.className.replace( /(^|\s)client-nojs(\s|$)/, "$1client-js$2" );</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"NexentaVolumeDriver","wgTitle":"NexentaVolumeDriver","wgCurRevisionId":52396,"wgRevisionId":52396,"wgArticleId":706,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["Spec"],"wgBreakFrames":false,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"NexentaVolumeDriver","wgRelevantArticleId":706,"wgRequestId":"b03cda818b581c0ca168bb24","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"preview":false,"publish":false},"wgULSAcceptLanguageList":[],"wgULSCurrentAutonym":"English","wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}"});mw.loader.state({"site.styles":"ready","noscript":"ready","user.styles":"ready","user.cssprefs":"ready","user":"ready","user.options":"loading","user.tokens":"loading","ext.uls.pt":"ready","mediawiki.legacy.shared":"ready","mediawiki.legacy.commonPrint":"ready","mediawiki.sectionAnchor":"ready","skins.strapping":"loading"});mw.loader.implement("user.options@0j3lz3q",function($,jQuery,require,module){mw.user.options.set({"variant":"en"});});mw.loader.implement("user.tokens@1s7arvx",function ( $, jQuery, require, module ) {
+mw.user.tokens.set({"editToken":"+\\","patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});/*@nomin*/;
+
+});mw.loader.load(["mediawiki.page.startup","ext.uls.interface"]);});</script>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=ext.uls.pt%7Cmediawiki.legacy.commonPrint%2Cshared%7Cmediawiki.sectionAnchor&amp;only=styles&amp;skin=strapping"/>
+<script async="" src="/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=strapping"></script>
+<link rel="stylesheet" href="/w/skins/strapping/bootstrap/css/bootstrap.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/bootstrap/awesome/css/font-awesome.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/screen.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/theme.css?303" media="screen"/>
+<meta name="ResourceLoaderDynamicStyles" content=""/>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=strapping"/>
+<meta name="generator" content="MediaWiki 1.28.2"/>
+<link rel="shortcut icon" href="/favicon.ico"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)"/>
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd"/>
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/"/>
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom"/>
+<style type='text/css'>
+li#pt-openidlogin {
+background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+padding-left: 20px;
+text-transform: none;
+}
+</style>
+<!--[if lt IE 7]><style type="text/css">body{behavior:url("/w/skins/strapping/csshover.min.htc")}</style><![endif]-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-NexentaVolumeDriver rootpage-NexentaVolumeDriver skin-strapping action-view">
+<div id="userbar" class="navbar navbar-static">
+  <div class="navbar-inner">
+    <div style="width: auto;" class="container">
+
+      <div class="pull-left">
+                          <ul class="nav logo-container" role="navigation"><li id="p-logo"><a href="/wiki/Main_Page"  title="Visit the main page"><img src="https://wiki.openstack.org/w/images/thumb/c/c4/OpenStack_Logo_-_notext.png/30px-OpenStack_Logo_-_notext.png" alt="OpenStack"></a><li></ul>
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+            <li class="dropdown" id="p-namespaces" class="vectorMenu">
+                            <a data-toggle="dropdown" class="dropdown-toggle brand" role="menu">Page <b class="caret"></b></a>
+                                                                                                      <ul aria-labelledby="Namespaces" role="menu" class="dropdown-menu" >
+
+                <li id="ca-nstab-main" class="selected"><a href="/wiki/NexentaVolumeDriver"  title="View the content page [c]" accesskey="c" tabindex="-1">Page</a></li><li id="ca-talk" class="new"><a href="/w/index.php?title=Talk:NexentaVolumeDriver&amp;action=edit&amp;redlink=1"  title="Discussion about the content page [t]" accesskey="t" tabindex="-1">Discussion</a></li><li id="ca-viewsource"><a href="/w/index.php?title=NexentaVolumeDriver&amp;action=edit"  title="This page is protected.&#10;You can view its source [e]" accesskey="e" tabindex="-1">View source</a></li><li id="ca-history" class="collapsible"><a href="/w/index.php?title=NexentaVolumeDriver&amp;action=history"  title="Past revisions of this page [h]" accesskey="h" tabindex="-1">History</a></li></ul></li></ul>
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+          <li class="dropdown" id="p-Print/export" class="vectorMenu">
+          <a data-toggle="dropdown" class="dropdown-toggle" role="menu">Print/export <b class="caret"></b></a>
+          <ul aria-labelledby="Print/export" role="menu" class="dropdown-menu" >
+                <li class=""><a id="coll-create_a_book" href="/w/index.php?title=Special:Book&amp;bookcmd=book_creator&amp;referer=NexentaVolumeDriver">Create a book</a></li>
+                <li class=""><a id="coll-download-as-rl" href="/w/index.php?title=Special:Book&amp;bookcmd=render_article&amp;arttitle=NexentaVolumeDriver&amp;returnto=NexentaVolumeDriver&amp;oldid=52396&amp;writer=rl">Download as PDF</a></li>
+                <li class=""><a id="t-print" href="/w/index.php?title=NexentaVolumeDriver&amp;printable=yes" title="Printable version of this page [p]" accesskey="p">Printable version</a></li>         </li>
+         </ul></ul>
+<!-- /Print/export -->
+
+<!-- 0 -->
+
+          <ul class="nav" role="navigation">
+
+            <li class="dropdown" id="p-toolbox" class="vectorMenu">
+
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">Tools <b class="caret"></b></a>
+
+              <ul aria-labelledby="Tools" role="menu" class="dropdown-menu" >
+
+                <li id="t-info"><a href="/w/index.php?title=NexentaVolumeDriver&amp;action=info" title="More information about this page">Page information</a></li><li id="t-permalink"><a href="/w/index.php?title=NexentaVolumeDriver&amp;oldid=52396" title="Permanent link to this revision of the page">Permanent link</a></li><li class="divider"></li><li id="t-specialpages"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q">Special pages</a></li><li id="t-recentchangeslinked"><a href="/wiki/Special:RecentChangesLinked/NexentaVolumeDriver" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k">Related changes</a></li><li class="divider"></li><li id="t-whatlinkshere"><a href="/wiki/Special:WhatLinksHere/NexentaVolumeDriver" title="A list of all wiki pages that link here [j]" accesskey="j">What links here</a></li>              </ul>
+
+            </li>
+
+          </ul>
+          
+<!-- /0 -->
+      </div>
+
+      <div class="pull-right">
+        
+<!-- 0 -->
+            <form class="navbar-search" action="/w/index.php" id="searchform">
+              <input id="searchInput" class="search-query" type="search" accesskey="f" title="Special:Search" placeholder="Search" name="search" value="">
+              <input type="submit" name="fulltext" value="Search" title="Search the pages for this text" id="mw-searchButton" class="searchButton btn hidden"/>            </form>
+
+          
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav pull-right" role="navigation">
+            <li class="dropdown" id="p-notifications" class="vectorMenu">
+                        </li>
+                        <li class="dropdown" id="p-createaccount" class="vectorMenu">
+              <li id="pt-createaccount"><a href="/w/index.php?title=Special:CreateAccount&amp;returnto=NexentaVolumeDriver" title="You are encouraged to create an account and log in; however, it is not mandatory">Create account</a></li>            </li>
+            <li class="dropdown" id="p-login" class="vectorMenu">
+            <li id="pt-login"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=NexentaVolumeDriver" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o">Log in</a></li>            </li>
+            <li class="dropdown" id="p-openidlogin" class="vectorMenu">
+            <li id="pt-openidlogin"><a href="/w/index.php?title=Special:OpenIDLogin&amp;returnto=NexentaVolumeDriver">Log in / create account with OpenID</a></li>            </li>
+                                    <li class="dropdown" id="p-personaltools" class="vectorMenu">
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">
+                <i class="icon-user"></i>
+                 <b class="caret"></b></a>
+              <ul aria-labelledby="Personal tools" role="menu" class="dropdown-menu" >
+              <li id="pt-uls" class="active"><a href="#" class="uls-trigger autonym">English</a></li>              </ul>
+            </li>
+                      </ul>
+          
+<!-- /0 -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <div id="mw-page-base" class="noprint"></div>
+    <div id="mw-head-base" class="noprint"></div>
+
+    <!-- Header -->
+    <div id="page-header" class="container signed-out">
+      <section class="span12">
+
+      
+      <ul class="navigation nav nav-pills pull-right searchform-disabled">
+
+      
+<!-- 0 -->
+
+                <li class=""><a href="http://www.openstack.org" id="n-Home" rel="nofollow">Home</a></li>
+                <li class=""><a href="http://www.openstack.org/software" id="n-Software" rel="nofollow">Software</a></li>
+                <li class=""><a href="http://www.openstack.org/user-stories" id="n-User-Stories" rel="nofollow">User Stories</a></li>
+                <li class=""><a href="http://www.openstack.org/community" id="n-Community" rel="nofollow">Community</a></li>
+                <li class=""><a href="http://www.openstack.org/profile" id="n-Profile" rel="nofollow">Profile</a></li>
+                <li class=""><a href="http://www.openstack.org/blog" id="n-Blog" rel="nofollow">Blog</a></li>
+                <li class=""><a href="http://wiki.openstack.org" id="n-Wiki" rel="nofollow">Wiki</a></li>
+                <li class=""><a href="http://docs.openstack.org" id="n-Documentation" rel="nofollow">Documentation</a></li>
+<!-- /coll-print_export -->
+
+      </ul>
+
+    </section>
+    </div>
+
+    
+    
+    <!-- content -->
+    <section id="content" class="mw-body container 0">
+      <div id="top"></div>
+      <div id="mw-js-message" style="display:none;"></div>
+            <!-- bodyContent -->
+      <div id="bodyContent">
+                        <!-- jumpto -->
+        <div id="jump-to-nav" class="mw-jump">
+          Jump to: <a href="#mw-head">navigation</a>,
+          <a href="#p-search">search</a>
+        </div>
+        <!-- /jumpto -->
+        
+        <!-- innerbodycontent -->
+                  <div id="innerbodycontent" class="row nolayout"><div class="offset1 span10">
+            <h1 id="firstHeading" class="firstHeading page-header">
+              <span dir="auto">NexentaVolumeDriver</span>
+            </h1>
+            <!-- subtitle -->
+            <div id="contentSub" ></div>
+            <!-- /subtitle -->
+                        <div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr"><table style="color:#000000; border:solid 1px #A8A8A8; padding:0.5em; margin:0.5em 0; background-color:#FFFFFF;font-size:95%; vertical-align:middle;">
+<tr>
+<td style="padding:1em;width: 40px"> <a href="/wiki/File:Warning.svg" class="image"><img alt="Warning.svg" src="/w/images/thumb/1/17/Warning.svg/40px-Warning.svg.png" width="40" height="40" srcset="/w/images/thumb/1/17/Warning.svg/60px-Warning.svg.png 1.5x, /w/images/thumb/1/17/Warning.svg/80px-Warning.svg.png 2x" /></a>
+</td>
+<td> <b>Old Design Page</b>
+<p>This page was used to help design a feature for a previous release of OpenStack.
+It may or may not have been implemented.
+As a result, this page is unlikely to be updated and could contain outdated information.
+It was last updated on 2014-05-15
+</p>
+</td></tr></table>
+<ul><li> <b>Launchpad Entry</b>: <a rel="nofollow" class="external text" href="https://blueprints.launchpad.net/nova/+spec/nexenta-volume-driver">nexenta-volume-driver</a></li>
+<li> <b>Created</b>: 11 Nov 2011</li>
+<li> <b>Contributors</b>: Yuriy Taraday</li></ul>
+<div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Summary"><span class="tocnumber">1</span> <span class="toctext">Summary</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#Release_Note"><span class="tocnumber">2</span> <span class="toctext">Release Note</span></a>
+<ul>
+<li class="toclevel-2 tocsection-3"><a href="#Requirements"><span class="tocnumber">2.1</span> <span class="toctext">Requirements</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-4"><a href="#Rationale"><span class="tocnumber">3</span> <span class="toctext">Rationale</span></a></li>
+<li class="toclevel-1 tocsection-5"><a href="#User_stories"><span class="tocnumber">4</span> <span class="toctext">User stories</span></a>
+<ul>
+<li class="toclevel-2 tocsection-6"><a href="#Nexenta_Appliance_Configuration"><span class="tocnumber">4.1</span> <span class="toctext">Nexenta Appliance Configuration</span></a>
+<ul>
+<li class="toclevel-3 tocsection-7"><a href="#Example_Configuration"><span class="tocnumber">4.1.1</span> <span class="toctext">Example Configuration</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-8"><a href="#OpenStack_Nova_configuration"><span class="tocnumber">4.2</span> <span class="toctext">OpenStack Nova configuration</span></a></li>
+<li class="toclevel-2 tocsection-9"><a href="#User_Experience"><span class="tocnumber">4.3</span> <span class="toctext">User Experience</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-10"><a href="#Assumptions"><span class="tocnumber">5</span> <span class="toctext">Assumptions</span></a></li>
+<li class="toclevel-1 tocsection-11"><a href="#Design"><span class="tocnumber">6</span> <span class="toctext">Design</span></a>
+<ul>
+<li class="toclevel-2 tocsection-12"><a href="#Volumes_Back-End"><span class="tocnumber">6.1</span> <span class="toctext">Volumes Back-End</span></a></li>
+<li class="toclevel-2 tocsection-13"><a href="#Volumes_Export"><span class="tocnumber">6.2</span> <span class="toctext">Volumes Export</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-14"><a href="#Implementation"><span class="tocnumber">7</span> <span class="toctext">Implementation</span></a>
+<ul>
+<li class="toclevel-2 tocsection-15"><a href="#Code_Changes"><span class="tocnumber">7.1</span> <span class="toctext">Code Changes</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-16"><a href="#Test.2FDemo_Plan"><span class="tocnumber">8</span> <span class="toctext">Test/Demo Plan</span></a></li>
+<li class="toclevel-1 tocsection-17"><a href="#Unresolved_issues"><span class="tocnumber">9</span> <span class="toctext">Unresolved issues</span></a></li>
+<li class="toclevel-1 tocsection-18"><a href="#External_links"><span class="tocnumber">10</span> <span class="toctext">External links</span></a></li>
+</ul>
+</div>
+
+<h2><span class="mw-headline" id="Summary">Summary</span></h2>
+<p>We would like to introduce the <a href="/w/index.php?title=NexentaStor&amp;action=edit&amp;redlink=1" class="new" title="NexentaStor (page does not exist)">NexentaStor</a> support for the nova-volume service. This blueprint proposes the driver based on the iSCSI driver already integrated into the <a href="/wiki/OpenStack" title="OpenStack">OpenStack</a> nova-volume service, with the basic capabilities to create, export and delete volumes and snapshots.
+</p><p>The driver can interact with the <a href="/w/index.php?title=NexentaStor&amp;action=edit&amp;redlink=1" class="new" title="NexentaStor (page does not exist)">NexentaStor</a> Appliance using its REST API, or using DBus API. The default API is REST, and the DBus requires patched libdbus to function properly.
+</p><p>The proposal is to add <a href="/w/index.php?title=NexentaStor&amp;action=edit&amp;redlink=1" class="new" title="NexentaStor (page does not exist)">NexentaStor</a> driver to the nova-volume service.
+</p>
+<h2><span class="mw-headline" id="Release_Note">Release Note</span></h2>
+<p><a href="/w/index.php?title=NexentaStor&amp;action=edit&amp;redlink=1" class="new" title="NexentaStor (page does not exist)">NexentaStor</a> Appliance is NAS/SAN software platform designed for building reliable and fast network storage arrays. The <a href="/w/index.php?title=NexentaStor&amp;action=edit&amp;redlink=1" class="new" title="NexentaStor (page does not exist)">NexentaStor</a> is based on the <a href="/w/index.php?title=OpenSolaris&amp;action=edit&amp;redlink=1" class="new" title="OpenSolaris (page does not exist)">OpenSolaris</a> and uses ZFS as a disk management system. <a href="/w/index.php?title=NexentaStor&amp;action=edit&amp;redlink=1" class="new" title="NexentaStor (page does not exist)">NexentaStor</a> can serve as a storage node for the <a href="/wiki/OpenStack" title="OpenStack">OpenStack</a> and provide block-level volumes for the virtual servers via iSCSI protocol. 
+</p>
+<h3><span class="mw-headline" id="Requirements">Requirements</span></h3>
+<ul><li> Openstack nova-volume service installed</li>
+<li> <a href="/w/index.php?title=NexentaStor&amp;action=edit&amp;redlink=1" class="new" title="NexentaStor (page does not exist)">NexentaStor</a> Appliance installed and configured</li>
+<li> Dedicated ‘volume’ object created on appliance</li></ul>
+<h2><span class="mw-headline" id="Rationale">Rationale</span></h2>
+<p><a href="/w/index.php?title=NexentaStor&amp;action=edit&amp;redlink=1" class="new" title="NexentaStor (page does not exist)">NexentaStor</a> Appliance provides reliable block-level volumes which are easy to manage via simple REST interface. It automates many common storage administration tasks. It is intended to be used with commodity hardware and basically is vendor-independent. This makes <a href="/w/index.php?title=NexentaStor&amp;action=edit&amp;redlink=1" class="new" title="NexentaStor (page does not exist)">NexentaStor</a> Appliance software useful as a base for storage nodes in IaaS clouds.
+</p>
+<h2><span class="mw-headline" id="User_stories">User stories</span></h2>
+<p>User installs nova-volume service on the Openstack node and configures volume_driver, specifies communication transport and IP address of the <a href="/w/index.php?title=NexentaStor&amp;action=edit&amp;redlink=1" class="new" title="NexentaStor (page does not exist)">NexentaStor</a> appliance. Additional parameters for volumes can be specified in the flag file, i.e. block size. User can then create volumes with standard Nova API calls.
+</p>
+<h3><span class="mw-headline" id="Nexenta_Appliance_Configuration">Nexenta Appliance Configuration</span></h3>
+<p>To get the volumes stored to the Nexenta appliance, it has to be configured appropriately. Configuration of appliance includes the following steps:
+</p>
+<ul><li> install and configure <a href="/w/index.php?title=NexentaStor&amp;action=edit&amp;redlink=1" class="new" title="NexentaStor (page does not exist)">NexentaStor</a> software via management console and web interface using initial configuration wizard;</li>
+<li> use management console or web interface to create ZFS volume, for example, ‘nova-volumes’;</li>
+<li> specify base volume name in the nova.conf on the Openstack node that runs nova-volume.</li></ul>
+<h4><span class="mw-headline" id="Example_Configuration">Example Configuration</span></h4>
+<p>For example, we have an appliance with 8 disks, two of which are used for system pool 'syspool'. This leaves us 6 disks to create storage pool:
+</p>
+<pre>
+nmc@nexentastor:/$ show lun disk
+LUN ID      Device    Type         Size         Volume     Mounted Attach GUID
+c1t0d0      sd0       disk         147GB        syspool    no      mpt    00825b934e690f9000059a03000b
+c1t1d0      sd2       disk         500GB                   no      mpt    00c469d24e68c469000b4c830006
+c1t2d0      sd3       disk         500GB                   no      mpt    00c469d24e6a0070000e519b0011
+c1t3d0      sd4       disk         500GB                   no      mpt    00c469d24e6a053400070c500012
+c1t4d0      sd5       disk         500GB                   no      mpt    00c469d24e6f25ab000bb7770008
+c1t5d0      sd6       disk         500GB                   no      mpt    00c469d24e6f25ab000bcd6d0009
+c1t6d0      sd7       disk         500GB                   no      mpt    00c469d24e6f514500045e94000c
+c1t9d0      sd9       disk         147GB        syspool    no      mpt    00c469d24e79b0ca0007a8000004
+</pre>
+<p><br />
+We want to create a 'nova-volumes' volume from this disks as 2 three-way mirrors to improve data protection. The pool can be created by the following command:
+</p>
+<pre>
+nmc@nexentastor:/$ create volume nova-volumes mirror c1t1d0 c1t2d0 c1t3d0 mirror c1t4d0 c1t5d0 c1t6d0 -y
+</pre>
+<p>This will non-interactively create volume 'nova-volumes'. We can see its properties with the command:
+</p>
+<pre>
+nmc@nexentastor:/$ show volume nova status
+volume: nova
+ state: ONLINE
+ scan: none requested
+config:
+
+        NAME        STATE     READ WRITE CKSUM
+        nova        ONLINE       0     0     0
+          mirror-0  ONLINE       0     0     0
+            c1t1d0  ONLINE       0     0     0
+            c1t2d0  ONLINE       0     0     0
+            c1t3d0  ONLINE       0     0     0
+          mirror-1  ONLINE       0     0     0
+            c1t4d0  ONLINE       0     0     0
+            c1t5d0  ONLINE       0     0     0
+            c1t6d0  ONLINE       0     0     0
+
+errors: No known data errors
+</pre>
+<p><br />
+</p>
+<h3><span class="mw-headline" id="OpenStack_Nova_configuration"><a href="/wiki/OpenStack" title="OpenStack">OpenStack</a> Nova configuration</span></h3>
+<p>You can set up the driver by setting following flags in nova.conf:
+</p>
+<ul><li> volume_driver - should be set to nexenta.volume.<a href="/w/index.php?title=NexentaDriver&amp;action=edit&amp;redlink=1" class="new" title="NexentaDriver (page does not exist)">NexentaDriver</a>;</li>
+<li> nouse_local_volumes - this is necessary for all SAN drivers;</li>
+<li> nexenta_host - should be hostname or IP address of Nexenta appliance;</li>
+<li> nexenta_volume - should be set to the name of ZFS volume that should contain all Nova volumes;</li>
+<li> nexenta_user - name of user at Nexenta appliance with REST API access (e.g. admin);</li>
+<li> nexenta_password - password for that user.</li></ul>
+<p>Example config following:
+</p>
+<pre>
+--volume_driver=nexenta.volume.NexentaDriver
+--nouse_local_volumes
+--nexenta_host=172.16.1.10
+--nexenta_volume=nova
+--nexenta_user=admin
+--nexenta_password=secrete
+</pre>
+<p><br />
+</p>
+<h3><span class="mw-headline" id="User_Experience">User Experience</span></h3>
+<p>The <a href="/w/index.php?title=NexentaStor&amp;action=edit&amp;redlink=1" class="new" title="NexentaStor (page does not exist)">NexentaStor</a> appliance using SAS disk drives and connected to the Compute node by 1Gbps Ethernet provides following input and output rates:
+</p>
+<ul><li> up to 60 Mbytes per second on sequential writes</li>
+<li> up to 132 Mbytes per second on random reads </li>
+<li> up to 1000 volumes per appliance tested</li></ul>
+<h2><span class="mw-headline" id="Assumptions">Assumptions</span></h2>
+<p>This driver assumes user has installed <a href="/w/index.php?title=NexentaStor&amp;action=edit&amp;redlink=1" class="new" title="NexentaStor (page does not exist)">NexentaStor</a> software on at least one appliance and configured it to have a logical volume dedicated to Openstack volumes.
+</p>
+<h2><span class="mw-headline" id="Design">Design</span></h2>
+<p>Driver extends iSCSI driver in the same way as all SAN drivers. All operations are performed using one of two transport modules: either D-Bus or JSON RPC transport supported. 
+</p>
+<h3><span class="mw-headline" id="Volumes_Back-End">Volumes Back-End</span></h3>
+<p>ZFS zvols are used as base for exported volumes. Zvol is a ZFS entity that essentialy is virtual block device. Its flexible configuration allows block sizes from 512 bytes to 128 Kbytes, and use of advanced ZFS specific features like built-in integrity control, deduplication and caching. Zvols can be sparse and consume only so much disk space as the size of actually written data.
+</p><p>The driver supports the following features of underlying ZFS zvols:
+</p>
+<ul><li> block size can be specified in bytes or Kbytes with --nexenta_blocksize flag;</li>
+<li> use of sparse volumes can be configured with --nexenta_sparse flag;</li></ul>
+<h3><span class="mw-headline" id="Volumes_Export">Volumes Export</span></h3>
+<p>Common iSCSI initiator-target scheme is used for export. Each volume is exported through dedicated target which is placed in separate target group to ensure correct iSCSI LUN numbering.
+</p>
+<h2><span class="mw-headline" id="Implementation">Implementation</span></h2>
+<p>Driver functionality is separated into three modules. Two modules implement transports: nexenta.jsonrpc for JSON RPC and nexenta.NZA for D-Bus. Latter requires patched libdbus installed in the system. The nexenta.volume module contains the driver code.
+</p><p>Minor exception handling issue was fixed in the main nova code to enhance the behavior of the driver.
+</p>
+<h3><span class="mw-headline" id="Code_Changes">Code Changes</span></h3>
+<p>Nexenta driver code should be included as package under nova.volume package.
+</p>
+<h2><span class="mw-headline" id="Test.2FDemo_Plan">Test/Demo Plan</span></h2>
+<p>You can see the demonstration of the function of this driver in this video:
+<a rel="nofollow" class="external free" href="http://www.youtube.com/watch?v=q76OONdWo8I">http://www.youtube.com/watch?v=q76OONdWo8I</a>
+</p>
+<h2><span class="mw-headline" id="Unresolved_issues">Unresolved issues</span></h2>
+<ul><li> Currently one cannot delete a snapshot if there is a volume created from it due to Nexenta limitations.</li></ul>
+<h2><span class="mw-headline" id="External_links">External links</span></h2>
+<ul><li> <a rel="nofollow" class="external free" href="http://www.nexenta.com/">http://www.nexenta.com/</a> -- official Nexenta Systems Inc. website. Documentation and downloads for <a href="/w/index.php?title=NexentaStor&amp;action=edit&amp;redlink=1" class="new" title="NexentaStor (page does not exist)">NexentaStor</a> software.</li>
+<li> <a rel="nofollow" class="external free" href="http://www.nexentastor.org/">http://www.nexentastor.org/</a> -- <a href="/w/index.php?title=NexentaStor&amp;action=edit&amp;redlink=1" class="new" title="NexentaStor (page does not exist)">NexentaStor</a> Community website. Open source projects, discussion boards and community downloads.</li>
+<li> <a rel="nofollow" class="external autonumber" href="http://www.nexentastor.org/projects/osvd/files">[1]</a>] -- driver's download page, you can find [<a rel="nofollow" class="external text" href="http://www.nexentastor.org/attachments/download/213/openstack-nexenta-driver.tar.bz2">driver itself</a> and <a rel="nofollow" class="external text" href="http://www.nexentastor.org/attachments/download/212/nexenta_dbus.diff.bz2">patch for libdbus</a> here.</li></ul>
+<hr />
+
+<!-- 
+NewPP limit report
+Cached time: 20260515215449
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.040 seconds
+Real time usage: 0.143 seconds
+Preprocessor visited node count: 113/1000000
+Preprocessor generated node count: 178/1000000
+Post‐expand include size: 489/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+-->
+
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%   14.336      1 - -total
+100.00%   14.336      1 - Template:OldDesignPage
+-->
+
+<!-- Saved in parser cache with key openstack_wiki:pcache:idhash:706-0!*!0!!en!5!* and timestamp 20260515215449 and revision id 52396
+ -->
+</div>          </div></div>
+                <!-- /innerbodycontent -->
+
+                <!-- printfooter -->
+        <div class="printfooter">
+        Retrieved from "<a dir="ltr" href="https://wiki.openstack.org/w/index.php?title=NexentaVolumeDriver&amp;oldid=52396">https://wiki.openstack.org/w/index.php?title=NexentaVolumeDriver&amp;oldid=52396</a>"        </div>
+        <!-- /printfooter -->
+                        <!-- catlinks -->
+        <div id="catlinks" class="catlinks" data-mw="interface"><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="/wiki/Special:Categories" title="Special:Categories">Category</a>: <ul><li><a href="/wiki/Category:Spec" title="Category:Spec">Spec</a></li></ul></div></div>        <!-- /catlinks -->
+                        <div class="visualClear"></div>
+        <!-- debughtml -->
+                <!-- /debughtml -->
+      </div>
+      <!-- /bodyContent -->
+    </section>
+    <!-- /content -->
+
+      <!-- footer -->
+
+      
+      <div id="footer" class="footer container">
+        <div class="row">
+    
+            <ul id="footer-places">
+                              <li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy policy</a></li>
+                              <li id="footer-places-about"><a href="/wiki/OpenStack:About" title="OpenStack:About">About OpenStack</a></li>
+                              <li id="footer-places-disclaimer"><a href="/wiki/OpenStack:General_disclaimer" title="OpenStack:General disclaimer">Disclaimers</a></li>
+                                        </ul>
+                                <ul id="footer-icons" class="noprint">
+                  <li id="footer-copyrightico">
+                    <a href="http://creativecommons.org/licenses/by/3.0/"><img src="/w/resources/assets/licenses/cc-by.png" alt="Attribution 3.0 Unported (CC BY 3.0)" width="88" height="31"/></a>
+                  </li>
+                  <li id="footer-poweredbyico">
+                    <a href="//www.mediawiki.org/"><img src="/w/resources/assets/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" srcset="/w/resources/assets/poweredby_mediawiki_132x47.png 1.5x, /w/resources/assets/poweredby_mediawiki_176x62.png 2x" width="88" height="31"/></a>
+                  </li>
+                </ul>
+                  </div>
+      </div>
+      <!-- /footer -->
+
+
+    <script>(window.RLQ=window.RLQ||[]).push(function(){mw.loader.load("/w/load.php?debug=false\u0026lang=en\u0026modules=skins.strapping\u0026only=scripts\u0026skin=strapping");mw.loader.load(["mediawiki.toc","mediawiki.action.view.postEdit","site","mediawiki.user","mediawiki.hidpi","mediawiki.page.ready","mediawiki.searchSuggest","ext.uls.init","ext.uls.geoclient"]);});</script><script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-17511903-5', 'auto');
+  ga('set', 'anonymizeIp', true);
+  ga('send', 'pageview');
+
+</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":699});});</script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CreateVolumesFromImages - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / Pre-2013 wiki</div>
+<h1 class="wa-title">CreateVolumesFromImages</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2012-06-29 to 2012-12-11<span class="wa-sep">|</span><a href="https://web.archive.org/web/20120629053113/http://wiki.openstack.org:80/CreateVolumesFromImages" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/CreateVolumesFromImages</div>
+<article class="wa-content"><span id="top"></span>
+<span id="line-1"></span><ul><li><p><strong>Launchpad Entry</strong>: <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/nova/+spec/create-volumes-from-images" class="wa-ext">create-volumes-from-images</a> <span id="line-2"></span></p></li><li><p><strong>Created</strong>: 03 April 2012 <span id="line-3"></span></p></li><li><p><strong>Contributors</strong>: Josh Durgin, Tommi Virtanen <span id="line-4"></span><span id="line-5"></span></p></li></ul><p>
+</p><h2 id="Summary">Summary</h2>
+<span id="line-6"></span><span id="line-7"></span><p>Allow creating volumes based on images stored by Glance. This could be <span id="line-8"></span>done at boot time to make booting from a volume easy, or at any other <span id="line-9"></span>time to pre-create volumes. <span id="line-10"></span><span id="line-11"></span></p><p>
+</p><h2 id="Release_Note">Release Note</h2>
+<span id="line-12"></span><span id="line-13"></span><p>Volumes are now easy to populate with data and boot from. <span id="line-14"></span><span id="line-15"></span></p><p>
+</p><h2 id="Rationale">Rationale</h2>
+<span id="line-16"></span><span id="line-17"></span><p>Currently Nova has two separate kinds of storage for VMs: <span id="line-18"></span><span id="line-19"></span></p><ul><li>ephemeral disks - destroyed after guest termination, stored as files on the VM host <span id="line-20"></span></li><li>volumes - persistent (not ephemeral) block devices <span id="line-21"></span><span id="line-22"></span></li></ul><p>VMs can boot from either source, but there is no way for Nova to <span id="line-23"></span>create a volume based on an image or copy an image onto an existing <span id="line-24"></span>volume. Booting from a volume should be just as easy as booting from a <span id="line-25"></span>local disk. <span id="line-26"></span><span id="line-27"></span></p><p>Once booting from volumes is as easy as booting from ephemeral disks, <span id="line-28"></span>the benefits of Instances with no ephemeral disks are easier to use, <span id="line-29"></span>including: <span id="line-30"></span><span id="line-31"></span></p><ul><li>live migration is easy if volumes are network backed <span id="line-32"></span></li><li>interface is simpler/more traditional (everything is persistent, can reboot without losing data) <span id="line-33"></span></li><li>underlying storage system features can be used effectively (deduplication, replication, etc.) <span id="line-34"></span><span id="line-35"></span></li></ul><p>
+</p><h2 id="User_stories">User stories</h2>
+<span id="line-36"></span><span id="line-37"></span><p>User creates a bunch of new instances that have no ephemeral disks, <span id="line-38"></span>but are all based on the same image. The data from the image is copied <span id="line-39"></span>to a new volume for each new instance. <span id="line-40"></span><span id="line-41"></span></p><p>
+</p><h2 id="Design">Design</h2>
+<span id="line-42"></span><p><img src="https://web.archive.org/web/2026im_/https://wiki.openstack.org/CreateVolumesFromImages?action=AttachFile&amp;do=get&amp;target=create_volume_from_image.png" alt="create_volume_from_image.png" loading="lazy"> <span id="line-43"></span><span id="line-44"></span></p><p>
+</p><h2 id="Implementation">Implementation</h2>
+<span id="line-45"></span><span id="line-46"></span><p>
+</p><h3 id="Backend">Backend</h3>
+<span id="line-47"></span><span id="line-48"></span><p>Current Nova volume drivers are "introducers", they merely configure <span id="line-49"></span>libvirt/xenapi storage, and do not access the stored bytes <span id="line-50"></span>directly. To support copying an image to a volume, an open/write/close <span id="line-51"></span>API for volume drivers is needed. <span id="line-52"></span><span id="line-53"></span></p><p>For drivers that expose a block device on the host, dd could be used <span id="line-54"></span>to write to the directly. This could be the default in <span id="line-55"></span>nova.volume.driver.<a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/VolumeDriver" class="wa-wb">VolumeDriver</a>. <span id="line-56"></span><span id="line-57"></span></p><p>Other drivers could override this if they aren't exposed as block <span id="line-58"></span>devices on the host (like rbd and sheepdog), have more efficient ways <span id="line-59"></span>of copying, or have other restrictions that prevent dd from working. <span id="line-60"></span><span id="line-61"></span></p><p>Once volume drivers have a way to copy data in, Nova needs a way to <span id="line-62"></span>use this with an image. This could be done with a call from the <span id="line-63"></span>compute manager to the volume manager. <span id="line-64"></span><span id="line-65"></span></p><p>
+</p><h3 id="User_API">User API</h3>
+<span id="line-66"></span><span id="line-67"></span><p>There are a number of ways to expose this functionality. One is <span id="line-68"></span>through an API extension to boot from an image on a volume (probably N <span id="line-69"></span>images on N volumes). This could be a change to the existing boot from <span id="line-70"></span>volume API extension. <span id="line-71"></span><span id="line-72"></span></p><p>Another possible use case is easily copying non-boot data onto <span id="line-73"></span>volumes. This could be exposed as an API call to create a volume from <span id="line-74"></span>an image without booting a vm from it.  <span id="line-75"></span><span id="line-76"></span></p><p>
+</p><h3 id="Code_Changes">Code Changes</h3>
+<span id="line-77"></span><span id="line-78"></span><ul><li><p>New volume driver methods for open/write/close (nova.volume.<a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/VolumeDriver" class="wa-wb">VolumeDriver</a>) <span id="line-79"></span></p></li><li>API for booting from a new volume in boot-from-volume API extension <span id="line-80"></span></li><li>API for creating a volume from an image (location TBD) <span id="line-81"></span><span id="line-82"></span></li></ul><p>
+</p><h3 id="Migration">Migration</h3>
+<span id="line-83"></span><span id="line-84"></span><p>No database or core API changes. <span id="line-85"></span><span id="line-86"></span></p><p>
+</p><h2 id="Test.2BAC8-Demo_Plan">Test/Demo Plan</h2>
+<span id="line-87"></span><span id="line-88"></span><p>This need not be added or completed until the specification is nearing beta. <span id="line-89"></span><span id="line-90"></span></p><p>
+</p><h2 id="Unresolved_Issues">Unresolved Issues</h2>
+<span id="line-91"></span><span id="line-92"></span><ul><li>Does the volume service split affect this? <span id="line-93"></span></li><li>Where should the API for creating a volume from an image go? <span id="line-94"></span><span id="line-95"></span></li></ul><p>
+</p><h2 id="BoF_agenda_and_discussion">BoF agenda and discussion</h2>
+<span id="line-96"></span><span id="line-97"></span><p>Use this section to take notes during the BoF; if you keep it in the approved spec, use it for summarising what was discussed and note any options that were rejected. <span id="line-98"></span><span id="line-99"></span></p><p><hr></p><p> <span id="line-100"></span><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/CategorySpec" class="wa-wb">CategorySpec</a> <span id="line-101"></span><span id="bottom"></span></p></article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

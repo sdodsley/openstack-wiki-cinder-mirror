@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="client-nojs">
+<head>
+<meta charset="UTF-8" />
+<title>NeutronThirdPartyTesting - OpenStack</title>
+<meta name="generator" content="MediaWiki 1.25wmf4" />
+<meta name="robots" content="noindex,nofollow" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)" />
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd" />
+<link rel="alternate" hreflang="x-default" href="/wiki/NeutronThirdPartyTesting" />
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/" />
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom" />
+<link rel="stylesheet" href="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=mediawiki.ui.button%7Cmobile.pagelist.styles%7Cskins.minerva.chrome.styles%7Cskins.minerva.content.styles%7Cskins.minerva.drawers.styles%7Cskins.minerva.tablet.styles&amp;only=styles&amp;skin=minerva&amp;target=mobile&amp;*" />
+<meta name="ResourceLoaderDynamicStyles" content="" />
+<script src="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=minerva&amp;target=mobile&amp;*"></script>
+<script>if(window.mw){
+mw.config.set({"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"NeutronThirdPartyTesting","wgTitle":"NeutronThirdPartyTesting","wgCurRevisionId":61964,"wgRevisionId":61964,"wgArticleId":4595,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":[],"wgBreakFrames":false,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"NeutronThirdPartyTesting","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"hidesig":true,"preview":false,"previewDialog":false,"publish":false},"wgULSAcceptLanguageList":[],"wgULSCurrentAutonym":"English","wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}","wgMFUseCentralAuthToken":false,"wgMFAjaxUploadProgressSupport":true,"wgMFAnonymousEditing":false,"wgMFPhotoUploadAppendToDesc":"","wgMFLeadPhotoUploadCssSelector":"img, .navbox","wgMFEnableCssAnimations":true,"wgMFPhotoUploadEndpoint":"","wgPreferredVariant":"en","wgIsPageEditable":false,"wgMFDeviceWidthTablet":768,"wgMFMode":"stable","wgMFCollapseSectionsByDefault":true,"wgTOC":true,"wgMFPageSections":true,"wgMFShowRedLinks":false,"wgMFThumbnailSizes":{"tiny":80,"small":150,"medium":300},"wgImagesDisabled":false,"wgUserCanUpload":false});
+}</script><script>if(window.mw){
+mw.loader.implement("user.options",function($,jQuery){mw.user.options.set({"ccmeonemails":0,"cols":80,"date":"default","diffonly":0,"disablemail":0,"editfont":"default","editondblclick":0,"editsectiononrightclick":0,"enotifminoredits":0,"enotifrevealaddr":0,"enotifusertalkpages":1,"enotifwatchlistpages":1,"extendwatchlist":1,"fancysig":0,"forceeditsummary":0,"gender":"unknown","hideminor":0,"hidepatrolled":0,"imagesize":2,"math":1,"minordefault":0,"newpageshidepatrolled":0,"nickname":"","norollbackdiff":0,"numberheadings":0,"previewonfirst":0,"previewontop":1,"rcdays":7,"rclimit":50,"rows":25,"showhiddencats":0,"shownumberswatching":1,"showtoolbar":1,"skin":"strapping","stubthreshold":0,"thumbsize":5,"underline":2,"uselivepreview":0,"usenewrc":1,"watchcreations":1,"watchdefault":1,"watchdeletion":0,"watchlistdays":3,"watchlisthideanons":0,"watchlisthidebots":0,"watchlisthideliu":0,"watchlisthideminor":0,"watchlisthideown":0,"watchlisthidepatrolled":0,"watchmoves":0,"watchrollback":0,
+"wllimit":250,"useeditwarning":1,"prefershttps":1,"openid-show-openid":true,"openid-userinfo-update-on-login-nickname":false,"openid-userinfo-update-on-login-email":false,"openid-userinfo-update-on-login-fullname":false,"openid-userinfo-update-on-login-language":false,"openid-userinfo-update-on-login-timezone":false,"usebetatoolbar":1,"usebetatoolbar-cgd":1,"translate":0,"translate-editlangs":"default","translate-recent-groups":"","translate-sandbox":"","echo-notify-show-link":true,"echo-show-alert":true,"echo-email-frequency":0,"echo-email-format":"plain-text","echo-subscriptions-email-system":true,"echo-subscriptions-web-system":true,"echo-subscriptions-email-user-rights":true,"echo-subscriptions-web-user-rights":true,"echo-subscriptions-email-other":false,"echo-subscriptions-web-other":true,"echo-subscriptions-email-edit-user-talk":false,"echo-subscriptions-web-edit-user-talk":true,"echo-subscriptions-email-reverted":false,"echo-subscriptions-web-reverted":true,
+"echo-subscriptions-email-article-linked":false,"echo-subscriptions-web-article-linked":false,"echo-subscriptions-email-mention":false,"echo-subscriptions-web-mention":true,"uls-preferences":"","language":"en","variant-gan":"gan","variant-iu":"iu","variant-kk":"kk","variant-ku":"ku","variant-shi":"shi","variant-sr":"sr","variant-tg":"tg","variant-uz":"uz","variant-zh":"zh","searchNs0":true,"searchNs1":false,"searchNs2":false,"searchNs3":false,"searchNs4":false,"searchNs5":false,"searchNs6":false,"searchNs7":false,"searchNs8":false,"searchNs9":false,"searchNs10":false,"searchNs11":false,"searchNs12":false,"searchNs13":false,"searchNs14":false,"searchNs15":false,"searchNs110":false,"searchNs111":false,"searchNs828":false,"searchNs829":false,"searchNs1198":false,"searchNs1199":false,"variant":"en"});},{},{});mw.loader.implement("user.tokens",function($,jQuery){mw.user.tokens.set({"editToken":"+\\","patrolToken":"+\\","watchToken":"+\\"});},{},{});
+/* cache key: openstack_wiki:resourceloader:filter:minify-js:7:9103c5351c1af08715851bded530c248 */
+}</script>
+<script>if(window.mw){
+mw.loader.load(["mediawiki.page.startup","mobile.head","mobile.site"]);
+}</script>
+<style type='text/css'>
+li#pt-openidlogin {
+background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+padding-left: 20px;
+text-transform: none;
+}
+</style>
+<meta name="viewport" content="initial-scale=1.0, user-scalable=yes, minimum-scale=0.25, maximum-scale=5.0" />
+</head>
+<body class="mediawiki ltr sitedir-ltr stable mw-mobile-mode skin-minerva action-view">
+		<div id="mw-mf-viewport">
+			<div id="mw-mf-page-left" class="navigation-drawer">
+						<ul>
+		<li><a href="/wiki/Main_Page" class="icon icon-text icon-home">Home</a></li><li><a href="/wiki/Special:Random/#/random" class="icon icon-text icon-random" id="randomButton">Random</a></li>		</ul>
+		<ul>
+		<li><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Special%3AWatchlist" class="icon icon-text icon-watchlist">Watchlist</a></li><li><a href="/w/index.php?title=Special:MobileOptions&amp;returnto=NeutronThirdPartyTesting" class="icon icon-text icon-settings">Settings</a></li><li><a href="/w/index.php?title=Special:UserLogin&amp;returnto=NeutronThirdPartyTesting&amp;returntoquery=welcome%3Dyes" class="icon icon-text icon-anon">Log in</a></li>		</ul>
+		<ul class="hlist">
+		<li><a href="/wiki/OpenStack:About">About OpenStack</a></li><li><a href="/wiki/OpenStack:General_disclaimer">Disclaimers</a></li>		</ul>
+					</div>
+			<div id="mw-mf-page-center">
+				<div id="siteNotice"></div>				<div class="header">
+					<a title="Open main menu" href="/wiki/Special:MobileMenu" class="icon icon-mainmenu" id="mw-mf-main-menu-button"></a>							<form action="/w/index.php" class="search-box">
+							<input type="search" name="search" placeholder="Search OpenStack" title="Search OpenStack [f]" accesskey="f" id="searchInput" class="search" autocomplete="off" /><input type="submit" name="fulltext" value="Search" title="Search the pages for this text" class="fulltext-search no-js-only icon icon-search" />							</form>
+											</div>
+				<div id="content_wrapper">
+				<a id="mw-mf-last-modified" data-timestamp="1409765841" href="/wiki/Special:History/NeutronThirdPartyTesting" data-user-name="Amotoki" data-user-gender="male" class="top-bar truncated-text">Last modified on 3 September 2014, at 17:37</a>		<script>
+			if ( window.mw && mw.mobileFrontend ) { mw.mobileFrontend.emit( 'header-loaded' ); }
+		</script>
+				<div class="pre-content">
+			<h1 id="section_0">NeutronThirdPartyTesting</h1><ul id="page-actions" class="hlist"><li id="ca-edit" class="icon icon-edit icon-32px" title="Edit the lead section of this page."></li><li id="ca-talk" class="icon icon-talk icon-32px"><a href="/w/index.php?title=Talk:NeutronThirdPartyTesting&amp;action=edit&amp;redlink=1" title="Discussion about the content page [t]" accesskey="t">Discussion</a></li><li id="ca-watch" class="icon icon-watch icon-32px watch-this-article"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=NeutronThirdPartyTesting" title="Add this page to your watchlist [w]" accesskey="w"></a></li></ul>		</div>
+		<div id="content" class="content" lang="en" dir="ltr">			<div><p>This page documents the requirements, expectations, and ideally the results of all third party testing done by open source and vendor plugins for the Neutron project.
+</p>
+
+</div><h2><span class="mw-headline" id="What_Is_Expected_of_Third_Party_CI_System_for_Neutron">What Is Expected of Third Party CI System for Neutron</span></h2><div>
+<p>Neutron expects Third Party CI systems to follow the <a rel="nofollow" class="external text" href="http://ci.openstack.org/third_party.html">requirements set by the Infrastructure team</a> as well as the Neutron Third Party CI guidelines below. Please ping the PTL in #openstack-neutron or send an email to the openstack-dev ML (with subject [neutron]) with any questions. Be aware that the Infrastructure documentation as well as this wikipage are living documents and undergo changes. Track changes to the infrastructure documentation using <a rel="nofollow" class="external text" href="https://review.openstack.org/#/q/status:open+project:openstack-infra/config+branch:master+topic:third-party,n,z">this url</a> (and please review the patches) and check this page on a regular basis for updates.
+</p>
+<h3><span class="mw-headline" id="What_Changes_to_Run_Against">What Changes to Run Against</span></h3>
+<p>Ideally, your 3rd Party CI system will run against all changes pushed against Neutron. You may even want to run against certain Nova changes which affect the interfaces between Nova and Neutron. Realistically, this may be too many changes for your CI system to handle. A recommendation in this case is as follows:
+</p>
+<ul><li> Run against all changes made to your own driver/plugin.</li>
+<li> Run against basic changes to the Neutron DB code.</li>
+<li> Run against all changes to the sub-system your driver belongs to:
+<ul><li> For ML2, all ML2 changes.</li>
+<li> For LBaaS, all LBaaS changes.</li>
+<li> For VPNaaS, all VPNaaS changes.</li>
+<li> For FWaaS, all FWaaS changes.</li></ul></li></ul>
+<h4><span class="mw-headline" id="Juno_Release_Minimal_Requirements">Juno Release Minimal Requirements</span></h4>
+<p>Neutron team has decided to enforce a minimal set of requirements for all plugins and drivers in order to be part of the Neutron tree. 
+This is just for Juno release. During the Kilo summit, a specific session will be presented to go over the next cycle requirements.
+These are just minimal requirements, if your CI system already covers more tests, do not change it at all.
+</p>
+<ul><li> Tempest tests that should be included: (Only Neutron Core APIs)</li></ul>
+<pre>    * tempest/api/network/test_networks.py
+    * tempest/api/network/test_networks_negative.py
+    * tempest/api/network/test_ports.py
+</pre>
+<ul><li> Run against the following changes:</li></ul>
+<pre>    * All changes made to your own driver/plugin
+    * neutron/agents/.* (at least the agents you use)
+    * neutron/openstack/common/.*
+    * neutron/notifiers/.* (if your drivers report vif plugging events to nova)
+    * neutron/db/.*
+    * neutron/services/ (at least the services you use)
+</pre>
+<ul><li> All logs should be available</li></ul>
+<h4><span class="mw-headline" id="When_Your_3rd_Party_CI_is_Blocked_on_an_Un-Merged_Bug_Fix">When Your 3rd Party CI is Blocked on an Un-Merged Bug Fix</span></h4>
+<p>Once in a while, a bug may get introduced (regression) which causes consistent failures on your CI system.
+Let's say you have a fix identified, but the change set for this has not been merged upstream, and all other
+change sets that do not contain the fix will fail in your CI. Similarly, let's say you are introducing a new plugin
+into Neutron that contains code that enables hardware in your CI test bed, but the initial commit of plugin code
+has not been merged, so CI tests on all other change sets (that don't include the hardware-enabling
+code) will fail on your test bed. In either of these cases, you'd like to continue testing against the subset of
+changes that contain the fix or the plugin, and "abstain" from voting on all other changes. In this case, the appropriate
+way to vote into Gerrit is with a "SKIPPED" status on the changes that do not contain the fix/plugin. This will
+be an indication that the change has triggered your 3rd party testing, but you are temporarily unable to test against this
+change set.
+</p>
+<h3><span class="mw-headline" id="What_Tests_To_Run">What Tests To Run</span></h3>
+<p>The short answer here is: More is always better. The more tests you run, the better covered you are. A possibly more realistic answer is as follows:
+</p>
+<ul><li> Network API tests (<a rel="nofollow" class="external text" href="http://git.openstack.org/cgit/openstack/tempest/tree/tempest/api/network">git link</a>).</li>
+<li> Network scenario tests (The test_network_* tests <a rel="nofollow" class="external text" href="http://git.openstack.org/cgit/openstack/tempest/tree/tempest/scenario">here</a>).</li>
+<li> Any tests written specifically for your setup.</li></ul>
+<p><a rel="nofollow" class="external free" href="http://git.openstack.org/cgit/openstack/tempest/tree/tempest/api/network">http://git.openstack.org/cgit/openstack/tempest/tree/tempest/api/network</a>
+</p>
+<ul><li> Run with the test filter: 'network'. This will include all neutron specific tests as well as any other tests that are tagged as requiring networking.  An example tempest setup for devstack-gate:</li></ul>
+<pre>   export DEVSTACK_GATE_NEUTRON=1
+   export DEVSTACK_GATE_TEMPEST_REGEX='(?!.*\[.*\bslow\b.*\])((network)|(neutron))'
+</pre>
+<p>... an example setup for LBaaS:
+</p>
+<pre>   export DEVSTACK_GATE_NEUTRON=1
+   export DEVSTACK_GATE_TEMPEST_REGEX='(?!.*\[.*\bslow\b.*\])(alancer|SimpleReadOnlyNeutron|tempest.api.network)'
+</pre>
+<h3><span class="mw-headline" id="Third_Party_CI_Voting">Third Party CI Voting</span></h3>
+<p>By default, the infra team will not allow voting by new 3rd party CI systems. The way to get your 3rd party CI system to vote is to talk with the Neutron PTL, who will let infra know the system is ready to vote. The requirements for a new system to be given voting rights are as follows:
+</p>
+<ul><li> A new system must be up and running for a month, with a track record of voting on the sandbox system.</li>
+<li> A new system must correctly run and pass tests on patches for the third party driver/plugin for a month.</li>
+<li> A new system must have a logfile setup and retention setup similar to the below.</li></ul>
+<p>Once the system has been running for a month, the owner of the third party CI system can contact the Neutron PTL to have a conversation about getting voting rights upstream.
+</p><p>The general process to get these voting rights is outlined <a rel="nofollow" class="external text" href="http://ci.openstack.org/third_party.html#permissions-on-your-third-party-system">here</a>. Please follow that, taking note of the guidelines Neutron also places on voting for it's CI systems.
+</p><p>A third party system can have it's voting rights removed as well. If the system becomes unstable (stops running, voting, or start providing inaccurate results), the Neutron PTL will make an attempt to contact the owner and copy the openstack-dev mailing list. If no response is received within 2 days, the Neutron PTL will remove voting rights for the third party CI system. If a response is received, the owner will work to correct the issue. If the issue cannot be addressed in a reasonable amount of time, the voting rights will be temporarily removed.
+</p><p>Keep in mind that a running third party CI setup is required for upstream plugins and drivers. If the system is not functioning, the code for which it is designed to protect becomes at risk of being removed from upstream.
+</p>
+</div><h2><span class="mw-headline" id="Log_.26_Test_Results_Filesystem_Layout">Log &amp; Test Results Filesystem Layout</span></h2><div>
+<p>Third-Party CI systems <b>MUST</b> provide <a rel="nofollow" class="external text" href="http://ci.openstack.org/third_party.html#requirements">logs and configuration data</a> to help developers troubleshoot test failures. A third-party CI that <b>DOES NOT</b> post logs should be a candidate for removal, and new CI systems <b>MUST</b> post logs before they can be awarded voting privileges.
+</p><p>Third party CI systems should follow the filesystem layout convention of the OpenStack CI system. Please store your logs as viewable in a web browser, in a directory structure. Requiring the user to download a giant tarball is not acceptable.
+</p><p>At the root of the results - there should be the following:
+</p>
+<ul><li> console.html.gz - contains the output of stdout of the test run</li>
+<li> local.conf / localrc - contains the setup used for this run</li>
+<li> logs/</li></ul>
+<p>Logs must be a directory, which contains the following:
+</p>
+<ul><li> Log files for each screen session that DevStack creates and launches an OpenStack component in</li>
+<li> Test result files
+<ul><li> testr_results.html.gz</li>
+<li> tempest.txt.gz</li></ul></li></ul>
+</div><h2><span class="mw-headline" id="Helpful_Hints">Helpful Hints</span></h2><div>
+<ul><li> To re-run a failed job without spamming gerrit, use something like this on your zuul node:</li></ul>
+<pre> #!/bin/sh
+ 
+ if [ -z "$1" ]; then
+ 	echo "error: `basename $0` &lt;gerrit-num&gt; &lt;gerrit-patchset&gt;"
+ 	exit 1
+ fi
+ 
+ zuul enqueue --trigger gerrit --pipeline check --project openstack/neutron --change ${1},${2}
+</pre>
+</div><h2><span class="mw-headline" id="List_of_existing_plugins_and_drivers">List of existing plugins and drivers</span></h2><div>
+<p><a href="/wiki/Neutron_Plugins_and_Drivers#Existing_Plugin_and_Drivers" title="Neutron Plugins and Drivers">Neutron_Plugins_and_Drivers#Existing_Plugin_and_Drivers</a>
+</p>
+
+
+
+</div><div id="page-secondary-actions"></div>			</div>
+							</div>
+						<div id="footer">
+							<ul class="footer-info">
+					<li id="footer-info-mobile-switcher"><h2>OpenStack</h2>
+<ul>
+	<li>Mobile&zwnj;</li><li><a id="mw-mf-display-toggle" href="https://wiki.openstack.org/w/index.php?title=NeutronThirdPartyTesting&amp;mobileaction=toggle_view_desktop">Desktop</a></li>
+</ul></li><li id="footer-info-mobile-license">Content is available under <a class="external" rel="nofollow" href="http://creativecommons.org/licenses/by/3.0/">Attribution 3.0 Unported (CC BY 3.0)</a> unless otherwise noted.</li>				</ul>
+							<ul class="footer-places">
+					<li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy</a></li>				</ul>
+					</div>
+					</div>
+		</div>
+		<script>if(window.mw){
+mw.config.set({"wgBackendResponseTime":332});
+}</script><script>/*<![CDATA[*/window.jQuery && jQuery.ready();/*]]>*/</script><script>if(window.mw){
+mw.loader.state({"user.groups":"ready"});
+}</script>
+<script>if(window.mw){
+mw.loader.load(["mediawiki.toc","mediawiki.user","mediawiki.hidpi","mobile.search","mobile.startup","mobile.stable","mobile.issues","mobile.editor","mobile.languages","mobile.newusers","mobile.toggling","mobile.loggingSchemas"],null,true);
+}</script>
+<script src="//bits.wikimedia.org/geoiplookup"></script>
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("UA-17511903-1");
+pageTracker._trackPageview();
+} catch(err) {}
+</script>		</body>
+		</html>
+		

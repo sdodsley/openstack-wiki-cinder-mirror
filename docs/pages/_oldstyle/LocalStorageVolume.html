@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>LocalStorageVolume - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / Pre-2013 wiki</div>
+<h1 class="wa-title">LocalStorageVolume</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2012-10-29<span class="wa-sep">|</span><a href="https://web.archive.org/web/20121029191613/http://wiki.openstack.org:80/LocalStorageVolume" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/LocalStorageVolume</div>
+<article class="wa-content"><span id="top"></span>
+<span id="line-1"></span><p><hr></p><p> <span id="line-2"></span><span id="line-3"></span></p><ul><li><p><strong>Launchpad Cinder blueprint</strong>:  <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/cinder/+spec/local-storage-volume" class="wa-ext">local-storage-volume</a> <span id="line-4"></span></p></li><li><p><strong>Created</strong>: 19 September 2012 <span id="line-5"></span></p></li><li><p><strong>Last updated</strong>: 09 October 2012 <span id="line-6"></span></p></li><li><p><strong>Drafter</strong>: <a rel="noopener noreferrer" href="https://launchpad.net/~zrzhit" class="wa-ext">Rongze Zhu</a> <a rel="noopener noreferrer" href="https://launchpad.net/~freedomhui" class="wa-ext">Hui Cheng</a> <span id="line-7"></span></p></li><li><p><strong>Contributor</strong>: <a rel="noopener noreferrer" href="https://launchpad.net/~zrzhit" class="wa-ext">Rongze Zhu</a> <a rel="noopener noreferrer" href="https://launchpad.net/~freedomhui" class="wa-ext">Hui Cheng</a> <span id="line-8"></span><span id="line-9"></span></p></li></ul><p></p><div><p>Contents</p><ol><li>
+<a href="#Glossary">Glossary</a></li><li>
+<a href="#Summary">Summary</a></li><li>
+<a href="#Rationale">Rationale</a></li><li>
+<a href="#Use_cases">Use cases</a><ol><li>
+<a href="#Use_case_1:_Create_volume">Use case 1: Create volume</a></li><li>
+<a href="#Use_case_2:_Create_volume_from_snapshot">Use case 2: Create volume from snapshot</a></li><li>
+<a href="#Use_case_3:_Delete_volume">Use case 3: Delete volume</a></li><li>
+<a href="#Use_case_4:_Create_snapshot">Use case 4: Create snapshot</a></li><li>
+<a href="#Use_case_5:_Delete_snapshot">Use case 5: Delete snapshot</a></li><li>
+<a href="#Use_case_6:_Attach_volume">Use case 6: Attach volume</a></li><li>
+<a href="#Use_case_7:_Detach_volume">Use case 7: Detach volume</a></li></ol></li><li>
+<a href="#Requirements">Requirements</a></li><li>
+<a href="#Design_Ideas">Design Ideas</a></li><li>
+<a href="#Pre-requisites">Pre-requisites</a></li><li>
+<a href="#Development_Resources">Development Resources</a></li><li>
+<a href="#Work_in_Progress">Work in Progress</a></li><li>
+<a href="#Discussion">Discussion</a></li></ol></div> <span id="line-10"></span><span id="line-11"></span><p>
+</p><h2 id="Glossary">Glossary</h2>
+<span id="line-12"></span><span id="line-13"></span><p><strong>Qcow2</strong>: The QCOW2 image format is one of the disk image formats supported by the QEMU processor emulator. <span id="line-14"></span><span id="line-15"></span></p><p><strong>Incremental Snapshot</strong>: This snapshots are incremental backups, meaning that only the blocks on the device that have changed since your last snapshot will be saved. <span id="line-16"></span><span id="line-17"></span></p><p><strong>Pointer Table</strong>: The pointer in table is point to a data block. Pointer table is used by the implementation of incremental snapshot. <span id="line-18"></span><span id="line-19"></span><span id="line-20"></span><span id="line-21"></span></p><p>
+</p><h2 id="Summary">Summary</h2>
+<span id="line-22"></span><span id="line-23"></span><p>The goal of this blueprint is to implement a plugin for cinder. This will allow to create volume in local storage and back up point-in-time snapshots of your data to Swift for durable recovery. This snapshots are incremental backups, meaning that only the blocks on the volume that have changed since your last snapshot will be saved.  <span id="line-24"></span><span id="line-25"></span></p><p>Even though the snapshots are saved incrementally, when you delete a snapshot, only the data not needed for any other snapshot is removed. So regardless of which prior snapshots have been deleted, all active snapshots will contain all the information needed to restore the volume. In addition, the time to restore the volume is the same for all snapshots, offering the restore time of full backups with the space savings of incremental. <span id="line-26"></span><span id="line-27"></span></p><p>All in a word, our solutions is local storage + qcow2 image + dependent snapshot + swift. This is like <a rel="noopener noreferrer" href="http://wiki.cloudstack.org/display/RelOps/Local+storage+for+data+volumes" class="wa-ext">cloudstack:local storage for data volumes</a>, but we have incremental snapshot than cloundstack. <span id="line-28"></span><span id="line-29"></span></p><p>The name of the plugin is <em><strong>island</strong></em>. <span id="line-30"></span><span id="line-31"></span><span id="line-32"></span><span id="line-33"></span></p><p>
+</p><h2 id="Rationale">Rationale</h2>
+<span id="line-34"></span><span id="line-35"></span><ul><li>high speed and low latency in local disk I/O <span id="line-36"></span></li><li>point-in-time snapshot <span id="line-37"></span></li><li>incremental snapshot <span id="line-38"></span></li><li>cost reduction from using inexpensive local disks <span id="line-39"></span></li><li>raid 10 in local storage have a better reliability. <span id="line-40"></span></li><li>user create snapshot in A region, he can create volume in B region from the snapshot. <span id="line-41"></span></li><li>the qcow2 image of volume will really created when the volume was attaching. <span id="line-42"></span><span id="line-43"></span></li></ul><p>
+</p><h2 id="Use_cases">Use cases</h2>
+<span id="line-44"></span><span id="line-45"></span><p>
+</p><h3 id="Use_case_1:_Create_volume">Use case 1: Create volume</h3>
+<span id="line-46"></span><span id="line-47"></span><span id="line-48"></span><ol><li>cinder-api create a new volume DB item; <span id="line-49"></span></li><li>island do noting. <span id="line-50"></span><span id="line-51"></span></li></ol><p><em>NOTE</em>: It create the qcow2 image of the volume when the volume is attaching. <span id="line-52"></span><span id="line-53"></span></p><p>
+</p><h3 id="Use_case_2:_Create_volume_from_snapshot">Use case 2: Create volume from snapshot</h3>
+<span id="line-54"></span><span id="line-55"></span><span id="line-56"></span><ol><li>cinder-api create a new volume DB item and set volume['snapshot_id']; <span id="line-57"></span></li><li>island do nothing. <span id="line-58"></span><span id="line-59"></span><span id="line-60"></span></li></ol><p>
+</p><h3 id="Use_case_3:_Delete_volume">Use case 3: Delete volume</h3>
+<span id="line-61"></span><span id="line-62"></span><ol><li>island check the status of snapshots of the volume. <span id="line-63"></span></li><li>cinder-api destroy volume DB item. <span id="line-64"></span><span id="line-65"></span></li></ol><p>
+</p><h3 id="Use_case_4:_Create_snapshot">Use case 4: Create snapshot</h3>
+<span id="line-66"></span><span id="line-67"></span><ol><li>island use qemu monitor command to create snapshot in image; <span id="line-68"></span></li><li>island upload incremental snapshot to swift; <span id="line-69"></span></li><li>island delete old snapshot in image. <span id="line-70"></span><span id="line-71"></span></li></ol><p><em>NOTE</em>: snapshot can be created when the volume state is attached. When the volume is detached, there are not changes in volume, so it don't need to create snapshot. <span id="line-72"></span><span id="line-73"></span></p><p>
+</p><h3 id="Use_case_5:_Delete_snapshot">Use case 5: Delete snapshot</h3>
+<span id="line-74"></span><span id="line-75"></span><ol><li>island delete snapshot in swift.  <span id="line-76"></span><span id="line-77"></span></li></ol><p>
+</p><h3 id="Use_case_6:_Attach_volume">Use case 6: Attach volume</h3>
+<span id="line-78"></span><span id="line-79"></span><ol><li>island create the qcow2 image of the volume. <span id="line-80"></span></li><li>if the volume is new volume, goto (5); <span id="line-81"></span></li><li>if the volume is new volume from snapshot, download the snapshot and write it to the qcow2 image, goto (5); <span id="line-82"></span></li><li>if the volume is old volume, download the last snapshot and write it to the qcow2 image;  <span id="line-83"></span></li><li>update volume['host'] to new host which the instance besides. the volume is attached to the instance. <span id="line-84"></span><span id="line-85"></span><span id="line-86"></span></li></ol><p>
+</p><h3 id="Use_case_7:_Detach_volume">Use case 7: Detach volume</h3>
+<span id="line-87"></span><span id="line-88"></span><ol><li>island create a new snapshot DB item, set snapshot['volume_id'] to the volume. <span id="line-89"></span></li><li>island use qemu monitor command to create snapshot in image; <span id="line-90"></span></li><li>island upload incremental snapshot to swift; <span id="line-91"></span></li><li>island delete the qcow2 image of the volume; <span id="line-92"></span><span id="line-93"></span><span id="line-94"></span><span id="line-95"></span><span id="line-96"></span><span id="line-97"></span></li></ol><p>
+</p><h2 id="Requirements">Requirements</h2>
+<span id="line-98"></span><span id="line-99"></span><p>R1. Support qcow2 image. <span id="line-100"></span><span id="line-101"></span></p><p>R2. Modify qemu-kvm, add tow new monitor command to support point-in-time snapshot when the volume was attached. <span id="line-102"></span><span id="line-103"></span></p><p>R3. Install swift, upload snapshot in qcow2 image to swift. <span id="line-104"></span><span id="line-105"></span></p><p>R4. modify attach_volume API, add <em>host</em> parameter. <span id="line-106"></span><span id="line-107"></span></p><p>
+</p><h2 id="Design_Ideas">Design Ideas</h2>
+<span id="line-108"></span><span id="line-109"></span><p>The qcow2 image format can store all incremental snapshots in one image. Its implementation detail is in <a rel="noopener noreferrer" href="http://people.gnome.org/~markmc/qcow-image-format.html" class="wa-ext">The QCOW2 Image Format</a>. We copy the <em>design idea</em> and use <em>the idea</em> to store all incremental snapshots of a volume in swift. All active snapshots will contain all the information needed to restore the volume. <span id="line-110"></span><span id="line-111"></span><span id="line-112"></span></p><p>Our design is like the follow picture. <span id="line-113"></span><span id="line-114"></span><span id="line-115"></span></p><p><img src="https://web.archive.org/web/2026im_/https://wiki.openstack.org/LocalStorageVolume?action=AttachFile&amp;do=get&amp;target=03-ebs_snapshot2.gif" alt="03-ebs_snapshot2.gif" loading="lazy"> <span id="line-116"></span><span id="line-117"></span><span id="line-118"></span><span id="line-119"></span></p><p>
+</p><h2 id="Pre-requisites">Pre-requisites</h2>
+<span id="line-120"></span><span id="line-121"></span><span id="line-122"></span><p>
+</p><h2 id="Development_Resources">Development Resources</h2>
+<span id="line-123"></span><span id="line-124"></span><span id="line-125"></span><span id="line-126"></span><p>
+</p><h2 id="Work_in_Progress">Work in Progress</h2>
+<span id="line-127"></span><span id="line-128"></span><span id="line-129"></span><span id="line-130"></span><p>
+</p><h2 id="Discussion">Discussion</h2>
+<span id="line-131"></span><span id="line-132"></span><p><hr></p><p> <span id="line-133"></span><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/CategorySpec" class="wa-wb">CategorySpec</a> <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/CategorySpec" class="wa-wb">CategorySpec</a> <span id="line-134"></span><span id="bottom"></span></p></article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Nova/LibVirtVolumeMultipathiSCSI - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / Nova</div>
+<h1 class="wa-title">Nova/LibVirtVolumeMultipathiSCSI</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2022-05-18<span class="wa-sep">|</span><a href="https://web.archive.org/web/20220518100838/https://wiki.openstack.org/wiki/Nova/LibVirtVolumeMultipathiSCSI" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Nova/LibVirtVolumeMultipathiSCSI<span class="wa-sep">|</span>Wiki revision 17076</div>
+<article class="wa-content"><p><br>
+</p>
+<h2><span id="Nova.2FLibVirtVolumeMultipathiSCSI" class="mw-headline">Nova/LibVirtVolumeMultipathiSCSI</span></h2>
+<p><b>Contributor: </b><span class="wa-redlink" title="This page did not exist on the wiki">erikzaadi</span>
+</p>
+<h2><span id="Summary" class="mw-headline">Summary</span></h2>
+<p>Currently iSCSI Volumes are connected in LibVirt as single path devices (<i>/dev/disk/by-path/ip-IP:PORT-iscsi-IQN-lun-X</i>).
+</p><p>Most storage vendors support multipath connections via iSCSI, allowing more robust and faster volumes.
+</p><p>The iSCSI target can be inquired with the 'sendtargets' discovery method which returns all the available iSCSI ports.
+</p><p>The LibvirtISCSIVolumeDriver class should then login to all the discovered iSCSI targets and use multipath to rescan multipath connections.
+</p><p>After that, a new device will be available (usually <i>/dev/dm-X</i>) which will be used as source device in LibVirt instead of <i>/dev/disk/by-path/ip-IP:PORT-iscsi-IQN-lun-X</i>  
+</p><p>The scope of changes intended by this blueprint includes:
+</p>
+<ul><li> Altering nova/virt/libvirt/volume.py:LibvirtISCSIVolumeDriver's behaviour to deal with multipath if installed on the nova-compute node.</li>
+<li> Should still work if multipath isn't installed</li>
+<li> Should work if the storage provider doesn't support multipath. </li></ul>
+<h3><span id="Gerrit_Review:" class="mw-headline">Gerrit Review:</span></h3>
+<p><a rel="noopener noreferrer" href="https://review.openstack.org/17946" class="wa-ext">https://review.openstack.org/17946</a>
+</p>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

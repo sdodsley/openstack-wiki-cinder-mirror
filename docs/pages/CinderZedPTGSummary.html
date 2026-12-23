@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CinderZedPTGSummary - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">CinderZedPTGSummary</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2022-05-25 to 2026-09-01<span class="wa-sep">|</span><a href="https://web.archive.org/web/20220525032944/https://wiki.openstack.org/wiki/CinderZedPTGSummary" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CinderZedPTGSummary<span class="wa-sep">|</span>Wiki revision 180970</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1"><a href="#Tuesday_05_April"><span class="tocnumber">2</span> <span class="toctext">Tuesday 05 April</span></a>
+<ul>
+<li class="toclevel-2"><a href="#recordings"><span class="tocnumber">2.1</span> <span class="toctext">recordings</span></a></li>
+<li class="toclevel-2"><a href="#Release_cadence_discussion:_tick-tock_model"><span class="tocnumber">2.2</span> <span class="toctext">Release cadence discussion: tick-tock model</span></a>
+<ul>
+<li class="toclevel-3"><a href="#conclusions"><span class="tocnumber">2.2.1</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Best_review_practices_doc"><span class="tocnumber">2.3</span> <span class="toctext">Best review practices doc</span></a>
+<ul>
+<li class="toclevel-3"><a href="#conclusions_2"><span class="tocnumber">2.3.1</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Secure_RBAC"><span class="tocnumber">2.4</span> <span class="toctext">Secure RBAC</span></a>
+<ul>
+<li class="toclevel-3"><a href="#conclusions_3"><span class="tocnumber">2.4.1</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#More_.22Cloudy.22_like_actions_for_Cinder"><span class="tocnumber">2.5</span> <span class="toctext">More "Cloudy" like actions for Cinder</span></a>
+<ul>
+<li class="toclevel-3"><a href="#conclusions_4"><span class="tocnumber">2.5.1</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Unifying_and_fixing_of_Capacity_factors_calculations_and_reporting"><span class="tocnumber">2.6</span> <span class="toctext">Unifying and fixing of Capacity factors calculations and reporting</span></a>
+<ul>
+<li class="toclevel-3"><a href="#conclusions_5"><span class="tocnumber">2.6.1</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Volume_affinity.2Fanti-affinity_issues"><span class="tocnumber">2.7</span> <span class="toctext">Volume affinity/anti-affinity issues</span></a>
+<ul>
+<li class="toclevel-3"><a href="#conclusions_6"><span class="tocnumber">2.7.1</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Wednesday_06_April"><span class="tocnumber">3</span> <span class="toctext">Wednesday 06 April</span></a>
+<ul>
+<li class="toclevel-2"><a href="#recordings_2"><span class="tocnumber">3.1</span> <span class="toctext">recordings</span></a></li>
+<li class="toclevel-2"><a href="#For_Driver_Maintainers:_How_Cinder_.28the_project.29_Works"><span class="tocnumber">3.2</span> <span class="toctext">For Driver Maintainers: How Cinder (the project) Works</span></a></li>
+<li class="toclevel-2"><a href="#Documenting_the_Driver_Interface"><span class="tocnumber">3.3</span> <span class="toctext">Documenting the Driver Interface</span></a>
+<ul>
+<li class="toclevel-3"><a href="#conclusions_7"><span class="tocnumber">3.3.1</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Third-party_CI:_testing"><span class="tocnumber">3.4</span> <span class="toctext">Third-party CI: testing</span></a>
+<ul>
+<li class="toclevel-3"><a href="#conclusions_8"><span class="tocnumber">3.4.1</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Third-party_CI:_infrastructure"><span class="tocnumber">3.5</span> <span class="toctext">Third-party CI: infrastructure</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Thursday_07_April"><span class="tocnumber">4</span> <span class="toctext">Thursday 07 April</span></a>
+<ul>
+<li class="toclevel-2"><a href="#recordings_3"><span class="tocnumber">4.1</span> <span class="toctext">recordings</span></a></li>
+<li class="toclevel-2"><a href="#Status_update_on_the_Quota_fix_effort"><span class="tocnumber">4.2</span> <span class="toctext">Status update on the Quota fix effort</span></a>
+<ul>
+<li class="toclevel-3"><a href="#conclusions_9"><span class="tocnumber">4.2.1</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#NetApp_ONTAP_-_migration_from_ZAPI_to_REST_API"><span class="tocnumber">4.3</span> <span class="toctext">NetApp ONTAP - migration from ZAPI to REST API</span></a>
+<ul>
+<li class="toclevel-3"><a href="#conclusions_10"><span class="tocnumber">4.3.1</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Update_on_Image_Encryption"><span class="tocnumber">4.4</span> <span class="toctext">Update on Image Encryption</span></a>
+<ul>
+<li class="toclevel-3"><a href="#conclusions_11"><span class="tocnumber">4.4.1</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Restoring_from_cinder_backups_create_thick_volumes_instead_of_thin"><span class="tocnumber">4.5</span> <span class="toctext">Restoring from cinder backups create thick volumes instead of thin</span></a>
+<ul>
+<li class="toclevel-3"><a href="#conclusions_12"><span class="tocnumber">4.5.1</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Cross_Project_with_Manila_team"><span class="tocnumber">4.6</span> <span class="toctext">Cross Project with Manila team</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Devstack-plugin-ceph_changes"><span class="tocnumber">4.6.1</span> <span class="toctext">Devstack-plugin-ceph changes</span></a></li>
+<li class="toclevel-3"><a href="#conclusions_13"><span class="tocnumber">4.6.2</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Cross_project_with_Glance"><span class="tocnumber">4.7</span> <span class="toctext">Cross project with Glance</span></a>
+<ul>
+<li class="toclevel-3"><a href="#New_API_to_expose_location_information"><span class="tocnumber">4.7.1</span> <span class="toctext">New API to expose location information</span></a></li>
+<li class="toclevel-3"><a href="#conclusions_14"><span class="tocnumber">4.7.2</span> <span class="toctext">conclusions</span></a></li>
+<li class="toclevel-3"><a href="#Clone_v2:_RBD_deferred_deletion"><span class="tocnumber">4.7.3</span> <span class="toctext">Clone v2: RBD deferred deletion</span></a></li>
+<li class="toclevel-3"><a href="#conclusions_15"><span class="tocnumber">4.7.4</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Friday_08_April"><span class="tocnumber">5</span> <span class="toctext">Friday 08 April</span></a>
+<ul>
+<li class="toclevel-2"><a href="#recordings_4"><span class="tocnumber">5.1</span> <span class="toctext">recordings</span></a></li>
+<li class="toclevel-2"><a href="#FIPS"><span class="tocnumber">5.2</span> <span class="toctext">FIPS</span></a>
+<ul>
+<li class="toclevel-3"><a href="#conclusions_16"><span class="tocnumber">5.2.1</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#implement_a_force-delete-from-db_command"><span class="tocnumber">5.3</span> <span class="toctext">implement a force-delete-from-db command</span></a>
+<ul>
+<li class="toclevel-3"><a href="#conclusions_17"><span class="tocnumber">5.3.1</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Reporting_of_storage_protocol"><span class="tocnumber">5.4</span> <span class="toctext">Reporting of storage_protocol</span></a>
+<ul>
+<li class="toclevel-3"><a href="#conclusions_18"><span class="tocnumber">5.4.1</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#NVMe-oF_efforts"><span class="tocnumber">5.5</span> <span class="toctext">NVMe-oF efforts</span></a>
+<ul>
+<li class="toclevel-3"><a href="#conclusions_19"><span class="tocnumber">5.5.1</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#os-brick_rootwrap_config"><span class="tocnumber">5.6</span> <span class="toctext">os-brick rootwrap config</span></a>
+<ul>
+<li class="toclevel-3"><a href="#conclusions_20"><span class="tocnumber">5.6.1</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Bugs_found_with_glance_backed_by_cinder_.28with_multiattach.29_at_high_concurrency"><span class="tocnumber">5.7</span> <span class="toctext">Bugs found with glance backed by cinder (with multiattach) at high concurrency</span></a>
+<ul>
+<li class="toclevel-3"><a href="#conclusions_21"><span class="tocnumber">5.7.1</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#CI_undeleted_Tempest_artifacts"><span class="tocnumber">5.8</span> <span class="toctext">CI undeleted Tempest artifacts</span></a>
+<ul>
+<li class="toclevel-3"><a href="#conclusions_22"><span class="tocnumber">5.8.1</span> <span class="toctext">conclusions</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h3><span id="Introduction" class="mw-headline">Introduction</span></h3>
+<p>The fifth virtual PTG for the Zed cycle of Cinder was conducted from Tuesday, 5th April, 2022 to Friday, 8th April, 2022, 4 hours each day (1300-1700 UTC). This page will provide a summary of all the topics discussed throughout the PTG.
+</p>
+<div><div><div><a href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/File:Screenshot_from_2022-04-06_21-44-39.png"><img src="https://web.archive.org/web/2026im_/https://wiki.openstack.org/w/images/2/2f/Screenshot_from_2022-04-06_21-44-39.png" alt="" loading="lazy" width="1117" height="484"></a>  <div>Cinder Zed Virtual PTG 06 April, 2022</div></div></div></div>
+<p>This document aims to give a summary of each session.  More context is available on the cinder Zed PTG etherpad:
+</p>
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/zed-ptg-cinder" class="wa-ext">https://etherpad.opendev.org/p/zed-ptg-cinder</a></li></ul>
+<p><br>
+The sessions were recorded, so to get all the details of any discussion, you can watch/listen to the recording.  Links to the recordings are located at appropriate places below.
+</p>
+<h2><span id="Tuesday_05_April" class="mw-headline">Tuesday 05 April</span></h2>
+<h3><span id="recordings" class="mw-headline">recordings</span></h3>
+<ul><li> <a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=OuSv_lu2PZc" class="wa-ext">https://www.youtube.com/watch?v=OuSv_lu2PZc</a></li>
+<li> <a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=6yuOlGckkGE" class="wa-ext">https://www.youtube.com/watch?v=6yuOlGckkGE</a></li></ul>
+<p><br>
+For the benefit of people who haven't attended, this is the way the cinder team works at the PTG:
+</p>
+<ul><li> sessions are recorded</li>
+<li> please sign in on the "Attendees" section of this etherpad for each day</li>
+<li> all notes, questions, etc. happen in the etherpad; try to remember to preface your comment with your irc nick</li>
+<li> anyone present can comment or ask questions in the etherpad</li>
+<li> also, anyone present should feel free to ask questions or make comments during any of the discussions</li>
+<li> we discuss topics in the order listed in the etherpad, making adjustments as we go for sessions that run longer or shorter</li>
+<li> we stick to the scheduled times for cross-project sessions, but for everything else we are flexible</li></ul>
+<h3><span id="Release_cadence_discussion:_tick-tock_model" class="mw-headline">Release cadence discussion: tick-tock model</span></h3>
+<p><a rel="noopener noreferrer" href="https://governance.openstack.org/tc/resolutions/20220210-release-cadence-adjustment.html" class="wa-ext">https://governance.openstack.org/tc/resolutions/20220210-release-cadence-adjustment.html</a>
+</p><p>There was a PTL-TC session about this on 4th April, 2022 (Monday) and the following points were discussed:
+</p>
+<ul><li> This only affects the upgrade path and not the release model which remains same (i.e. 6 months)</li>
+<li> It proposes a tick-tock release model where if a release is tick, the subsequent release will be tock and so on</li>
+<li> This new effort provides the ability to upgrade from tick-&gt;tick release (skipping one release) but we cannot upgrade (directly) from tock-&gt; tock release</li>
+<li> There is a job in place, grenade-skip-level, that will run on tick releases and check upgrade from tick-&gt; tick release (or N-2 to N release)</li></ul>
+<p><br>
+There's a patch up by Gorka documenting the impact of the new release cadence on Cinder and it requires changes based on the discussion at PTG about the following points:
+Patch: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/830283" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/830283</a>
+</p>
+<ul><li> removal of configuration option</li>
+<li> deprecating or removing a driver</li>
+<li> Python version support</li>
+<li> Backports (works the same way)</li>
+<li> New deprecation policy (deprecation policy in the project team guide: <a rel="noopener noreferrer" href="https://docs.openstack.org/project-team-guide/deprecation.html" class="wa-ext">https://docs.openstack.org/project-team-guide/deprecation.html</a>)</li></ul>
+<p><br>
+There will be a 2 cycle deprecation process which we can see with the following example, Suppose we have a config option "cinder_option_foo" deprecated in AA (tick), we need to continue the deprecation process in BB (tock), then we can remove that option in CC (tick + 1).
+</p>
+<h4><span id="conclusions" class="mw-headline">conclusions</span></h4>
+<ol><li>action: geguileo to update the patch with the current discussion points</li></ol>
+<h3><span id="Best_review_practices_doc" class="mw-headline">Best review practices doc</span></h3>
+<p>whoami-rajat is working on putting together a review doc that would help new reviewers to efficiently review changes hence increasing the quality of review.
+link: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/834448" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/834448</a>
+The discussion had a great point that should be mentioned in the review doc regarding a reviewer doesn't have to review everything but mentioning what they reviewed
+would benefit the other reviewers a lot. Eg: If someone reviewed the releasenote, it saves other reviewers time looking at the releasenote.
+Also there is a suggestion regarding adding the tick/tock release cadence specific review points.
+</p>
+<h4><span id="conclusions_2" class="mw-headline">conclusions</span></h4>
+<ol><li>action: whoami-rajat to update the review doc with the suggested points</li></ol>
+<h3><span id="Secure_RBAC" class="mw-headline">Secure RBAC</span></h3>
+<p>We made the project ID optional in the url to support the system scope use case with the plan to expand scopes from project level to system level in Zed. System level personas will deal with system level resources that are not project specific, Eg: host information. We also have to take into account mixed personas for some resources like volume type is a system level resource but acts at project level if it is private and also needs to be listed by project members to create resources like volumes.
+</p><p>The community goal is divided into different phases and the goals for every phase are defined as follows:
+</p>
+<ul><li> Phase 1: project scope support -- COMPLETED</li>
+<li> Phase 2: project manager and service role</li>
+<li> Phase 3: (in AA) implement system-member and system-reader personas</li></ul>
+<p>The two new roles i.e. manager and service are intended to serve some use cases as follows:
+</p>
+<ul><li> Manager: It will have more authority than members but less authority than an admin. Currently, it is useful for set default volume type for a project.</li>
+<li> Service: useful for service to service interaction. Eg: currently we requires an admin token for cinder-nova interaction that makes a service like cinder to be able to do anything in nova as an admin.</li></ul>
+<p>There were doubts regarding resource filtering which we can propose as extend work item to the current SRBAC goal. Currently our resource filtering has same functional structure i.e. if it doesn't work for non-admins then it doesn't work for admins either.
+There was another concern regarding attribute level granularity. Eg: the host field in the volume show response is a system scope entity which should be not be returned with a project scoped token response.
+</p>
+<h4><span id="conclusions_3" class="mw-headline">conclusions</span></h4>
+<ol><li>action: rosmaita to update policy matrix</li>
+<li>action: consider attributes (system level like host) associated to personas (for show, list, filtering...)</li></ol>
+<h3><span id="More_.22Cloudy.22_like_actions_for_Cinder" class="mw-headline">More "Cloudy" like actions for Cinder</span></h3>
+<p>Walt discussed that certain cases should automatically be handled by the cinder.
+</p><p>1) Certain actions should also invoke an automatic migration due to space limitations. For example, when there are multiple pools against the same backend and a user wants to extend a volume.  If the volume doesn't fit on it's existing pool, but there is space for it on another pool on the same backend. There is a concern that If moving between pools take considerably long time then it would not be good that the operation takes that amount of time then we have the following points to consider:
+</p>
+<ul><li> moving between pools with dd will not be efficient</li>
+<li> A user message could be useful in this case</li>
+<li> Some backends (like RBD) backend can do this efficiently</li>
+<li> would be better if we have a generic mechanism + efficient way in the driver to do it</li></ul>
+<p>There was a concern regarding a lot of concurrent migration happening due to this at the same time causing performance issue but we currently do that while migrating volumes and it works fine.
+There was also a suggestion to not migrate the original volume if it's a large one and rather migrate a smaller sized volume to free up the space required to extend but there are a lot of things to consider in this case, major being that the other volume might belong to another project and any failure during the operation might corrupt the other volume as well.
+</p><p>2) Backups, sometimes induce a snap of the volume.  Snaps require living on the same pool as the original volume as the original volume. An optimization to this is the volume drivers can say whether they want to use snapshots or clones, depending on what's best for them. The driver can report if it will require the full space for a temp resource or not, if it requires it, it will go through the scheduler to check for free space, in the other case we will just proceed with the efficient cloning.
+</p>
+<h4><span id="conclusions_4" class="mw-headline">conclusions</span></h4>
+<ol><li>action: Walt to write a spec describing the design and working of it</li></ol>
+<h3><span id="Unifying_and_fixing_of_Capacity_factors_calculations_and_reporting" class="mw-headline">Unifying and fixing of Capacity factors calculations and reporting</span></h3>
+<p>There are some inconsistencies with our scheduler stats like the allocated_capacity_gb is created by the volume manger to let the scheduler know what cinder has already allocated against a backend/pool, this value isn't being updated for migrations. This value can go negative because the init_host calculations only account for in-use and available currently. Patch: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/826510" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/826510</a>
+</p><p>Also we've an issue where there are a few places in Cinder that try and calculate the virtual free space for a pool but the problem is the Capacity filter and Capacity weigher do it differently.
+Patch: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/831247" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/831247</a>
+</p><p>The backend's stats may show that there is lots of space free/available, but cinder's view might be different due to:
+</p>
+<ul><li> reserved_percentage</li>
+<li> thin vs. thick provisioning</li>
+<li> lazy volume creation (space unused until volume is actually created) </li>
+<li> max_over_subscription_ratio</li></ul>
+<p>These calculations needs to be corrected so the operators have the accurate idea which backends are low on space and requires attention and we don't face resource creation failures even though when there is available space in the backend.
+</p>
+<h4><span id="conclusions_5" class="mw-headline">conclusions</span></h4>
+<ol><li>action: review the patches proposed by Walt</li></ol>
+<h3><span id="Volume_affinity.2Fanti-affinity_issues" class="mw-headline">Volume affinity/anti-affinity issues</span></h3>
+<p>We have the affinity filters but affinity is kept in check while creating volumes but not when migrating them. One way to handle this is we can preserve the scheduler hint (for affinity/anti-affinity) for later operations on the volume.
+There are a lot of things to consider with this approach:
+</p>
+<ul><li> What happens if the original volume (we kept affinity from) is deleted/migrated?</li>
+<li> Should we keep it as a UUID or host?</li>
+<li> Should we consider the scheduler hint only for the volume create operation or preserve it for all the operation for the rest of the life of that volume?</li>
+<li> How to go about the design -- should we store it in the metadata or create a separate table to store the volume UUIDs provided for affinity/anti-affinity</li>
+<li> What to do about when this requires cascade operations, should we move a lot of resources during the operation maintaining the affinity/anti-affinity?</li>
+<li> Need to also think about cases like backup/restore, when replication is enabled</li></ul>
+<h4><span id="conclusions_6" class="mw-headline">conclusions</span></h4>
+<ol><li>action: define in our docs that we only honor hints on creation</li>
+<li>action: ask Nova team if they have already solved this problem. Nova has a spec up for a similar case: <a rel="noopener noreferrer" href="https://specs.openstack.org/openstack/nova-specs/specs/rocky/implemented/complex-anti-affinity-policies.html" class="wa-ext">https://specs.openstack.org/openstack/nova-specs/specs/rocky/implemented/complex-anti-affinity-policies.html</a></li>
+<li>action: continue discussion in upcoming meetings and collect the points gathered in a spec</li></ol>
+<h2><span id="Wednesday_06_April" class="mw-headline">Wednesday 06 April</span></h2>
+<h3><span id="recordings_2" class="mw-headline">recordings</span></h3>
+<p>&lt;Placeholder for recordings when they're available&gt;
+</p>
+<h3><span id="For_Driver_Maintainers:_How_Cinder_.28the_project.29_Works" class="mw-headline">For Driver Maintainers: How Cinder (the project) Works</span></h3>
+<p>Brian provided a quick overview of Cinder's software development cycle, when key deadlines occur in each cycle, the difference between features and bugfixes, when bugfixes are backportable, things you can do to make sure your patches are ready for review, where key information about the project is located, etc.
+</p><p>link: <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/how-cinder-works" class="wa-ext">https://etherpad.opendev.org/p/how-cinder-works</a>
+</p>
+<h3><span id="Documenting_the_Driver_Interface" class="mw-headline">Documenting the Driver Interface</span></h3>
+<p>During this session, the team reviewed documentation patches for the driver interface class which was a pending item from last PTG. We got valuable feedback and we are planning to do it again to get these type of changes in.
+Patches to review:
+</p>
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/815659" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/815659</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/815660" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/815660</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/836769" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/836769</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/836804" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/836804</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/836822" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/836822</a></li></ul>
+<h4><span id="conclusions_7" class="mw-headline">conclusions</span></h4>
+<ol><li>action: do the review session again and review current patches</li></ol>
+<h3><span id="Third-party_CI:_testing" class="mw-headline">Third-party CI: testing</span></h3>
+<p>We found out that most of our third party CI drivers are not testing encryption. A fixed key should be enough to test it. Later this discussion was generalized to what should be tested in third party CI and following is the list:
+</p>
+<ul><li> compute API -- attachments, bfv</li>
+<li> volume API</li>
+<li> image API -- glance configured to use cinder as the backend (nice to have but not required)</li>
+<li> scenario tests</li>
+<li> cinder-tempest-plugin</li></ul>
+<p>A suggestion is a python script tool would be helpful to check what the CI promises and which tests are running in tempest (tool will check in tempest.conf and cinder.conf) for which we need to force 3rd party CI systems to store things in a specific location.
+</p><p>upstream tempest tests: <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/cinder-community-CI-tests" class="wa-ext">https://etherpad.opendev.org/p/cinder-community-CI-tests</a>
+example downstream tempest tests: <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/cinder-3rd-party-CI-tests-rh" class="wa-ext">https://etherpad.opendev.org/p/cinder-3rd-party-CI-tests-rh</a>
+</p>
+<h4><span id="conclusions_8" class="mw-headline">conclusions</span></h4>
+<ol><li>action add the current discussion points in the third party CI document</li>
+<li>action list of desired tests for comments</li></ol>
+<h3><span id="Third-party_CI:_infrastructure" class="mw-headline">Third-party CI: infrastructure</span></h3>
+<p>NetApp team provided a great presentation on Software Factory.
+</p><p>Presentation link: <a rel="noopener noreferrer" href="https://www.slideshare.net/secret/KiprJ3Zh4nUAIH" class="wa-ext">https://www.slideshare.net/secret/KiprJ3Zh4nUAIH</a>
+</p>
+<h2><span id="Thursday_07_April" class="mw-headline">Thursday 07 April</span></h2>
+<h3><span id="recordings_3" class="mw-headline">recordings</span></h3>
+<p>&lt;Placeholder for recordings when they're available&gt;
+</p>
+<h3><span id="Status_update_on_the_Quota_fix_effort" class="mw-headline">Status update on the Quota fix effort</span></h3>
+<p>Gorka did a presentation on the new quota system and provided options to choose which system we would like in cinder.
+</p><p>Link to presentation: <a rel="noopener noreferrer" href="https://www.slideshare.net/gorkagimeno/fixing-cinder-quotas-update" class="wa-ext">https://www.slideshare.net/gorkagimeno/fixing-cinder-quotas-update</a>
+</p><p>The team was in agreement that we want both drivers: counting &amp; mixed mode and the following points were discussed:
+</p>
+<ul><li> We understand that this increases the code to be maintained and we are ok with it</li>
+<li> We don't want a system to find that the performance is BAD and be stuck on that release until we release the more efficient driver</li>
+<li> It's acceptable to implement the 2 drivers in 2 different releases, First the counting one</li></ul>
+<p>We need to add release note mentioning the potential performance problem for large projects and that they may want to skip a release
+</p>
+<h4><span id="conclusions_9" class="mw-headline">conclusions</span></h4>
+<ol><li>action: Gorka to repropose the spec for dynamic resource counting + try to implement the mix quota system (if it goes into same release else next release) with a single spec</li></ol>
+<h3><span id="NetApp_ONTAP_-_migration_from_ZAPI_to_REST_API" class="mw-headline">NetApp ONTAP - migration from ZAPI to REST API</span></h3>
+<p>NetApp team presented the solution proposed to make the migration from ZAPI to REST API.
+We discussed the possibility to backport this feature to older releases to ensure the customers will not have problems on future NetApp ONTAP versions that will not support ZAPI calls
+</p><p>link: <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/zed-ptg-netapp-rest-migration" class="wa-ext">https://etherpad.opendev.org/p/zed-ptg-netapp-rest-migration</a>
+</p><p>Presentation link: <a rel="noopener noreferrer" href="https://www.slideshare.net/Nahim4/2022netappzedptgpdf" class="wa-ext">https://www.slideshare.net/Nahim4/2022netappzedptgpdf</a>
+</p><p>There was a concern regarding we need to provide backward compatibility when Customers using a particular version of OpenStack but not upgrading ONTAP cluster. For this we can keep ZAPI calls for long and have a config option for customers to opt in to the REST API interface or ZAPI one
+</p><p>Backporting discussion:
+</p>
+<ul><li> Trains doesn't seem to be an option</li>
+<li> Reasons that backporting seems reasonable:
+<ul><li> It's not a NEW feature that users will have/be able to see</li>
+<li> It's a feature today (that backend supports both protocols) but next year this will be a bug (OSP won't work with a newly bought system that comes with the latest firmware version).</li></ul></li></ul>
+<p>We had a opposition regarding the backport reasoning:
+</p>
+<ul><li> OpenStack version should say which storage system versions are supported</li>
+<li> e0ne made an analogy with Operating System versions and OpenStack: each OpenStack release is tied to particular versions of supported operating systems and python runtimes for example, <a rel="noopener noreferrer" href="https://governance.openstack.org/tc/reference/runtimes/wallaby.html" class="wa-ext">https://governance.openstack.org/tc/reference/runtimes/wallaby.html</a>
+<ul><li> should take a similar approach with what vendor backend software versions are supported</li>
+<li> don't necessarily need a list of versions published with each OpenStack release, but it is a good guideline for the cinder-stable-maint team to take into account when looking at backports</li>
+<li> we have already done this with Ceph: <a rel="noopener noreferrer" href="https://docs.openstack.org/cinder/latest/configuration/block-storage/drivers/ceph-rbd-volume-driver.html" class="wa-ext">https://docs.openstack.org/cinder/latest/configuration/block-storage/drivers/ceph-rbd-volume-driver.html</a></li></ul></li></ul>
+<h4><span id="conclusions_10" class="mw-headline">conclusions</span></h4>
+<ol><li>action: voting on the last IRC meeting of April (Video) to backport till the Wallaby backport</li></ol>
+<h3><span id="Update_on_Image_Encryption" class="mw-headline">Update on Image Encryption</span></h3>
+<p>We are still waiting for Barbican to implement secret consumers which Prevents from deleting secrets accidentally.
+Alan has a concern that if barbican has multiple consumers then they need to be from same users and projects
+</p>
+<ul><li> ACLs should help in this case</li>
+<li> If you're using an encrypted volume, cinder might allow you to have ownership of it but barbican may not</li></ul>
+<h4><span id="conclusions_11" class="mw-headline">conclusions</span></h4>
+<ol><li>action: Luzi to repropose the cinder spec for Zed</li></ol>
+<h3><span id="Restoring_from_cinder_backups_create_thick_volumes_instead_of_thin" class="mw-headline">Restoring from cinder backups create thick volumes instead of thin</span></h3>
+<p>Gorka explained the problem statement is when we do migration from thin -&gt; thin, it stays thin -- dd is smart enough to do it (if you ask it to) but when doing backup it stays thin but when restoring, it is a thin volume which behaves like a thick volume (because all gaps are filled and takes full space of the volume).
+</p><p>There was a suggestion that SCSI has commands to only read allocated blocks but not sure if it exists.
+Eric suggested that we can do this simply by reading 0 sized blocks but not write them and write other blocks.
+Gorka has concern if the 0 sized block is valid and we want to write it.  Example of storage that doesn't return Zeroes:
+</p>
+<ul><li> There are different types of TRIM defined by SATA Words 69 and 169 returned from an ATA IDENTIFY DEVICE command: 
+<ul><li> Non-deterministic TRIM: Each read command to the logical block address (LBA) after a TRIM may return different data.</li>
+<li> Deterministic TRIM (DRAT): All read commands to the LBA after a TRIM shall return the same data, or become determinate.</li>
+<li> Deterministic Read Zero after TRIM (RZAT): All read commands to the LBA after a TRIM shall return zero.</li></ul></li></ul>
+<p>Further supporting the point of skipping zero blocks is a concern:
+</p>
+<ul><li> SCSI thin HAS to return zeroes as per specs with UNMAPed  blocks.</li>
+<li> SCSI will also do it on thick if it has LBPRZ set</li>
+<li> NVMe seems to be the same with DEALLOCATEd blocks</li></ul>
+<h4><span id="conclusions_12" class="mw-headline">conclusions</span></h4>
+<ul><li> action discuss this again if anyone is interested in taking this up
+<ul><li> what's the deadline? - see spec deadline for e.g. Zed</li></ul></li>
+<li> action find the current cinder code that is currently doing this
+<ul><li> dd conv=sparse</li>
+<li> qemu-img convert (-S defaults to 4k)</li></ul></li>
+<li> When writing back we have to be CAREFUL:
+<ul><li> If it's an existing volume we cannot just skip a specific location (since it could have data)</li></ul></li>
+<li> action Zaitcev to take a look and report - for sure before next PTG, hopefully in a month!</li>
+<li> action look for places where rbd sparsify is useful</li></ul>
+<h3><span id="Cross_Project_with_Manila_team" class="mw-headline">Cross Project with Manila team</span></h3>
+<h4><span id="Devstack-plugin-ceph_changes" class="mw-headline">Devstack-plugin-ceph changes</span></h4>
+<p>Manila team explained that we're switching to cephadm to install/deploy the ceph cluster.
+Link to patch: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/devstack-plugin-ceph/+/826484" class="wa-ext">https://review.opendev.org/c/openstack/devstack-plugin-ceph/+/826484</a>
+</p>
+<ul><li> DNM patch which switches the deployment to cephadm for all services
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/devstack-plugin-ceph/+/834223" class="wa-ext">https://review.opendev.org/c/openstack/devstack-plugin-ceph/+/834223</a></li></ul></li>
+<li> Cinder change to not create backup pool when cephadm is used (since it's created automatically)
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/devstack/+/834269" class="wa-ext">https://review.opendev.org/c/openstack/devstack/+/834269</a></li></ul></li></ul>
+<ul><li> Failures are seen where we are occasionally losing connection to the database in c-vol logs
+<ul><li> <a rel="noopener noreferrer" href="https://zuul.opendev.org/t/openstack/build/aa1f3d81f4bd437ab938d2ada5eadb75/log/controller/logs/screen-c-vol.txt#1308-1371" class="wa-ext">https://zuul.opendev.org/t/openstack/build/aa1f3d81f4bd437ab938d2ada5eadb75/log/controller/logs/screen-c-vol.txt#1308-1371</a></li>
+<li> we may need a different node sizing for the devstack vm</li></ul></li></ul>
+<h4><span id="conclusions_13" class="mw-headline">conclusions</span></h4>
+<ul><li> action: Test with centos as the devstack host, manila "service" image</li>
+<li> action: Split CI changes into different test sets which focus on different services?
+<ul><li> not possible with the integrated jobs (we could run less tests and triage failures some at a time)</li></ul></li>
+<li> Turn on cephadm based deployment in the multi-node job: <a rel="noopener noreferrer" href="https://github.com/openstack/devstack-plugin-ceph/blob/b0418e177f6d6059063dd1da2e1a3d228b83b309/.zuul.yaml#L92" class="wa-ext">https://github.com/openstack/devstack-plugin-ceph/blob/b0418e177f6d6059063dd1da2e1a3d228b83b309/.zuul.yaml#L92</a></li></ul>
+<h3><span id="Cross_project_with_Glance" class="mw-headline">Cross project with Glance</span></h3>
+<h4><span id="New_API_to_expose_location_information" class="mw-headline">New API to expose location information</span></h4>
+<p>We have OSSN-0065 describing the security risk of enabling ``show_multiple_locations`` option but this is required for cinder to perform certain optimizations when creating a volume from image  (in case of cinder and RBD store). The proposal is to create a new admin only API to provide the location of image and avoid dependency on the config options.
+</p><p>We discussed that the OSSN is still valid and we looked at possible solutions to tackle it:
+</p>
+<ul><li> Create a new locations API and access it via a config group section in cinder.conf for cinder-glance interaction (currently we use it for cinder-nova interaction)</li>
+<li> use service role -- when keystone implements it</li>
+<li> nova might have an internal endpoint to expose for other services to use i.e. a different endpoint listed in keystone</li></ul>
+<h4><span id="conclusions_14" class="mw-headline">conclusions</span></h4>
+<ol><li>action: write a spec describing the current API design for the new locations API (alternative: nova's approach of using alternative endpoint and service role/token as well)</li></ol>
+<h4><span id="Clone_v2:_RBD_deferred_deletion" class="mw-headline">Clone v2: RBD deferred deletion</span></h4>
+<p>Recently cinder has utilized Ceph clone v2 support for its RBD backend, since then if you attempt to delete an image from glance that has a dependent volume, all future uses of that image will fail in error state. Despite the fact that image itself is still inside of Ceph/Glance. This issue is reproducible if you are using ceph client version greater than 'luminous'.
+</p><p>The idea is to implement deferred deletion for glance which will require us to first do the cinder work -- fix all cases of dependencies (volume-&gt;snapshot-&gt;volume) where we end up not being able to delete a particular resource independently of others.
+The issue can be seen in the following scenarios:
+</p>
+<ul><li> Creating bootable volume from image causes this issue RBD store (glance) -&gt; RBD backend (cinder) (cinder volume depends on glance image)</li>
+<li> new feature of glance/cinder to optimize volume upload to image will cause this issue for glance as well</li></ul>
+<p><br>
+RBD clone v2 doesn't solve all issues we're facing and needs more work. Currently in cinder we use RBD flatten operation to break dependency chains (after a certain depth) which is still in WIP. The current approach is to fix issues in cinder and apply the same approach in glance.
+</p><p>Currently we are not able to delete glance images that have a volume dependent on it which need to fix it where one option is to flatten when we want to delete the glance image.
+</p>
+<h4><span id="conclusions_15" class="mw-headline">conclusions</span></h4>
+<ul><li> action fix things on cinder side and see how we can fix glance using the same techniques (also document it since customers face these issues all the time)
+<ul><li> Eric from cinder team and Abhishek from glance team will be driving this effort.</li></ul></li></ul>
+<h2><span id="Friday_08_April" class="mw-headline">Friday 08 April</span></h2>
+<h3><span id="recordings_4" class="mw-headline">recordings</span></h3>
+<p>&lt;Placeholder for recordings when they're available&gt;
+</p>
+<h3><span id="FIPS" class="mw-headline">FIPS</span></h3>
+<p>Ade Lee is working on new FIPS jobs which run our current job tests with FIPS enabled.
+Link: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/790535" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/790535</a>
+</p><p>We discussed that the patch is adding a lot of jobs and which ones we wanted to keep:
+</p>
+<ul><li> openstack-tox-functional-py36-fips job is not required</li>
+<li> cinder-plugin-ceph-tempest-mn-aa-fips -- the original job is not stable but if this one stays stable, we can have it</li>
+<li> tempest-integrated-storage-fips -- not required since lvm-lio-barbican already tests this</li>
+<li> devstack-plugin-nfs-tempest-full-fips -- doubts if this is required or not
+<ul><li> FIPS goal is to have as much coverage as possible but if team thinks it doesn't add much value then we can skip it</li>
+<li> would be good to have for the future NFS encryption work</li></ul></li>
+<li> cinder-tempest-lvm-multibackend-fips -- not required</li>
+<li> ceph <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/devstack-plugin-ceph/+/826484" class="wa-ext">https://review.opendev.org/c/openstack/devstack-plugin-ceph/+/826484</a> +  (example on how to enable it) <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/devstack-plugin-ceph/+/834223" class="wa-ext">https://review.opendev.org/c/openstack/devstack-plugin-ceph/+/834223</a></li></ul>
+<p><br>
+We saw failures in test_boot_cloned_encrypted_volume tests. Gorka has a patch that should fix this.
+</p><p>Failure: <a rel="noopener noreferrer" href="https://zuul.opendev.org/t/openstack/build/27cc72c64e9f405098cebe0e29f3c39f" class="wa-ext">https://zuul.opendev.org/t/openstack/build/27cc72c64e9f405098cebe0e29f3c39f</a>
+</p><p>Fix: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/os-brick/+/836391" class="wa-ext">https://review.opendev.org/c/openstack/os-brick/+/836391</a>
+</p><p>We also discussed FIPS testing in 3rd party jobs for which we need to encourage vendors to test their CIs with FIPS. The problem here is not all third party CI (or maybe none) run on CentOS so will discuss again when we have ubuntu support available.
+</p>
+<h4><span id="conclusions_16" class="mw-headline">conclusions</span></h4>
+<ol><li>action: alee to update the current set of FIPS job as per the discussion</li></ol>
+<h3><span id="implement_a_force-delete-from-db_command" class="mw-headline">implement a force-delete-from-db command</span></h3>
+<p>The problem here is if a backend goes dead, we cannot delete it and its stuck volumes, because we cannot talk to it. Currently users directly run mysql commands in DB which is dangerous.
+There is a patch with the approach to add a cinder-manage command to fix this but it's probably not a good idea because:
+</p>
+<ul><li> it's hard to use in a deployment as we've go to that particular node to run it</li>
+<li> not better maintained</li></ul>
+<p>Another suggestion is to add an API flag to cinder manage/unmanage command. unmanage removes the volume from DB but doesn't actually remove it from backend which is a good choice for this case but we have to consider case when volumes are part of a group.
+</p><p>We also have the concern that this won't be a good UX since we've to go resource by resource to do this. We should be able to remove all resources from DB for a particular backend. Also non-admins users can't see the host/backend but this is mostly an admin operation.
+</p>
+<h4><span id="conclusions_17" class="mw-headline">conclusions</span></h4>
+<ol><li>action Eric to write a spec for this</li></ol>
+<h3><span id="Reporting_of_storage_protocol" class="mw-headline">Reporting of storage_protocol</span></h3>
+<p>Currently there are inconsistencies in drivers that use the same protocol like:
+</p>
+<ul><li> NFS, nfs</li>
+<li> NVMeOF, NVMe-oF, nvmeof</li>
+<li> 'fibre_channel' vs 'FC'
+<ul><li> cinder/volume/drivers/ibm/ibm_storage/__init__.py</li></ul></li></ul>
+<p>The proposed solution is to handle this via a tuple where we will return in the following format (old_type, new_format)
+</p><p>Patch: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/836069" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/836069</a>
+</p><p>There was a concern that this change could break goodness function (on existing deployments) in scheduler as we're changing the storage_protocol field from string to tuple.
+The finalized approach is:
+</p>
+<ul><li> get_pools -&gt; string</li>
+<li> goodness_function -&gt; not use new mapping</li>
+<li> capabilities -&gt; we can deal with mapping</li></ul>
+<h4><span id="conclusions_18" class="mw-headline">conclusions</span></h4>
+<ol><li>action Gorka update the current patch with the mapping logic as discussed -- note we aren't going to fix all places</li>
+<li>action Gorka to add constants for standard protocol names (in cinder)</li></ol>
+<h3><span id="NVMe-oF_efforts" class="mw-headline">NVMe-oF efforts</span></h3>
+<p>Issues:  Many things are broken:
+</p>
+<ul><li> There are multiple variants of the connection_properties, and different code paths in the connector, so some bugs are only present in some cases. </li>
+<li> On the os-brick connector
+<ul><li> Cannot connect and disconnect a volume, and then connect it again immediately (this used to work)</li>
+<li> Encryption never worked and we didn't know (unless we are using LUKSv1)</li>
+<li> In-use extend broken</li>
+<li> many other things</li></ul></li></ul>
+<ul><li> On Cinder:
+<ul><li> nvmet: Connection on nova is lost to ALL volumes are lost on create_export and remove_export</li>
+<li> nvmet: On create_export we see kernel warnings about the port</li>
+<li> nvmet: Premature call to terminate_connection. We don't currently see an issue because it's based on create_export, but we cannot add host based restrictions because of it (would break on multi-attach)</li></ul></li></ul>
+<p>To fix many of those we stop using nvmetcli as a CLI program and use the nvmet as a Python Library
+</p>
+<ul><li> Testing:
+<ul><li> Missing integration test for some paths
+<ul><li> Add NVMe-oF devstack support: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/devstack/+/814193" class="wa-ext">https://review.opendev.org/c/openstack/devstack/+/814193</a></li></ul></li>
+<li> Add support for all combinations to the nvmet target
+<ul><li> New connection properties format: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/836072" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/836072</a></li>
+<li> Shared subsystems: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/836074" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/836074</a></li>
+<li> Prerequisite patches:
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/836069" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/836069</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/836070" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/836070</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/836071" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/836071</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/836073" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/836073</a></li></ul></li></ul></li></ul></li></ul>
+<p>Add CI
+</p>
+<ul><li> Which combination should we do?
+<ul><li> old conn_info + non shared subsystems</li>
+<li> old conn_info + shared subsystems</li>
+<li> new conn_info + non shared</li>
+<li> new conn_info + shared</li></ul></li></ul>
+<p><br>
+NVMe native multipathing support: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/os-brick/+/830800" class="wa-ext">https://review.opendev.org/c/openstack/os-brick/+/830800</a>
+</p><p>NVMe-oF Agent: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/os-brick/+/802691" class="wa-ext">https://review.opendev.org/c/openstack/os-brick/+/802691</a>
+</p><p><br>
+Suggestion to have a periodic collection of new data paths and inform nova about it and nova updates that info in os-brick
+</p>
+<ul><li> sounds good at a high level</li>
+<li> could be tricky in cases like live-migration</li>
+<li> need to discuss with nova team</li></ul>
+<h4><span id="conclusions_19" class="mw-headline">conclusions</span></h4>
+<ol><li>action review patches proposed by Gorka</li>
+<li>action discuss with kioxia and other NVMe driver vendors to discuss about healing agent</li></ol>
+<h3><span id="os-brick_rootwrap_config" class="mw-headline">os-brick rootwrap config</span></h3>
+<p>currently the os-brick rootwrap config is stored in nova and its also stored in cinder.
+</p><p>Nova: <a rel="noopener noreferrer" href="https://github.com/openstack/nova/blob/master/etc/nova/rootwrap.d/compute.filters#6" class="wa-ext">https://github.com/openstack/nova/blob/master/etc/nova/rootwrap.d/compute.filters#6</a>
+</p><p>Cinder: <a rel="noopener noreferrer" href="https://github.com/openstack/cinder/blob/master/etc/cinder/rootwrap.d/volume.filters#L34-L38=" class="wa-ext">https://github.com/openstack/cinder/blob/master/etc/cinder/rootwrap.d/volume.filters#L34-L38=</a>
+</p><p>The idea is to move these to os-brick so that there is only one definition and so that nova can drop its rootwrap dependency going forward.
+nova moved to using privsep a long time ago for privileged escalation when required.
+Sean thinks that these filters are out of sync between nova and os-brick
+</p><p>Completely moving to privsep in os-brick seems not possible since in os-brick we are still keeping rootwrap and privsep is useful for python code but not for running shell commands. we use rootwrap to start privsep in os-brick.
+</p><p>We also need to test glance cinder configuration if we plan any changes in this area as Nova team wants to remove the rootwrap filters from it's requirements which is currently due to os-brick.
+</p><p>Keeping only os-brick filters, nova or cinder (initiator) needs to tell it where to find the filters. os-vif has a config option to handle this case and probably we can map same logic for os-brick.
+</p><p>os-vif implementation: <a rel="noopener noreferrer" href="https://github.com/openstack/os-vif/blob/master/os_vif/plugin.py#L70-L89=" class="wa-ext">https://github.com/openstack/os-vif/blob/master/os_vif/plugin.py#L70-L89=</a>
+</p><p>Related patches in os-brick: <a rel="noopener noreferrer" href="https://review.opendev.org/q/topic:privsep+project:openstack/os-brick+status:open" class="wa-ext">https://review.opendev.org/q/topic:privsep+project:openstack/os-brick+status:open</a>
+</p>
+<h4><span id="conclusions_20" class="mw-headline">conclusions</span></h4>
+<ul><li> action (eharney) look into cinder db migration to migrate legacy luks encryption types to current os-brick types
+<ul><li> <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/os-brick/+/791273/" class="wa-ext">https://review.opendev.org/c/openstack/os-brick/+/791273/</a></li></ul></li></ul>
+<h3><span id="Bugs_found_with_glance_backed_by_cinder_.28with_multiattach.29_at_high_concurrency" class="mw-headline">Bugs found with glance backed by cinder (with multiattach) at high concurrency</span></h3>
+<p>Following are the details of the issue:
+</p>
+<ul><li> Operation: Image save</li>
+<li> This has even failed with only concurrency 2</li>
+<li> Backend? LVM</li></ul>
+<p>There are already proposed changes on glance side that should fix this and handle multiattach case efficiently.
+</p>
+<h4><span id="conclusions_21" class="mw-headline">conclusions</span></h4>
+<ol><li>action review <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/836753" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/836753</a></li>
+<li>action Rajat to try to reproduce this scenario and work on possible fix(es)</li>
+<li>action review our attachment documentation and add it (if doesn't exist yet)</li></ol>
+<h3><span id="CI_undeleted_Tempest_artifacts" class="mw-headline">CI undeleted Tempest artifacts</span></h3>
+<p>We are seeing volumes being left on backends after both successful and unsuccessful CI runs.
+Would love to understand why these are left? Maybe some tests do not run the correct cleanup methods.
+Is there a way to cleanup the test in tempest/cinder-tempest to ensure they cleanup correctly?
+</p><p>This wasn't discussed in detail and Simon was not around but there are a few comments to the proposed agenda added which Gorka will update to Simon and we will discuss this in a followup meeting like midcycle PTG.
+</p>
+<h4><span id="conclusions_22" class="mw-headline">conclusions</span></h4>
+<ol><li>action geguileo talk with Simon to ask for  information about failing resource and trace back it to the failing test and tell him about Luigi's suggestions</li></ol>
+
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

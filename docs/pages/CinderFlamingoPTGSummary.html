@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CinderFlamingoPTGSummary - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">CinderFlamingoPTGSummary</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2025-09-25 to 2026-09-01<span class="wa-sep">|</span><a href="https://web.archive.org/web/20250925180804/https://wiki.openstack.org/wiki/CinderFlamingoPTGSummary" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CinderFlamingoPTGSummary<span class="wa-sep">|</span>Wiki revision 186520</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1"><a href="#Recordings"><span class="tocnumber">2</span> <span class="toctext">Recordings</span></a></li>
+<li class="toclevel-1"><a href="#Summary"><span class="tocnumber">3</span> <span class="toctext">Summary</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Eventlet_Removal"><span class="tocnumber">3.1</span> <span class="toctext">Eventlet Removal</span></a></li>
+<li class="toclevel-2"><a href="#Testing_Volume_Replication"><span class="tocnumber">3.2</span> <span class="toctext">Testing Volume Replication</span></a></li>
+<li class="toclevel-2"><a href="#Follow-up_from_Epoxy"><span class="tocnumber">3.3</span> <span class="toctext">Follow-up from Epoxy</span></a></li>
+<li class="toclevel-2"><a href="#CI_status"><span class="tocnumber">3.4</span> <span class="toctext">CI status</span></a></li>
+<li class="toclevel-2"><a href="#2023.2_Final_Stable_Release"><span class="tocnumber">3.5</span> <span class="toctext">2023.2 Final Stable Release</span></a></li>
+<li class="toclevel-2"><a href="#Backup_Improvements"><span class="tocnumber">3.6</span> <span class="toctext">Backup Improvements</span></a></li>
+<li class="toclevel-2"><a href="#RBD_Geometry_Option"><span class="tocnumber">3.7</span> <span class="toctext">RBD Geometry Option</span></a></li>
+<li class="toclevel-2"><a href="#Stephen.27s_Patches"><span class="tocnumber">3.8</span> <span class="toctext">Stephen's Patches</span></a></li>
+<li class="toclevel-2"><a href="#Tobias.27_Patches"><span class="tocnumber">3.9</span> <span class="toctext">Tobias' Patches</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h2><span id="Introduction" class="mw-headline">Introduction</span></h2>
+<p>The Eleventh virtual PTG for the 2025.2 (Flamingo) cycle of Cinder was conducted
+from Wednesday, 9th April, 2025 to Friday, 11th April, 2025, 3 hours each day
+(1400-1700 UTC).  This page will provide a summary of all the topics discussed
+throughout the PTG.
+</p><p>This document aims to give a summary of each session.  More information is
+available on the cinder 2025.2 Epoxy PTG etherpad:
+</p>
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/apr2025-ptg-cinder" class="wa-ext">https://etherpad.opendev.org/p/apr2025-ptg-cinder</a></li></ul>
+<p><br>
+The sessions were recorded, so to get all the details of any discussion, you
+can watch/listen to the recording.  Links to the recordings for each day are
+below their respective day's heading.
+</p>
+<h2><span id="Recordings" class="mw-headline">Recordings</span></h2>
+<p>See <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/apr2025-ptg-cinder" class="wa-ext">https://etherpad.opendev.org/p/apr2025-ptg-cinder</a> for recording links, urls cannot be directly inserted on this page.
+</p>
+<h2><span id="Summary" class="mw-headline">Summary</span></h2>
+<h3><span id="Eventlet_Removal" class="mw-headline">Eventlet Removal</span></h3>
+<p>This cycle we will try complete the removal of Eventlet from our
+codebase.  We dicussed our current usage, including calls to sleep() and
+tpool.Proxy().  We agreed to split the work between Eric and me.  I hope
+we can get these patches up and reviewed with time to spare before the
+release.  An idea to revive our fake volume driver was raised to
+potentially gain greater confidence in high concurrency test
+configurations.
+</p>
+<h3><span id="Testing_Volume_Replication" class="mw-headline">Testing Volume Replication</span></h3>
+<p>Although volume replication is support by a few of our in-tree drivers,
+there are no integration tests that verify correct behaviour in tempest.
+Discussions on adding tempest tests lead to Liron being interested in
+driving this effort.  Changes will need to be made to devstack-ceph
+plugin to support deploying multiple ceph clusters, as well as gate
+configuration to run all of this in a multi-node environment.  There are
+a few important moving pieces which may take some time to sort out, but
+we agreed to commit to working towards a solution in this cycle.
+</p>
+<h3><span id="Follow-up_from_Epoxy" class="mw-headline">Follow-up from Epoxy</span></h3>
+<p>We have a few patch series that we didn't have time to review by the
+deadline of the Epoxy cycle.  Volume type metadata, encryption format,
+and dm-clone just to name a few.  Effort in reviewing and gathering
+feedback needs to be prioritized in the first half of the cycle to make
+sure we can confidently land these in Flamingo.
+</p>
+<h3><span id="CI_status" class="mw-headline">CI status</span></h3>
+<p>We should review our 3rd party CI instances to make sure they're
+actually running, running the correct tests in the context of the
+related change, and reporting results that can be viewed by a gerrit
+reviewer.  It was noted that some of them fall short of some or all of
+these requirements.  It would be helpful to gather a current status so
+that we can help vendors with awareness.
+</p>
+<h3><span id="2023.2_Final_Stable_Release" class="mw-headline">2023.2 Final Stable Release</span></h3>
+<p>On April 30, the stable/2023.2 branch will have it's final release.
+This will mark the end of cinderlib.  We still have a few backports that
+need reviews currently, see etherpad for details.
+</p>
+<h3><span id="Backup_Improvements" class="mw-headline">Backup Improvements</span></h3>
+<p>crohmann raised 2 patches that both improve the speed of cinder-backup's
+startup routine, and decouple a volume's backup status from it's overall
+status.  Eric and Brian agreed to review to help move these patches
+forward.
+</p>
+<h3><span id="RBD_Geometry_Option" class="mw-headline">RBD Geometry Option</span></h3>
+<p>We've have an old patch to allow RBD's disk geometry to be configurable.
+This reportedly improves performance of Windows guests significantly.
+We agreed to make sure this gets reviewed in this cycle.
+</p>
+<h3><span id="Stephen.27s_Patches" class="mw-headline">Stephen's Patches</span></h3>
+<p>We have 3 patches carried over from last cycle that need review.  These
+include an OpenAPI series, a patch to map block storage AZs to Compute
+AZs, and updates to OSC.  It would be really nice to get these reviewed
+in this cycle.
+</p>
+<h3><span id="Tobias.27_Patches" class="mw-headline">Tobias' Patches</span></h3>
+<p>We have several patches from Tobias all related to cinder-backup
+improvements.  Including adding support for backup service to
+os-availability-zone, support for filters in query parameters, the
+addition of a summary API, and potentially adding a `type` field to the
+API to open the posibility of support backups types beyond just `full`
+or `incremental`.
+</p>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

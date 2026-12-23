@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Cinder/how-to-contribute-a-driver - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../../index.html">wiki.openstack.org archive</a>
+<a href="../../../index.html">All pages</a>
+<a href="../../../ci-systems.html">CI systems</a>
+<a href="../../../files.html">Files</a>
+<form action="../../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../../index.html">All pages</a> / <a href="../../../pages/Cinder.html">Cinder</a></div>
+<h1 class="wa-title">Cinder/how-to-contribute-a-driver</h1>
+<div class="wa-old">This is an older version of the page. <a href="../../../pages/Cinder/how-to-contribute-a-driver.html">Go to the newest archived version</a>.</div><div class="wa-meta"><b>Archived copy.</b> This content was captured 2016-03-22<span class="wa-sep">|</span><a href="https://web.archive.org/web/20160322034317/https://wiki.openstack.org/wiki/Cinder/how-to-contribute-a-driver" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Cinder/how-to-contribute-a-driver<span class="wa-sep">|</span>Wiki revision 108750<details><summary>9 archived versions of this page</summary><ol reversed><li><a href="../../../pages/Cinder/how-to-contribute-a-driver.html">2026-08-30 (newest)</a> - revision 184980</li><li><a href="20240121083805.html">2024-01-21</a> - revision 181634</li><li><a href="20190916042828.html">2019-09-16</a> - revision 171402</li><li><a href="20190208104134.html">2019-02-08 to 2019-07-18</a> - revision 161894</li><li><a href="20161221222723.html">2016-12-21</a> - revision 134796</li><li><a href="20160712171832.html">2016-07-12</a> - revision 126525</li><li><b>2016-03-22</b> - revision 108750 - this version</li><li><a href="20150917140928.html">2015-09-17</a></li><li><a href="20150405181515.html">2015-04-05</a></li></ol></details></div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#How_To_Contribute_a_driver_to_Cinder"><span class="tocnumber">1</span> <span class="toctext">How To Contribute a driver to Cinder</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Deadline_for_Mitaka"><span class="tocnumber">1.1</span> <span class="toctext">Deadline for Mitaka</span></a></li>
+<li class="toclevel-2"><a href="#Third_Party_CI_Requirement_Policy"><span class="tocnumber">1.2</span> <span class="toctext">Third Party CI Requirement Policy</span></a></li>
+<li class="toclevel-2"><a href="#Before_you_write_any_code"><span class="tocnumber">1.3</span> <span class="toctext">Before you write any code</span></a></li>
+<li class="toclevel-2"><a href="#Writing_Code"><span class="tocnumber">1.4</span> <span class="toctext">Writing Code</span></a></li>
+<li class="toclevel-2"><a href="#Submitting_Driver_For_Review"><span class="tocnumber">1.5</span> <span class="toctext">Submitting Driver For Review</span></a></li>
+<li class="toclevel-2"><a href="#After_Your_Driver_Is_Added"><span class="tocnumber">1.6</span> <span class="toctext">After Your Driver Is Added</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h1><span id="How_To_Contribute_a_driver_to_Cinder" class="mw-headline">How To Contribute a driver to Cinder</span></h1>
+<h3><span id="Deadline_for_Mitaka" class="mw-headline">Deadline for Mitaka</span></h3>
+<p>For clarification, a patch is considered a new driver when it's introducing a new protocol into the driver. For example, if your driver supports ISCSI, but your patch proposes support for FibreChannel, that's a new driver patch.
+</p><p>The deadline for new backend drivers, with working third party CI and no code review issues, will be January 19th, 2016 at 7:59 UTC.
+</p><p>Review the OpenStack dev mailing list <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-dev/2015-November/078215.html" class="wa-ext">post</a> about his for more information.
+</p>
+<h3><span id="Third_Party_CI_Requirement_Policy" class="mw-headline">Third Party CI Requirement Policy</span></h3>
+<p>See <a href="../../../pages/Cinder/tested-3rdParty-drivers.html">third party CI</a> wiki.
+</p><p>In addition, please configure your CI to trigger on the string:
+</p><p><code>
+"run-&lt;CI NAME&gt;"
+</code>
+</p><p>So if your CI account name is "Super Cool Storage CI", the CI should be able to be retriggered by leaving the comment:
+</p><p><code>
+run-Super Cool Storage CI
+</code>
+</p><p>CI's do not need to kick off tests until Jenkin's has given a +1, though it is up to the maintainer if you want to trigger immediately on all patchsets.
+</p><p>For the openstack-ci configuration, change the following to switch to only trigger on a Jenkin's +1:
+</p><p>In layout.yaml:
+Delete the line:
+<code>
+</code></p>
+<pre>     - event: patchset-created
+</pre>
+<p>
+And then add:
+<code>
+</code></p>
+<pre>     - event: comment-added
+         require-approval:
+           - verified: 1
+             username: Jenkins
+</pre>
+<p>
+</p><p>All tempest "volume" tests should run. An example tempest test run would be using the command:
+</p><p><code>
+tox -e all -- volume
+</code>
+</p><p>or
+</p><p><code>
+tools/pretty_tox.sh volume
+</code>
+</p>
+<h3><span id="Before_you_write_any_code" class="mw-headline">Before you write any code</span></h3>
+<ul><li> Read the <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/How_To_Contribute#If_you.27re_a_developer" class="wa-wb">How To Contribute Page</a>.</li></ul>
+<ul><li> Read the <a href="../../../pages/Cinder.html">Cinder wiki page</a>.</li></ul>
+<ul><li> Understand how Cinder works, what it's used for, why the other projects in OpenStack may or may not use it. Fully understand the difference between ephemeral storage on the Nova side versus the persistent storage offered by Cinder</li></ul>
+<ul><li> Cinder offers a reference implementation that should be used as a model.  The reference implementation driver file is <a rel="noopener noreferrer" href="https://github.com/openstack/cinder/blob/master/cinder/volume/drivers/lvm.py" class="wa-ext">cinder/volume/drivers/lvm.py</a>, not to be mistaken for cinder/volume/driver.py which is the base class that all of the drivers inherit from. Note that there are a lot of options that show up there regarding iSCSI targets etc, but this gives you an idea of the expectations in terms of features that are implemented and some of the behaviors.  I strongly recommend loading up <a rel="noopener noreferrer" href="http://devstack.org" class="wa-ext">devstack</a> (you're going to need it to test your driver anyway) and play around with the default LVM.  It's really important that you get a feel for how Cinder works and interacts with the other OpenStack projects before you get too far along.</li></ul>
+<ul><li> You don't need a <a rel="noopener noreferrer" href="https://github.com/openstack/cinder-specs" class="wa-ext">cinder spec</a> for most drivers. You always need to submit a <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Blueprints" class="wa-wb">blueprint</a> in <a rel="noopener noreferrer" href="https://launchpad.net/cinder" class="wa-ext">Launchpad</a> introducing your driver, so that it can be targeted for a release.</li></ul>
+<ul><li> We have a development channel on freenode: #openstack-cinder. There are developers here round the clock, it's a great resource for you get started.  Log in, ask questions, don't stare at code in isolation for a week... if you're stuck on something just ask.  There's also no need to start off with "Can I ask a question"... you likely won't get a response.  Just type in your question, that way anybody monitoring the channel that might know the answer can step in and answer.</li></ul>
+<h3><span id="Writing_Code" class="mw-headline">Writing Code</span></h3>
+<ul><li> You must implement all of the methods that exist as <a rel="noopener noreferrer" href="http://docs.openstack.org/developer/cinder/devref/drivers.html" class="wa-ext">core features</a>.</li></ul>
+<ul><li> Your driver should not make any state changes. (e.g. make Cinder database calls). The <a rel="noopener noreferrer" href="https://github.com/openstack/cinder/blob/master/cinder/volume/manager.py" class="wa-ext">volume manager</a> is responsible for making state changes after the driver is done talking to the storage backend. Your driver should try not to read from database if possible.</li></ul>
+<ul><li> Unit tests for new code are required.  We're in the process of converting everything to use <a rel="noopener noreferrer" href="http://www.voidspace.org.uk/python/mock/" class="wa-ext">mock</a> (rather than mox) for our unit tests.  Be sure when writing unit tests and setting up fakes to use mock, examples of it's usage can be found in the existing tests like cinder/tests/test_volume.py.</li></ul>
+<ul><li> Make sure you're not duplicating a configuration option that already exists. To verify this, you'll need to need look at the cinder/etc/cinder.conf.sample file. To generate this file:
+<ul><li> Install <a rel="noopener noreferrer" href="https://pypi.python.org/pypi/tox" class="wa-ext">tox</a></li>
+<li> Run tox -egenconfig</li></ul></li></ul>
+<ul><li> Make sure to follow the <a rel="noopener noreferrer" href="http://docs.openstack.org/developer/hacking/" class="wa-ext">OpenStack Style Guide</a>. Very likely you'll get nit pick reviews otherwise, which is not productive either way.</li></ul>
+<ul><li> Cinder's <a rel="noopener noreferrer" href="https://github.com/openstack/cinder/blob/master/cinder/volume/manager.py" class="wa-ext">manager layer</a> will log useful information like failures from the driver that are raised. However, you're more than welcome to add additional logging, but please follow our <a rel="noopener noreferrer" href="http://specs.openstack.org/openstack/openstack-specs/specs/log-guidelines.html" class="wa-ext">logging guideline</a>. Use <a rel="noopener noreferrer" href="http://docs.openstack.org/developer/oslo.i18n/usage.html" class="wa-ext">log markers</a> by importing <a rel="noopener noreferrer" href="http://git.openstack.org/cgit/openstack/cinder/tree/cinder/i18n.py" class="wa-ext">cinder.i18n</a> so that log translations can be made.</li></ul>
+<h3><span id="Submitting_Driver_For_Review" class="mw-headline">Submitting Driver For Review</span></h3>
+<p>When submitting your driver, please include a release note along with your patch. See the <a rel="noopener noreferrer" href="http://docs.openstack.org/developer/reno/usage.html#creating-new-release-notes" class="wa-ext">Reno Documentation</a> for details on how to generate new release notes.
+</p><p>The release note should be something along the lines of:
+</p>
+<pre>---
+features:
+ - Added backend driver for <i>vendor</i> storage.
+</pre>
+<p>All new code should also be Python 3.4 compatible. Add all unit tests to the test-py3.txt file at the root of the cinder repo until we are able to remove the test whitelist.
+</p>
+<ul><li> Do <b>NOT</b> bother the Cinder team for reviews. We are aware of your patch being posted.</li></ul>
+<ul><li> Make sure your commit message follows the <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/GitCommitMessages" class="wa-wb">OpenStack project guidelines</a>.</li></ul>
+<ul><li> Make sure your driver has appropriate <a href="../../../pages/Cinder/tested-3rdParty-drivers.html">third party testing</a> done. It is required that your CI posts the <a href="../../../pages/Cinder/tested-3rdParty-drivers.html#What_tests_do_I_use.3F">necessary tests pass</a>. Since your driver is not yet merged, follow <a href="../../../pages/Cinder/tested-3rdParty-drivers.html#How_do_I_run_my_CI_to_test_all_cinder_patches_with_my_driver_not_yet_merged.3F">instructions</a> to have you unmerged driver properly tested.</li></ul>
+<ul><li><a rel="noopener noreferrer" href="http://docs.openstack.org/infra/manual/developers.html#development-workflow" class="wa-ext">Post your review</a>.</li></ul>
+<h3><span id="After_Your_Driver_Is_Added" class="mw-headline">After Your Driver Is Added</span></h3>
+<p>Congratulations! You're not done yet though. After your driver has been merged there are still some things that need to be done.
+</p>
+<ul><li> Make sure there is documentation for your driver
+<ul><li> Third-party driver documentation is welcome in the Configuration Reference which is hosted on <a rel="noopener noreferrer" href="http://docs.openstack.org" class="wa-ext">http://docs.openstack.org</a>.</li>
+<li> Read <a rel="noopener noreferrer" href="http://docs.openstack.org/liberty/config-reference/content/ch_configuring-openstack-block-storage.html" class="wa-ext">http://docs.openstack.org/liberty/config-reference/content/ch_configuring-openstack-block-storage.html</a> and follow the description from other drivers when you add content.</li>
+<li> Add a liaison name to <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Documentation/VendorDrivers" class="wa-wb">https://wiki.openstack.org/wiki/Documentation/VendorDrivers</a> after reading this <a rel="noopener noreferrer" href="http://specs.openstack.org/openstack/docs-specs/specs/kilo/move-driver-docs.html" class="wa-ext">spec</a></li>
+<li> Refer to  <a rel="noopener noreferrer" href="http://docs.openstack.org/contributor-guide/" class="wa-ext">Documentation Contributor Guide</a> on how to contribute.</li>
+<li> Work with the doc team on any concerns through the openstack-docs mailing list or the #openstack-doc channel on IRC.</li>
+<li> Send a change to the openstack-manuals, the Block Storage drivers are documented at <a rel="noopener noreferrer" href="http://git.openstack.org/cgit/openstack/openstack-manuals/tree/doc/config-reference/source/block-storage" class="wa-ext">http://git.openstack.org/cgit/openstack/openstack-manuals/tree/doc/config-reference/source/block-storage</a> .</li></ul></li>
+<li> Continue to be available on IRC and attend the weekly meetings in case questions come up.</li>
+<li> Subscribe to receive bugs for your driver! The Cinder team will be triaging bugs and will tag bugs with the name of your company that are related to your driver. To subscribe:
+<ul><li> Go to <a rel="noopener noreferrer" href="https://bugs.launchpad.net/openstack/cinder/+bug" class="wa-ext">https://bugs.launchpad.net/openstack/cinder/+bug</a></li>
+<li> Click 'Subscribe to bug mail'</li>
+<li> Click the radio button "are added and changed in any way"</li>
+<li> Click checkbox 'Bugs must match this filter (...)"</li>
+<li> Click tags</li>
+<li> With "match all tags" selected type in the field the name of your company.</li></ul></li></ul>
+
+
+
+
+</article>
+<div class="wa-cats">Categories: <a href="../../../pages/Category_Cinder.html">Cinder</a></div>
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

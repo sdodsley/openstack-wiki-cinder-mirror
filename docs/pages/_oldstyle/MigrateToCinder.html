@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>MigrateToCinder - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / Pre-2013 wiki</div>
+<h1 class="wa-title">MigrateToCinder</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2013-02-08<span class="wa-sep">|</span><a href="https://web.archive.org/web/20130208200141/http://wiki.openstack.org:80/MigrateToCinder" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/MigrateToCinder<details><summary>2 archived versions of this page</summary><ol reversed><li><b>2013-02-08 (newest)</b> - this version</li><li><a href="../../history/_oldstyle/MigrateToCinder/20130105033730.html">2013-01-05</a></li></ol></details></div>
+<article class="wa-content"><span id="top"></span>
+<span id="line-1"></span><p>
+</p><h2 id="Migrate_From_Nova-Volumes_to_Cinder">Migrate From Nova-Volumes to Cinder</h2>
+<span id="line-2"></span><span id="line-3"></span><p>The process for migrating from nova-volumes to cinder is as follows. <span id="line-4"></span><span id="line-5"></span></p><ol><li>upgrade nova install to folsom <span id="line-6"></span></li><li><p>upgrade nova database using <tt>nova-manage db sync</tt> <span id="line-7"></span></p></li><li>install folsom version of Cinder <span id="line-8"></span></li><li><p>create a cinder user in keystone as an admin in services tenant and edit '/etc/cinder/api-past.ini' to reflect the correct <tt>admin_user</tt>,<tt>admin_tenant_name</tt>, and <tt>admin_password</tt> <span id="line-9"></span></p></li><li>create Cinder database and database user <span id="line-10"></span></li><li><p>check that <tt>sql_connection</tt> in <tt>/etc/cinder/cinder.conf</tt> is correct <span id="line-11"></span></p></li><li><p>create empty database tables with <tt>cinder-manage db sync</tt> <span id="line-12"></span></p></li><li><p>copy over volume tables using <tt>cinder-manage migrate import_db --src=$NOVA_SQL_CONN --dest=$CINDER_SQL_CONN</tt> <span id="line-13"></span><span id="line-14"></span></p><ul><li><p><strong>NOTE:</strong> Do not include the database names in --src or --dest; cinder-manage assumes your source database is named "nova" and that your destination database is named "cinder", and appends these to the strings you supply. <span id="line-15"></span><span id="line-16"></span></p></li></ul></li><li><p>copy over iSCSI target information with <tt> cinder-manage migrate copy_ptgt_files --src=/var/lib/nova-volume/volumes --dest=/var/lib/cinder/volumes </tt> <span id="line-17"></span></p></li><li><p>set the correct volume api class in nova.conf <tt>volume_api_class=nova.volume.cinder.API</tt> <span id="line-18"></span></p></li><li><p>disable the nova-volume-api in enabled apis in /etc/nova/nova.conf <tt>sed -i "s/osapi_volume,// /etc/nova/nova.conf"</tt>, if you do not have enabled_apis set explicitly set it to <tt>enabled_apis=ec2,osapi_compute,metadata</tt> as osapi_volume is included by default <span id="line-19"></span></p></li><li>restart nova-api <span id="line-20"></span></li><li>start cinder-api <span id="line-21"></span></li><li><p>be sure that <tt>/etc/tgt/conf.d/cinder.conf</tt> exists and has an include line that matches <tt>volumes_dir</tt> option in <tt>cinder.conf</tt> in the default case this is <tt>include /var/lib/cinder/volumes/*</tt>, if you edit this file restart the tgtd service <span id="line-22"></span></p></li></ol><span id="bottom"></span></article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

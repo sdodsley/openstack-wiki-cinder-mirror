@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CreateVolumeFromImage - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">CreateVolumeFromImage</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2015-10-27<span class="wa-sep">|</span><a href="https://web.archive.org/web/20151027033108/https://wiki.openstack.org/wiki/CreateVolumeFromImage" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CreateVolumeFromImage</div>
+<article class="wa-content">			<div><ul><li> <b>Launchpad Entry</b>: <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/cinder/+spec/create-volume-from-image" class="wa-ext">https://blueprints.launchpad.net/cinder/+spec/create-volume-from-image</a></li>
+<li> <b>Created</b>: 27 Jul 2012</li>
+<li> <b>Contributors</b>: Unmesh Gurjar</li></ul>
+
+</div><h2><span id="Summary" class="mw-headline">Summary</span></h2><div>
+<p>Add the ability in Cinder to:
+</p>
+<ol><li> create bootable volumes directly from glance images.</li>
+<li> create an image of a volume.</li></ol>
+<p><b>Limitations:</b>
+</p>
+<ol><li> Create volume from image: The image size needs to be in GBs (like 1GB, 2GB) for booting from the volume to work. </li>
+<li> To start with, both the features are supported for ISCSI volume driver only.</li>
+<li> Currently, the feature only supports Glance image service.</li></ol>
+</div><h2><span id="Release_Note" class="mw-headline">Release Note</span></h2><div>
+<p>Added following features:
+</p>
+<ol><li> Volume can be created from an image.</li>
+<li> A volume's image can be created.</li></ol>
+</div><h2><span id="Rationale" class="mw-headline">Rationale</span></h2><div>
+<p>Currently there is no way for Cinder to create a volume based on an image or copy an image onto an existing volume.
+By providing these extension to Cinder, this can be achieved easily.
+</p>
+</div><h2><span id="User_stories" class="mw-headline">User stories</span></h2><div>
+<p>User creates a Volume out of an image and boots an instance using that volume.
+User creates an image of a volume.
+</p>
+</div><h2><span id="Design" class="mw-headline">Design</span></h2><div>
+<ol><li> The <span class="wa-redlink" title="This page did not exist on the wiki">VolumeActionController</span> will have extensions to:
+<ol><li> upload volume to image service</li>
+<li> create a volume from an image (served by the image service).</li></ol></li>
+<li> Image service client should be added.</li></ol>
+</div><h2><span id="Implementation" class="mw-headline">Implementation</span></h2><div>
+<h3><span id="Code_Changes" class="mw-headline">Code Changes</span></h3>
+<p>Extend <span class="wa-redlink" title="This page did not exist on the wiki">VolumeActionController</span> to support the following API:
+</p><p><b>1. Create Volume from Image:</b>
+</p>
+<pre>
+    URI: /volumes
+    Request Body: JSON
+            {
+                "volume": {
+                    "display_name": "vol-007",
+                    "display_description": "create volume from image",
+                    "size": 1,
+                    "metadata": {"contents": "junk"},
+                    "imageRef": "f4cf905f-7c58-4d7b-8314-8dd8a2d1d483"
+                 }
+            }
+
+
+    Normal Response Code: 202
+    Error Response Code(s): Bad Request (400), Not Found(404)
+    
+    Response: JSON
+            {
+                "volume": {
+                "status": "creating",
+                "display_name": "vol-007",
+                "attachments": [(0)],
+                "availability_zone": "cinder",
+                "created_at": "2012-08-13T10:57:17.000000",
+                "display_description": "create volume from image",
+                "image_id": "f4cf905f-7c58-4d7b-8314-8dd8a2d1d483",
+                "volume_type": "None",
+                "snapshot_id": null,
+                "metadata": {},
+                "id": "5cb239f6-1baf-4fe1-bd78-c852cf00fa39",
+                "size": 1
+                }
+            }
+
+    Response: XML
+            &lt;?xml version="1.0" encoding="UTF-8"?&gt;
+            &lt;volume xmlns:atom="http://www.w3.org/2005/Atom" xmlns="http://docs.openstack.org/volume/api/v1" status="creating" display_name="vol-007" availability_zone="cinder" created_at="2012-08-13 10:59:19" display_description="create volume from image" volume_type="None" snapshot_id="None" id="3424c4ef-6d45-4486-b6aa-3c7d910069b9" size="1"&gt;
+                &lt;attachments /&gt;
+                &lt;metadata /&gt;
+            &lt;/volume&gt;
+
+</pre>
+<p><br>
+<b>2. Upload volume API:</b>
+</p>
+<pre>
+    URI: /volumes/&lt;volume_id&gt;/action
+    Request body: JSON
+        {
+            "os-volume_upload_image": {
+                "force": &lt;force_reuse_volume_flag&gt;,
+                "container_format": &lt;container_format&gt;,
+                "disk_format": &lt;disk_format&gt;,
+                "image_name": &lt;image_name&gt;
+            }
+        }
+
+    Request body: XML
+        &lt;?xml version="1.0" encoding="UTF-8"?&gt;
+        &lt;os-volume_upload_image
+            xmlns="http://docs.openstack.org/cinder/api/v1" force="True"
+            container_format="bare" disk_format="raw" image_name="cirros_img"&gt;
+        &lt;/os-volume_upload_image&gt;
+    
+    Normal Response Code: 202
+    Error Response Code(s): Bad Request (400), Not Found(404)
+    
+    Response: JSON
+        {
+            "os-volume_upload_image": {
+                "id": &lt;volume_id&gt;,
+                "updated_at": &lt;updated_at&gt;,
+                "status": 'uploading',
+                "display_description": &lt;display_description&gt;,
+                "size": &lt;size&gt;,
+                "volume_type": &lt;volume_type&gt;,
+                "image_id": &lt;id&gt;,
+                "container_format": &lt;container_format&gt;,
+                "disk_format": &lt;disk_format&gt;,
+                "image_name": &lt;name&gt;
+            }
+        }
+
+    Response: XML
+        &lt;?xml version="1.0" encoding="UTF-8"?&gt;
+        &lt;os-volume_upload_image status="uploading" container_format="bare"
+            disk_format="raw" updated_at="2012-08-02 13:28:55" volume_type="None"
+            image_name="cirros_img" image_id="124a18a3-6c9e-4726-902a-6a8837673b92"
+            display_description="None" id="6830523b-f277-45e6-a760-1053ee5eae55"
+            size="1"/&gt;
+</pre>
+<p><br>
+<b>Possible exceptions required to be handled:</b>
+</p>
+<ol><li> Volume does not exist: The API should return a 'Not Found(404)' response with an appropriate error message.</li>
+<li> Volume is in use: A volume is in use and the 'force' option is set to False. The API should return a 'Bad Request (400)' response with an appropriate error message.</li>
+<li> Image (to create a volume from) does not exist: The API should return a 'Not Found(404)' response with an appropriate error message.</li>
+<li> Insufficient permissions accessing image: The API should return a 'Bad Request (400)' response with an appropriate error message.</li></ol>
+<p><b>API Request Parameter Details:</b>
+</p>
+<ol><li> force : This parameter value defaults to False, and should be enabled with great caution. Turning this flag to True indicates that the API can use the Volume even if it is already "in-use".</li>
+<li> container_format and disk_format: These parameters default to "bare" and "raw" respectively. The values should be set appropriately.</li>
+<li> imageRef: This can either be a image UUID or image href returned by the Nova API.</li></ol>
+<h3><span id="Migration" class="mw-headline">Migration</span></h3>
+<p>No database or core API changes.
+</p>
+</div><h2><span id="Test.2FDemo_Plan" class="mw-headline">Test/Demo Plan</span></h2><div>
+<p>TBD.
+</p>
+</div><h2><span id="BoF_agenda_and_discussion" class="mw-headline">BoF agenda and discussion</span></h2><div>
+<hr>
+
+
+
+
+</div><div id="page-secondary-actions"></div>			</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Mellanox-Cinder - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a></div>
+<h1 class="wa-title">Mellanox-Cinder</h1>
+<div class="wa-old">This is an older version of the page. <a href="../../pages/Mellanox-Cinder.html">Go to the newest archived version</a>.</div><div class="wa-meta"><b>Archived copy.</b> This content was captured 2013-05-12<span class="wa-sep">|</span><a href="https://web.archive.org/web/20130512134332/https://wiki.openstack.org/wiki/Mellanox-Cinder" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Mellanox-Cinder<details><summary>2 archived versions of this page</summary><ol reversed><li><a href="../../pages/Mellanox-Cinder.html">2019-07-17 to 2023-08-19 (newest)</a> - revision 142309</li><li><b>2013-05-12</b> - this version</li></ol></details></div>
+<article class="wa-content">
+						<h1 id="section_0">Mellanox-Cinder</h1><h1><span id="Overview" class="mw-headline">Overview</span> </h1>
+<p>iSER (iSCSI over RDMA) Mellanox OpenStack support to Cinder
+</p>
+<h1><span id="Installation" class="mw-headline">Installation</span> </h1>
+<p>In order to add iSER support to Cinder perform the following operations:
+</p><p>1. Update the two flags in /etc/cinder/cinder.conf.
+</p>
+<pre> transport = iser (by default will be iscsi)
+ iser_ip_address = 192.168.20.140 (by default will be "iscsi_ip_address")
+
+</pre>
+<p>2. Replace the files under cinder/volume.
+</p>
+<ul><li> driver.py
+</li><li> iscsi.py
+</li></ul><p><br>
+3. Replace the file under nova/virt/libvirt.
+</p>
+<ul><li> volume.py
+</li></ul><p><br></p><p>For additional details refer to "*.patch" files.
+</p>
+<h1><span id="References" class="mw-headline">References</span> </h1>
+<p>1. <a rel="noopener noreferrer" href="http://www.mellanox.com/openstack/" class="wa-ext">OpenStack solution page at Mellanox site</a>
+</p><p>2. <a rel="noopener noreferrer" href="https://github.com/mellanox-openstack" class="wa-ext">Source repository</a>
+</p><p>3. <a rel="noopener noreferrer" href="http://www.mellanox.com/page/products_dyn?product_family=26" class="wa-ext">Mellanox OFED web page</a>
+</p><p>For more details, please refer any inquiries to  <a rel="noopener noreferrer" href="mailto:openstack@mellanox.com" class="wa-ext">openstack@mellanox.com</a>.
+</p><p><br>
+Return to <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Mellanox-OpenStack" class="wa-wb">Mellanox-OpenStack</a> wiki page.
+</p>
+
+
+
+<p id="mw-mf-last-modified">Last modified on 20 March 2013, at 12:17</p>					</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CreateVolumesFromImages - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">CreateVolumesFromImages</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2016-06-23 to 2026-02-18<span class="wa-sep">|</span><a href="https://web.archive.org/web/20160623165041/https://wiki.openstack.org/wiki/CreateVolumesFromImages" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CreateVolumesFromImages<span class="wa-sep">|</span>Wiki revision 17789</div>
+<article class="wa-content"><ul><li> <b>Launchpad Entry</b>: NovaSpec:create-volumes-from-images</li>
+<li> <b>Created</b>: 03 April 2012</li>
+<li> <b>Contributors</b>: Josh Durgin, Tommi Virtanen</li></ul>
+<div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Summary"><span class="tocnumber">1</span> <span class="toctext">Summary</span></a></li>
+<li class="toclevel-1"><a href="#Release_Note"><span class="tocnumber">2</span> <span class="toctext">Release Note</span></a></li>
+<li class="toclevel-1"><a href="#Rationale"><span class="tocnumber">3</span> <span class="toctext">Rationale</span></a></li>
+<li class="toclevel-1"><a href="#User_stories"><span class="tocnumber">4</span> <span class="toctext">User stories</span></a></li>
+<li class="toclevel-1"><a href="#Design"><span class="tocnumber">5</span> <span class="toctext">Design</span></a></li>
+<li class="toclevel-1"><a href="#Implementation"><span class="tocnumber">6</span> <span class="toctext">Implementation</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Backend"><span class="tocnumber">6.1</span> <span class="toctext">Backend</span></a></li>
+<li class="toclevel-2"><a href="#User_API"><span class="tocnumber">6.2</span> <span class="toctext">User API</span></a></li>
+<li class="toclevel-2"><a href="#Code_Changes"><span class="tocnumber">6.3</span> <span class="toctext">Code Changes</span></a></li>
+<li class="toclevel-2"><a href="#Migration"><span class="tocnumber">6.4</span> <span class="toctext">Migration</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Test.2FDemo_Plan"><span class="tocnumber">7</span> <span class="toctext">Test/Demo Plan</span></a></li>
+<li class="toclevel-1"><a href="#Unresolved_Issues"><span class="tocnumber">8</span> <span class="toctext">Unresolved Issues</span></a></li>
+<li class="toclevel-1"><a href="#BoF_agenda_and_discussion"><span class="tocnumber">9</span> <span class="toctext">BoF agenda and discussion</span></a></li>
+</ul>
+</div>
+
+<h2><span id="Summary" class="mw-headline">Summary</span></h2>
+<p>Allow creating volumes based on images stored by Glance. This could be
+done at boot time to make booting from a volume easy, or at any other
+time to pre-create volumes.
+</p>
+<h2><span id="Release_Note" class="mw-headline">Release Note</span></h2>
+<p>Volumes are now easy to populate with data and boot from.
+</p>
+<h2><span id="Rationale" class="mw-headline">Rationale</span></h2>
+<p>Currently Nova has two separate kinds of storage for VMs:
+</p>
+<ul><li> ephemeral disks - destroyed after guest termination, stored as files on the VM host</li>
+<li> volumes - persistent (not ephemeral) block devices</li></ul>
+<p>VMs can boot from either source, but there is no way for Nova to
+create a volume based on an image or copy an image onto an existing
+volume. Booting from a volume should be just as easy as booting from a
+local disk.
+</p><p>Once booting from volumes is as easy as booting from ephemeral disks,
+the benefits of Instances with no ephemeral disks are easier to use,
+including:
+</p>
+<ul><li> live migration is easy if volumes are network backed</li>
+<li> interface is simpler/more traditional (everything is persistent, can reboot without losing data)</li>
+<li> underlying storage system features can be used effectively (deduplication, replication, etc.)</li></ul>
+<h2><span id="User_stories" class="mw-headline">User stories</span></h2>
+<p>User creates a bunch of new instances that have no ephemeral disks,
+but are all based on the same image. The data from the image is copied
+to a new volume for each new instance.
+</p>
+<h2><span id="Design" class="mw-headline">Design</span></h2>
+<p><a href="../files/Create_volume_from_image.png"><img src="../files/Create_volume_from_image.png" alt="Create volume from image.png" loading="lazy" width="705" height="416"></a>
+</p>
+<h2><span id="Implementation" class="mw-headline">Implementation</span></h2>
+<h3><span id="Backend" class="mw-headline">Backend</span></h3>
+<p>Current Nova volume drivers are "introducers", they merely configure
+libvirt/xenapi storage, and do not access the stored bytes
+directly. To support copying an image to a volume, an open/write/close
+API for volume drivers is needed.
+</p><p>For drivers that expose a block device on the host, dd could be used
+to write to the directly. This could be the default in
+nova.volume.driver.VolumeDriver.
+</p><p>Other drivers could override this if they aren't exposed as block
+devices on the host (like rbd and sheepdog), have more efficient ways
+of copying, or have other restrictions that prevent dd from working.
+</p><p>Once volume drivers have a way to copy data in, Nova needs a way to
+use this with an image. This could be done with a call from the
+compute manager to the volume manager.
+</p>
+<h3><span id="User_API" class="mw-headline">User API</span></h3>
+<p>There are a number of ways to expose this functionality. One is
+through an API extension to boot from an image on a volume (probably N
+images on N volumes). This could be a change to the existing boot from
+volume API extension.
+</p><p>Another possible use case is easily copying non-boot data onto
+volumes. This could be exposed as an API call to create a volume from
+an image without booting a vm from it. 
+</p>
+<h3><span id="Code_Changes" class="mw-headline">Code Changes</span></h3>
+<ul><li> New volume driver methods for open/write/close (nova.volume.VolumeDriver)</li>
+<li> API for booting from a new volume in boot-from-volume API extension</li>
+<li> API for creating a volume from an image (location TBD)</li></ul>
+<h3><span id="Migration" class="mw-headline">Migration</span></h3>
+<p>No database or core API changes.
+</p>
+<h2><span id="Test.2FDemo_Plan" class="mw-headline">Test/Demo Plan</span></h2>
+<p>This need not be added or completed until the specification is nearing beta.
+</p>
+<h2><span id="Unresolved_Issues" class="mw-headline">Unresolved Issues</span></h2>
+<ul><li> Does the volume service split affect this?</li>
+<li> Where should the API for creating a volume from an image go?</li></ul>
+<h2><span id="BoF_agenda_and_discussion" class="mw-headline">BoF agenda and discussion</span></h2>
+<p>Use this section to take notes during the BoF; if you keep it in the approved spec, use it for summarising what was discussed and note any options that were rejected.
+</p>
+<hr>
+
+
+
+
+</article>
+<div class="wa-cats">Categories: Spec</div>
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+
+    <link rel="shortcut icon" href="/favicon.ico">
+    <script type="text/javascript">
+
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-17511903-1']);
+      _gaq.push(['_setDomainName', '.openstack.org']);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+
+     </script>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<meta name="robots" content="index,nofollow">
+
+<title>SnapshotVolume - Wiki</title>
+<script type="text/javascript" src="/moin_static192/common/js/common.js"></script>
+
+<script type="text/javascript">
+<!--
+var search_hint = "Search";
+//-->
+</script>
+
+
+<link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static192/OpenStack/css/common.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="/moin_static192/OpenStack/css/screen.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="print" href="/moin_static192/OpenStack/css/print.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="projection" href="/moin_static192/OpenStack/css/projection.css">
+
+<!-- css only for MS IE6/IE7 browsers -->
+<!--[if lt IE 8]>
+   <link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static192/OpenStack/css/msie.css">
+<![endif]-->
+
+
+
+
+
+<link rel="Start" href="/StartingPage">
+<link rel="Alternate" title="Wiki Markup" href="/SnapshotVolume?action=raw">
+<link rel="Alternate" media="print" title="Print View" href="/SnapshotVolume?action=print">
+<link rel="Search" href="/FindPage">
+<link rel="Index" href="/TitleIndex">
+<link rel="Glossary" href="/WordIndex">
+<link rel="Help" href="/HelpOnFormatting">
+</head>
+
+<body  lang="en" dir="ltr">
+
+<div id="header">
+
+<form id="searchform" method="get" action="/SnapshotVolume">
+<div>
+<input type="hidden" name="action" value="fullsearch">
+<input type="hidden" name="context" value="180">
+<label for="searchinput">Search:</label>
+<input id="searchinput" type="text" name="value" value="" size="20"
+    onfocus="searchFocus(this)" onblur="searchBlur(this)"
+    onkeyup="searchChange(this)" onchange="searchChange(this)" alt="Search">
+<input id="titlesearch" name="titlesearch" type="submit"
+    value="Titles" alt="Search Titles">
+<input id="fullsearch" name="fullsearch" type="submit"
+    value="Text" alt="Search Full Text">
+</div>
+</form>
+<script type="text/javascript">
+<!--// Initialize search form
+var f = document.getElementById('searchform');
+f.getElementsByTagName('label')[0].style.display = 'none';
+var e = document.getElementById('searchinput');
+searchChange(e);
+searchBlur(e);
+//-->
+</script>
+
+
+<div id="locationline">
+<div id="interwiki"><span><a href="/StartingPage" rel="nofollow">Wiki</a></span></div>
+
+<ul id="pagelocation">
+<li><a class="backlink" href="/SnapshotVolume?action=fullsearch&amp;context=180&amp;value=linkto%3A%22SnapshotVolume%22" rel="nofollow" title="Click to do a full-text search for this title">SnapshotVolume</a></li>
+</ul>
+
+</div>
+
+<ul id="pagetrail">
+<li><a href="/SnapshotVolume">SnapshotVolume</a></li>
+</ul>
+</div>
+
+<div id="sidebar">
+<div class="sidepanel">
+<h1>Wiki</h1>
+
+<ul id="navibar">
+<li class="wikilink"><a href="/StartingPage">StartingPage</a></li><li class="wikilink"><a href="/RecentChanges">RecentChanges</a></li><li class="wikilink"><a href="/FindPage">FindPage</a></li><li class="wikilink"><a href="/HelpContents">HelpContents</a></li><li class="current"><a href="/SnapshotVolume">SnapshotVolume</a></li>
+</ul>
+
+</div>
+<div class="sidepanel">
+<h1>Page</h1>
+<ul class="editbar"><li><span class="disabled">Immutable Page</span></li><li class="toggleCommentsButton" style="display:none;"><a href="#" class="nbcomment" onClick="toggleComments();return false;">Comments</a></li><li><a class="nbinfo" href="/SnapshotVolume?action=info" rel="nofollow">Info</a></li><li><a class="nbattachments" href="/SnapshotVolume?action=AttachFile" rel="nofollow">Attachments</a></li><li>
+<form class="actionsmenu" method="GET" action="/SnapshotVolume">
+<div>
+    <label>More Actions:</label>
+    <select name="action"
+        onchange="if ((this.selectedIndex != 0) &&
+                      (this.options[this.selectedIndex].disabled == false)) {
+                this.form.submit();
+            }
+            this.selectedIndex = 0;">
+        <option value="raw">Raw Text</option>
+<option value="print">Print View</option>
+<option value="refresh">Delete Cache</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="SpellCheck">Check Spelling</option>
+<option value="LikePages">Like Pages</option>
+<option value="LocalSiteMap">Local Site Map</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="RenamePage" disabled class="disabled">Rename Page</option>
+<option value="DeletePage" disabled class="disabled">Delete Page</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Subscribe User</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Remove Spam</option>
+<option value="show" disabled class="disabled">Revert to this revision</option>
+<option value="PackagePages">Package Pages</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="Load">Load</option>
+<option value="Save">Save</option>
+<option value="SlideShow">SlideShow</option>
+    </select>
+    <input type="submit" value="Do">
+    
+</div>
+<script type="text/javascript">
+<!--// Init menu
+actionsMenuInit('More Actions:');
+//-->
+</script>
+</form>
+</li></ul>
+
+</div>
+<div class="sidepanel">
+<h1>User</h1>
+<ul id="username"><li><a href="/SnapshotVolume?action=login&amp;login=1" id="login" rel="nofollow">Login</a></li></ul>
+</div>
+</div>
+
+<div id="page" lang="en" dir="ltr">
+<div dir="ltr" id="content" lang="en"><span class="anchor" id="top"></span>
+<span class="anchor" id="line-1"></span><ul><li><p class="line891"><strong>Launchpad Entry</strong>: <a class="interwiki" href="https://blueprints.launchpad.net/nova/+spec/snapshot-volume" title="NovaSpec">snapshot-volume</a> <span class="anchor" id="line-2"></span></li><li><p class="line891"><strong>Created</strong>: 2011-4-19 <span class="anchor" id="line-3"></span></li><li><p class="line891"><strong>Contributors</strong>: Kazutaka Morita <span class="anchor" id="line-4"></span><span class="anchor" id="line-5"></span></li></ul><p class="line867">
+<h2 id="Summary">Summary</h2>
+<span class="anchor" id="line-6"></span><p class="line874">Snapshot nova volumes with the EC2 api <span class="anchor" id="line-7"></span><span class="anchor" id="line-8"></span><p class="line867">
+<h2 id="Release_Note">Release Note</h2>
+<span class="anchor" id="line-9"></span><p class="line874">This adds support for taking snapshots of volumes (EBS snapshot). <span class="anchor" id="line-10"></span>The <a href="/OpenStack">OpenStack</a> API doesn't support a volume snapshot, <span class="anchor" id="line-11"></span>so we start from implementing the feature with the EC2 API. <span class="anchor" id="line-12"></span><span class="anchor" id="line-13"></span><p class="line874">This only invokes a snapshot command of the backend block storage system. <span class="anchor" id="line-14"></span>In future, we should backup the created volume snapshots to Swift <span class="anchor" id="line-15"></span>as Amazon EBS backups the snapshots to S3. <span class="anchor" id="line-16"></span><span class="anchor" id="line-17"></span><p class="line867">
+<h2 id="Rationale">Rationale</h2>
+<span class="anchor" id="line-18"></span><p class="line874">This is necessary to take a consistent image of a volume, which is used for backups or golden volume creation. <span class="anchor" id="line-19"></span><span class="anchor" id="line-20"></span><p class="line867">
+<h2 id="User_stories">User stories</h2>
+<span class="anchor" id="line-21"></span><ul><li>User takes snapshots to backup volumes <span class="anchor" id="line-22"></span></li><li>User creates golden volumes to provide services quickly <span class="anchor" id="line-23"></span><span class="anchor" id="line-24"></span></li></ul><p class="line867"><span class="anchor" id="line-25"></span><span class="anchor" id="line-26"></span><span class="anchor" id="line-27"></span><span class="anchor" id="line-28"></span><span class="anchor" id="line-29"></span><pre><span class="anchor" id="line-1"></span>$ euca-create-volume -s 4 -z 0
+<span class="anchor" id="line-2"></span>VOLUME  vol-00000001    4       creating (admin, None, None, None)      2011-04-19T20:18:10Z
+<span class="anchor" id="line-3"></span>$ euca-create-snapshot vol-00000001
+<span class="anchor" id="line-4"></span>SNAPSHOT        snap-00000001   vol-00000001    creating        2011-04-19T20:18:19Z    0%  </pre><span class="anchor" id="line-30"></span><p class="line867">
+<h2 id="Assumptions">Assumptions</h2>
+<span class="anchor" id="line-31"></span><p class="line874">A backend storage of nova-volume must support instant snapshotting. <span class="anchor" id="line-32"></span><span class="anchor" id="line-33"></span><p class="line867">
+<h2 id="Implementation">Implementation</h2>
+<span class="anchor" id="line-34"></span><p class="line874">This adds a new table 'snapshots' to the database <span class="anchor" id="line-35"></span><span class="anchor" id="line-36"></span><span class="anchor" id="line-37"></span><span class="anchor" id="line-38"></span><span class="anchor" id="line-39"></span><span class="anchor" id="line-40"></span><span class="anchor" id="line-41"></span><span class="anchor" id="line-42"></span><span class="anchor" id="line-43"></span><span class="anchor" id="line-44"></span><span class="anchor" id="line-45"></span><span class="anchor" id="line-46"></span><span class="anchor" id="line-47"></span><span class="anchor" id="line-48"></span><span class="anchor" id="line-49"></span><span class="anchor" id="line-50"></span><span class="anchor" id="line-51"></span><span class="anchor" id="line-52"></span><span class="anchor" id="line-53"></span><span class="anchor" id="line-54"></span><span class="anchor" id="line-55"></span><span class="anchor" id="line-56"></span><span class="anchor" id="line-57"></span><span class="anchor" id="line-58"></span><span class="anchor" id="line-59"></span><span class="anchor" id="line-60"></span><span class="anchor" id="line-61"></span><span class="anchor" id="line-62"></span><span class="anchor" id="line-63"></span><span class="anchor" id="line-64"></span><pre><span class="anchor" id="line-1-1"></span>snapshots = Table('snapshots', meta,
+<span class="anchor" id="line-2-1"></span>        Column('created_at', DateTime(timezone=False)),
+<span class="anchor" id="line-3-1"></span>        Column('updated_at', DateTime(timezone=False)),
+<span class="anchor" id="line-4-1"></span>        Column('deleted_at', DateTime(timezone=False)),
+<span class="anchor" id="line-5"></span>        Column('deleted', Boolean(create_constraint=True, name=None)),
+<span class="anchor" id="line-6"></span>        Column('id', Integer(),  primary_key=True, nullable=False),
+<span class="anchor" id="line-7"></span>        Column('volume_id', Integer(), nullable=False),
+<span class="anchor" id="line-8"></span>        Column('user_id',
+<span class="anchor" id="line-9"></span>               String(length=255, convert_unicode=False, assert_unicode=None,
+<span class="anchor" id="line-10"></span>                      unicode_error=None, _warn_on_bytestring=False)),
+<span class="anchor" id="line-11"></span>        Column('project_id',
+<span class="anchor" id="line-12"></span>               String(length=255, convert_unicode=False, assert_unicode=None,
+<span class="anchor" id="line-13"></span>                      unicode_error=None, _warn_on_bytestring=False)),
+<span class="anchor" id="line-14"></span>        Column('status',
+<span class="anchor" id="line-15"></span>               String(length=255, convert_unicode=False, assert_unicode=None,
+<span class="anchor" id="line-16"></span>                      unicode_error=None, _warn_on_bytestring=False)),
+<span class="anchor" id="line-17"></span>        Column('progress',
+<span class="anchor" id="line-18"></span>               String(length=255, convert_unicode=False, assert_unicode=None,
+<span class="anchor" id="line-19"></span>                      unicode_error=None, _warn_on_bytestring=False)),
+<span class="anchor" id="line-20"></span>        Column('volume_size', Integer()),
+<span class="anchor" id="line-21"></span>        Column('scheduled_at', DateTime(timezone=False)),
+<span class="anchor" id="line-22"></span>        Column('display_name',
+<span class="anchor" id="line-23"></span>               String(length=255, convert_unicode=False, assert_unicode=None,
+<span class="anchor" id="line-24"></span>                      unicode_error=None, _warn_on_bytestring=False)),
+<span class="anchor" id="line-25"></span>        Column('display_description',
+<span class="anchor" id="line-26"></span>               String(length=255, convert_unicode=False, assert_unicode=None,
+<span class="anchor" id="line-27"></span>                      unicode_error=None, _warn_on_bytestring=False))
+<span class="anchor" id="line-28"></span>        )</pre><span class="anchor" id="line-65"></span><span class="anchor" id="line-66"></span><p class="line874">and adds two interfaces in the volume driver <span class="anchor" id="line-67"></span><span class="anchor" id="line-68"></span><span class="anchor" id="line-69"></span><span class="anchor" id="line-70"></span><span class="anchor" id="line-71"></span><span class="anchor" id="line-72"></span><span class="anchor" id="line-73"></span><span class="anchor" id="line-74"></span><span class="anchor" id="line-75"></span><span class="anchor" id="line-76"></span><span class="anchor" id="line-77"></span><span class="anchor" id="line-78"></span><span class="anchor" id="line-79"></span><pre><span class="anchor" id="line-1-2"></span>class VolumeDriver(object):
+<span class="anchor" id="line-2-2"></span>
+<span class="anchor" id="line-3-2"></span>    ...
+<span class="anchor" id="line-4-2"></span>
+<span class="anchor" id="line-5-1"></span>    def create_snapshot(self, snapshot):
+<span class="anchor" id="line-6-1"></span>        """Creates a snapshot."""
+<span class="anchor" id="line-7-1"></span>        raise NotImplementedError()
+<span class="anchor" id="line-8-1"></span>
+<span class="anchor" id="line-9-1"></span>    def delete_snapshot(self, snapshot):
+<span class="anchor" id="line-10-1"></span>        """Deletes a snapshot."""
+<span class="anchor" id="line-11-1"></span>        raise NotImplementedError()</pre><span class="anchor" id="line-80"></span><span class="anchor" id="line-81"></span><span class="anchor" id="line-82"></span><p class="line867"><hr /><p class="line874"> <span class="anchor" id="line-83"></span><a href="/CategorySpec">CategorySpec</a> <span class="anchor" id="line-84"></span><span class="anchor" id="bottom"></span></div><p id="pageinfo" class="info" lang="en" dir="ltr">Wiki: SnapshotVolume  (last edited 2011-04-19 20:42:59 by <span title="Kazutaka Morita @ p4029-ipbf910hodogaya.kanagawa.ocn.ne.jp[118.1.91.29]"><a class="nonexistent" href="/Kazutaka%20Morita" title="Kazutaka Morita @ p4029-ipbf910hodogaya.kanagawa.ocn.ne.jp[118.1.91.29]">Kazutaka Morita</a></span>)</p>
+
+<div id="pagebottom"></div>
+</div>
+
+
+<div id="footer">
+
+    <ul id="credits">
+    <li>The OpenStack project is provided under the Apache 2.0 license.
+    wiki.openstack.org is powered by <a href="http://moinmo.in">MoinMoin</a> and  <a href="http://www.rackspacecloud.com/">Rackspace Cloud Computing</a>.
+    </li>
+    </ul> 
+
+</div>
+</body>
+</html>
+

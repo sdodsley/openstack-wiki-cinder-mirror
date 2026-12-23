@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>ThirdPartySystems/UFCG OneView CI - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../../index.html">wiki.openstack.org archive</a>
+<a href="../../../index.html">All pages</a>
+<a href="../../../ci-systems.html">CI systems</a>
+<a href="../../../files.html">Files</a>
+<form action="../../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../../index.html">All pages</a> / <a href="../../../pages/ThirdPartySystems.html">ThirdPartySystems</a></div>
+<h1 class="wa-title">ThirdPartySystems/UFCG OneView CI</h1>
+<div class="wa-old">This is an older version of the page. <a href="../../../pages/ThirdPartySystems/UFCG_OneView_CI.html">Go to the newest archived version</a>.</div><div class="wa-meta"><b>Archived copy.</b> This content was captured 2016-12-04<span class="wa-sep">|</span><a href="https://web.archive.org/web/20161204125224/https://wiki.openstack.org/wiki/ThirdPartySystems/UFCG_OneView_CI" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/ThirdPartySystems/UFCG_OneView_CI<span class="wa-sep">|</span>Wiki revision 133482<details><summary>2 archived versions of this page</summary><ol reversed><li><a href="../../../pages/ThirdPartySystems/UFCG_OneView_CI.html">2019-08-19 to 2026-09-04 (newest)</a> - revision 153586</li><li><b>2016-12-04</b> - revision 133482 - this version</li></ol></details></div>
+<article class="wa-content"><div class="wa-tablewrap"><table>
+<caption><b>3rd party system:</b> UFCG OneView CI</caption>
+<tr><td colspan="2" style="text-align:left"><b>Gerrit Account</b>: ufcg-oneview-ci</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Contact Information</b>: Rafael Xavier &lt;marcusrafael@lsd.ufcg.edu.br&gt;, Ricardo Araujo &lt;ricardo@lsd.ufcg.edu.br&gt;, &lt;ufcg-oneview-ci@lsd.ufcg.edu.br&gt;, IRC: xavierr, ricardoas</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Intent</b>: To continuously test power, management, deploy with iscsi_pxe_oneview driver and agent_pxe_oneview driver to all Ironic/drivers patches.</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Structure</b>: Zuul, Jenkins, Nodepool, Gearman, DevStack, Tempest</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Method</b>: At present, as part of the CI setup 3 jobs have been created as following:
+<p><br>
+<b>check-dsvm-ironic-oneview-power-and-management</b>
+</p>
+<ul><li> An HP ProLiant BL460c Gen8 machine has been configured with KVM.
+<ul><li> VM with Jenkins Master.</li>
+<li> VM with Jenkins Slave to run power and management tests with fake_oneview driver.</li></ul></li>
+<li> Using Zuul to intercept Gerrit event stream.</li>
+<li> Each test run uses a fresh devstack.</li></ul>
+<p><br>
+<b>dsvm-tempest-ironic-iscsi_pxe_oneview</b>
+</p>
+<ul><li> An HP ProLiant BL460c Gen8 machine has been configured with KVM.
+<ul><li> VM with Jenkins Master.</li>
+<li> VM with Jenkins Slave to run deploy tests with iscsi pxe oneview driver.</li></ul></li>
+<li> An HP ProLiant BL465c Gen8 machine to be the baremetal.</li>
+<li> Using Zuul to intercept Gerrit event stream.</li>
+<li> Each test run uses a fresh devstack.</li></ul>
+<p><br>
+<b>dsvm-tempest-ironic-agent_pxe_oneview</b>
+</p>
+<ul><li> An HP ProLiant BL460c Gen8 machine has been configured with KVM.
+<ul><li> VM with Jenkins Master.</li>
+<li> VM with Jenkins Slave to run deploy tests with agent pxe oneview driver.</li></ul></li>
+<li> An HP ProLiant BL465c Gen8 machine to be the baremetal.</li>
+<li> Using Zuul to intercept Gerrit event stream.</li>
+<li> Each test run uses a fresh devstack.</li></ul></td></tr>
+<tr><td colspan="2" style="text-align:left"><b>OpenStack Programs</b>: Ironic/drivers</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Current Status</b>: enabled, non-voting
+To re-run the job on a patch, leave a comment with "oneview: recheck".</td></tr>
+</table></div>
+<hr>
+
+
+
+
+
+
+</article>
+<div class="wa-cats">Categories: <a href="../../../pages/Category_ThirdPartySystems.html">ThirdPartySystems</a></div>
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

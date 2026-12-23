@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="client-nojs">
+<head>
+<meta charset="UTF-8" />
+<title>Ironic/blueprints/cinder-integration - OpenStack</title>
+<meta name="generator" content="MediaWiki 1.25wmf4" />
+<meta name="robots" content="noindex,nofollow" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)" />
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd" />
+<link rel="alternate" hreflang="x-default" href="/wiki/Ironic/blueprints/cinder-integration" />
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/" />
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom" />
+<link rel="stylesheet" href="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=mediawiki.ui.button%7Cmobile.pagelist.styles%7Cskins.minerva.chrome.styles%7Cskins.minerva.content.styles%7Cskins.minerva.drawers.styles%7Cskins.minerva.tablet.styles&amp;only=styles&amp;skin=minerva&amp;target=mobile&amp;*" />
+<meta name="ResourceLoaderDynamicStyles" content="" />
+<script src="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=minerva&amp;target=mobile&amp;*"></script>
+<script>if(window.mw){
+mw.config.set({"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"Ironic/blueprints/cinder-integration","wgTitle":"Ironic/blueprints/cinder-integration","wgCurRevisionId":40411,"wgRevisionId":40411,"wgArticleId":3371,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":[],"wgBreakFrames":false,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"Ironic/blueprints/cinder-integration","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"hidesig":true,"preview":false,"previewDialog":false,"publish":false},"wgULSAcceptLanguageList":[],"wgULSCurrentAutonym":"English","wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}","wgMFUseCentralAuthToken":false,"wgMFAjaxUploadProgressSupport":true,"wgMFAnonymousEditing":false,"wgMFPhotoUploadAppendToDesc":"","wgMFLeadPhotoUploadCssSelector":"img, .navbox","wgMFEnableCssAnimations":true,"wgMFPhotoUploadEndpoint":"","wgPreferredVariant":"en","wgIsPageEditable":false,"wgMFDeviceWidthTablet":768,"wgMFMode":"stable","wgMFCollapseSectionsByDefault":true,"wgTOC":true,"wgMFPageSections":true,"wgMFShowRedLinks":false,"wgMFThumbnailSizes":{"tiny":80,"small":150,"medium":300},"wgImagesDisabled":false,"wgUserCanUpload":false});
+}</script><script>if(window.mw){
+mw.loader.implement("user.options",function($,jQuery){mw.user.options.set({"ccmeonemails":0,"cols":80,"date":"default","diffonly":0,"disablemail":0,"editfont":"default","editondblclick":0,"editsectiononrightclick":0,"enotifminoredits":0,"enotifrevealaddr":0,"enotifusertalkpages":1,"enotifwatchlistpages":1,"extendwatchlist":1,"fancysig":0,"forceeditsummary":0,"gender":"unknown","hideminor":0,"hidepatrolled":0,"imagesize":2,"math":1,"minordefault":0,"newpageshidepatrolled":0,"nickname":"","norollbackdiff":0,"numberheadings":0,"previewonfirst":0,"previewontop":1,"rcdays":7,"rclimit":50,"rows":25,"showhiddencats":0,"shownumberswatching":1,"showtoolbar":1,"skin":"strapping","stubthreshold":0,"thumbsize":5,"underline":2,"uselivepreview":0,"usenewrc":1,"watchcreations":1,"watchdefault":1,"watchdeletion":0,"watchlistdays":3,"watchlisthideanons":0,"watchlisthidebots":0,"watchlisthideliu":0,"watchlisthideminor":0,"watchlisthideown":0,"watchlisthidepatrolled":0,"watchmoves":0,"watchrollback":0,
+"wllimit":250,"useeditwarning":1,"prefershttps":1,"openid-show-openid":true,"openid-userinfo-update-on-login-nickname":false,"openid-userinfo-update-on-login-email":false,"openid-userinfo-update-on-login-fullname":false,"openid-userinfo-update-on-login-language":false,"openid-userinfo-update-on-login-timezone":false,"usebetatoolbar":1,"usebetatoolbar-cgd":1,"translate":0,"translate-editlangs":"default","translate-recent-groups":"","translate-sandbox":"","echo-notify-show-link":true,"echo-show-alert":true,"echo-email-frequency":0,"echo-email-format":"plain-text","echo-subscriptions-email-system":true,"echo-subscriptions-web-system":true,"echo-subscriptions-email-user-rights":true,"echo-subscriptions-web-user-rights":true,"echo-subscriptions-email-other":false,"echo-subscriptions-web-other":true,"echo-subscriptions-email-edit-user-talk":false,"echo-subscriptions-web-edit-user-talk":true,"echo-subscriptions-email-reverted":false,"echo-subscriptions-web-reverted":true,
+"echo-subscriptions-email-article-linked":false,"echo-subscriptions-web-article-linked":false,"echo-subscriptions-email-mention":false,"echo-subscriptions-web-mention":true,"uls-preferences":"","language":"en","variant-gan":"gan","variant-iu":"iu","variant-kk":"kk","variant-ku":"ku","variant-shi":"shi","variant-sr":"sr","variant-tg":"tg","variant-uz":"uz","variant-zh":"zh","searchNs0":true,"searchNs1":false,"searchNs2":false,"searchNs3":false,"searchNs4":false,"searchNs5":false,"searchNs6":false,"searchNs7":false,"searchNs8":false,"searchNs9":false,"searchNs10":false,"searchNs11":false,"searchNs12":false,"searchNs13":false,"searchNs14":false,"searchNs15":false,"searchNs110":false,"searchNs111":false,"searchNs828":false,"searchNs829":false,"searchNs1198":false,"searchNs1199":false,"variant":"en"});},{},{});mw.loader.implement("user.tokens",function($,jQuery){mw.user.tokens.set({"editToken":"+\\","patrolToken":"+\\","watchToken":"+\\"});},{},{});
+/* cache key: openstack_wiki:resourceloader:filter:minify-js:7:9103c5351c1af08715851bded530c248 */
+}</script>
+<script>if(window.mw){
+mw.loader.load(["mediawiki.page.startup","mobile.head","mobile.site"]);
+}</script>
+<style type='text/css'>
+li#pt-openidlogin {
+background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+padding-left: 20px;
+text-transform: none;
+}
+</style>
+<meta name="viewport" content="initial-scale=1.0, user-scalable=yes, minimum-scale=0.25, maximum-scale=5.0" />
+</head>
+<body class="mediawiki ltr sitedir-ltr stable mw-mobile-mode skin-minerva action-view">
+		<div id="mw-mf-viewport">
+			<div id="mw-mf-page-left" class="navigation-drawer">
+						<ul>
+		<li><a href="/wiki/Main_Page" class="icon icon-text icon-home">Home</a></li><li><a href="/wiki/Special:Random/#/random" class="icon icon-text icon-random" id="randomButton">Random</a></li>		</ul>
+		<ul>
+		<li><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Special%3AWatchlist" class="icon icon-text icon-watchlist">Watchlist</a></li><li><a href="/w/index.php?title=Special:MobileOptions&amp;returnto=Ironic%2Fblueprints%2Fcinder-integration" class="icon icon-text icon-settings">Settings</a></li><li><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Ironic%2Fblueprints%2Fcinder-integration&amp;returntoquery=welcome%3Dyes" class="icon icon-text icon-anon">Log in</a></li>		</ul>
+		<ul class="hlist">
+		<li><a href="/wiki/OpenStack:About">About OpenStack</a></li><li><a href="/wiki/OpenStack:General_disclaimer">Disclaimers</a></li>		</ul>
+					</div>
+			<div id="mw-mf-page-center">
+				<div id="siteNotice"></div>				<div class="header">
+					<a title="Open main menu" href="/wiki/Special:MobileMenu" class="icon icon-mainmenu" id="mw-mf-main-menu-button"></a>							<form action="/w/index.php" class="search-box">
+							<input type="search" name="search" placeholder="Search OpenStack" title="Search OpenStack [f]" accesskey="f" id="searchInput" class="search" autocomplete="off" /><input type="submit" name="fulltext" value="Search" title="Search the pages for this text" class="fulltext-search no-js-only icon icon-search" />							</form>
+											</div>
+				<div id="content_wrapper">
+				<a id="mw-mf-last-modified" data-timestamp="1390503317" href="/wiki/Special:History/Ironic/blueprints/cinder-integration" data-user-name="Walter-boring" data-user-gender="unknown" class="top-bar truncated-text">Last modified on 23 January 2014, at 18:55</a>		<script>
+			if ( window.mw && mw.mobileFrontend ) { mw.mobileFrontend.emit( 'header-loaded' ); }
+		</script>
+				<div class="pre-content">
+			<h1 id="section_0">Ironic/blueprints/cinder-integration</h1><ul id="page-actions" class="hlist"><li id="ca-edit" class="icon icon-edit icon-32px" title="Edit the lead section of this page."></li><li id="ca-talk" class="icon icon-talk icon-32px"><a href="/w/index.php?title=Talk:Ironic/blueprints/cinder-integration&amp;action=edit&amp;redlink=1" title="Discussion about the content page [t]" accesskey="t">Discussion</a></li><li id="ca-watch" class="icon icon-watch icon-32px watch-this-article"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Ironic%2Fblueprints%2Fcinder-integration" title="Add this page to your watchlist [w]" accesskey="w"></a></li></ul>		</div>
+		<div id="content" class="content" lang="en" dir="ltr">			<div><p>[ DRAFT ]
+</p>
+<ul><li> Blueprints / Etherpad: 
+<ul><li> Ironic:
+<ul><li> <a rel="nofollow" class="external free" href="https://blueprints.launchpad.net/ironic/+spec/cinder-integration">https://blueprints.launchpad.net/ironic/+spec/cinder-integration</a></li>
+<li> <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/IronicCinderIntegration">https://etherpad.openstack.org/p/IronicCinderIntegration</a></li></ul></li>
+<li> Cinder:
+<ul><li> TBD</li></ul></li></ul></li>
+<li> Created: 12th December 2013                                                      </li>
+<li> Author: <a rel="nofollow" class="external text" href="https://launchpad.net/~walter-boring">Walter Boring</a></li></ul>
+
+</div><h1><span class="mw-headline" id="Summary">Summary</span></h1><div>
+<p>Currently, Ironic has no integration with OpenStack's block storage project called Cinder.  Ironic assumes that the bare metal node has it's own block storage device that Ironic deploys a bootable image onto.  Cinder is the block storage project that knows how to provision volumes and create bootable volumes from images that live in Glance.   What we would like is to have Ironic use Cinder bootable volumes as the block storage root device on bare metal.  
+</p>
+</div><h1><span class="mw-headline" id="User_Story">User Story</span></h1><div>
+<p>A user wants to deploy a bare metal node as a compute instance from a volume that they have provisioned using Cinder.   The user creates the bootable volume from Cinder's create volume from image.   Then the user asks Ironic to deploy a  node using the newly created Cinder bootable volume.  
+</p><p><br />
+</p>
+</div><h1><span class="mw-headline" id="Detailed_Design">Detailed Design</span></h1><div>
+<p>High level overview of what is needed to integrate with Cinder. Have Nova continue to orchestrate the communication with Cinder and use the Ironic driver (still in review 
+<a rel="nofollow" class="external free" href="https://review.openstack.org/#/c/51328">https://review.openstack.org/#/c/51328</a>).  
+</p>
+<h2><span class="mw-headline" id="Requirements">Requirements</span></h2>
+<ul><li> Cinder has been deployed, configured and is running.</li>
+<li> User/Admin creates a Cinder bootable Volume and can get the cinder volume uuid</li>
+<li> Ironic has been deployed, configured and is running.</li>
+<li> Ironic has been setup with nodes that can be deployed.</li>
+<li> Ironic can create an iscsi initiator to set as the iqn on the BIOS</li>
+<li> <b>For FC support, Ironic can query the BIOS to fetch the FC HBA WWN/WWPN information</b></li>
+<li> <b>Ironic can ask the node BIOS to configure itself to boot from SAN (iSCSI/FC)</b></li></ul>
+<h2><span class="mw-headline" id="Assumptions">Assumptions</span></h2>
+<ul><li> The node can have it's BIOS configured remotely</li>
+<li> Ironic has an abstracted BIOS communication layer.</li>
+<li> The volume created in Cinder has a bootable OS on it.  It's outside the scope of Ironic to verify this.</li></ul>
+</div><h1><span class="mw-headline" id="Work_Flow_for_Boot_from_Cinder_Volume">Work Flow for Boot from Cinder Volume</span></h1><div>
+<ul><li> User asks nova to boot a node from a cinder volume (--boot-from-volume &lt;uuid&gt;)</li>
+<li> Nova calls ironic to collect iSCSI/FC initiator information.  (iscsi iqn, FC WWNS/WWPNS)
+<ul><li> iSCSI
+<ul><li> Ironic creates a new iSCSI initiator name (iqn) for the node BIOS</li></ul></li>
+<li> Fibre Channel
+<ul><li> Ironic calls the BIOS layer to fetch the node's FibreChannel HBA WWN (world wide names)</li></ul></li></ul></li>
+<li> Nova calls Cinder to attach the volume to the host, passing in the connection information</li>
+<li> Cinder calls the volume driver associated with the volume, initialize_connection()
+<ul><li> This informs the cinder backend array to export the volume to the node.</li>
+<li> Cinder returns the target connection information to Nova
+<ul><li> driver_volume_type ('fibre_channel', 'iscsi')</li>
+<li> iSCSI
+<ul><li> target_iqn</li>
+<li> target_lun</li>
+<li> target_portal
+<ul><li> ip</li>
+<li> port</li></ul></li>
+<li> auth_method (CHAP - optional)</li>
+<li> auth_username</li>
+<li> auth_password</li></ul></li>
+<li> Fibre Channel
+<ul><li> target_lun</li>
+<li> target_wwn (list of world wide names for the target)</li></ul></li></ul></li></ul></li>
+<li> Ironic calls the BIOS layer to configure the BIOS to boot from SAN
+<ul><li> passing the connection information based upon the volume protocol type (iSCSI/FC)
+<ul><li> for iSCSI volumes, the BIOS will also need the node connection information
+<ul><li> initiator isci name (iqn)</li></ul></li></ul></li></ul></li>
+<li> Ironic powers on the node</li></ul>
+<h2><span class="mw-headline" id="Example_node_connector_info">Example node connector info</span></h2>
+<p>This is the information that Ironic needs to acquire/build prior to calling Cinder to attach.  This is the connector object that Nova currently populates for calls into Cinder's driver initialize_connection.  Since Nova doesn't know if the request is for iSCSI or FC, it collects all the information it can prior to calling Cinder.  Cinder decides which type of volume protocol to use for the attachment.
+</p>
+<pre>
+{'ip': '10.50.129.1', 'host': 'walt-stack1', 
+ 'wwnns': ['200010604b010459', '200010604b01045d'], 
+ 'initiator': 'iqn.1993-08.org.debian:01:fc9284aaa6f7', 
+ 'wwpns': ['100010604b010459', '100010604b01045d']}
+</pre>
+<h2><span class="mw-headline" id="Example_Cinder_attach_return_value">Example Cinder attach return value</span></h2>
+<p>This is the information that comes back from the Cinder attach call.  This needs to be
+passed to the BIOS layer to configure boot from SAN
+</p>
+<h4><span class="mw-headline" id="iSCSI">iSCSI</span></h4>
+<pre>
+{'driver_volume_type': 'iscsi', 
+ 'data':   { 'target_lun': 0, 'target_iqn': 'iqn.2000-05.com.3pardata:21810002ac00383d', 
+             'target_portal': '10.10.220.253:3260', 'target_discovered': True}
+}</pre>
+<h4><span class="mw-headline" id="Fibre_Channel">Fibre Channel</span></h4>
+<pre>
+{'driver_volume_type': 'fibre_channel', 
+ 'data': {'target_lun': 0, 'target_wwn': ['20210002AC00383D', '20240002AC00383D', 
+                                          '21210002AC00383D', '21240002AC00383D'],
+          'target_discovered': True}
+}
+</pre>
+<h2><span class="mw-headline" id="Issues">Issues</span></h2>
+<ul><li> The node BIOS needs an iSCSI initiator name (iqn) for iSCSI boot from SAN
+<ul><li> The ironic node can create a new initiator iqn using the open-iscsi util iscsi-iname and use that for the initiator
+<ul><li> Once the host os is up and running on the node, it may get it's own iSCSI initiator iqn for volume attaches, which will be different, that the entry in the BIOS.</li>
+<li> This shouldn't be a problem.  For example, on 3PAR arrays, you have 1 initiator host that can declare it uses multiple initiator iqns.  </li></ul></li></ul></li>
+<li> Ironic needs to talk to the node BIOS for a few things
+<ul><li> List of Fibre Channel HBA World wide names, if any</li>
+<li> configure BIOS to boot from SAN for iSCSI/FC remotely.</li></ul></li></ul>
+</div><h1><span class="mw-headline" id="Implementation_Details">Implementation Details</span></h1><div>
+<ul><li> Implement a new Ironic deploy driver that creates an iscsi initiator and fetches BIOS FC WWN information</li>
+<li> driver would use the BIOS abstraction layer to query and configure the BIOS</li></ul>
+
+
+
+
+</div><div id="page-secondary-actions"></div>			</div>
+							</div>
+						<div id="footer">
+							<ul class="footer-info">
+					<li id="footer-info-mobile-switcher"><h2>OpenStack</h2>
+<ul>
+	<li>Mobile&zwnj;</li><li><a id="mw-mf-display-toggle" href="https://wiki.openstack.org/w/index.php?title=Ironic/blueprints/cinder-integration&amp;mobileaction=toggle_view_desktop">Desktop</a></li>
+</ul></li><li id="footer-info-mobile-license">Content is available under <a class="external" rel="nofollow" href="http://creativecommons.org/licenses/by/3.0/">Attribution 3.0 Unported (CC BY 3.0)</a> unless otherwise noted.</li>				</ul>
+							<ul class="footer-places">
+					<li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy</a></li>				</ul>
+					</div>
+					</div>
+		</div>
+		<script>if(window.mw){
+mw.config.set({"wgBackendResponseTime":145});
+}</script><script>/*<![CDATA[*/window.jQuery && jQuery.ready();/*]]>*/</script><script>if(window.mw){
+mw.loader.state({"user.groups":"ready"});
+}</script>
+<script>if(window.mw){
+mw.loader.load(["mediawiki.toc","mediawiki.user","mediawiki.hidpi","mobile.search","mobile.startup","mobile.stable","mobile.issues","mobile.editor","mobile.languages","mobile.newusers","mobile.toggling","mobile.loggingSchemas"],null,true);
+}</script>
+<script src="//bits.wikimedia.org/geoiplookup"></script>
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("UA-17511903-1");
+pageTracker._trackPageview();
+} catch(err) {}
+</script>		</body>
+		</html>
+		

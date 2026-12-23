@@ -1,0 +1,17 @@
+_oldstyle/AutoCreateBootVolumes
+_oldstyle/VolumeEncryption
+Cinder03-06
+CinderThe
+Template:ThirdPartySytemTableEntry
+ThirdPartySystems/Cisco_Neutron_CI
+ThirdPartySystems/Db-Datasets-CI
+ThirdPartySystems/Foo
+ThirdPartySystems/Fuel_Packaging_CI
+ThirdPartySystems/Fujitsu_ETERNUS_FC_CI
+ThirdPartySystems/IBM_DB2_CI_BACK
+ThirdPartySystems/MacroSAN_storage_CI
+ThirdPartySystems/Microsoft_Neutron_CI
+ThirdPartySystems/Microsoft_Nova_CI
+ThirdPartySystems/Parallels_PCS6_CI
+ThirdPartySystems/SwiftStack_CI
+ThirdPartySystems/Testexample

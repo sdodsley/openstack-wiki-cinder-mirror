@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Mellanox-Cinder - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">Mellanox-Cinder</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2019-07-17 to 2023-08-19<span class="wa-sep">|</span><a href="https://web.archive.org/web/20190717040843/https://wiki.openstack.org/wiki/Mellanox-Cinder" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Mellanox-Cinder<span class="wa-sep">|</span>Wiki revision 142309<details><summary>2 archived versions of this page</summary><ol reversed><li><b>2019-07-17 to 2023-08-19 (newest)</b> - revision 142309 - this version</li><li><a href="../history/Mellanox-Cinder/20130512134332.html">2013-05-12</a></li></ol></details></div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Overview"><span class="tocnumber">1</span> <span class="toctext">Overview</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Installation"><span class="tocnumber">1.1</span> <span class="toctext">Installation</span></a></li>
+<li class="toclevel-2"><a href="#Configuration"><span class="tocnumber">1.2</span> <span class="toctext">Configuration</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Known_Issues"><span class="tocnumber">2</span> <span class="toctext">Known Issues</span></a></li>
+<li class="toclevel-1"><a href="#References"><span class="tocnumber">3</span> <span class="toctext">References</span></a></li>
+</ul>
+</div>
+
+<h1><span id="Overview" class="mw-headline">Overview</span></h1>
+<p>Mellanox added iSCSI Extensions for RDMA (iSER) that does not need the TCP layer. Therefore, it provides lower latency and higher performance.<br>
+It permits data to be transferred directly into and out of SCSI computer memory buffers, which connects computers to storage devices, without intermediate data copies.<br>
+iSER is a server network protocol that extends the Internet Small Computer System Interface (iSCSI) protocol to use Remote Direct Memory Access (RDMA).<br><br>
+Please contact Mellanox for further information and benchmark results.
+</p>
+<h2><span id="Installation" class="mw-headline">Installation</span></h2>
+<p>Provisioned through standard Cinder installation.
+</p>
+<h2><span id="Configuration" class="mw-headline">Configuration</span></h2>
+<p>In order to enable iSER, adjust these values at <b>/etc/cinder/cinder.conf</b>:
+</p>
+<pre>iscsi_ip_address = &lt;ipoib/roce_address&gt;
+iscsi_protocol = iser
+volume_driver = cinder.volume.drivers.lvm.LVMVolumeDriver
+</pre>
+<p><b>iscsi_ip_address</b> is required to do a "discovery" over the IB/RoCE interface from the initiator side.
+</p><p><b>volume_driver</b> points cinder to use the LVMVolumeDriver.
+</p><p>Restart Cinder service
+</p>
+<pre>#/etc/init.d/openstack-cinder-volume restart
+</pre>
+<p>For troubleshooting issues, refer to section <a href="#Known_Issues">Known Issues</a>
+</p>
+<h1><span id="Known_Issues" class="mw-headline">Known Issues</span></h1>
+<p>(1)  “scsi-target-utils” package:
+</p><p><b>Note</b>: For RH6.4 or below, “scsi-target-utils” package version needs to be 1.0.38 and above. If you use RDO installation, you should check the version.
+The RPM can be found at <a rel="noopener noreferrer" href="http://www.mellanox.com/downloads/solutions/rpms/" class="wa-ext">http://www.mellanox.com/downloads/solutions/rpms/</a>
+</p>
+<pre>#wget <a rel="noopener noreferrer" href="http://www.mellanox.com/downloads/solutions/rpms/scsi-target-utils-1.0.39-v1.0.39.c1135a.x86_64.rpm" class="wa-ext">http://www.mellanox.com/downloads/solutions/rpms/scsi-target-utils-1.0.39-v1.0.39.c1135a.x86_64.rpm</a>
+#rpm -Uvh scsi-target-utils-1.0.39-v1.0.39.c1135a.x86_64.rpm
+</pre>
+<p>In addition, RH6.5 includes “scsi-target-utils” package with version 1.0.24-10. This version number is sufficient and no further action is needed for RHEL6.5.
+</p><p>(2) Using old versions of Openstack (Havana release or lower), boot Instance from volume fails when iSER is enabled:
+</p><p>Steps to reproduce the bug:
+</p><p>- Create new volume with image source.
+</p><p>- Launch a new instance boot from the above volume using iSER transport.
+</p><p>The bug is defined here:
+<a rel="noopener noreferrer" href="https://bugs.launchpad.net/nova/+bug/1253578" class="wa-ext">[1]</a>
+</p><p>A patch can be found here: <a rel="noopener noreferrer" href="http://www.mellanox.com/downloads/solutions/openstack/havana/patches/volume.patch" class="wa-ext">[2]</a>
+</p><p>To apply the patch, run the following commands on <b>all nova-compute nodes</b>:
+</p>
+<pre># wget <a rel="noopener noreferrer" href="http://www.mellanox.com/downloads/solutions/openstack/havana/patches/volume.patch" class="wa-ext">http://www.mellanox.com/downloads/solutions/openstack/havana/patches/volume.patch</a> 
+# patch -p1 &lt; volume.patch
+# service nova-compute restart 
+</pre>
+<p>(3) Flow control:
+</p><p>In case the network is Ethernet, make sure that flow control is enabled on the switches on the relevant ports across the network.
+</p><p>(4) Linux-IO (LIO) support limitation:
+</p><p>Open-source implementation of SCSI target in Openstack can be managed by either TGT or LIO.<br>
+In Openstack, iSER is supported over TGT only until the Kilo version, and iSER support over LIO is available from the Kilo release.<br>
+Please use iscsi_helper parameter to specify the ISCSI target type (for more details, please follow: <a rel="noopener noreferrer" href="http://docs.openstack.org/kilo/config-reference/content/section_volume-misc.html" class="wa-ext">Cinder editional options</a>).
+</p>
+<h1><span id="References" class="mw-headline">References</span></h1>
+<p>1. <a rel="noopener noreferrer" href="http://docs.openstack.org/kilo/config-reference/content/lvm-volume-driver.html" class="wa-ext">LVM driver documentation</a>
+</p><p>2. <a rel="noopener noreferrer" href="http://www.mellanox.com/openstack/" class="wa-ext">OpenStack solution page at Mellanox site</a>
+</p><p>3. <a rel="noopener noreferrer" href="https://github.com/mellanox-openstack" class="wa-ext">Legacy source repository</a>
+</p><p>4. <a rel="noopener noreferrer" href="http://www.mellanox.com/page/products_dyn?product_family=26" class="wa-ext">Mellanox OFED web page</a>
+</p><p>5. <a rel="noopener noreferrer" href="http://docs.openstack.org/havana/install-guide/install/yum/content/cinder-controller.html" class="wa-ext">Cinder-controller for Havana</a>
+</p><p>6. <a rel="noopener noreferrer" href="http://docs.openstack.org/havana/install-guide/install/yum/content/cinder-node.html" class="wa-ext">Cinder-node for Havana</a>
+</p><p><br>
+</p><p>Return to <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Mellanox-OpenStack" class="wa-wb">Mellanox-OpenStack</a> wiki page.
+</p><p>For more details, please direct any inquiries to  <a rel="noopener noreferrer" href="mailto:openstack@mellanox.com" class="wa-ext">openstack@mellanox.com</a>.
+</p>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

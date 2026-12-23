@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html class="client-nojs" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<title>ThirdPartySystems - OpenStack</title>
+<script>document.documentElement.className = document.documentElement.className.replace( /(^|\s)client-nojs(\s|$)/, "$1client-js$2" );</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"ThirdPartySystems","wgTitle":"ThirdPartySystems","wgCurRevisionId":182193,"wgRevisionId":182193,"wgArticleId":4573,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["ThirdPartySystems"],"wgBreakFrames":false,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"ThirdPartySystems","wgRelevantArticleId":4573,"wgRequestId":"0d771cb6362827aa697d98ed","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"preview":false,"publish":false},"wgULSAcceptLanguageList":[],"wgULSCurrentAutonym":"English","wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}"});mw.loader.state({"site.styles":"ready","noscript":"ready","user.styles":"ready","user.cssprefs":"ready","user":"ready","user.options":"loading","user.tokens":"loading","ext.uls.pt":"ready","mediawiki.legacy.shared":"ready","mediawiki.legacy.commonPrint":"ready","mediawiki.sectionAnchor":"ready","skins.strapping":"loading"});mw.loader.implement("user.options@0j3lz3q",function($,jQuery,require,module){mw.user.options.set({"variant":"en"});});mw.loader.implement("user.tokens@1s7arvx",function ( $, jQuery, require, module ) {
+mw.user.tokens.set({"editToken":"+\\","patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});/*@nomin*/;
+
+});mw.loader.load(["mediawiki.page.startup","ext.uls.interface"]);});</script>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=ext.uls.pt%7Cmediawiki.legacy.commonPrint%2Cshared%7Cmediawiki.sectionAnchor&amp;only=styles&amp;skin=strapping"/>
+<script async="" src="/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=strapping"></script>
+<link rel="stylesheet" href="/w/skins/strapping/bootstrap/css/bootstrap.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/bootstrap/awesome/css/font-awesome.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/screen.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/theme.css?303" media="screen"/>
+<meta name="ResourceLoaderDynamicStyles" content=""/>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=strapping"/>
+<meta name="generator" content="MediaWiki 1.28.2"/>
+<link rel="shortcut icon" href="/favicon.ico"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)"/>
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd"/>
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/"/>
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom"/>
+<style type='text/css'>
+li#pt-openidlogin {
+background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+padding-left: 20px;
+text-transform: none;
+}
+</style>
+<!--[if lt IE 7]><style type="text/css">body{behavior:url("/w/skins/strapping/csshover.min.htc")}</style><![endif]-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-ThirdPartySystems rootpage-ThirdPartySystems skin-strapping action-view">
+<div id="userbar" class="navbar navbar-static">
+  <div class="navbar-inner">
+    <div style="width: auto;" class="container">
+
+      <div class="pull-left">
+                          <ul class="nav logo-container" role="navigation"><li id="p-logo"><a href="/wiki/Main_Page"  title="Visit the main page"><img src="https://wiki.openstack.org/w/images/thumb/c/c4/OpenStack_Logo_-_notext.png/30px-OpenStack_Logo_-_notext.png" alt="OpenStack"></a><li></ul>
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+            <li class="dropdown" id="p-namespaces" class="vectorMenu">
+                            <a data-toggle="dropdown" class="dropdown-toggle brand" role="menu">Page <b class="caret"></b></a>
+                                                                                                      <ul aria-labelledby="Namespaces" role="menu" class="dropdown-menu" >
+
+                <li id="ca-nstab-main" class="selected"><a href="/wiki/ThirdPartySystems"  title="View the content page [c]" accesskey="c" tabindex="-1">Page</a></li><li id="ca-talk" class="new"><a href="/w/index.php?title=Talk:ThirdPartySystems&amp;action=edit&amp;redlink=1"  title="Discussion about the content page [t]" accesskey="t" tabindex="-1">Discussion</a></li><li id="ca-viewsource"><a href="/w/index.php?title=ThirdPartySystems&amp;action=edit"  title="This page is protected.&#10;You can view its source [e]" accesskey="e" tabindex="-1">View source</a></li><li id="ca-history" class="collapsible"><a href="/w/index.php?title=ThirdPartySystems&amp;action=history"  title="Past revisions of this page [h]" accesskey="h" tabindex="-1">History</a></li></ul></li></ul>
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+          <li class="dropdown" id="p-Print/export" class="vectorMenu">
+          <a data-toggle="dropdown" class="dropdown-toggle" role="menu">Print/export <b class="caret"></b></a>
+          <ul aria-labelledby="Print/export" role="menu" class="dropdown-menu" >
+                <li class=""><a id="coll-create_a_book" href="/w/index.php?title=Special:Book&amp;bookcmd=book_creator&amp;referer=ThirdPartySystems">Create a book</a></li>
+                <li class=""><a id="coll-download-as-rl" href="/w/index.php?title=Special:Book&amp;bookcmd=render_article&amp;arttitle=ThirdPartySystems&amp;returnto=ThirdPartySystems&amp;oldid=182193&amp;writer=rl">Download as PDF</a></li>
+                <li class=""><a id="t-print" href="/w/index.php?title=ThirdPartySystems&amp;printable=yes" title="Printable version of this page [p]" accesskey="p">Printable version</a></li>         </li>
+         </ul></ul>
+<!-- /Print/export -->
+
+<!-- 0 -->
+
+          <ul class="nav" role="navigation">
+
+            <li class="dropdown" id="p-toolbox" class="vectorMenu">
+
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">Tools <b class="caret"></b></a>
+
+              <ul aria-labelledby="Tools" role="menu" class="dropdown-menu" >
+
+                <li id="t-info"><a href="/w/index.php?title=ThirdPartySystems&amp;action=info" title="More information about this page">Page information</a></li><li id="t-permalink"><a href="/w/index.php?title=ThirdPartySystems&amp;oldid=182193" title="Permanent link to this revision of the page">Permanent link</a></li><li class="divider"></li><li id="t-specialpages"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q">Special pages</a></li><li id="t-recentchangeslinked"><a href="/wiki/Special:RecentChangesLinked/ThirdPartySystems" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k">Related changes</a></li><li class="divider"></li><li id="t-whatlinkshere"><a href="/wiki/Special:WhatLinksHere/ThirdPartySystems" title="A list of all wiki pages that link here [j]" accesskey="j">What links here</a></li>              </ul>
+
+            </li>
+
+          </ul>
+          
+<!-- /0 -->
+      </div>
+
+      <div class="pull-right">
+        
+<!-- 0 -->
+            <form class="navbar-search" action="/w/index.php" id="searchform">
+              <input id="searchInput" class="search-query" type="search" accesskey="f" title="Special:Search" placeholder="Search" name="search" value="">
+              <input type="submit" name="fulltext" value="Search" title="Search the pages for this text" id="mw-searchButton" class="searchButton btn hidden"/>            </form>
+
+          
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav pull-right" role="navigation">
+            <li class="dropdown" id="p-notifications" class="vectorMenu">
+                        </li>
+                        <li class="dropdown" id="p-createaccount" class="vectorMenu">
+              <li id="pt-createaccount"><a href="/w/index.php?title=Special:CreateAccount&amp;returnto=ThirdPartySystems" title="You are encouraged to create an account and log in; however, it is not mandatory">Create account</a></li>            </li>
+            <li class="dropdown" id="p-login" class="vectorMenu">
+            <li id="pt-login"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=ThirdPartySystems" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o">Log in</a></li>            </li>
+            <li class="dropdown" id="p-openidlogin" class="vectorMenu">
+            <li id="pt-openidlogin"><a href="/w/index.php?title=Special:OpenIDLogin&amp;returnto=ThirdPartySystems">Log in / create account with OpenID</a></li>            </li>
+                                    <li class="dropdown" id="p-personaltools" class="vectorMenu">
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">
+                <i class="icon-user"></i>
+                 <b class="caret"></b></a>
+              <ul aria-labelledby="Personal tools" role="menu" class="dropdown-menu" >
+              <li id="pt-uls" class="active"><a href="#" class="uls-trigger autonym">English</a></li>              </ul>
+            </li>
+                      </ul>
+          
+<!-- /0 -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <div id="mw-page-base" class="noprint"></div>
+    <div id="mw-head-base" class="noprint"></div>
+
+    <!-- Header -->
+    <div id="page-header" class="container signed-out">
+      <section class="span12">
+
+      
+      <ul class="navigation nav nav-pills pull-right searchform-disabled">
+
+      
+<!-- 0 -->
+
+                <li class=""><a href="http://www.openstack.org" id="n-Home" rel="nofollow">Home</a></li>
+                <li class=""><a href="http://www.openstack.org/software" id="n-Software" rel="nofollow">Software</a></li>
+                <li class=""><a href="http://www.openstack.org/user-stories" id="n-User-Stories" rel="nofollow">User Stories</a></li>
+                <li class=""><a href="http://www.openstack.org/community" id="n-Community" rel="nofollow">Community</a></li>
+                <li class=""><a href="http://www.openstack.org/profile" id="n-Profile" rel="nofollow">Profile</a></li>
+                <li class=""><a href="http://www.openstack.org/blog" id="n-Blog" rel="nofollow">Blog</a></li>
+                <li class=""><a href="http://wiki.openstack.org" id="n-Wiki" rel="nofollow">Wiki</a></li>
+                <li class=""><a href="http://docs.openstack.org" id="n-Documentation" rel="nofollow">Documentation</a></li>
+<!-- /coll-print_export -->
+
+      </ul>
+
+    </section>
+    </div>
+
+    
+    
+    <!-- content -->
+    <section id="content" class="mw-body container 0">
+      <div id="top"></div>
+      <div id="mw-js-message" style="display:none;"></div>
+            <!-- bodyContent -->
+      <div id="bodyContent">
+                        <!-- jumpto -->
+        <div id="jump-to-nav" class="mw-jump">
+          Jump to: <a href="#mw-head">navigation</a>,
+          <a href="#p-search">search</a>
+        </div>
+        <!-- /jumpto -->
+        
+        <!-- innerbodycontent -->
+                  <div id="innerbodycontent" class="row nolayout"><div class="offset1 span10">
+            <h1 id="firstHeading" class="firstHeading page-header">
+              <span dir="auto">ThirdPartySystems</span>
+            </h1>
+            <!-- subtitle -->
+            <div id="contentSub" ></div>
+            <!-- /subtitle -->
+                        <div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr"><h2><span class="mw-headline" id="Third_Party_CI_Systems">Third Party CI Systems</span></h2>
+<table border="1" cellpadding="2" cellspacing="0" class="wikitable">
+<caption>
+</caption>
+<tr>
+<th colspan="3">3rd Party CI Systems
+</th></tr>
+<tr>
+<th>Name
+</th>
+<th>Link
+</th>
+<th>Comments
+</th></tr>
+
+<tr>
+<td>6WIND Networking CI</td>
+<td><a href="/wiki/ThirdPartySystems/6WIND_Networking_CI" title="ThirdPartySystems/6WIND Networking CI">6WIND Networking CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>A10 Networks CI </td>
+<td><a href="/wiki/ThirdPartySystems/A10_Networks_CI" title="ThirdPartySystems/A10 Networks CI">A10 Networks CI </a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Arista-CI</td>
+<td><a href="/wiki/ThirdPartySystems/Arista-CI" title="ThirdPartySystems/Arista-CI">Arista-CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>ATT Airship-CI</td>
+<td><a href="/wiki/ThirdPartySystems/ATT_Airship-CI" title="ThirdPartySystems/ATT Airship-CI">ATT Airship-CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>ATT Airship2.0-CI</td>
+<td><a href="/wiki/ThirdPartySystems/ATT_Airship2.0-CI" title="ThirdPartySystems/ATT Airship2.0-CI">ATT Airship2.0-CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> Blockbridge EPS CI</td>
+<td><a href="/wiki/ThirdPartySystems/Blockbridge_EPS_CI" title="ThirdPartySystems/Blockbridge EPS CI">Blockbridge EPS CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Brocade OpenStack CI</td>
+<td><a href="/wiki/ThirdPartySystems/Brocade_OpenStack_CI" title="ThirdPartySystems/Brocade OpenStack CI">Brocade OpenStack CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Big Switch CI</td>
+<td><a href="/wiki/ThirdPartySystems/Big_Switch_CI" title="ThirdPartySystems/Big Switch CI">Big Switch CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Canonical Charm CI</td>
+<td><a href="/wiki/ThirdPartySystems/Canonical_Charm_CI" title="ThirdPartySystems/Canonical Charm CI">Canonical Charm CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Cisco Ironic CI</td>
+<td><a href="/wiki/ThirdPartySystems/Cisco_Ironic_CI" title="ThirdPartySystems/Cisco Ironic CI">Cisco Ironic CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Cisco ml2 CI</td>
+<td><a href="/wiki/ThirdPartySystems/Cisco_ml2_CI" title="ThirdPartySystems/Cisco ml2 CI">Cisco ml2 CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Cisco N1kV CI</td>
+<td><a href="/wiki/ThirdPartySystems/Cisco_N1kV_CI" title="ThirdPartySystems/Cisco N1kV CI">Cisco N1kV CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Cisco UCSm CI</td>
+<td><a href="/wiki/ThirdPartySystems/Cisco_UCSm_CI" title="ThirdPartySystems/Cisco UCSm CI">Cisco UCSm CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>cisco_pnr_ci</td>
+<td><a href="/wiki/ThirdPartySystems/cisco_pnr_ci" title="ThirdPartySystems/cisco pnr ci">cisco_pnr_ci</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Cisco Tail-f CI</td>
+<td><a href="/wiki/ThirdPartySystems/Cisco_Tail-f_CI" title="ThirdPartySystems/Cisco Tail-f CI">Cisco Tail-f CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Cisco ZM CI</td>
+<td><a href="/wiki/ThirdPartySystems/Cisco_ZM_CI" title="ThirdPartySystems/Cisco ZM CI">Cisco ZM CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Citrix NetScaler CI</td>
+<td><a href="/wiki/ThirdPartySystems/Citrix_NetScaler_CI" title="ThirdPartySystems/Citrix NetScaler CI">Citrix NetScaler CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> Cloudbase Cinder SMB3 CI</td>
+<td><a href="/wiki/ThirdPartySystems/Cloudbase_Cinder_SMB3_CI" title="ThirdPartySystems/Cloudbase Cinder SMB3 CI">Cloudbase Cinder SMB3 CI</a>
+</td>
+<td> Shutdown, see <a href="/wiki/ThirdPartySystems/Cloudbase_Nova_Hyper-V_CI" title="ThirdPartySystems/Cloudbase Nova Hyper-V CI">Cloudbase Nova Hyper-V CI</a>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> Cloudbase Compute Hyper-V CI</td>
+<td><a href="/wiki/ThirdPartySystems/Cloudbase_Compute_Hyper-V_CI" title="ThirdPartySystems/Cloudbase Compute Hyper-V CI">Cloudbase Compute Hyper-V CI</a>
+</td>
+<td> Shutdown, see <a href="/wiki/ThirdPartySystems/Cloudbase_Nova_Hyper-V_CI" title="ThirdPartySystems/Cloudbase Nova Hyper-V CI">Cloudbase Nova Hyper-V CI</a>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> Cloudbase Manila SMB3 CI</td>
+<td><a href="/wiki/ThirdPartySystems/Cloudbase_Manila_SMB3_CI" title="ThirdPartySystems/Cloudbase Manila SMB3 CI">Cloudbase Manila SMB3 CI</a>
+</td>
+<td> Shutdown, see <a href="/wiki/ThirdPartySystems/Cloudbase_Nova_Hyper-V_CI" title="ThirdPartySystems/Cloudbase Nova Hyper-V CI">Cloudbase Nova Hyper-V CI</a>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> Cloudbase Neutron Hyper-V CI</td>
+<td><a href="/wiki/ThirdPartySystems/Cloudbase_Neutron_Hyper-V_CI" title="ThirdPartySystems/Cloudbase Neutron Hyper-V CI">Cloudbase Neutron Hyper-V CI</a>
+</td>
+<td> Shutdown, see <a href="/wiki/ThirdPartySystems/Cloudbase_Nova_Hyper-V_CI" title="ThirdPartySystems/Cloudbase Nova Hyper-V CI">Cloudbase Nova Hyper-V CI</a>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> Cloudbase Nova Hyper-V CI</td>
+<td><a href="/wiki/ThirdPartySystems/Cloudbase_Nova_Hyper-V_CI" title="ThirdPartySystems/Cloudbase Nova Hyper-V CI">Cloudbase Nova Hyper-V CI</a>
+</td>
+<td> Shutdown, see <a href="/wiki/ThirdPartySystems/Cloudbase_Nova_Hyper-V_CI" title="ThirdPartySystems/Cloudbase Nova Hyper-V CI">Cloudbase Nova Hyper-V CI</a>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> Cloudbase OSBrick Windows CI</td>
+<td><a href="/wiki/ThirdPartySystems/Cloudbase_OSBrick_Windows_CI" title="ThirdPartySystems/Cloudbase OSBrick Windows CI">Cloudbase OSBrick Windows CI</a>
+</td>
+<td> Shutdown, see <a href="/wiki/ThirdPartySystems/Cloudbase_Nova_Hyper-V_CI" title="ThirdPartySystems/Cloudbase Nova Hyper-V CI">Cloudbase Nova Hyper-V CI</a>
+</td></tr>
+<tr>
+<td>CloudByte CI</td>
+<td><a href="/wiki/ThirdPartySystems/CloudByte_CI" title="ThirdPartySystems/CloudByte CI">CloudByte CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> CloudFounders OpenvStorage CI</td>
+<td><a href="/wiki/ThirdPartySystems/CloudFounders_OpenvStorage_CI" title="ThirdPartySystems/CloudFounders OpenvStorage CI">CloudFounders OpenvStorage CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Coho Data CI</td>
+<td><a href="/wiki/ThirdPartySystems/Coho_Data_CI" title="ThirdPartySystems/Coho Data CI">Coho Data CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Coraid CI</td>
+<td><a href="/wiki/ThirdPartySystems/Coraid_CI" title="ThirdPartySystems/Coraid CI">Coraid CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DataCore CI</td>
+<td><a href="/wiki/ThirdPartySystems/DataCore_CI" title="ThirdPartySystems/DataCore CI">DataCore CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>datera-ci</td>
+<td><a href="/wiki/ThirdPartySystems/datera-ci" title="ThirdPartySystems/datera-ci">datera-ci</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DB Datasets CI</td>
+<td><a href="/wiki/ThirdPartySystems/DB_Datasets_CI" title="ThirdPartySystems/DB Datasets CI">DB Datasets CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> Designate CI</td>
+<td><a href="/wiki/ThirdPartySystems/Designate_CI" title="ThirdPartySystems/Designate CI">Designate CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DellEMC Ironic CI</td>
+<td><a href="/wiki/ThirdPartySystems/DellEMC_Ironic_CI" title="ThirdPartySystems/DellEMC Ironic CI">DellEMC Ironic CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DellEMC SC CI</td>
+<td><a href="/wiki/ThirdPartySystems/DellEMC_SC_CI" title="ThirdPartySystems/DellEMC SC CI">DellEMC SC CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DellEMC PowerMAX CI</td>
+<td><a href="/wiki/ThirdPartySystems/DellEMC_PowerMAX_CI" title="ThirdPartySystems/DellEMC PowerMAX CI">DellEMC PowerMAX CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DellEMC VNX CI</td>
+<td><a href="/wiki/ThirdPartySystems/DellEMC_VNX_CI" title="ThirdPartySystems/DellEMC VNX CI">DellEMC VNX CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DellEMC XtremIO CI</td>
+<td><a href="/wiki/ThirdPartySystems/DellEMC_XtremIO_CI" title="ThirdPartySystems/DellEMC XtremIO CI">DellEMC XtremIO CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DellEMC PowerFlex CI</td>
+<td><a href="/wiki/ThirdPartySystems/DellEMC_PowerFlex_CI" title="ThirdPartySystems/DellEMC PowerFlex CI">DellEMC PowerFlex CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DellEMC Unity CI</td>
+<td><a href="/wiki/ThirdPartySystems/DellEMC_Unity_CI" title="ThirdPartySystems/DellEMC Unity CI">DellEMC Unity CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DellEMC PowerStore CI</td>
+<td><a href="/wiki/ThirdPartySystems/DellEMC_PowerStore_CI" title="ThirdPartySystems/DellEMC PowerStore CI">DellEMC PowerStore CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DellEMC PowerVault ME CI</td>
+<td><a href="/wiki/ThirdPartySystems/DellEMC_PowerVault_ME_CI" title="ThirdPartySystems/DellEMC PowerVault ME CI">DellEMC PowerVault ME CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>FalconStor CI</td>
+<td><a href="/wiki/ThirdPartySystems/FalconStor_CI" title="ThirdPartySystems/FalconStor CI">FalconStor CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Freescale CI</td>
+<td><a href="/wiki/ThirdPartySystems/Freescale_CI" title="ThirdPartySystems/Freescale CI">Freescale CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Fuel CI</td>
+<td><a href="/wiki/ThirdPartySystems/Fuel_CI" title="ThirdPartySystems/Fuel CI">Fuel CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Fuel Packaging CI</td>
+<td><a href="/wiki/ThirdPartySystems/Fuel_Packaging_CI" title="ThirdPartySystems/Fuel Packaging CI">Fuel Packaging CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> Fujitsu C-Fabric CI</td>
+<td><a href="/wiki/ThirdPartySystems/Fujitsu_C-Fabric_CI" title="ThirdPartySystems/Fujitsu C-Fabric CI">Fujitsu C-Fabric CI</a>
+</td>
+<td> We(Fujitsu) shut down this CI
+</td></tr>
+<tr>
+<td>Fujitsu ETERNUS CI</td>
+<td><a href="/wiki/ThirdPartySystems/Fujitsu_ETERNUS_CI" title="ThirdPartySystems/Fujitsu ETERNUS CI">Fujitsu ETERNUS CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Fujitsu iRMC CI</td>
+<td><a href="/wiki/ThirdPartySystems/Fujitsu_iRMC_CI" title="ThirdPartySystems/Fujitsu iRMC CI">Fujitsu iRMC CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Fujitsu ISM CI</td>
+<td><a href="/wiki/ThirdPartySystems/Fujitsu_ISM_CI" title="ThirdPartySystems/Fujitsu ISM CI">Fujitsu ISM CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Fungible Storage CI</td>
+<td><a href="/wiki/ThirdPartySystems/Fungible_Storage_CI" title="ThirdPartySystems/Fungible Storage CI">Fungible Storage CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Hedvig CI</td>
+<td><a href="/wiki/ThirdPartySystems/Hedvig_CI" title="ThirdPartySystems/Hedvig CI">Hedvig CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>HGST Solutions CI</td>
+<td><a href="/wiki/ThirdPartySystems/HGST_Solutions_CI" title="ThirdPartySystems/HGST Solutions CI">HGST Solutions CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Hitachi HBSD CI</td>
+<td><a href="/wiki/ThirdPartySystems/Hitachi_HBSD_CI" title="ThirdPartySystems/Hitachi HBSD CI">Hitachi HBSD CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Hitachi HBSD2 CI</td>
+<td><a href="/wiki/ThirdPartySystems/Hitachi_HBSD2_CI" title="ThirdPartySystems/Hitachi HBSD2 CI">Hitachi HBSD2 CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Hitachi HNAS CI</td>
+<td><a href="/wiki/ThirdPartySystems/Hitachi_HNAS_CI" title="ThirdPartySystems/Hitachi HNAS CI">Hitachi HNAS CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Hitachi Manila HNAS CI</td>
+<td><a href="/wiki/ThirdPartySystems/Hitachi_Manila_HNAS_CI" title="ThirdPartySystems/Hitachi Manila HNAS CI">Hitachi Manila HNAS CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Hitachi Manila HSP CI</td>
+<td><a href="/wiki/ThirdPartySystems/Hitachi_Manila_HSP_CI" title="ThirdPartySystems/Hitachi Manila HSP CI">Hitachi Manila HSP CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Hitachi VSP CI</td>
+<td><a href="/wiki/ThirdPartySystems/Hitachi_VSP_CI" title="ThirdPartySystems/Hitachi VSP CI">Hitachi VSP CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>HP Octavia Sonar CI</td>
+<td><a href="/wiki/ThirdPartySystems/HP_Octavia_Sonar_CI" title="ThirdPartySystems/HP Octavia Sonar CI">HP Octavia Sonar CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>HP Networking CI</td>
+<td><a href="/wiki/ThirdPartySystems/HP_Networking_CI" title="ThirdPartySystems/HP Networking CI">HP Networking CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>HPE Storage CI</td>
+<td><a href="/wiki/ThirdPartySystems/HPE_Storage_CI" title="ThirdPartySystems/HPE Storage CI">HPE Storage CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>HPE Nimble Storage CI</td>
+<td><a href="/wiki/ThirdPartySystems/HPE_Nimble_Storage_CI" title="ThirdPartySystems/HPE Nimble Storage CI">HPE Nimble Storage CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>HPE Proliant iLO drivers CI</td>
+<td><a href="/wiki/ThirdPartySystems/HPE_Proliant_iLO_drivers_CI" title="ThirdPartySystems/HPE Proliant iLO drivers CI">HPE Proliant iLO drivers CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>HPE XP Storage CI</td>
+<td><a href="/wiki/ThirdPartySystems/HPE_XP_Storage_CI" title="ThirdPartySystems/HPE XP Storage CI">HPE XP Storage CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>HPMSA CI</td>
+<td><a href="/wiki/ThirdPartySystems/HPMSA_CI" title="ThirdPartySystems/HPMSA CI">HPMSA CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Huawei FusionCompute CI</td>
+<td><a href="/wiki/ThirdPartySystems/Huawei_FusionCompute_CI" title="ThirdPartySystems/Huawei FusionCompute CI">Huawei FusionCompute CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Huawei FusionStorage CI</td>
+<td><a href="/wiki/ThirdPartySystems/Huawei_FusionStorage_CI" title="ThirdPartySystems/Huawei FusionStorage CI">Huawei FusionStorage CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Huawei Ironic CI</td>
+<td><a href="/wiki/ThirdPartySystems/Huawei_Ironic_CI" title="ThirdPartySystems/Huawei Ironic CI">Huawei Ironic CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Huawei Manila CI</td>
+<td><a href="/wiki/ThirdPartySystems/Huawei_Manila_CI" title="ThirdPartySystems/Huawei Manila CI">Huawei Manila CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Huawei ML2 CI</td>
+<td><a href="/wiki/ThirdPartySystems/Huawei_ML2_CI" title="ThirdPartySystems/Huawei ML2 CI">Huawei ML2 CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Huawei volume CI</td>
+<td><a href="/wiki/ThirdPartySystems/Huawei_volume_CI" title="ThirdPartySystems/Huawei volume CI">Huawei volume CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>IBMPowerKVMCI</td>
+<td><a href="/wiki/ThirdPartySystems/IBMPowerKVMCI" title="ThirdPartySystems/IBMPowerKVMCI">IBMPowerKVMCI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> IBM FlashSystem CI</td>
+<td><a href="/wiki/ThirdPartySystems/IBM_FlashSystem_CI" title="ThirdPartySystems/IBM FlashSystem CI">IBM FlashSystem CI</a>
+</td>
+<td> See  <a href="/wiki/ThirdPartySystems/IBM_Storage_CI" title="ThirdPartySystems/IBM Storage CI">IBM Storage CI</a>
+</td></tr>
+<tr>
+<td>IBM GPFS CI</td>
+<td><a href="/wiki/ThirdPartySystems/IBM_GPFS_CI" title="ThirdPartySystems/IBM GPFS CI">IBM GPFS CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>IBM PowerVM CI</td>
+<td><a href="/wiki/ThirdPartySystems/IBM_PowerVM_CI" title="ThirdPartySystems/IBM PowerVM CI">IBM PowerVM CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>IBM NAS CI</td>
+<td><a href="/wiki/ThirdPartySystems/IBM_NAS_CI" title="ThirdPartySystems/IBM NAS CI">IBM NAS CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>IBM SDN-VE CI</td>
+<td><a href="/wiki/ThirdPartySystems/IBM_SDN-VE_CI" title="ThirdPartySystems/IBM SDN-VE CI">IBM SDN-VE CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>IBM Storage CI</td>
+<td><a href="/wiki/ThirdPartySystems/IBM_Storage_CI" title="ThirdPartySystems/IBM Storage CI">IBM Storage CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> IBM STORWIZE CI</td>
+<td><a href="/wiki/ThirdPartySystems/IBM_STORWIZE_CI" title="ThirdPartySystems/IBM STORWIZE CI">IBM STORWIZE CI</a>
+</td>
+<td> See  <a href="/wiki/ThirdPartySystems/IBM_Storage_CI" title="ThirdPartySystems/IBM Storage CI">IBM Storage CI</a>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> IBM XIV-DS8K CI</td>
+<td><a href="/wiki/ThirdPartySystems/IBM_XIV-DS8K_CI" title="ThirdPartySystems/IBM XIV-DS8K CI">IBM XIV-DS8K CI</a>
+</td>
+<td> See  <a href="/wiki/ThirdPartySystems/IBM_Storage_CI" title="ThirdPartySystems/IBM Storage CI">IBM Storage CI</a>
+</td></tr>
+<tr>
+<td>IBM xCAT CI</td>
+<td><a href="/wiki/ThirdPartySystems/IBM_xCAT_CI" title="ThirdPartySystems/IBM xCAT CI">IBM xCAT CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> IBM zKVM CI</td>
+<td><a href="/wiki/ThirdPartySystems/IBM_zKVM_CI" title="ThirdPartySystems/IBM zKVM CI">IBM zKVM CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> IBM z/VM CI</td>
+<td><a href="/wiki/ThirdPartySystems/IBM_z/VM_CI" title="ThirdPartySystems/IBM z/VM CI">IBM z/VM CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>INFINIDAT CI</td>
+<td><a href="/wiki/ThirdPartySystems/INFINIDAT_CI" title="ThirdPartySystems/INFINIDAT CI">INFINIDAT CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Infortrend Storage CI</td>
+<td><a href="/wiki/ThirdPartySystems/Infortrend_Storage_CI" title="ThirdPartySystems/Infortrend Storage CI">Infortrend Storage CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Inspur CI</td>
+<td><a href="/wiki/ThirdPartySystems/Inspur_CI" title="ThirdPartySystems/Inspur CI">Inspur CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> Intel-PCI-CI</td>
+<td><a href="/wiki/ThirdPartySystems/Intel-PCI-CI" title="ThirdPartySystems/Intel-PCI-CI">Intel-PCI-CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> Intel-OVS-DPDK</td>
+<td><a href="/wiki/ThirdPartySystems/Intel-OVS-DPDK" title="ThirdPartySystems/Intel-OVS-DPDK">Intel-OVS-DPDK</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> Intel-SRIOV-CI</td>
+<td><a href="/wiki/ThirdPartySystems/Intel-SRIOV-CI" title="ThirdPartySystems/Intel-SRIOV-CI">Intel-SRIOV-CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> Intel-PMEM-CI</td>
+<td><a href="/wiki/ThirdPartySystems/Intel-PMEM-CI" title="ThirdPartySystems/Intel-PMEM-CI">Intel-PMEM-CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> Intel NUMA </td>
+<td><a href="/wiki/ThirdPartySystems/Intel_NUMA" title="ThirdPartySystems/Intel NUMA">Intel NUMA </a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> ITRI DISCO CI</td>
+<td><a href="/wiki/ThirdPartySystems/ITRI_DISCO_CI" title="ThirdPartySystems/ITRI DISCO CI">ITRI DISCO CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> ITRI Peregrine CI</td>
+<td><a href="/wiki/ThirdPartySystems/ITRI_Peregrine_CI" title="ThirdPartySystems/ITRI Peregrine CI">ITRI Peregrine CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Kaminario K2 CI</td>
+<td><a href="/wiki/ThirdPartySystems/Kaminario_K2_CI" title="ThirdPartySystems/Kaminario K2 CI">Kaminario K2 CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>KIOXIA CI</td>
+<td><a href="/wiki/ThirdPartySystems/KIOXIA_CI" title="ThirdPartySystems/KIOXIA CI">KIOXIA CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>KEMPtechnologies CI</td>
+<td><a href="/wiki/ThirdPartySystems/KEMPtechnologies_CI" title="ThirdPartySystems/KEMPtechnologies CI">KEMPtechnologies CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> Linaro CI</td>
+<td><a href="/wiki/ThirdPartySystems/Linaro_CI" title="ThirdPartySystems/Linaro CI">Linaro CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Lenovo LXCA CI</td>
+<td><a href="/wiki/ThirdPartySystems/Lenovo_LXCA_CI" title="ThirdPartySystems/Lenovo LXCA CI">Lenovo LXCA CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Lenovo Storage CI</td>
+<td><a href="/wiki/ThirdPartySystems/Lenovo_Storage_CI" title="ThirdPartySystems/Lenovo Storage CI">Lenovo Storage CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>LightbitsLabs CI</td>
+<td><a href="/wiki/ThirdPartySystems/LightbitsLabs_CI" title="ThirdPartySystems/LightbitsLabs CI">LightbitsLabs CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Limestone Networks CI</td>
+<td><a href="/wiki/ThirdPartySystems/Limestone_Networks_CI" title="ThirdPartySystems/Limestone Networks CI">Limestone Networks CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>LINBIT LINSTOR CI</td>
+<td><a href="/wiki/ThirdPartySystems/LINBIT_LINSTOR_CI" title="ThirdPartySystems/LINBIT LINSTOR CI">LINBIT LINSTOR CI</a>
+</td>
+<td>WIP
+</td></tr>
+<tr>
+<td>MacroSAN Volume CI</td>
+<td><a href="/wiki/ThirdPartySystems/MacroSAN_Volume_CI" title="ThirdPartySystems/MacroSAN Volume CI">MacroSAN Volume CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Macrosan Manila CI</td>
+<td><a href="/wiki/ThirdPartySystems/Macrosan_Manila_CI" title="ThirdPartySystems/Macrosan Manila CI">Macrosan Manila CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Maxta CI</td>
+<td><a href="/wiki/ThirdPartySystems/Maxta_CI" title="ThirdPartySystems/Maxta CI">Maxta CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Mellanox CI</td>
+<td><a href="/wiki/ThirdPartySystems/Mellanox_CI" title="ThirdPartySystems/Mellanox CI">Mellanox CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Metaplugin CI</td>
+<td><a href="/wiki/ThirdPartySystems/Metaplugin_CI" title="ThirdPartySystems/Metaplugin CI">Metaplugin CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> Midokura CI</td>
+<td><a href="/wiki/ThirdPartySystems/Midokura_CI" title="ThirdPartySystems/Midokura CI">Midokura CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>MapR-FS Manila CI</td>
+<td><a href="/wiki/ThirdPartySystems/MapR-FS_Manila_CI" title="ThirdPartySystems/MapR-FS Manila CI">MapR-FS Manila CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Mirantis Rally CI</td>
+<td><a href="/wiki/ThirdPartySystems/Mirantis_Rally_CI" title="ThirdPartySystems/Mirantis Rally CI">Mirantis Rally CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>murano-ci</td>
+<td><a href="/wiki/ThirdPartySystems/murano-ci" title="ThirdPartySystems/murano-ci">murano-ci</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> NEC CI</td>
+<td><a href="/wiki/ThirdPartySystems/NEC_CI" title="ThirdPartySystems/NEC CI">NEC CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>NEC Cinder CI</td>
+<td><a href="/wiki/ThirdPartySystems/NEC_Cinder_CI" title="ThirdPartySystems/NEC Cinder CI">NEC Cinder CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>NEC V Cinder CI</td>
+<td><a href="/wiki/ThirdPartySystems/NEC_V_Cinder_CI" title="ThirdPartySystems/NEC V Cinder CI">NEC V Cinder CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>NetApp CI</td>
+<td><a href="/wiki/ThirdPartySystems/NetApp_CI" title="ThirdPartySystems/NetApp CI">NetApp CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>NetApp SolidFire CI</td>
+<td><a href="/wiki/ThirdPartySystems/NetApp_SolidFire_CI" title="ThirdPartySystems/NetApp SolidFire CI">NetApp SolidFire CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Networking-spp Integration CI</td>
+<td><a href="/wiki/ThirdPartySystems/Networking-spp_Integration_CI" title="ThirdPartySystems/Networking-spp Integration CI">Networking-spp Integration CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Nexenta CI</td>
+<td><a href="/wiki/ThirdPartySystems/Nexenta_CI" title="ThirdPartySystems/Nexenta CI">Nexenta CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Nexenta Manila CI</td>
+<td><a href="/wiki/ThirdPartySystems/Nexenta_Manila_CI" title="ThirdPartySystems/Nexenta Manila CI">Nexenta Manila CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Nimble Storage CI</td>
+<td><a href="/wiki/ThirdPartySystems/Nimble_Storage_CI" title="ThirdPartySystems/Nimble Storage CI">Nimble Storage CI</a>
+</td>
+<td> This has been replaced by <a href="/wiki/ThirdPartySystems/HPE_Nimble_Storage_CI" title="ThirdPartySystems/HPE Nimble Storage CI">HPE Nimble Storage CI</a>
+</td></tr>
+<tr>
+<td>Nokia Airframe CI</td>
+<td><a href="/wiki/ThirdPartySystems/Nokia_Airframe_CI" title="ThirdPartySystems/Nokia Airframe CI">Nokia Airframe CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Nuage CI</td>
+<td><a href="/wiki/ThirdPartySystems/Nuage_CI" title="ThirdPartySystems/Nuage CI">Nuage CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> OpenDaylight CI</td>
+<td><a href="/wiki/ThirdPartySystems/OpenDaylight_CI" title="ThirdPartySystems/OpenDaylight CI">OpenDaylight CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Open-E JovianDSS CI</td>
+<td><a href="/wiki/ThirdPartySystems/Open-E_JovianDSS_CI" title="ThirdPartySystems/Open-E JovianDSS CI">Open-E JovianDSS CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> OPNFV CI</td>
+<td><a href="/wiki/ThirdPartySystems/OPNFV_CI" title="ThirdPartySystems/OPNFV CI">OPNFV CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Oracle ZFSSA CI</td>
+<td><a href="/wiki/ThirdPartySystems/Oracle_ZFSSA_CI" title="ThirdPartySystems/Oracle ZFSSA CI">Oracle ZFSSA CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> PLUMgrid CI</td>
+<td><a href="/wiki/ThirdPartySystems/PLUMgrid_CI" title="ThirdPartySystems/PLUMgrid CI">PLUMgrid CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Pengyun Cinder CI</td>
+<td><a href="/wiki/ThirdPartySystems/Pengyun_Cinder_CI" title="ThirdPartySystems/Pengyun Cinder CI">Pengyun Cinder CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>ProphetStor CI</td>
+<td><a href="/wiki/ThirdPartySystems/ProphetStor_CI" title="ThirdPartySystems/ProphetStor CI">ProphetStor CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>PhazrIO CI</td>
+<td><a href="/wiki/ThirdPartySystems/PhazrIO_CI" title="ThirdPartySystems/PhazrIO CI">PhazrIO CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Pure Storage CI</td>
+<td><a href="/wiki/ThirdPartySystems/Pure_Storage_CI" title="ThirdPartySystems/Pure Storage CI">Pure Storage CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>QNAP CI</td>
+<td><a href="/wiki/ThirdPartySystems/QNAP_CI" title="ThirdPartySystems/QNAP CI">QNAP CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Quantastor CI</td>
+<td><a href="/wiki/ThirdPartySystems/Quantastor_CI" title="ThirdPartySystems/Quantastor CI">Quantastor CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Quobyte CI</td>
+<td><a href="/wiki/ThirdPartySystems/Quobyte_CI" title="ThirdPartySystems/Quobyte CI">Quobyte CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Rackspace CloudDNS CI</td>
+<td><a href="/wiki/ThirdPartySystems/Rackspace_CloudDNS_CI" title="ThirdPartySystems/Rackspace CloudDNS CI">Rackspace CloudDNS CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Rackspace GolangSwift CI</td>
+<td><a href="/wiki/ThirdPartySystems/Rackspace_GolangSwift_CI" title="ThirdPartySystems/Rackspace GolangSwift CI">Rackspace GolangSwift CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Radware CI</td>
+<td><a href="/wiki/ThirdPartySystems/Radware_CI" title="ThirdPartySystems/Radware CI">Radware CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>RDO Third Party CI</td>
+<td><a href="/wiki/ThirdPartySystems/RDO_Third_Party_CI" title="ThirdPartySystems/RDO Third Party CI">RDO Third Party CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>RedHat CI</td>
+<td><a href="/wiki/ThirdPartySystems/RedHat_CI" title="ThirdPartySystems/RedHat CI">RedHat CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>RedHat GlusterFS CI</td>
+<td><a href="/wiki/ThirdPartySystems/RedHat_GlusterFS_CI" title="ThirdPartySystems/RedHat GlusterFS CI">RedHat GlusterFS CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> RedHat̞ NFVPE CI</td>
+<td><a href="/wiki/ThirdPartySystems/RedHat%CC%9E_NFVPE_CI" title="ThirdPartySystems/RedHat̞ NFVPE CI">RedHat̞ NFVPE CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>RedHat RDO CI</td>
+<td><a href="/wiki/ThirdPartySystems/RedHat_RDO_CI" title="ThirdPartySystems/RedHat RDO CI">RedHat RDO CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Reduxio HX550 CI</td>
+<td><a href="/wiki/ThirdPartySystems/Reduxio_HX550_CI" title="ThirdPartySystems/Reduxio HX550 CI">Reduxio HX550 CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>SandStone Storage CI</td>
+<td><a href="/wiki/ThirdPartySystems/SandStone_Storage_CI" title="ThirdPartySystems/SandStone Storage CI">SandStone Storage CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Scality CI</td>
+<td><a href="/wiki/ThirdPartySystems/Scality_CI" title="ThirdPartySystems/Scality CI">Scality CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> Seagate CI</td>
+<td><a href="/wiki/ThirdPartySystems/Seagate_CI" title="ThirdPartySystems/Seagate CI">Seagate CI</a>
+</td>
+<td>WIP
+</td></tr>
+<tr>
+<td>Snabb-NFV CI</td>
+<td><a href="/wiki/ThirdPartySystems/Snabb-NFV_CI" title="ThirdPartySystems/Snabb-NFV CI">Snabb-NFV CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Software Factory CI</td>
+<td><a href="/wiki/ThirdPartySystems/Software_Factory_CI" title="ThirdPartySystems/Software Factory CI">Software Factory CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>SolidFire CI</td>
+<td><a href="/wiki/ThirdPartySystems/SolidFire_CI" title="ThirdPartySystems/SolidFire CI">SolidFire CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>StorPool distributed storage CI</td>
+<td><a href="/wiki/ThirdPartySystems/StorPool_distributed_storage_CI" title="ThirdPartySystems/StorPool distributed storage CI">StorPool distributed storage CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>SUSE Cloud CI</td>
+<td><a href="/wiki/ThirdPartySystems/SUSE_Cloud_CI" title="ThirdPartySystems/SUSE Cloud CI">SUSE Cloud CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>SwiftStack Cluster CI</td>
+<td><a href="/wiki/ThirdPartySystems/SwiftStack_Cluster_CI" title="ThirdPartySystems/SwiftStack Cluster CI">SwiftStack Cluster CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Synology DSM CI</td>
+<td><a href="/wiki/ThirdPartySystems/Synology_DSM_CI" title="ThirdPartySystems/Synology DSM CI">Synology DSM CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Tail-f NCS CI</td>
+<td><a href="/wiki/ThirdPartySystems/Tail-f_NCS_CI" title="ThirdPartySystems/Tail-f NCS CI">Tail-f NCS CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Tegile Storage CI</td>
+<td><a href="/wiki/ThirdPartySystems/Tegile_Storage_CI" title="ThirdPartySystems/Tegile Storage CI">Tegile Storage CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Tintri CI</td>
+<td><a href="/wiki/ThirdPartySystems/Tintri_CI" title="ThirdPartySystems/Tintri CI">Tintri CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>TOYOU ACS5000 CI</td>
+<td><a href="/wiki/ThirdPartySystems/TOYOU_ACS5000_CI" title="ThirdPartySystems/TOYOU ACS5000 CI">TOYOU ACS5000 CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>UFCG OneView CI</td>
+<td><a href="/wiki/ThirdPartySystems/UFCG_OneView_CI" title="ThirdPartySystems/UFCG OneView CI">UFCG OneView CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Vanilla Stack CI</td>
+<td><a href="/wiki/ThirdPartySystems/Vanilla_Stack_CI" title="ThirdPartySystems/Vanilla Stack CI">Vanilla Stack CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>vArmour CI</td>
+<td><a href="/wiki/ThirdPartySystems/vArmour_CI" title="ThirdPartySystems/vArmour CI">vArmour CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Vedams SCST CI</td>
+<td><a href="/wiki/ThirdPartySystems/Vedams_SCST_CI" title="ThirdPartySystems/Vedams SCST CI">Vedams SCST CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Veritas HyperScale CI</td>
+<td><a href="/wiki/ThirdPartySystems/Veritas_HyperScale_CI" title="ThirdPartySystems/Veritas HyperScale CI">Veritas HyperScale CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Veritas Access CI</td>
+<td><a href="/wiki/ThirdPartySystems/Veritas_Access_CI" title="ThirdPartySystems/Veritas Access CI">Veritas Access CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Violin Memory CI</td>
+<td><a href="/wiki/ThirdPartySystems/Violin_Memory_CI" title="ThirdPartySystems/Violin Memory CI">Violin Memory CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Virtuozzo CI</td>
+<td><a href="/wiki/ThirdPartySystems/Virtuozzo_CI" title="ThirdPartySystems/Virtuozzo CI">Virtuozzo CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> Virtuozzo Storage CI</td>
+<td><a href="/wiki/ThirdPartySystems/Virtuozzo_Storage_CI" title="ThirdPartySystems/Virtuozzo Storage CI">Virtuozzo Storage CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>VMware CI</td>
+<td><a href="/wiki/ThirdPartySystems/VMware_CI" title="ThirdPartySystems/VMware CI">VMware CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Wherenow.org CI</td>
+<td><a href="/wiki/ThirdPartySystems/Wherenow.org_CI" title="ThirdPartySystems/Wherenow.org CI">Wherenow.org CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>XenProject CI</td>
+<td><a href="/wiki/ThirdPartySystems/XenProject_CI" title="ThirdPartySystems/XenProject CI">XenProject CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>XenServer CI</td>
+<td><a href="/wiki/ThirdPartySystems/XenServer_CI" title="ThirdPartySystems/XenServer CI">XenServer CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>X-IO technologies CI</td>
+<td><a href="/wiki/ThirdPartySystems/X-IO_technologies_CI" title="ThirdPartySystems/X-IO technologies CI">X-IO technologies CI</a>
+</td>
+<td>
+</td></tr>
+<tr style="font-style: italic; color: red;background-color:#ffffcc;">
+<td><a href="/wiki/File:Important.png" class="image"><img alt="Important.png" src="/w/images/thumb/f/ff/Important.png/20px-Important.png" width="20" height="20" srcset="/w/images/thumb/f/ff/Important.png/30px-Important.png 1.5x, /w/images/thumb/f/ff/Important.png/40px-Important.png 2x" /></a> XP Storage CI</td>
+<td><a href="/wiki/ThirdPartySystems/XP_Storage_CI" title="ThirdPartySystems/XP Storage CI">XP Storage CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Yadro Tatlin Unified CI</td>
+<td><a href="/wiki/ThirdPartySystems/Yadro_Tatlin_Unified_CI" title="ThirdPartySystems/Yadro Tatlin Unified CI">Yadro Tatlin Unified CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>ZadaraStorage VPSA CI</td>
+<td><a href="/wiki/ThirdPartySystems/ZadaraStorage_VPSA_CI" title="ThirdPartySystems/ZadaraStorage VPSA CI">ZadaraStorage VPSA CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>ZTE cinder2 CI</td>
+<td><a href="/wiki/ThirdPartySystems/ZTE_cinder2_CI" title="ThirdPartySystems/ZTE cinder2 CI">ZTE cinder2 CI</a>
+</td>
+<td>
+</td></tr>
+<tr>
+<td>Example</td>
+<td><a href="/wiki/ThirdPartySystems/Example" title="ThirdPartySystems/Example">Example</a>
+</td>
+<td>
+</td></tr>
+</table>
+<h3><span class="mw-headline" id="Adding_a_New_System">Adding a New System</span></h3>
+<p>Instructions on how to add a new system to the above table:
+</p>
+<ul><li> Add an <b>alphabetical</b> entry in the above table: <code>{{ThirdPartySystemTableEntry|Example}}|Comment</code> where Example is the name of your system and Comment (optional) is a free text comment about your system </li>
+<li> Save the page and click on the link to the new page</li>
+<li> Select the "edit the page" option and paste  <code>{{subst:ThirdPartySystemInfoSubst}}</code> into your new page and then save it. This will expand to a table. Edit the table replacing the placeholder values with the correct values for your system</li>
+<li> If your system is going down or having problems, change the entry to  <code>{{ThirdPartySystemTableEntryDown|&lt;your ci system name&gt;}}</code></li></ul>
+<hr />
+<p>Do you have a Gerrit CI account created for you by the Infrastructure team and you want to update it? <a rel="nofollow" class="external text" href="https://wiki.openstack.org/wiki/OldtoNewGerritCIAccount">Read how here</a>.
+</p>
+<!-- 
+NewPP limit report
+Cached time: 20230522151849
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.301 seconds
+Real time usage: 0.305 seconds
+Preprocessor visited node count: 1415/1000000
+Preprocessor generated node count: 3264/1000000
+Post‐expand include size: 16299/2097152 bytes
+Template argument size: 8073/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+-->
+
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%   91.121      1 - -total
+ 49.78%   45.363    143 - Template:ThirdPartySystemTableEntry
+ 12.04%   10.969     32 - Template:ThirdPartySystemTableEntryDown
+-->
+
+<!-- Saved in parser cache with key openstack_wiki:pcache:idhash:4573-0!*!0!!*!5!* and timestamp 20230522151849 and revision id 182193
+ -->
+</div>          </div></div>
+                <!-- /innerbodycontent -->
+
+                <!-- printfooter -->
+        <div class="printfooter">
+        Retrieved from "<a dir="ltr" href="https://wiki.openstack.org/w/index.php?title=ThirdPartySystems&amp;oldid=182193">https://wiki.openstack.org/w/index.php?title=ThirdPartySystems&amp;oldid=182193</a>"        </div>
+        <!-- /printfooter -->
+                        <!-- catlinks -->
+        <div id="catlinks" class="catlinks" data-mw="interface"><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="/wiki/Special:Categories" title="Special:Categories">Category</a>: <ul><li><a href="/wiki/Category:ThirdPartySystems" title="Category:ThirdPartySystems">ThirdPartySystems</a></li></ul></div></div>        <!-- /catlinks -->
+                        <div class="visualClear"></div>
+        <!-- debughtml -->
+                <!-- /debughtml -->
+      </div>
+      <!-- /bodyContent -->
+    </section>
+    <!-- /content -->
+
+      <!-- footer -->
+
+      
+      <div id="footer" class="footer container">
+        <div class="row">
+    
+            <ul id="footer-places">
+                              <li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy policy</a></li>
+                              <li id="footer-places-about"><a href="/wiki/OpenStack:About" title="OpenStack:About">About OpenStack</a></li>
+                              <li id="footer-places-disclaimer"><a href="/wiki/OpenStack:General_disclaimer" title="OpenStack:General disclaimer">Disclaimers</a></li>
+                                        </ul>
+                                <ul id="footer-icons" class="noprint">
+                  <li id="footer-copyrightico">
+                    <a href="http://creativecommons.org/licenses/by/3.0/"><img src="/w/resources/assets/licenses/cc-by.png" alt="Attribution 3.0 Unported (CC BY 3.0)" width="88" height="31"/></a>
+                  </li>
+                  <li id="footer-poweredbyico">
+                    <a href="//www.mediawiki.org/"><img src="/w/resources/assets/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" srcset="/w/resources/assets/poweredby_mediawiki_132x47.png 1.5x, /w/resources/assets/poweredby_mediawiki_176x62.png 2x" width="88" height="31"/></a>
+                  </li>
+                </ul>
+                  </div>
+      </div>
+      <!-- /footer -->
+
+
+    <script>(window.RLQ=window.RLQ||[]).push(function(){mw.loader.load("/w/load.php?debug=false\u0026lang=en\u0026modules=skins.strapping\u0026only=scripts\u0026skin=strapping");mw.loader.load(["mediawiki.action.view.postEdit","site","mediawiki.user","mediawiki.hidpi","mediawiki.page.ready","mediawiki.searchSuggest","ext.uls.init","ext.uls.geoclient"]);});</script><script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-17511903-5', 'auto');
+  ga('set', 'anonymizeIp', true);
+  ga('send', 'pageview');
+
+</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":103});});</script>
+  </body>
+</html>

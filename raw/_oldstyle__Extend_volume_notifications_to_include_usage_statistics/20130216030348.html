@@ -1,0 +1,192 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+
+    <link rel="shortcut icon" href="/favicon.ico">
+    <script type="text/javascript">
+
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-17511903-1']);
+      _gaq.push(['_setDomainName', '.openstack.org']);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+
+     </script>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<meta name="robots" content="index,nofollow">
+
+<title>Extend volume notifications to include usage statistics - Wiki</title>
+<script type="text/javascript" src="/moin_static192/common/js/common.js"></script>
+
+<script type="text/javascript">
+<!--
+var search_hint = "Search";
+//-->
+</script>
+
+
+<link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static192/OpenStack/css/common.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="/moin_static192/OpenStack/css/screen.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="print" href="/moin_static192/OpenStack/css/print.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="projection" href="/moin_static192/OpenStack/css/projection.css">
+
+<!-- css only for MS IE6/IE7 browsers -->
+<!--[if lt IE 8]>
+   <link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static192/OpenStack/css/msie.css">
+<![endif]-->
+
+
+
+
+
+<link rel="Start" href="/StartingPage">
+<link rel="Alternate" title="Wiki Markup" href="/Extend%20volume%20notifications%20to%20include%20usage%20statistics?action=raw">
+<link rel="Alternate" media="print" title="Print View" href="/Extend%20volume%20notifications%20to%20include%20usage%20statistics?action=print">
+<link rel="Search" href="/FindPage">
+<link rel="Index" href="/TitleIndex">
+<link rel="Glossary" href="/WordIndex">
+<link rel="Help" href="/HelpOnFormatting">
+</head>
+
+<body  lang="en" dir="ltr">
+
+<div id="header">
+
+<form id="searchform" method="get" action="/Extend%20volume%20notifications%20to%20include%20usage%20statistics">
+<div>
+<input type="hidden" name="action" value="fullsearch">
+<input type="hidden" name="context" value="180">
+<label for="searchinput">Search:</label>
+<input id="searchinput" type="text" name="value" value="" size="20"
+    onfocus="searchFocus(this)" onblur="searchBlur(this)"
+    onkeyup="searchChange(this)" onchange="searchChange(this)" alt="Search">
+<input id="titlesearch" name="titlesearch" type="submit"
+    value="Titles" alt="Search Titles">
+<input id="fullsearch" name="fullsearch" type="submit"
+    value="Text" alt="Search Full Text">
+</div>
+</form>
+<script type="text/javascript">
+<!--// Initialize search form
+var f = document.getElementById('searchform');
+f.getElementsByTagName('label')[0].style.display = 'none';
+var e = document.getElementById('searchinput');
+searchChange(e);
+searchBlur(e);
+//-->
+</script>
+
+
+<div id="locationline">
+<div id="interwiki"><span><a href="/StartingPage" rel="nofollow">Wiki</a></span></div>
+
+<ul id="pagelocation">
+<li><a class="backlink" href="/Extend%20volume%20notifications%20to%20include%20usage%20statistics?action=fullsearch&amp;context=180&amp;value=linkto%3A%22Extend+volume+notifications+to+include+usage+statistics%22" rel="nofollow" title="Click to do a full-text search for this title">Extend volume notifications to include usage statistics</a></li>
+</ul>
+
+</div>
+
+<ul id="pagetrail">
+<li><a href="/Extend%20volume%20notifications%20to%20include%20usage%20statistics">Extend volu... statistics</a></li>
+</ul>
+</div>
+
+<div id="sidebar">
+<div class="sidepanel">
+<h1>Wiki</h1>
+
+<ul id="navibar">
+<li class="wikilink"><a href="/StartingPage">StartingPage</a></li><li class="wikilink"><a href="/RecentChanges">RecentChanges</a></li><li class="wikilink"><a href="/FindPage">FindPage</a></li><li class="wikilink"><a href="/HelpContents">HelpContents</a></li><li class="current"><a href="/Extend%20volume%20notifications%20to%20include%20usage%20statistics">Extend volu... statistics</a></li>
+</ul>
+
+</div>
+<div class="sidepanel">
+<h1>Page</h1>
+<ul class="editbar"><li><span class="disabled">Immutable Page</span></li><li class="toggleCommentsButton" style="display:none;"><a href="#" class="nbcomment" onClick="toggleComments();return false;">Comments</a></li><li><a class="nbinfo" href="/Extend%20volume%20notifications%20to%20include%20usage%20statistics?action=info" rel="nofollow">Info</a></li><li><a class="nbattachments" href="/Extend%20volume%20notifications%20to%20include%20usage%20statistics?action=AttachFile" rel="nofollow">Attachments</a></li><li>
+<form class="actionsmenu" method="GET" action="/Extend%20volume%20notifications%20to%20include%20usage%20statistics">
+<div>
+    <label>More Actions:</label>
+    <select name="action"
+        onchange="if ((this.selectedIndex != 0) &&
+                      (this.options[this.selectedIndex].disabled == false)) {
+                this.form.submit();
+            }
+            this.selectedIndex = 0;">
+        <option value="raw">Raw Text</option>
+<option value="print">Print View</option>
+<option value="refresh">Delete Cache</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="SpellCheck">Check Spelling</option>
+<option value="LikePages">Like Pages</option>
+<option value="LocalSiteMap">Local Site Map</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="RenamePage" disabled class="disabled">Rename Page</option>
+<option value="DeletePage" disabled class="disabled">Delete Page</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Subscribe User</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Remove Spam</option>
+<option value="show" disabled class="disabled">Revert to this revision</option>
+<option value="PackagePages">Package Pages</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="Load">Load</option>
+<option value="Save">Save</option>
+<option value="SlideShow">SlideShow</option>
+    </select>
+    <input type="submit" value="Do">
+    
+</div>
+<script type="text/javascript">
+<!--// Init menu
+actionsMenuInit('More Actions:');
+//-->
+</script>
+</form>
+</li></ul>
+
+</div>
+<div class="sidepanel">
+<h1>User</h1>
+<ul id="username"><li><a href="/Extend%20volume%20notifications%20to%20include%20usage%20statistics?action=login&amp;login=1" id="login" rel="nofollow">Login</a></li></ul>
+</div>
+</div>
+
+<div id="page" lang="en" dir="ltr">
+<div dir="ltr" id="content" lang="en"><span class="anchor" id="top"></span>
+<span class="anchor" id="line-1"></span><span class="anchor" id="line-2"></span><p class="line867">
+<h1 id="Extend_volume_notifications_to_include_usage_statistics">Extend volume notifications to include usage statistics</h1>
+<span class="anchor" id="line-3"></span><span class="anchor" id="line-4"></span><p class="line867">
+<h2 id="Summary">Summary</h2>
+<span class="anchor" id="line-5"></span><span class="anchor" id="line-6"></span><p class="line874">Nova administrators want data on nova volume usage(number of reads, bytes read, number of writes, bytes written) for billing, chargeback, or monitoring purposes. <span class="anchor" id="line-7"></span><span class="anchor" id="line-8"></span><p class="line867">
+<h2 id="User_Stories">User Stories</h2>
+<span class="anchor" id="line-9"></span><span class="anchor" id="line-10"></span><p class="line874">As a systems integrator, I need to retrieve volume usage data so that I can properly bill my customers. <span class="anchor" id="line-11"></span><span class="anchor" id="line-12"></span><p class="line867">
+<h2 id="Design">Design</h2>
+<span class="anchor" id="line-13"></span><span class="anchor" id="line-14"></span><p class="line874">1. Add database table to store volume usage statistics (volume_usage_cache). <span class="anchor" id="line-15"></span><span class="anchor" id="line-16"></span><p class="line874">2. Add function to virt driver to get all volume usage statistics given a list of volumes (raise Not implemented). <span class="anchor" id="line-17"></span><span class="anchor" id="line-18"></span><p class="line874">3. Add periodic task to compute manager that calls get_all_volume_usage and write statistics to  volume_usage_cache  table (_poll_volume_usage) <span class="anchor" id="line-19"></span><span class="anchor" id="line-20"></span><p class="line874">4. Add usage notification in attach/detach in volume/manager.py to write usage statistics to volume usage table. <span class="anchor" id="line-21"></span><span class="anchor" id="line-22"></span><p class="line874">5. Extend volume-usage-auditor to read statistics from volume_usage_cache table and generate notification. <span class="anchor" id="line-23"></span><span class="anchor" id="line-24"></span><ul><li><p class="line891"><strong>This volume usage design will follow the same model as currently implemented network usage model</strong> <span class="anchor" id="line-25"></span><span class="anchor" id="line-26"></span></li></ul><p class="line874">Thinks to consider when using libvirt and domblkstat: <span class="anchor" id="line-27"></span><ul><li><p class="line891"><strong>On an instance reboot/shutdown/kill the results of domblkstat will be reset to zero</strong> <span class="anchor" id="line-28"></span></li><li><p class="line891"><strong>After a detach domblkstat will return “not found” for a the device</strong> <span class="anchor" id="line-29"></span><span class="anchor" id="line-30"></span><span class="anchor" id="line-31"></span></li></ul><p class="line867">
+<h2 id="Volume_usage_cache_table_design">Volume_usage_cache table design</h2>
+<span class="anchor" id="line-32"></span><span class="anchor" id="line-33"></span><p class="line874">ID(Primay key) <span class="anchor" id="line-34"></span><span class="anchor" id="line-35"></span><p class="line874">Nova Volume Name(Foreign key) <span class="anchor" id="line-36"></span><span class="anchor" id="line-37"></span><p class="line874">Total last updated(timestamp) <span class="anchor" id="line-38"></span><span class="anchor" id="line-39"></span><p class="line874">Total Reads(long int) <span class="anchor" id="line-40"></span><span class="anchor" id="line-41"></span><p class="line874">Total Read Bytes(long int) <span class="anchor" id="line-42"></span><span class="anchor" id="line-43"></span><p class="line874">Total Writes(long int) <span class="anchor" id="line-44"></span><span class="anchor" id="line-45"></span><p class="line874">Total Write Bytes(long int) <span class="anchor" id="line-46"></span><span class="anchor" id="line-47"></span><p class="line874">Current last updated(timestamp) <span class="anchor" id="line-48"></span><span class="anchor" id="line-49"></span><p class="line874">Current Reads(long int) <span class="anchor" id="line-50"></span><span class="anchor" id="line-51"></span><p class="line874">Current Read Bytes(long int) <span class="anchor" id="line-52"></span><span class="anchor" id="line-53"></span><p class="line874">Current Writes(long int) <span class="anchor" id="line-54"></span><span class="anchor" id="line-55"></span><p class="line874">Current Write Bytes(long int) <span class="anchor" id="line-56"></span><span class="anchor" id="line-57"></span><span class="anchor" id="line-58"></span><p class="line867">
+<h2 id="Volume_usage_cache_table_interaction">Volume_usage_cache table interaction</h2>
+<span class="anchor" id="line-59"></span><span class="anchor" id="line-60"></span><p class="line874">1. On a first attach of a volume to vm(create then attach). Nova volume id will not be found in volume_usage_cache table, so create. Stats columns will default to zero <span class="anchor" id="line-61"></span><span class="anchor" id="line-62"></span><p class="line874">2. Periodic task (_poll_volume_usage) will run and update Current last updated, Current Reads, Current Read Bytes, Current Writes, Current Write Bytes with usage information for attach volumes on a specific compute host. <span class="anchor" id="line-63"></span><span class="anchor" id="line-64"></span><p class="line874">3. On a detach update database. Get current stats(Current Reads, Current Read Bytes, Current Writes, Current Write Bytes) and add to total stats(Total Reads, Total Read Bytes, Total Writes, Total Write Bytes) putting result in total stats. Set current stats to zero <span class="anchor" id="line-65"></span><span class="anchor" id="line-66"></span><p class="line874">4. On a subsequent attach verify that current stats are zero <span class="anchor" id="line-67"></span><span class="anchor" id="line-68"></span><p class="line874">5. Periodic task (_poll_volume_usage) will run and update current stats and so on <span class="anchor" id="line-69"></span><span class="anchor" id="line-70"></span><p class="line867">
+<h2 id="A_poll_volume_usage_implementation_using_libvirt_domblkstat">_poll_volume_usage implementation using libvirt domblkstat</h2>
+<span class="anchor" id="line-71"></span><span class="anchor" id="line-72"></span><ul><li>_poll_volume_usage will call self.db.volume_get_all_by_host(ctxt, self.host) - returns a list of volumes for this compute host <span class="anchor" id="line-73"></span><span class="anchor" id="line-74"></span></li><li class="gap">Using this volume list call get_all_vol_usage (will have a very similar signature as get_all_bw_usage) - function will take the list of volumes mounted on this compute host as an arg <span class="anchor" id="line-75"></span><span class="anchor" id="line-76"></span></li><li class="gap">add get_all_vol_usage in virt driver (NO OP), add implementation of get_all_vol_usage in libvirt driver <span class="anchor" id="line-77"></span><span class="anchor" id="line-78"></span></li><li class="gap">get_all_vol_usage in libvirt will take a list of volumes as an arg (return of self.db.volume_get_all_by_host(ctxt, self.host)), iterates over the list of volumes running bock_stats on each and append to a list of stats <span class="anchor" id="line-79"></span><span class="anchor" id="line-80"></span></li><li class="gap">returns the list of vol stats once completed <span class="anchor" id="line-81"></span><span class="anchor" id="line-82"></span></li><li class="gap">return up to poll_volume_usage with list of stats <span class="anchor" id="line-83"></span><span class="anchor" id="line-84"></span></li><li class="gap">_poll_volume_usage iterate over list of stats and updates volume_usage_cache table. <span class="anchor" id="line-85"></span></li></ul><span class="anchor" id="bottom"></span></div><p id="pageinfo" class="info" lang="en" dir="ltr">Wiki: Extend volume notifications to include usage statistics  (last edited 2012-07-16 16:35:56 by <span title="dricco @ ztxe01cs305.austin.hp.com[15.219.153.77]"><a href="/dricco" title="dricco @ ztxe01cs305.austin.hp.com[15.219.153.77]">dricco</a></span>)</p>
+
+<div id="pagebottom"></div>
+</div>
+
+
+<div id="footer">
+
+    <ul id="credits">
+    <li>The OpenStack project is provided under the Apache 2.0 license.
+    wiki.openstack.org is powered by <a href="http://moinmo.in">MoinMoin</a> and  <a href="http://www.rackspacecloud.com/">Rackspace Cloud Computing</a>.
+    </li>
+    </ul> 
+
+</div>
+</body>
+</html>
+

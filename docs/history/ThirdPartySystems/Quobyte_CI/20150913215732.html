@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>ThirdPartySystems/Quobyte CI - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../../index.html">wiki.openstack.org archive</a>
+<a href="../../../index.html">All pages</a>
+<a href="../../../ci-systems.html">CI systems</a>
+<a href="../../../files.html">Files</a>
+<form action="../../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../../index.html">All pages</a> / <a href="../../../pages/ThirdPartySystems.html">ThirdPartySystems</a></div>
+<h1 class="wa-title">ThirdPartySystems/Quobyte CI</h1>
+<div class="wa-old">This is an older version of the page. <a href="../../../pages/ThirdPartySystems/Quobyte_CI.html">Go to the newest archived version</a>.</div><div class="wa-meta"><b>Archived copy.</b> This content was captured 2015-09-13<span class="wa-sep">|</span><a href="https://web.archive.org/web/20150913215732/https://wiki.openstack.org/wiki/ThirdPartySystems/Quobyte_CI" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/ThirdPartySystems/Quobyte_CI<details><summary>5 archived versions of this page</summary><ol reversed><li><a href="../../../pages/ThirdPartySystems/Quobyte_CI.html">2026-08-29 (newest)</a> - revision 186979</li><li><a href="20190917232108.html">2019-09-17</a> - revision 172461</li><li><a href="20190717032741.html">2019-07-17</a> - revision 171002</li><li><a href="20161007032449.html">2016-10-07</a> - revision 134382</li><li><b>2015-09-13</b> - this version</li></ol></details></div>
+<article class="wa-content">			<div><div class="wa-tablewrap"><table>
+<caption><b>3rd party system:</b> Quobyte CI</caption>
+<tr><td colspan="2" style="text-align:left"><b>Gerrit Account</b>: quobyteci</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Contact Information</b>: silvan@quobyte.com (kaisers@IRC), robert@quobyte.com (mrlarkin@IRC), felix@quobyte.com, bjoern@quobyte.com,</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Intent</b>: Test Cinder, Manila (and later Nova) changes against <a href="../../../pages/Quobyte.html">Quobyte</a> drivers</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Structure</b>: ansible installed <a rel="noopener noreferrer" href="https://github.com/j-griffith/sos-ci" class="wa-ext">sos-ci</a> setup with some  <a rel="noopener noreferrer" href="https://github.com/casusbelli/sos-ci" class="wa-ext">modifications</a></td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Method</b>: sos-ci monitors Gerrit event stream and triggers test builds, ansible based installation in DevStack instances, running volume related tempest tests vs. cinder. Similar installations testing nova and manila changes with their respective tempest tests on a quobyte backend based setup. Working on openstack/nova and openstack/manila CI setups.</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>OpenStack Programs</b>: Cinder, Manila, (Nova to be added)</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Current Status</b>: Reporting in Cinder project (stable), testing in Manila and in sandbox project (currently unstable)<br>
+<p>Bugs/changes affecting the Cinder CI results:
+</p>
+<ul><li> The CI runs with devstack installing Nova from the patch ref of a fix for a Nova bug <a rel="noopener noreferrer" href="https://bugs.launchpad.net/nova/+bug/1465416" class="wa-ext">#1465416</a> until that fix has merged.</li>
+<li> CI explicitely skips encrypted volume test as proposed on <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-dev/2015-July/069099.html" class="wa-ext">the mailing list</a>, affects 1 test.</li></ul>
+<p><br>
+Bugs/changes affecting the Manila CI results:
+</p>
+<ul><li> Security Service issue (possibly setup issue) <a rel="noopener noreferrer" href="https://bugs.launchpad.net/manila/+bug/1479497" class="wa-ext">#1479497</a></li>
+<li> Issue with shared network not found <a rel="noopener noreferrer" href="https://bugs.launchpad.net/manila/+bug/1479499" class="wa-ext">#1479499</a></li></ul></td></tr>
+</table></div>
+<hr>
+<p><br>
+</p>
+</div><h3><span id="Rechecking_Quobyte_CI_Systems" class="mw-headline">Rechecking Quobyte CI Systems</span></h3><div>
+<p>All CI systems run by Quobyte support rechecking by adding the comment 'recheck &lt;ci-instance-name&gt;' to the patch set in question.
+For example: 
+</p><p>
+    recheck cinder-quobyteci-dsvm-volume
+
+</p><p>This command works even if there's no previous report from the given CI instance for the given patch set.
+</p>
+
+
+
+</div><div id="page-secondary-actions"></div>			</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

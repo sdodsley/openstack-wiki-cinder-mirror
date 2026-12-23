@@ -1,0 +1,220 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+
+    <link rel="shortcut icon" href="/favicon.ico">
+    <script type="text/javascript">
+
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-17511903-1']);
+      _gaq.push(['_setDomainName', '.openstack.org']);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+
+     </script>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<meta name="robots" content="index,nofollow">
+
+<title>Cinder/MultiVolumeBackend - Wiki</title>
+<script type="text/javascript" src="/moin_static192/common/js/common.js"></script>
+
+<script type="text/javascript">
+<!--
+var search_hint = "Search";
+//-->
+</script>
+
+
+<link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static192/OpenStack/css/common.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="/moin_static192/OpenStack/css/screen.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="print" href="/moin_static192/OpenStack/css/print.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="projection" href="/moin_static192/OpenStack/css/projection.css">
+
+<!-- css only for MS IE6/IE7 browsers -->
+<!--[if lt IE 8]>
+   <link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static192/OpenStack/css/msie.css">
+<![endif]-->
+
+
+
+
+
+<link rel="Start" href="/StartingPage">
+<link rel="Alternate" title="Wiki Markup" href="/Cinder/MultiVolumeBackend?action=raw">
+<link rel="Alternate" media="print" title="Print View" href="/Cinder/MultiVolumeBackend?action=print">
+<link rel="Up" href="/Cinder">
+<link rel="Search" href="/FindPage">
+<link rel="Index" href="/TitleIndex">
+<link rel="Glossary" href="/WordIndex">
+<link rel="Help" href="/HelpOnFormatting">
+</head>
+
+<body  lang="en" dir="ltr">
+
+<div id="header">
+
+<form id="searchform" method="get" action="/Cinder/MultiVolumeBackend">
+<div>
+<input type="hidden" name="action" value="fullsearch">
+<input type="hidden" name="context" value="180">
+<label for="searchinput">Search:</label>
+<input id="searchinput" type="text" name="value" value="" size="20"
+    onfocus="searchFocus(this)" onblur="searchBlur(this)"
+    onkeyup="searchChange(this)" onchange="searchChange(this)" alt="Search">
+<input id="titlesearch" name="titlesearch" type="submit"
+    value="Titles" alt="Search Titles">
+<input id="fullsearch" name="fullsearch" type="submit"
+    value="Text" alt="Search Full Text">
+</div>
+</form>
+<script type="text/javascript">
+<!--// Initialize search form
+var f = document.getElementById('searchform');
+f.getElementsByTagName('label')[0].style.display = 'none';
+var e = document.getElementById('searchinput');
+searchChange(e);
+searchBlur(e);
+//-->
+</script>
+
+
+<div id="locationline">
+<div id="interwiki"><span><a href="/StartingPage" rel="nofollow">Wiki</a></span></div>
+
+<ul id="pagelocation">
+<li><a href="/Cinder">Cinder</a></li><li><a class="backlink" href="/Cinder/MultiVolumeBackend?action=fullsearch&amp;context=180&amp;value=linkto%3A%22Cinder%2FMultiVolumeBackend%22" rel="nofollow" title="Click to do a full-text search for this title">MultiVolumeBackend</a></li>
+</ul>
+
+</div>
+
+<ul id="pagetrail">
+<li><a href="/Cinder/MultiVolumeBackend">Cinder/MultiVolumeBackend</a></li>
+</ul>
+</div>
+
+<div id="sidebar">
+<div class="sidepanel">
+<h1>Wiki</h1>
+
+<ul id="navibar">
+<li class="wikilink"><a href="/StartingPage">StartingPage</a></li><li class="wikilink"><a href="/RecentChanges">RecentChanges</a></li><li class="wikilink"><a href="/FindPage">FindPage</a></li><li class="wikilink"><a href="/HelpContents">HelpContents</a></li><li class="current"><a href="/Cinder/MultiVolumeBackend">Cinder/MultiVolumeBackend</a></li>
+</ul>
+
+</div>
+<div class="sidepanel">
+<h1>Page</h1>
+<ul class="editbar"><li><span class="disabled">Immutable Page</span></li><li class="toggleCommentsButton" style="display:none;"><a href="#" class="nbcomment" onClick="toggleComments();return false;">Comments</a></li><li><a class="nbinfo" href="/Cinder/MultiVolumeBackend?action=info" rel="nofollow">Info</a></li><li><a class="nbattachments" href="/Cinder/MultiVolumeBackend?action=AttachFile" rel="nofollow">Attachments</a></li><li>
+<form class="actionsmenu" method="GET" action="/Cinder/MultiVolumeBackend">
+<div>
+    <label>More Actions:</label>
+    <select name="action"
+        onchange="if ((this.selectedIndex != 0) &&
+                      (this.options[this.selectedIndex].disabled == false)) {
+                this.form.submit();
+            }
+            this.selectedIndex = 0;">
+        <option value="raw">Raw Text</option>
+<option value="print">Print View</option>
+<option value="refresh">Delete Cache</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="SpellCheck">Check Spelling</option>
+<option value="LikePages">Like Pages</option>
+<option value="LocalSiteMap">Local Site Map</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="RenamePage" disabled class="disabled">Rename Page</option>
+<option value="DeletePage" disabled class="disabled">Delete Page</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Subscribe User</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Remove Spam</option>
+<option value="show" disabled class="disabled">Revert to this revision</option>
+<option value="PackagePages">Package Pages</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="Load">Load</option>
+<option value="Save">Save</option>
+<option value="SlideShow">SlideShow</option>
+    </select>
+    <input type="submit" value="Do">
+    
+</div>
+<script type="text/javascript">
+<!--// Init menu
+actionsMenuInit('More Actions:');
+//-->
+</script>
+</form>
+</li></ul>
+
+</div>
+<div class="sidepanel">
+<h1>User</h1>
+<ul id="username"><li><a href="/Cinder/MultiVolumeBackend?action=login&amp;login=1" id="login" rel="nofollow">Login</a></li></ul>
+</div>
+</div>
+
+<div id="page" lang="en" dir="ltr">
+<div dir="ltr" id="content" lang="en"><span class="anchor" id="top"></span>
+<span class="anchor" id="line-1"></span><ul><li><p class="line891"><strong>Launchpad Entry</strong>: <a class="https" href="https://blueprints.launchpad.net/cinder/+spec/multi-volume-backends">https://blueprints.launchpad.net/cinder/+spec/multi-volume-backends</a> <span class="anchor" id="line-2"></span></li><li><p class="line891"><strong>Created</strong>: 8 Aug 2012 <span class="anchor" id="line-3"></span></li><li><p class="line891"><strong>Contributors</strong>: Nirmal Ranganathan <span class="anchor" id="line-4"></span><span class="anchor" id="line-5"></span></li></ul><p class="line867">
+<h2 id="Summary">Summary</h2>
+<span class="anchor" id="line-6"></span><span class="anchor" id="line-7"></span><p class="line874">Allow managing multi volume backends from a single volume manager. Right now there's a 1-1 mapping of manager-driver. This blueprint aims to provide suport for 1-n manager-drivers, where by certain volume drivers that really don't depend on local host storage can take advantage of this to manager multi backends without having to run multi volume managers. <span class="anchor" id="line-8"></span><span class="anchor" id="line-9"></span><p class="line874">The thought is to use the existing configuration sections to distinguish the various drivers to load for a single volume manager. <span class="anchor" id="line-10"></span><span class="anchor" id="line-11"></span><p class="line867">
+<h2 id="Release_Note">Release Note</h2>
+<span class="anchor" id="line-12"></span><ol type="1"><li>Run one or more drivers with a single volume manager. <span class="anchor" id="line-13"></span></li><li>Adds support for volume backends within the volumes table to distinguish which driver to choose for a certain volume. <span class="anchor" id="line-14"></span><span class="anchor" id="line-15"></span></li></ol><p class="line867">
+<h2 id="Rationale">Rationale</h2>
+<span class="anchor" id="line-16"></span><span class="anchor" id="line-17"></span><p class="line874">Currently there's no way to manage multi backends, it's 1-1. This provides more flexibility for an operator manager several backends, where they could just run 2 or 3 volume managers for load balancing instead of having to run multi instances of volume managers for each of the backends plus if they need to load balance it.  <span class="anchor" id="line-18"></span><span class="anchor" id="line-19"></span><p class="line867">
+<h2 id="User_stories">User stories</h2>
+<span class="anchor" id="line-20"></span><span class="anchor" id="line-21"></span><p class="line874">No user facing impact. <span class="anchor" id="line-22"></span><span class="anchor" id="line-23"></span><p class="line867">
+<h2 id="Design">Design</h2>
+<span class="anchor" id="line-24"></span><span class="anchor" id="line-25"></span><p class="line874">Provide a way in the configuration to support multiple sections per volume driver configuration. <span class="anchor" id="line-26"></span><span class="anchor" id="line-27"></span><p class="line867">
+<h2 id="Implementation">Implementation</h2>
+<span class="anchor" id="line-28"></span><span class="anchor" id="line-29"></span><p class="line867">
+<h3 id="Sample_Config">Sample Config</h3>
+<span class="anchor" id="line-30"></span><span class="anchor" id="line-31"></span><p class="line874">Here's how the configuration would look like with the new changes. <span class="anchor" id="line-32"></span>NOTE: You can still run the regular 1-1 manager-driver with the existing configuration options. <span class="anchor" id="line-33"></span><span class="anchor" id="line-34"></span><p class="line867"><span class="anchor" id="line-35"></span><span class="anchor" id="line-36"></span><span class="anchor" id="line-37"></span><span class="anchor" id="line-38"></span><span class="anchor" id="line-39"></span><span class="anchor" id="line-40"></span><span class="anchor" id="line-41"></span><span class="anchor" id="line-42"></span><span class="anchor" id="line-43"></span><span class="anchor" id="line-44"></span><span class="anchor" id="line-45"></span><span class="anchor" id="line-46"></span><span class="anchor" id="line-47"></span><span class="anchor" id="line-48"></span><span class="anchor" id="line-49"></span><span class="anchor" id="line-50"></span><span class="anchor" id="line-51"></span><span class="anchor" id="line-52"></span><span class="anchor" id="line-53"></span><pre><span class="anchor" id="line-1"></span>[DEFAULT]
+<span class="anchor" id="line-2"></span>iscsi_helper=tgtadm
+<span class="anchor" id="line-3"></span>
+<span class="anchor" id="line-4"></span># Multi Volume Backend support
+<span class="anchor" id="line-5"></span>multi_backend_support=True
+<span class="anchor" id="line-6"></span>multi_backend_configs=locallvm,cluster1
+<span class="anchor" id="line-7"></span>
+<span class="anchor" id="line-8"></span>[locallvm]
+<span class="anchor" id="line-9"></span>volume_driver=nova.volume.driver.ISCSIDriver
+<span class="anchor" id="line-10"></span>volume_group=cinder-volumes
+<span class="anchor" id="line-11"></span>
+<span class="anchor" id="line-12"></span>[cluster1]
+<span class="anchor" id="line-13"></span>volume_driver=nova.volume.san.HpSanISCSIDriver
+<span class="anchor" id="line-14"></span>san_ip=x.x.x.x
+<span class="anchor" id="line-15"></span>san_ssh_port=123
+<span class="anchor" id="line-16"></span>san_login=foo
+<span class="anchor" id="line-17"></span>san_password=bar
+<span class="anchor" id="line-18"></span>san_clustername=cluster1</pre><span class="anchor" id="line-54"></span><span class="anchor" id="line-55"></span><p class="line867">
+<h3 id="Code_Changes">Code Changes</h3>
+<span class="anchor" id="line-56"></span><span class="anchor" id="line-57"></span><p class="line874">Mostly update the volume manager to support multi drivers and update the drivers to load configuration on startup rather than loading then when they need it. <span class="anchor" id="line-58"></span><span class="anchor" id="line-59"></span><p class="line867">
+<h3 id="Migration">Migration</h3>
+<span class="anchor" id="line-60"></span><span class="anchor" id="line-61"></span><p class="line867">
+<h4 id="Additions:">Additions:</h4>
+<span class="anchor" id="line-62"></span><ol type="1"><li>volume_backends <span class="anchor" id="line-63"></span><ol type="1"><li>created_at  - datetime <span class="anchor" id="line-64"></span></li><li>updated_at - datetime <span class="anchor" id="line-65"></span></li><li>deleted_at - datetime <span class="anchor" id="line-66"></span></li><li>deleted - tinyint(1) <span class="anchor" id="line-67"></span></li><li>id - int(11) <span class="anchor" id="line-68"></span></li><li>name - varchar(255) <span class="anchor" id="line-69"></span></li><li>description - varchar(255) <span class="anchor" id="line-70"></span><span class="anchor" id="line-71"></span></li></ol></li></ol><p class="line867">
+<h4 id="Modifications:">Modifications:</h4>
+<span class="anchor" id="line-72"></span><ol type="1"><li>volumes <span class="anchor" id="line-73"></span><ol type="1"><li>backend_id - int(11) Foreign key to volume_backends.id <span class="anchor" id="line-74"></span><span class="anchor" id="line-75"></span></li></ol></li></ol><p class="line867">
+<h2 id="Test.2BAC8-Demo_Plan">Test/Demo Plan</h2>
+<span class="anchor" id="line-76"></span><span class="anchor" id="line-77"></span><p class="line874">TBD <span class="anchor" id="line-78"></span><span class="anchor" id="line-79"></span><span class="anchor" id="line-80"></span><p class="line867"><hr /><p class="line874"> <span class="anchor" id="line-81"></span><a href="/CategorySpec">CategorySpec</a> <span class="anchor" id="line-82"></span><span class="anchor" id="bottom"></span></div><p id="pageinfo" class="info" lang="en" dir="ltr">Wiki: Cinder/MultiVolumeBackend  (last edited 2012-08-09 03:41:03 by <span title="rnirmal @ cpe-70-116-23-87.austin.res.rr.com[70.116.23.87]"><a class="nonexistent" href="/rnirmal" title="rnirmal @ cpe-70-116-23-87.austin.res.rr.com[70.116.23.87]">rnirmal</a></span>)</p>
+
+<div id="pagebottom"></div>
+</div>
+
+
+<div id="footer">
+
+    <ul id="credits">
+    <li>The OpenStack project is provided under the Apache 2.0 license.
+    wiki.openstack.org is powered by <a href="http://moinmo.in">MoinMoin</a> and  <a href="http://www.rackspacecloud.com/">Rackspace Cloud Computing</a>.
+    </li>
+    </ul> 
+
+</div>
+</body>
+</html>
+

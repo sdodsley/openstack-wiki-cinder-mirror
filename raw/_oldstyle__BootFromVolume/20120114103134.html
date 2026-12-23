@@ -1,0 +1,204 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+
+    <link rel="shortcut icon" href="/favicon.ico">
+    <script type="text/javascript">
+
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-17511903-5']);
+      _gaq.push(['_setDomainName', '.openstack.org']);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+
+     </script>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<meta name="robots" content="index,nofollow">
+
+<title>BootFromVolume - Wiki</title>
+<script type="text/javascript" src="/moin_static192/common/js/common.js"></script>
+
+<script type="text/javascript">
+<!--
+var search_hint = "Search";
+//-->
+</script>
+
+
+<link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static192/OpenStack/css/common.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="/moin_static192/OpenStack/css/screen.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="print" href="/moin_static192/OpenStack/css/print.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="projection" href="/moin_static192/OpenStack/css/projection.css">
+
+<!-- css only for MS IE6/IE7 browsers -->
+<!--[if lt IE 8]>
+   <link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static192/OpenStack/css/msie.css">
+<![endif]-->
+
+
+
+
+
+<link rel="Start" href="/StartingPage">
+<link rel="Alternate" title="Wiki Markup" href="/BootFromVolume?action=raw">
+<link rel="Alternate" media="print" title="Print View" href="/BootFromVolume?action=print">
+<link rel="Search" href="/FindPage">
+<link rel="Index" href="/TitleIndex">
+<link rel="Glossary" href="/WordIndex">
+<link rel="Help" href="/HelpOnFormatting">
+</head>
+
+<body  lang="en" dir="ltr">
+
+<div id="header">
+
+<form id="searchform" method="get" action="/BootFromVolume">
+<div>
+<input type="hidden" name="action" value="fullsearch">
+<input type="hidden" name="context" value="180">
+<label for="searchinput">Search:</label>
+<input id="searchinput" type="text" name="value" value="" size="20"
+    onfocus="searchFocus(this)" onblur="searchBlur(this)"
+    onkeyup="searchChange(this)" onchange="searchChange(this)" alt="Search">
+<input id="titlesearch" name="titlesearch" type="submit"
+    value="Titles" alt="Search Titles">
+<input id="fullsearch" name="fullsearch" type="submit"
+    value="Text" alt="Search Full Text">
+</div>
+</form>
+<script type="text/javascript">
+<!--// Initialize search form
+var f = document.getElementById('searchform');
+f.getElementsByTagName('label')[0].style.display = 'none';
+var e = document.getElementById('searchinput');
+searchChange(e);
+searchBlur(e);
+//-->
+</script>
+
+
+<div id="locationline">
+<div id="interwiki"><span><a href="/StartingPage" rel="nofollow">Wiki</a></span></div>
+
+<ul id="pagelocation">
+<li><a class="backlink" href="/BootFromVolume?action=fullsearch&amp;context=180&amp;value=linkto%3A%22BootFromVolume%22" rel="nofollow" title="Click to do a full-text search for this title">BootFromVolume</a></li>
+</ul>
+
+</div>
+
+<ul id="pagetrail">
+<li><a href="/NotificationSystem">NotificationSystem</a></li><li><a href="/BootFromVolume">BootFromVolume</a></li>
+</ul>
+</div>
+
+<div id="sidebar">
+<div class="sidepanel">
+<h1>Wiki</h1>
+
+<ul id="navibar">
+<li class="wikilink"><a href="/StartingPage">StartingPage</a></li><li class="wikilink"><a href="/RecentChanges">RecentChanges</a></li><li class="wikilink"><a href="/FindPage">FindPage</a></li><li class="wikilink"><a href="/HelpContents">HelpContents</a></li><li class="current"><a href="/BootFromVolume">BootFromVolume</a></li>
+</ul>
+
+</div>
+<div class="sidepanel">
+<h1>Page</h1>
+<ul class="editbar"><li><span class="disabled">Immutable Page</span></li><li class="toggleCommentsButton" style="display:none;"><a href="#" class="nbcomment" onClick="toggleComments();return false;">Comments</a></li><li><a class="nbinfo" href="/BootFromVolume?action=info" rel="nofollow">Info</a></li><li><a class="nbattachments" href="/BootFromVolume?action=AttachFile" rel="nofollow">Attachments</a></li><li>
+<form class="actionsmenu" method="GET" action="/BootFromVolume">
+<div>
+    <label>More Actions:</label>
+    <select name="action"
+        onchange="if ((this.selectedIndex != 0) &&
+                      (this.options[this.selectedIndex].disabled == false)) {
+                this.form.submit();
+            }
+            this.selectedIndex = 0;">
+        <option value="raw">Raw Text</option>
+<option value="print">Print View</option>
+<option value="refresh">Delete Cache</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="SpellCheck">Check Spelling</option>
+<option value="LikePages">Like Pages</option>
+<option value="LocalSiteMap">Local Site Map</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="RenamePage" disabled class="disabled">Rename Page</option>
+<option value="DeletePage" disabled class="disabled">Delete Page</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Subscribe User</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Remove Spam</option>
+<option value="show" disabled class="disabled">Revert to this revision</option>
+<option value="PackagePages">Package Pages</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="Load">Load</option>
+<option value="Save">Save</option>
+<option value="SlideShow">SlideShow</option>
+    </select>
+    <input type="submit" value="Do">
+    
+</div>
+<script type="text/javascript">
+<!--// Init menu
+actionsMenuInit('More Actions:');
+//-->
+</script>
+</form>
+</li></ul>
+
+</div>
+<div class="sidepanel">
+<h1>User</h1>
+<ul id="username"><li><a href="/BootFromVolume?action=login&amp;login=1" id="login" rel="nofollow">Login</a></li></ul>
+</div>
+</div>
+
+<div id="page" lang="en" dir="ltr">
+<div dir="ltr" id="content" lang="en"><span class="anchor" id="top"></span>
+<span class="anchor" id="line-1"></span><ul><li><p class="line891"><strong>Launchpad Entry</strong>: <a class="interwiki" href="https://blueprints.launchpad.net/nova/+spec/boot-from-volume" title="NovaSpec">boot-from-volume</a> <span class="anchor" id="line-2"></span></li><li><p class="line891"><strong>Created</strong>: 2011-Apr-19 <span class="anchor" id="line-3"></span></li><li><p class="line891"><strong>Contributors</strong>: Isaku Yamahata, Yoshiaki Tamura <span class="anchor" id="line-4"></span><span class="anchor" id="line-5"></span></li></ul><p class="line867">
+<h2 id="Summary">Summary</h2>
+<span class="anchor" id="line-6"></span><span class="anchor" id="line-7"></span><p class="line874">Suport EC2 EBS boot with both nova api and ec2 api <span class="anchor" id="line-8"></span><span class="anchor" id="line-9"></span><p class="line867">
+<h2 id="Release_Note">Release Note</h2>
+<span class="anchor" id="line-10"></span><span class="anchor" id="line-11"></span><p class="line874">When this is implemented, VM will be able to boot with volume attached as user specifies. <span class="anchor" id="line-12"></span>Some related commands and libraries needs to be latest one.(I'm testing it with euca2ools. I don't know about ec2 tools) <span class="anchor" id="line-13"></span>I'm using Ubuntu 11.04(natty) with some codes replaced. <span class="anchor" id="line-14"></span><span class="anchor" id="line-15"></span><ul><li>euca2ools <span class="anchor" id="line-16"></span><ul><li style="list-style-type:none">lp:euca2ools rev 421  <span class="anchor" id="line-17"></span>I'm using the one from the repo which includes several bug fixes. <span class="anchor" id="line-18"></span>Maybe more bug fixes might come related to block device mapping. <span class="anchor" id="line-19"></span><span class="anchor" id="line-20"></span></li></ul></li><li class="gap">boto <span class="anchor" id="line-21"></span><ul><li style="list-style-type:none"><p class="line862">from the google repo. <a class="http" href="http://code.google.com/p/boto/">http://code.google.com/p/boto/</a> <span class="anchor" id="line-22"></span><a class="https" href="https://github.com/boto/boto/commit/6c9e5181193c829b926e5445a90508ba0375e009">https://github.com/boto/boto/commit/6c9e5181193c829b926e5445a90508ba0375e009</a> <span class="anchor" id="line-23"></span>or later.(which is newer than officital release 2.0b4) <span class="anchor" id="line-24"></span>It includes some bug fixes and requires python 2.7 or later. (it doesn't work with python 2.6) <span class="anchor" id="line-25"></span><span class="anchor" id="line-26"></span></li></ul></li><li class="gap">python 2.7 <span class="anchor" id="line-27"></span><ul><li style="list-style-type:none">boto 2.0bN requires python 2.7 (or later), so I'm using Ubuntu 11.04(natty) <span class="anchor" id="line-28"></span>I'm not sure tt would be easy to use boto 2.0 on ubuntu 10.x which adopt python 2.6. <span class="anchor" id="line-29"></span><span class="anchor" id="line-30"></span></li></ul></li></ul><p class="line867">
+<h2 id="Rationale">Rationale</h2>
+<span class="anchor" id="line-31"></span><span class="anchor" id="line-32"></span><p class="line874">EC2 supports EBS-based boot and openstack doesn't have its counter part. <span class="anchor" id="line-33"></span>Amazon advocates EBS-based boot benefits than S3-based boot. For openstack, especially we would gain <span class="anchor" id="line-34"></span><ul><li>shorter boot time <span class="anchor" id="line-35"></span></li><li>persistent root partition <span class="anchor" id="line-36"></span><span class="anchor" id="line-37"></span></li></ul><p class="line867">
+<h2 id="User_stories">User stories</h2>
+<span class="anchor" id="line-38"></span><span class="anchor" id="line-39"></span><ul><li>User registers volume ids or snapshot ids to machine image or specify the ids at boot time. <span class="anchor" id="line-40"></span></li><li>User will see instances booted with volumes attached. <span class="anchor" id="line-41"></span><span class="anchor" id="line-42"></span></li></ul><p class="line867">
+<h2 id="Assumptions">Assumptions</h2>
+<span class="anchor" id="line-43"></span><span class="anchor" id="line-44"></span><p class="line874">For volume snapshot support, the following blueprints are assumed. <span class="anchor" id="line-45"></span><ul><li><p class="line891"><a class="https" href="https://blueprints.launchpad.net/nova/+spec/snapshot-volume">volume snapshot</a> <span class="anchor" id="line-46"></span></li><li><p class="line891"><a class="https" href="https://blueprints.launchpad.net/nova/+spec/clone-volume">clone volume</a> <span class="anchor" id="line-47"></span><span class="anchor" id="line-48"></span></li></ul><p class="line867">
+<h2 id="Design">Design</h2>
+<span class="anchor" id="line-49"></span><span class="anchor" id="line-50"></span><p class="line874">pass down the informations that is necessary for boot-from-volume will be passed down to compute <span class="anchor" id="line-51"></span>node and virt driver. During those pass, necessary action will be taken and db will be <span class="anchor" id="line-52"></span>updated accordingly. <span class="anchor" id="line-53"></span><span class="anchor" id="line-54"></span><p class="line867">
+<h2 id="Implementation">Implementation</h2>
+<span class="anchor" id="line-55"></span><span class="anchor" id="line-56"></span><ul><li>machine image support <span class="anchor" id="line-57"></span><ul><li style="list-style-type:none">enhance machine image to allow volume id/snapshot id. <span class="anchor" id="line-58"></span></li></ul></li><li>volume db  <span class="anchor" id="line-59"></span><ul><li style="list-style-type:none">add new column to allows delete-on-terminate <span class="anchor" id="line-60"></span></li></ul></li><li>User API <span class="anchor" id="line-61"></span><ul><li>ec2 api is already designed by Amazon. <span class="anchor" id="line-62"></span></li><li>nova api with json is to add volume like "volume": {"id":"7", "mountpoint":"/dev/vda"} <span class="anchor" id="line-63"></span></li></ul></li><li>api node <span class="anchor" id="line-64"></span><ul><li style="list-style-type:none">parser enhance and pass down those infos compute-api updates volume db to tell compute node which <span class="anchor" id="line-65"></span>volumes to be used by changing its status into in-use. <span class="anchor" id="line-66"></span>For supporting ephemeral device or snapshot, more infos needs to be passed to compute node via db or somehow. <span class="anchor" id="line-67"></span>Currently volume db is used to avoid changing db schema. <span class="anchor" id="line-68"></span></li></ul></li><li>compute node <span class="anchor" id="line-69"></span><ul><li style="list-style-type:none">Check if which volumes are attached. If snapshot ids are specify, create the volumes based on them. <span class="anchor" id="line-70"></span>Lastly tell virt driver so. <span class="anchor" id="line-71"></span></li></ul></li><li>When VM is terminated, delete the volume if delete-on-terminate is specified. <span class="anchor" id="line-72"></span><span class="anchor" id="line-73"></span></li></ul><p class="line867">
+<h3 id="UI_Changes">UI Changes</h3>
+<span class="anchor" id="line-74"></span><span class="anchor" id="line-75"></span><ul><li>AMI setting <span class="anchor" id="line-76"></span></li><li>creating instances <span class="anchor" id="line-77"></span><span class="anchor" id="line-78"></span></li></ul><p class="line867">
+<h3 id="Code_Changes">Code Changes</h3>
+<span class="anchor" id="line-79"></span><span class="anchor" id="line-80"></span><p class="line874">TBD <span class="anchor" id="line-81"></span>Code changes should include an overview of what needs to change, and in some cases even the specific details. <span class="anchor" id="line-82"></span><span class="anchor" id="line-83"></span><p class="line867">
+<h3 id="Migration">Migration</h3>
+<span class="anchor" id="line-84"></span><span class="anchor" id="line-85"></span><p class="line874">TBD <span class="anchor" id="line-86"></span>Include: <span class="anchor" id="line-87"></span><ul><li>data migration, if any <span class="anchor" id="line-88"></span></li><li>redirects from old URLs to new ones, if any <span class="anchor" id="line-89"></span></li><li>how users will be pointed to the new way of doing things, if necessary. <span class="anchor" id="line-90"></span><span class="anchor" id="line-91"></span></li></ul><p class="line867">
+<h2 id="Test.2BAC8-Demo_Plan">Test/Demo Plan</h2>
+<span class="anchor" id="line-92"></span><span class="anchor" id="line-93"></span><p class="line874">This need not be added or completed until the specification is nearing beta. <span class="anchor" id="line-94"></span><span class="anchor" id="line-95"></span><p class="line867">
+<h2 id="Unresolved_issues">Unresolved issues</h2>
+<span class="anchor" id="line-96"></span><span class="anchor" id="line-97"></span><ul><li>volume snapshot related stuff. <span class="anchor" id="line-98"></span><ul><li><p class="line891"><a class="https" href="https://blueprints.launchpad.net/nova/+spec/snapshot-volume">volume snapshot</a> <span class="anchor" id="line-99"></span></li><li><p class="line891"><a class="https" href="https://blueprints.launchpad.net/nova/+spec/clone-volume">clone volume</a> <span class="anchor" id="line-100"></span><span class="anchor" id="line-101"></span></li></ul></li><li class="gap">EC2 API: <span class="anchor" id="line-102"></span>At the moment EC2 API allows snapshot id to specify boot volume. However right now volume id is used. <span class="anchor" id="line-103"></span>As a result the patches for euca2ools is necessary which includes bug fix. <span class="anchor" id="line-104"></span><span class="anchor" id="line-105"></span></li></ul><p class="line867">
+<h2 id="BoF_agenda_and_discussion">BoF agenda and discussion</h2>
+<span class="anchor" id="line-106"></span><span class="anchor" id="line-107"></span><p class="line874">Use this section to take notes during the BoF; if you keep it in the approved spec, use it for summarising what was discussed and note any options that were rejected. <span class="anchor" id="line-108"></span><span class="anchor" id="line-109"></span><p class="line867"><hr /><p class="line874"> <span class="anchor" id="line-110"></span><a href="/CategorySpec">CategorySpec</a> <span class="anchor" id="line-111"></span><span class="anchor" id="bottom"></span></div><p id="pageinfo" class="info" lang="en" dir="ltr">Wiki: BootFromVolume  (last edited 2011-06-13 03:54:54 by <span title="IsakuYamahata @ vagw.valinux.co.jp[210.128.90.14]"><a class="nonexistent" href="/IsakuYamahata" title="IsakuYamahata @ vagw.valinux.co.jp[210.128.90.14]">IsakuYamahata</a></span>)</p>
+
+<div id="pagebottom"></div>
+</div>
+
+
+<div id="footer">
+
+    <ul id="credits">
+    <li>The OpenStack project is provided under the Apache 2.0 license.
+    wiki.openstack.org is powered by <a href="http://moinmo.in">MoinMoin</a> and  <a href="http://www.rackspacecloud.com/">Rackspace Cloud Computing</a>.
+    </li>
+    </ul> 
+
+</div>
+</body>
+</html>
+

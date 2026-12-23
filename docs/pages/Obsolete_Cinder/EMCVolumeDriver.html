@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Obsolete:Cinder/EMCVolumeDriver - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / Obsolete:Cinder</div>
+<h1 class="wa-title">Obsolete:Cinder/EMCVolumeDriver</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2019-12-12 to 2021-03-03<span class="wa-sep">|</span><a href="https://web.archive.org/web/20191212215744/https://wiki.openstack.org/wiki/Obsolete:Cinder/EMCVolumeDriver" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Obsolete:Cinder/EMCVolumeDriver<span class="wa-sep">|</span>Wiki revision 125156</div>
+<article class="wa-content"><ul><li> <b>Launchpad Entry</b>:</li>
+<li> <b>Created</b>: 12 December 2012</li>
+<li> <b>Contributors</b>: Xing Yang</li></ul>
+<div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Summary"><span class="tocnumber">1</span> <span class="toctext">Summary</span></a></li>
+<li class="toclevel-1"><a href="#Release_Note"><span class="tocnumber">2</span> <span class="toctext">Release Note</span></a></li>
+<li class="toclevel-1"><a href="#Rationale"><span class="tocnumber">3</span> <span class="toctext">Rationale</span></a></li>
+<li class="toclevel-1"><a href="#User_stories"><span class="tocnumber">4</span> <span class="toctext">User stories</span></a></li>
+<li class="toclevel-1"><a href="#Assumptions"><span class="tocnumber">5</span> <span class="toctext">Assumptions</span></a></li>
+<li class="toclevel-1"><a href="#Notes"><span class="tocnumber">6</span> <span class="toctext">Notes</span></a></li>
+<li class="toclevel-1"><a href="#Design"><span class="tocnumber">7</span> <span class="toctext">Design</span></a></li>
+</ul>
+</div>
+
+<h2><span id="Summary" class="mw-headline">Summary</span></h2>
+<p>We would like to introduce support for EMC storage in the Cinder-Volume service.  This blueprint proposes a driver based on the existing ISCSIDriver, with the ability to create/delete and attach/detach volumes and create/delete snapshots, etc.
+</p><p>The Cinder Driver executes the volume operations by communicating with the backend EMC storage.  It uses a CIM client in python called PyWBEM to make CIM operations over HTTP.  
+</p><p>EMC CIM Object Manager (ECOM) is packaged with the SMI-S Provider.  It is a CIM server that allows CIM clients to make CIM operations over HTTP, using SMI-S in the backend for EMC storage operations. 
+</p><p>SMI-S Provider supports the SNIA Storage Management Initiative (SMI), an ANSI standard for storage management. It supports VMAX/VMAXe and VNX storage systems.
+</p>
+<h2><span id="Release_Note" class="mw-headline">Release Note</span></h2>
+<p>For the initial implementation we would like to provide the ability to create, delete, attach, and detach VMAX/VMAXe and VNX volumes to nova-compute VM's via iSCSI.
+</p><p>The following operations will be supported on both VMAX/VMAXe and VNX arrays:
+</p>
+<ul><li> Create volume</li>
+<li> Delete volume</li>
+<li> Attach volume</li>
+<li> Detach volume</li></ul>
+<p>Snapshot is not supported on VMAXe with SMI-S 4.5.0.  Support will be added in SMI-S 4.5.1 which is scheduled to release in Q1 2013.  The following operations will be supported on VMAX and VMAX arrays.  
+</p>
+<ul><li> Create snapshot</li>
+<li> Delete snapshot</li></ul>
+<p>The following operations will be supported on VNX only:
+</p>
+<ul><li> Create volume from snapshot</li></ul>
+<p>Only thin provisioning is supported by EMC Cinder Plugin.
+</p>
+<h2><span id="Rationale" class="mw-headline">Rationale</span></h2>
+<h2><span id="User_stories" class="mw-headline">User stories</span></h2>
+<p>User needs to install pyWBEM on the cinder-volume node.  pyWBEM is opensource and can be downloaded from  <a rel="noopener noreferrer" href="http://sourceforge.net" class="wa-ext">http://sourceforge.net</a>.
+</p><p>User also needs to set flags in /etc/cinder.conf, and starts/restarts cinder-volume service.
+</p><p>Example cinder.conf entries:
+</p><p>--iscsi_target_prefix = iqn.2001-07.com.vnx
+</p><p>--iscsi_ip_address = 10.10.61.35
+</p><p>--volume_driver = cinder.volume.emc.EMCISCSIDriver
+</p><p>--cinder_emc_config_file = /opt/stack/cinder/etc/cinder/cinder_emc_config.xml
+</p><p>Cinder-volume doesn't need to be restarted if you changed cinder_emc_config.xml. Example cinder_emc_config.xml entries is in the following.  <span class="wa-redlink" title="This page did not exist on the wiki">MaskingView</span> is only needed for VMAX/VMAXe arrays.
+</p><p>&lt;?xml version='1.0' encoding='UTF-8'?&gt;
+</p><p>&lt;EMC&gt;
+</p><p>&lt;<span class="wa-redlink" title="This page did not exist on the wiki">StorageType</span>&gt;gold&lt;/StorageType&gt;
+</p><p>&lt;<span class="wa-redlink" title="This page did not exist on the wiki">MaskingView</span>&gt;openstack&lt;/MaskingView&gt;
+</p><p>&lt;<span class="wa-redlink" title="This page did not exist on the wiki">EcomServerIp</span>&gt;x.x.x.x&lt;/EcomServerIp&gt;
+</p><p>&lt;<span class="wa-redlink" title="This page did not exist on the wiki">EcomServerPort</span>&gt;xxxx&lt;/EcomServerPort&gt;
+</p><p>&lt;<span class="wa-redlink" title="This page did not exist on the wiki">EcomUserName</span>&gt;xxxxxxxx&lt;/EcomUserName&gt;
+</p><p>&lt;<span class="wa-redlink" title="This page did not exist on the wiki">EcomPassword</span>&gt;xxxxxxxx&lt;/EcomPassword&gt;
+</p><p>&lt;/EMC&gt;
+</p><p>EMC VMAX/VMAXe or VNX storage should now be available for use by <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/OpenStack" class="wa-wb">OpenStack</a> for additional block storage.
+</p><p>This has been tested with the Folsom release using Horizon and Cinder CLI.
+</p>
+<h2><span id="Assumptions" class="mw-headline">Assumptions</span></h2>
+<h2><span id="Notes" class="mw-headline">Notes</span></h2>
+<h2><span id="Design" class="mw-headline">Design</span></h2>
+<p>Subclass implementation of the ISCSIDriver in cinder/volume/driver.py
+</p><p>create-volume:
+</p>
+<ul><li> In create_volume, one SMI-S method call is invoked to create a volume of the specified size.</li></ul>
+<pre>Class: EMC_StorageConfigurationService
+</pre>
+<pre>Method: <span class="wa-redlink" title="This page did not exist on the wiki">CreateOrModifyElementFromStoragePool</span>
+</pre>
+<p>delete-volume:
+</p>
+<ul><li> In delete_volume, one SMI-S method call is invoked to delete the specified volume.</li></ul>
+<pre>Class: EMC_StorageConfigurationService
+</pre>
+<pre>Method: EMCReturnToStoragePool
+</pre>
+<p>create-volume-from-snapshot:
+</p>
+<ul><li> In create_volume_from_snapshot, two SMI-S method calls are involved. First a target volume is created from a source snapshot.  Then the clone relationship will be removed so the new volume can be used independently from the source snapshot.</li></ul>
+<pre>Class: EMC_ReplicationService
+Method: <span class="wa-redlink" title="This page did not exist on the wiki">CreateElementReplica</span> 
+</pre>
+<p>create-snapshot:
+</p>
+<ul><li> In create_snapshot, one SMI-S method call is invoked to create a target snapshot from a source volume.  This will create a target element (the snapshot) as well as a snap session.  For VNX, a new VNX snapshot will be created, not the Snapview snapshot.</li></ul>
+<pre>Class: EMC_ReplicationService
+Method: <span class="wa-redlink" title="This page did not exist on the wiki">CreateElementReplica</span> 
+</pre>
+<p>delete-snapshot:
+</p>
+<ul><li> In delete_snapshot, one SMI-S method call is invoked to delete both the target element and the snap session.</li></ul>
+<pre>Class: EMC_ReplicationService
+Method: <span class="wa-redlink" title="This page did not exist on the wiki">ModifyReplicaSynchronization</span> 
+</pre>
+<p>ensure-export:
+</p>
+<ul><li> Ensure_export finds the DeviceID of an EMC_StorageVolume object and writes it in provider_location field of a volume entry in the Cinder database.</li></ul>
+<p>create-export:
+</p>
+<ul><li> Create_export finds the DeviceID of an EMC_StorageVolume object and writes it in provider_location field of a volume entry in the Cinder database.</li></ul>
+<p>delete-export:
+</p>
+<ul><li> No operation is performed in this method as it is not necessary.</li></ul>
+<p>initialize-connection:
+</p>
+<ul><li> In initialize_connection, a volume is mapped to a compute node, then an iSCSI discovery is done, and the volume’s iscsi property including the IQN of the iSCSI target, the portal of the iSCSI target, the lun of the iSCSI target, and the id of the volume, will be returned to the caller.</li>
+<li> VNX and VMAX/VMAXe have different implementations for lun mapping.  Masking and Mapping subprofile in SMI-S is available for VNX lun mapping.  Masking and Mapping profile in SMI-S is available to use groups of Initiators, Target Ports, and Volumes on Symmetrix arrays running Enginuity 5874 and higher.  The Cinder Plugin implementation only supports Symmetrix arrays running Enginuity 5874 and higher.</li>
+<li> For VNX, the following SMI-S method call is invoked to map a lun to a host.</li></ul>
+<pre>Class: EMC_ControllerConfigurationService
+Method: <span class="wa-redlink" title="This page did not exist on the wiki">ExposePaths</span> 
+</pre>
+<ul><li> For VMAX, the following SMI-S method call is invoked to map a lun to a host.</li></ul>
+<pre>Class: EMC_ControllerConfigurationService
+Method: <span class="wa-redlink" title="This page did not exist on the wiki">AddMembers</span> 
+</pre>
+<p>terminate-connection:
+</p>
+<ul><li> In terminate_connection, a volume is unmapped from a compute node.</li>
+<li> VNX and VMAX/VMAXe have different implementations for lun mapping.  Masking and Mapping subprofile in SMI-S is available for VNX lun mapping.  Masking and Mapping profile in SMI-S is available to use groups of Initiators, Target Ports, and Volumes on Symmetrix arrays running Enginuity 5874 and higher.  The Cinder Plugin implementation only support Symmetrix arrays running Enginuity 5874 and higher.</li>
+<li> For VNX, the following SMI-S method call is invoked to unmap a lun from a host.</li></ul>
+<pre>Class: EMC_ControllerConfigurationService
+Method: <span class="wa-redlink" title="This page did not exist on the wiki">HidePaths</span> 
+</pre>
+<ul><li> For VMAX, the following SMI-S method call is invoked to unmap a lun from a host.</li></ul>
+<pre>Class: EMC_ControllerConfigurationService
+Method: <span class="wa-redlink" title="This page did not exist on the wiki">RemoveMembers</span>
+</pre>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

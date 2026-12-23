@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html class="client-nojs" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<title>LocalStorageVolume - OpenStack</title>
+<script>document.documentElement.className = document.documentElement.className.replace( /(^|\s)client-nojs(\s|$)/, "$1client-js$2" );</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"LocalStorageVolume","wgTitle":"LocalStorageVolume","wgCurRevisionId":67132,"wgRevisionId":67132,"wgArticleId":349,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["Spec"],"wgBreakFrames":false,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"LocalStorageVolume","wgRelevantArticleId":349,"wgRequestId":"4bab7550d42931b93d702735","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"preview":false,"publish":false},"wgULSAcceptLanguageList":[],"wgULSCurrentAutonym":"English","wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}"});mw.loader.state({"site.styles":"ready","noscript":"ready","user.styles":"ready","user.cssprefs":"ready","user":"ready","user.options":"loading","user.tokens":"loading","ext.uls.pt":"ready","mediawiki.legacy.shared":"ready","mediawiki.legacy.commonPrint":"ready","mediawiki.sectionAnchor":"ready","skins.strapping":"loading"});mw.loader.implement("user.options@0j3lz3q",function($,jQuery,require,module){mw.user.options.set({"variant":"en"});});mw.loader.implement("user.tokens@1s7arvx",function ( $, jQuery, require, module ) {
+mw.user.tokens.set({"editToken":"+\\","patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});/*@nomin*/;
+
+});mw.loader.load(["mediawiki.page.startup","ext.uls.interface"]);});</script>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=ext.uls.pt%7Cmediawiki.legacy.commonPrint%2Cshared%7Cmediawiki.sectionAnchor&amp;only=styles&amp;skin=strapping"/>
+<script async="" src="/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=strapping"></script>
+<link rel="stylesheet" href="/w/skins/strapping/bootstrap/css/bootstrap.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/bootstrap/awesome/css/font-awesome.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/screen.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/theme.css?303" media="screen"/>
+<meta name="ResourceLoaderDynamicStyles" content=""/>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=strapping"/>
+<meta name="generator" content="MediaWiki 1.28.2"/>
+<link rel="shortcut icon" href="/favicon.ico"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)"/>
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd"/>
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/"/>
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom"/>
+<style type='text/css'>
+li#pt-openidlogin {
+background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+padding-left: 20px;
+text-transform: none;
+}
+</style>
+<!--[if lt IE 7]><style type="text/css">body{behavior:url("/w/skins/strapping/csshover.min.htc")}</style><![endif]-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-LocalStorageVolume rootpage-LocalStorageVolume skin-strapping action-view">
+<div id="userbar" class="navbar navbar-static">
+  <div class="navbar-inner">
+    <div style="width: auto;" class="container">
+
+      <div class="pull-left">
+                          <ul class="nav logo-container" role="navigation"><li id="p-logo"><a href="/wiki/Main_Page"  title="Visit the main page"><img src="https://wiki.openstack.org/w/images/thumb/c/c4/OpenStack_Logo_-_notext.png/30px-OpenStack_Logo_-_notext.png" alt="OpenStack"></a><li></ul>
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+            <li class="dropdown" id="p-namespaces" class="vectorMenu">
+                            <a data-toggle="dropdown" class="dropdown-toggle brand" role="menu">Page <b class="caret"></b></a>
+                                                                                                      <ul aria-labelledby="Namespaces" role="menu" class="dropdown-menu" >
+
+                <li id="ca-nstab-main" class="selected"><a href="/wiki/LocalStorageVolume"  title="View the content page [c]" accesskey="c" tabindex="-1">Page</a></li><li id="ca-talk" class="new"><a href="/w/index.php?title=Talk:LocalStorageVolume&amp;action=edit&amp;redlink=1"  title="Discussion about the content page [t]" accesskey="t" tabindex="-1">Discussion</a></li><li id="ca-viewsource"><a href="/w/index.php?title=LocalStorageVolume&amp;action=edit"  title="This page is protected.&#10;You can view its source [e]" accesskey="e" tabindex="-1">View source</a></li><li id="ca-history" class="collapsible"><a href="/w/index.php?title=LocalStorageVolume&amp;action=history"  title="Past revisions of this page [h]" accesskey="h" tabindex="-1">History</a></li></ul></li></ul>
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+          <li class="dropdown" id="p-Print/export" class="vectorMenu">
+          <a data-toggle="dropdown" class="dropdown-toggle" role="menu">Print/export <b class="caret"></b></a>
+          <ul aria-labelledby="Print/export" role="menu" class="dropdown-menu" >
+                <li class=""><a id="coll-create_a_book" href="/w/index.php?title=Special:Book&amp;bookcmd=book_creator&amp;referer=LocalStorageVolume">Create a book</a></li>
+                <li class=""><a id="coll-download-as-rl" href="/w/index.php?title=Special:Book&amp;bookcmd=render_article&amp;arttitle=LocalStorageVolume&amp;returnto=LocalStorageVolume&amp;oldid=67132&amp;writer=rl">Download as PDF</a></li>
+                <li class=""><a id="t-print" href="/w/index.php?title=LocalStorageVolume&amp;printable=yes" title="Printable version of this page [p]" accesskey="p">Printable version</a></li>         </li>
+         </ul></ul>
+<!-- /Print/export -->
+
+<!-- 0 -->
+
+          <ul class="nav" role="navigation">
+
+            <li class="dropdown" id="p-toolbox" class="vectorMenu">
+
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">Tools <b class="caret"></b></a>
+
+              <ul aria-labelledby="Tools" role="menu" class="dropdown-menu" >
+
+                <li id="t-info"><a href="/w/index.php?title=LocalStorageVolume&amp;action=info" title="More information about this page">Page information</a></li><li id="t-permalink"><a href="/w/index.php?title=LocalStorageVolume&amp;oldid=67132" title="Permanent link to this revision of the page">Permanent link</a></li><li class="divider"></li><li id="t-specialpages"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q">Special pages</a></li><li id="t-recentchangeslinked"><a href="/wiki/Special:RecentChangesLinked/LocalStorageVolume" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k">Related changes</a></li><li class="divider"></li><li id="t-whatlinkshere"><a href="/wiki/Special:WhatLinksHere/LocalStorageVolume" title="A list of all wiki pages that link here [j]" accesskey="j">What links here</a></li>              </ul>
+
+            </li>
+
+          </ul>
+          
+<!-- /0 -->
+      </div>
+
+      <div class="pull-right">
+        
+<!-- 0 -->
+            <form class="navbar-search" action="/w/index.php" id="searchform">
+              <input id="searchInput" class="search-query" type="search" accesskey="f" title="Special:Search" placeholder="Search" name="search" value="">
+              <input type="submit" name="fulltext" value="Search" title="Search the pages for this text" id="mw-searchButton" class="searchButton btn hidden"/>            </form>
+
+          
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav pull-right" role="navigation">
+            <li class="dropdown" id="p-notifications" class="vectorMenu">
+                        </li>
+                        <li class="dropdown" id="p-createaccount" class="vectorMenu">
+              <li id="pt-createaccount"><a href="/w/index.php?title=Special:CreateAccount&amp;returnto=LocalStorageVolume" title="You are encouraged to create an account and log in; however, it is not mandatory">Create account</a></li>            </li>
+            <li class="dropdown" id="p-login" class="vectorMenu">
+            <li id="pt-login"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=LocalStorageVolume" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o">Log in</a></li>            </li>
+            <li class="dropdown" id="p-openidlogin" class="vectorMenu">
+            <li id="pt-openidlogin"><a href="/w/index.php?title=Special:OpenIDLogin&amp;returnto=LocalStorageVolume">Log in / create account with OpenID</a></li>            </li>
+                                    <li class="dropdown" id="p-personaltools" class="vectorMenu">
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">
+                <i class="icon-user"></i>
+                 <b class="caret"></b></a>
+              <ul aria-labelledby="Personal tools" role="menu" class="dropdown-menu" >
+              <li id="pt-uls" class="active"><a href="#" class="uls-trigger autonym">English</a></li>              </ul>
+            </li>
+                      </ul>
+          
+<!-- /0 -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <div id="mw-page-base" class="noprint"></div>
+    <div id="mw-head-base" class="noprint"></div>
+
+    <!-- Header -->
+    <div id="page-header" class="container signed-out">
+      <section class="span12">
+
+      
+      <ul class="navigation nav nav-pills pull-right searchform-disabled">
+
+      
+<!-- 0 -->
+
+                <li class=""><a href="http://www.openstack.org" id="n-Home" rel="nofollow">Home</a></li>
+                <li class=""><a href="http://www.openstack.org/software" id="n-Software" rel="nofollow">Software</a></li>
+                <li class=""><a href="http://www.openstack.org/user-stories" id="n-User-Stories" rel="nofollow">User Stories</a></li>
+                <li class=""><a href="http://www.openstack.org/community" id="n-Community" rel="nofollow">Community</a></li>
+                <li class=""><a href="http://www.openstack.org/profile" id="n-Profile" rel="nofollow">Profile</a></li>
+                <li class=""><a href="http://www.openstack.org/blog" id="n-Blog" rel="nofollow">Blog</a></li>
+                <li class=""><a href="http://wiki.openstack.org" id="n-Wiki" rel="nofollow">Wiki</a></li>
+                <li class=""><a href="http://docs.openstack.org" id="n-Documentation" rel="nofollow">Documentation</a></li>
+<!-- /coll-print_export -->
+
+      </ul>
+
+    </section>
+    </div>
+
+    
+    
+    <!-- content -->
+    <section id="content" class="mw-body container 0">
+      <div id="top"></div>
+      <div id="mw-js-message" style="display:none;"></div>
+            <!-- bodyContent -->
+      <div id="bodyContent">
+                        <!-- jumpto -->
+        <div id="jump-to-nav" class="mw-jump">
+          Jump to: <a href="#mw-head">navigation</a>,
+          <a href="#p-search">search</a>
+        </div>
+        <!-- /jumpto -->
+        
+        <!-- innerbodycontent -->
+                  <div id="innerbodycontent" class="row nolayout"><div class="offset1 span10">
+            <h1 id="firstHeading" class="firstHeading page-header">
+              <span dir="auto">LocalStorageVolume</span>
+            </h1>
+            <!-- subtitle -->
+            <div id="contentSub" ></div>
+            <!-- /subtitle -->
+                        <div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr"><table style="color:#000000; border:solid 1px #A8A8A8; padding:0.5em; margin:0.5em 0; background-color:#FFFFFF;font-size:95%; vertical-align:middle;">
+<tr>
+<td style="padding:1em;width: 40px"> <a href="/wiki/File:Warning.svg" class="image"><img alt="Warning.svg" src="/w/images/thumb/1/17/Warning.svg/40px-Warning.svg.png" width="40" height="40" srcset="/w/images/thumb/1/17/Warning.svg/60px-Warning.svg.png 1.5x, /w/images/thumb/1/17/Warning.svg/80px-Warning.svg.png 2x" /></a>
+</td>
+<td> <b>Old Design Page</b>
+<p>This page was used to help design a feature for a previous release of OpenStack.
+It may or may not have been implemented.
+As a result, this page is unlikely to be updated and could contain outdated information.
+It was last updated on 2014-11-02
+</p>
+</td></tr></table>
+<hr />
+<ul><li> <b>Launchpad Cinder blueprint</b>:  <a rel="nofollow" class="external text" href="https://blueprints.launchpad.net/cinder/+spec/local-storage-volume">local-storage-volume</a></li>
+<li> <b>Created</b>: 19 September 2012</li>
+<li> <b>Last updated</b>: 09 October 2012</li>
+<li> <b>Drafter</b>: <a rel="nofollow" class="external text" href="https://launchpad.net/~zrzhit">Rongze Zhu</a> <a rel="nofollow" class="external text" href="https://launchpad.net/~freedomhui">Hui Cheng</a></li>
+<li> <b>Contributor</b>: <a rel="nofollow" class="external text" href="https://launchpad.net/~zrzhit">Rongze Zhu</a> <a rel="nofollow" class="external text" href="https://launchpad.net/~freedomhui">Hui Cheng</a></li></ul>
+<div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Glossary"><span class="tocnumber">1</span> <span class="toctext">Glossary</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#Summary"><span class="tocnumber">2</span> <span class="toctext">Summary</span></a></li>
+<li class="toclevel-1 tocsection-3"><a href="#Rationale"><span class="tocnumber">3</span> <span class="toctext">Rationale</span></a></li>
+<li class="toclevel-1 tocsection-4"><a href="#Use_cases"><span class="tocnumber">4</span> <span class="toctext">Use cases</span></a>
+<ul>
+<li class="toclevel-2 tocsection-5"><a href="#Use_case_1:_Create_volume"><span class="tocnumber">4.1</span> <span class="toctext">Use case 1: Create volume</span></a></li>
+<li class="toclevel-2 tocsection-6"><a href="#Use_case_2:_Create_volume_from_snapshot"><span class="tocnumber">4.2</span> <span class="toctext">Use case 2: Create volume from snapshot</span></a></li>
+<li class="toclevel-2 tocsection-7"><a href="#Use_case_3:_Delete_volume"><span class="tocnumber">4.3</span> <span class="toctext">Use case 3: Delete volume</span></a></li>
+<li class="toclevel-2 tocsection-8"><a href="#Use_case_4:_Create_snapshot"><span class="tocnumber">4.4</span> <span class="toctext">Use case 4: Create snapshot</span></a></li>
+<li class="toclevel-2 tocsection-9"><a href="#Use_case_5:_Delete_snapshot"><span class="tocnumber">4.5</span> <span class="toctext">Use case 5: Delete snapshot</span></a></li>
+<li class="toclevel-2 tocsection-10"><a href="#Use_case_6:_Attach_volume"><span class="tocnumber">4.6</span> <span class="toctext">Use case 6: Attach volume</span></a></li>
+<li class="toclevel-2 tocsection-11"><a href="#Use_case_7:_Detach_volume"><span class="tocnumber">4.7</span> <span class="toctext">Use case 7: Detach volume</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-12"><a href="#Requirements"><span class="tocnumber">5</span> <span class="toctext">Requirements</span></a></li>
+<li class="toclevel-1 tocsection-13"><a href="#Design_Ideas"><span class="tocnumber">6</span> <span class="toctext">Design Ideas</span></a></li>
+<li class="toclevel-1 tocsection-14"><a href="#Pre-requisites"><span class="tocnumber">7</span> <span class="toctext">Pre-requisites</span></a></li>
+<li class="toclevel-1 tocsection-15"><a href="#Development_Resources"><span class="tocnumber">8</span> <span class="toctext">Development Resources</span></a></li>
+<li class="toclevel-1 tocsection-16"><a href="#Work_in_Progress"><span class="tocnumber">9</span> <span class="toctext">Work in Progress</span></a></li>
+<li class="toclevel-1 tocsection-17"><a href="#Discussion"><span class="tocnumber">10</span> <span class="toctext">Discussion</span></a></li>
+</ul>
+</div>
+
+<h2><span class="mw-headline" id="Glossary">Glossary</span></h2>
+<p><b>Qcow2</b>: The QCOW2 image format is one of the disk image formats supported by the QEMU processor emulator.
+</p><p><b>Incremental Snapshot</b>: This snapshots are incremental backups, meaning that only the blocks on the device that have changed since your last snapshot will be saved.
+</p><p><b>Pointer Table</b>: The pointer in table is point to a data block. Pointer table is used by the implementation of incremental snapshot.
+</p>
+<h2><span class="mw-headline" id="Summary">Summary</span></h2>
+<p>The goal of this blueprint is to implement a plugin for cinder. This will allow to create volume in local storage and back up point-in-time snapshots of your data to Swift for durable recovery. This snapshots are incremental backups, meaning that only the blocks on the volume that have changed since your last snapshot will be saved. 
+</p><p>Even though the snapshots are saved incrementally, when you delete a snapshot, only the data not needed for any other snapshot is removed. So regardless of which prior snapshots have been deleted, all active snapshots will contain all the information needed to restore the volume. In addition, the time to restore the volume is the same for all snapshots, offering the restore time of full backups with the space savings of incremental.
+</p><p>All in a word, our solutions is local storage + qcow2 image + dependent snapshot + swift. This is like <a rel="nofollow" class="external text" href="http://wiki.cloudstack.org/display/RelOps/Local+storage+for+data+volumes">cloudstack:local storage for data volumes</a>, but we have incremental snapshot than cloundstack.
+</p><p>The name of the plugin is <i><b>island</b></i>.
+</p>
+<h2><span class="mw-headline" id="Rationale">Rationale</span></h2>
+<ul><li> high speed and low latency in local disk I/O</li>
+<li> point-in-time snapshot</li>
+<li> incremental snapshot</li>
+<li> cost reduction from using inexpensive local disks</li>
+<li> raid 10 in local storage have a better reliability.</li>
+<li> user create snapshot in A region, he can create volume in B region from the snapshot.</li>
+<li> the qcow2 image of volume will really created when the volume was attaching.</li></ul>
+<h2><span class="mw-headline" id="Use_cases">Use cases</span></h2>
+<h3><span class="mw-headline" id="Use_case_1:_Create_volume">Use case 1: Create volume</span></h3>
+<ol><li> cinder-api create a new volume DB item;</li>
+<li> island do noting.</li></ol>
+<p><i>NOTE</i>: It create the qcow2 image of the volume when the volume is attaching.
+</p>
+<h3><span class="mw-headline" id="Use_case_2:_Create_volume_from_snapshot">Use case 2: Create volume from snapshot</span></h3>
+<ol><li> cinder-api create a new volume DB item and set volume['snapshot_id'];</li>
+<li> island do nothing.</li></ol>
+<h3><span class="mw-headline" id="Use_case_3:_Delete_volume">Use case 3: Delete volume</span></h3>
+<ol><li> island check the status of snapshots of the volume.</li>
+<li> cinder-api destroy volume DB item.</li></ol>
+<h3><span class="mw-headline" id="Use_case_4:_Create_snapshot">Use case 4: Create snapshot</span></h3>
+<ol><li> island use qemu monitor command to create snapshot in image;</li>
+<li> island upload incremental snapshot to swift;</li>
+<li> island delete old snapshot in image.</li></ol>
+<p><i>NOTE</i>: snapshot can be created when the volume state is attached. When the volume is detached, there are not changes in volume, so it don't need to create snapshot.
+</p>
+<h3><span class="mw-headline" id="Use_case_5:_Delete_snapshot">Use case 5: Delete snapshot</span></h3>
+<ol><li> island delete snapshot in swift. </li></ol>
+<h3><span class="mw-headline" id="Use_case_6:_Attach_volume">Use case 6: Attach volume</span></h3>
+<ol><li> island create the qcow2 image of the volume.</li>
+<li> if the volume is new volume, goto (5);</li>
+<li> if the volume is new volume from snapshot, download the snapshot and write it to the qcow2 image, goto (5);</li>
+<li> if the volume is old volume, download the last snapshot and write it to the qcow2 image; </li>
+<li> update volume['host'] to new host which the instance besides. the volume is attached to the instance.</li></ol>
+<h3><span class="mw-headline" id="Use_case_7:_Detach_volume">Use case 7: Detach volume</span></h3>
+<ol><li> island create a new snapshot DB item, set snapshot['volume_id'] to the volume.</li>
+<li> island use qemu monitor command to create snapshot in image;</li>
+<li> island upload incremental snapshot to swift;</li>
+<li> island delete the qcow2 image of the volume;</li></ol>
+<h2><span class="mw-headline" id="Requirements">Requirements</span></h2>
+<p>R1. Support qcow2 image.
+</p><p>R2. Modify qemu-kvm, add tow new monitor command to support point-in-time snapshot when the volume was attached.
+</p><p>R3. Install swift, upload snapshot in qcow2 image to swift.
+</p><p>R4. modify attach_volume API, add <i>host</i> parameter.
+</p>
+<h2><span class="mw-headline" id="Design_Ideas">Design Ideas</span></h2>
+<p>The qcow2 image format can store all incremental snapshots in one image. Its implementation detail is in <a rel="nofollow" class="external text" href="http://people.gnome.org/~markmc/qcow-image-format.html">The QCOW2 Image Format</a>. We copy the <i>design idea</i> and use <i>the idea</i> to store all incremental snapshots of a volume in swift. All active snapshots will contain all the information needed to restore the volume.
+</p><p>Our design is like the follow picture.
+</p><p><a href="/wiki/File:03-ebs_snapshot2.gif" class="image"><img alt="03-ebs snapshot2.gif" src="/w/images/6/68/03-ebs_snapshot2.gif" width="465" height="714" /></a>
+</p>
+<h2><span class="mw-headline" id="Pre-requisites">Pre-requisites</span></h2>
+<h2><span class="mw-headline" id="Development_Resources">Development Resources</span></h2>
+<h2><span class="mw-headline" id="Work_in_Progress">Work in Progress</span></h2>
+<h2><span class="mw-headline" id="Discussion">Discussion</span></h2>
+<hr />
+
+<!-- 
+NewPP limit report
+Cached time: 20260905181432
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.034 seconds
+Real time usage: 0.048 seconds
+Preprocessor visited node count: 73/1000000
+Preprocessor generated node count: 94/1000000
+Post‐expand include size: 489/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+-->
+
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    2.351      1 - -total
+100.00%    2.351      1 - Template:OldDesignPage
+-->
+
+<!-- Saved in parser cache with key openstack_wiki:pcache:idhash:349-0!*!*!!en!5!* and timestamp 20260905181432 and revision id 67132
+ -->
+</div>          </div></div>
+                <!-- /innerbodycontent -->
+
+                <!-- printfooter -->
+        <div class="printfooter">
+        Retrieved from "<a dir="ltr" href="https://wiki.openstack.org/w/index.php?title=LocalStorageVolume&amp;oldid=67132">https://wiki.openstack.org/w/index.php?title=LocalStorageVolume&amp;oldid=67132</a>"        </div>
+        <!-- /printfooter -->
+                        <!-- catlinks -->
+        <div id="catlinks" class="catlinks" data-mw="interface"><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="/wiki/Special:Categories" title="Special:Categories">Category</a>: <ul><li><a href="/wiki/Category:Spec" title="Category:Spec">Spec</a></li></ul></div></div>        <!-- /catlinks -->
+                        <div class="visualClear"></div>
+        <!-- debughtml -->
+                <!-- /debughtml -->
+      </div>
+      <!-- /bodyContent -->
+    </section>
+    <!-- /content -->
+
+      <!-- footer -->
+
+      
+      <div id="footer" class="footer container">
+        <div class="row">
+    
+            <ul id="footer-places">
+                              <li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy policy</a></li>
+                              <li id="footer-places-about"><a href="/wiki/OpenStack:About" title="OpenStack:About">About OpenStack</a></li>
+                              <li id="footer-places-disclaimer"><a href="/wiki/OpenStack:General_disclaimer" title="OpenStack:General disclaimer">Disclaimers</a></li>
+                                        </ul>
+                                <ul id="footer-icons" class="noprint">
+                  <li id="footer-copyrightico">
+                    <a href="http://creativecommons.org/licenses/by/3.0/"><img src="/w/resources/assets/licenses/cc-by.png" alt="Attribution 3.0 Unported (CC BY 3.0)" width="88" height="31"/></a>
+                  </li>
+                  <li id="footer-poweredbyico">
+                    <a href="//www.mediawiki.org/"><img src="/w/resources/assets/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" srcset="/w/resources/assets/poweredby_mediawiki_132x47.png 1.5x, /w/resources/assets/poweredby_mediawiki_176x62.png 2x" width="88" height="31"/></a>
+                  </li>
+                </ul>
+                  </div>
+      </div>
+      <!-- /footer -->
+
+
+    <script>(window.RLQ=window.RLQ||[]).push(function(){mw.loader.load("/w/load.php?debug=false\u0026lang=en\u0026modules=skins.strapping\u0026only=scripts\u0026skin=strapping");mw.loader.load(["mediawiki.toc","mediawiki.action.view.postEdit","site","mediawiki.user","mediawiki.hidpi","mediawiki.page.ready","mediawiki.searchSuggest","ext.uls.init","ext.uls.geoclient"]);});</script><script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-17511903-5', 'auto');
+  ga('set', 'anonymizeIp', true);
+  ga('send', 'pageview');
+
+</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":152});});</script>
+  </body>
+</html>

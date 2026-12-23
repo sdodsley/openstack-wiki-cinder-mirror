@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Trove/Heat.ResizeVolume - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / Trove</div>
+<h1 class="wa-title">Trove/Heat.ResizeVolume</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2020-09-24<span class="wa-sep">|</span><a href="https://web.archive.org/web/20200924222504/https://wiki.openstack.org/wiki/Trove/Heat.ResizeVolume" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Trove/Heat.ResizeVolume<span class="wa-sep">|</span>Wiki revision 50198</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Description"><span class="tocnumber">1</span> <span class="toctext">Description</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Nova.2FCinder.2FNeutron.2FDesignate_aka_Natives"><span class="tocnumber">1.1</span> <span class="toctext">Nova/Cinder/Neutron/Designate aka Natives</span></a></li>
+<li class="toclevel-2"><a href="#Heat_and_Nova.2FCinder.2FDesignate.2FNeutron_implementation_of_the_Resource_manager"><span class="tocnumber">1.2</span> <span class="toctext">Heat and Nova/Cinder/Designate/Neutron implementation of the Resource manager</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Justification.2FBenefits"><span class="tocnumber">2</span> <span class="toctext">Justification/Benefits</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Justification"><span class="tocnumber">2.1</span> <span class="toctext">Justification</span></a></li>
+<li class="toclevel-2"><a href="#Benefits_of_Resource_manager_interface"><span class="tocnumber">2.2</span> <span class="toctext">Benefits of Resource manager interface</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Scope"><span class="tocnumber">3</span> <span class="toctext">Scope</span></a></li>
+<li class="toclevel-1"><a href="#Impacts"><span class="tocnumber">4</span> <span class="toctext">Impacts</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Configuration"><span class="tocnumber">4.1</span> <span class="toctext">Configuration</span></a></li>
+<li class="toclevel-2"><a href="#Database"><span class="tocnumber">4.2</span> <span class="toctext">Database</span></a></li>
+<li class="toclevel-2"><a href="#Public_API"><span class="tocnumber">4.3</span> <span class="toctext">Public API</span></a></li>
+<li class="toclevel-2"><a href="#Internal_API"><span class="tocnumber">4.4</span> <span class="toctext">Internal API</span></a></li>
+<li class="toclevel-2"><a href="#Guest_Agent"><span class="tocnumber">4.5</span> <span class="toctext">Guest Agent</span></a></li>
+<li class="toclevel-2"><a href="#Trove_use_cases"><span class="tocnumber">4.6</span> <span class="toctext">Trove use cases</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Covered_by_Heat"><span class="tocnumber">4.6.1</span> <span class="toctext">Covered by Heat</span></a></li>
+<li class="toclevel-3"><a href="#Required_but_not_covered"><span class="tocnumber">4.6.2</span> <span class="toctext">Required but not covered</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h2><span id="Description" class="mw-headline">Description</span></h2>
+<p>This feature makes three change to the behavior of Trove.
+</p>
+<h3><span id="Nova.2FCinder.2FNeutron.2FDesignate_aka_Natives" class="mw-headline">Nova/Cinder/Neutron/Designate aka Natives</span></h3>
+<p>Simple interface for the implementation of the resource managements, such as:
+</p>
+<ol><li> Instances(instance groups).</li>
+<li> Volumes (cinder or ephemeral).</li>
+<li> Network attributes (SGs, floating IPs, NICS).</li>
+<li> DNS records.</li></ol>
+<h3><span id="Heat_and_Nova.2FCinder.2FDesignate.2FNeutron_implementation_of_the_Resource_manager" class="mw-headline">Heat and Nova/Cinder/Designate/Neutron implementation of the Resource manager</span></h3>
+<p>Heat and Nova/Cinder/Designate implementation of the Resource manager will cover all methods that are presented in Trove now, such as:
+</p>
+<ol><li> Provisioning.</li>
+<li> Resizing instances (flavor).</li>
+<li> Resizing volumes.</li>
+<li> DNS records management.</li>
+<li> Security group/rules management</li></ol>
+<h2><span id="Justification.2FBenefits" class="mw-headline">Justification/Benefits</span></h2>
+<h3><span id="Justification" class="mw-headline">Justification</span></h3>
+<dl><dd>Heat allows to work with almost all types of the resources that Trove requires, but Trove does it all orchestration over each service expecting to receive the actual resource from  nova/cinder/neutron/designate. Since Heat is a cloud orchestration service, Trove should not do orchestration work over multiple serviced. It should work with a single service and have only one dependency instead of multiple(one per each service).</dd></dl>
+<p>Since Trove API allows to resize instance volume through native services, Trove taskamanager should be able to accomplish this task withing orchestration based resource management.
+</p>
+<h3><span id="Benefits_of_Resource_manager_interface" class="mw-headline">Benefits of Resource manager interface</span></h3>
+<dl><dd><ol><li> The restriction that is being described by the resource manager will make developers to follow provided specification while implementing resource managers (heat or natives).</li>
+<li> Reducing orchestration logic, delegating all possible tasks to Heat Orchestration Service. As the result - reduced number of the dependecies (heatclient against nova/cinder/neutron/designate).</li>
+<li> Single point of failure.</li>
+<li> Recovery procedures are delegated to Heat (Template update: allow rollback).</li></ol></dd></dl>
+<h2><span id="Scope" class="mw-headline">Scope</span></h2>
+<p>Heat should be able to accomplish all tasks required by Trove.
+</p>
+<h2><span id="Impacts" class="mw-headline">Impacts</span></h2>
+<p>From a user’s perspective this feature doesn't change any of the expectations and behavior. 
+</p>
+<h3><span id="Configuration" class="mw-headline">Configuration</span></h3>
+<p>None
+</p>
+<h3><span id="Database" class="mw-headline">Database</span></h3>
+<p>None
+</p>
+<h3><span id="Public_API" class="mw-headline">Public API</span></h3>
+<p>No changes
+</p>
+<h3><span id="Internal_API" class="mw-headline">Internal API</span></h3>
+<p>No changes
+</p>
+<h3><span id="Guest_Agent" class="mw-headline">Guest Agent</span></h3>
+<p>No changes
+</p>
+<h3><span id="Trove_use_cases" class="mw-headline">Trove use cases</span></h3>
+<h4><span id="Covered_by_Heat" class="mw-headline">Covered by Heat</span></h4>
+<ol><li> Resize instance with confirmation.</li>
+<li> Provisioning.</li>
+<li> Dropping.</li></ol>
+<h4><span id="Required_but_not_covered" class="mw-headline">Required but not covered</span></h4>
+<ol><li> Nova-network security group/rules management.</li>
+<li> Resize volume.</li></ol>
+
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

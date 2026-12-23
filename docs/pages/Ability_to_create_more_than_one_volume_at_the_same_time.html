@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Ability to create more than one volume at the same time - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">Ability to create more than one volume at the same time</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2019-07-16 to 2023-09-28<span class="wa-sep">|</span><a href="https://web.archive.org/web/20190716193220/https://wiki.openstack.org/wiki/Ability_to_create_more_than_one_volume_at_the_same_time" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Ability_to_create_more_than_one_volume_at_the_same_time<span class="wa-sep">|</span>Wiki revision 71489<span class="wa-sep">|</span>Redirected from Ability to create more than one volume at the same time</div>
+<article class="wa-content"><div class="wa-tablewrap"><table style="color:#000000;background-color:#FFFFFF;vertical-align:middle">
+<tr>
+<td> <a href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/File:Warning.svg"><img src="https://web.archive.org/web/2026im_/https://wiki.openstack.org/w/images/thumb/1/17/Warning.svg/40px-Warning.svg.png" alt="Warning.svg" loading="lazy" width="40" height="40"></a>
+</td>
+<td> <b>Old Design Page</b>
+<p>This page was used to help design a feature for a previous release of OpenStack.
+It may or may not have been implemented.
+As a result, this page is unlikely to be updated and could contain outdated information.
+It was last updated on 2015-01-09
+</p>
+</td></tr></table></div>
+<div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Ability_to_create_more_than_one_volume_at_the_same_time"><span class="tocnumber">1</span> <span class="toctext">Ability to create more than one volume at the same time</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Summary"><span class="tocnumber">1.1</span> <span class="toctext">Summary</span></a></li>
+<li class="toclevel-2"><a href="#Release_Date"><span class="tocnumber">1.2</span> <span class="toctext">Release Date</span></a></li>
+<li class="toclevel-2"><a href="#Rationale"><span class="tocnumber">1.3</span> <span class="toctext">Rationale</span></a></li>
+<li class="toclevel-2"><a href="#User_Stories"><span class="tocnumber">1.4</span> <span class="toctext">User Stories</span></a></li>
+<li class="toclevel-2"><a href="#Design"><span class="tocnumber">1.5</span> <span class="toctext">Design</span></a></li>
+<li class="toclevel-2"><a href="#Implementation"><span class="tocnumber">1.6</span> <span class="toctext">Implementation</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Code_Changes"><span class="tocnumber">1.6.1</span> <span class="toctext">Code Changes</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Test_Plan"><span class="tocnumber">1.7</span> <span class="toctext">Test Plan</span></a></li>
+<li class="toclevel-2"><a href="#Demo_Plan"><span class="tocnumber">1.8</span> <span class="toctext">Demo Plan</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h1><span id="Ability_to_create_more_than_one_volume_at_the_same_time" class="mw-headline">Ability to create more than one volume at the same time</span></h1>
+<h2><span id="Summary" class="mw-headline">Summary</span></h2>
+<p>Currently creating multiple volumes in a single request is not supported. 
+</p>
+<h2><span id="Release_Date" class="mw-headline">Release Date</span></h2>
+<p>Cinder icehouse-3
+</p>
+<h2><span id="Rationale" class="mw-headline">Rationale</span></h2>
+<p>Creating multiple volumes will ehnance the user workload for repeatitive actions for large volume creation. The goal of the blueprint is to allow the creation of more volumes at the same time (of sequentially) from the cinder create command.
+</p>
+<h2><span id="User_Stories" class="mw-headline">User Stories</span></h2>
+<p>As a Openstack End User I want to create multiple volumes at the same time using OpenStack CLI &amp; REST interface.
+</p><p>As a Openstack End User I want to create multiple volumes at the same time using OpenStack Dashboard.
+</p>
+<h2><span id="Design" class="mw-headline">Design</span></h2>
+<p>Update python-cinder client to accept new optional input parameter "--num-volumes" which will iterate through a loop to create the multiple volumes.
+</p>
+<h2><span id="Implementation" class="mw-headline">Implementation</span></h2>
+<h3><span id="Code_Changes" class="mw-headline">Code Changes</span></h3>
+<p>TBD
+</p>
+<h2><span id="Test_Plan" class="mw-headline">Test Plan</span></h2>
+<p>TBD
+</p>
+<h2><span id="Demo_Plan" class="mw-headline">Demo Plan</span></h2>
+<p>TBD
+</p>
+
+
+
+
+
+</article>
+<div class="wa-cats">Categories: <a href="Category_Cinder.html">Cinder</a></div>
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

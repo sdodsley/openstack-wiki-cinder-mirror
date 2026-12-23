@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CinderBrick - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">CinderBrick</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2015-04-06 to 2026-08-31<span class="wa-sep">|</span><a href="https://web.archive.org/web/20150406022958/https://wiki.openstack.org/wiki/CinderBrick" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CinderBrick</div>
+<article class="wa-content">			<div>
+</div><h3><span id="What_problems_do_we_want_to_solve:" class="mw-headline">What problems do we want to solve:</span></h3><div>
+<ul><li> We have storage related code in multiple projects now</li>
+<li> Resource and quota utilization is managed in each project indepently</li>
+<li> Availability Zones is not fine grained enough for scheduling (ie I want an instance with in rack or on node storage)</li>
+<li> Want to be able to deploy fast local or in rack storage to an instance that might need it (think super high perf DataBase instance etc)</li>
+<li> Key is they may not have high perf SAN type storage that Cinder would deploy normally, they want to utilize something local on the compute</li></ul>
+<p>node, or even a RAID etc that's in the same rack as the compute node (ie minimize network hops/latency)
+</p>
+</div><h3><span id="Focus:" class="mw-headline">Focus:</span></h3><div>
+<p>Emphasis on managing the following, rather than having for example both Nova and Cinder duplicate these things (think LOCAL):
+</p>
+<ul><li> lvm</li>
+<li> qcow</li>
+<li> vdi</li></ul>
+</div><h3><span id="UnFocus_.28what_the_goal_is_NOT.29:" class="mw-headline">UnFocus (what the goal is NOT):</span></h3><div>
+<ul><li> iSCSI</li></ul>
+<dl><dd>we've already done most of this work in H, and it does eliminate a fair amount of duplication so go with it.</dd>
+<dd>BUT that's iSCSI components like tgt and intiiator.  Storage related code that's duplicated</dd>
+<dd>It's a win, but it's not the point really</dd></dl>
+<ul><li> Backend drivers </li></ul>
+<dl><dd>The idea is NOT to move all the backend drivers out of Cinder and into a lib, there's nothing gained by that</dd>
+<dd>For example if you're making an iSCSI attach to a compute node that should still be served up from Cinder</dd></dl>
+</div><h3><span id="Use_Case_Example:" class="mw-headline">Use Case Example:</span></h3><div>
+<ul><li> Admin can create various storage resources on systems in their OpenStack cluster</li>
+<li> Tenant can then explicity or implicitly request paired or best effort matching based on locality (instance/volume grouping/pairing)</li></ul>
+<dl><dd>Explicit example: "nova boot --flavor xxx --image yyy --local-storage &lt;size-in-Gig&gt; my-special-instance"</dd>
+<dd>Implicit example: "nova boot --flavor ZZZ --image my-special-instance" (Where perhaps the flavor of the instance has the size of storage etc)</dd>
+<dd>This may be nova calling Cinder which then deploys the resources on the appropriate nodes (<b>so brick is installed on compute/other nodes such that brick becomes a backend<i>)</i></b></dd></dl>
+<p><br>
+</p>
+</div><h3><span id="Best_Example_.28presented_by_Vish_at_last_summit.29:" class="mw-headline">Best Example (presented by Vish at last summit):</span></h3><div>
+<pre> : request comes in to nova -&gt;
+ : nova gets list of potential compute nodes -&gt;
+ : nova calculates best X nodes and creates reservations -&gt;
+ : nova asks cinder to create volume on best from list -&gt;
+ : cinder creates volume and returns selected host -&gt;
+ : (clear reservation and retry excluding the original nodes on failure)
+ : nova clears reservation and boots instance on selected host
+ : (cleanup volume and retry entire operation on failure)
+</pre>
+</div><h3><span id="Link_to_etherpad_from_last_go_around:" class="mw-headline">Link to etherpad from last go around:</span></h3><div>
+<p><a rel="noopener noreferrer" href="https://etherpad.openstack.org/havana-cinder-local-storage-library" class="wa-ext">https://etherpad.openstack.org/havana-cinder-local-storage-library</a>
+</p>
+
+
+
+</div><div id="page-secondary-actions"></div>			</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="client-nojs">
+<head>
+<meta charset="UTF-8" />
+<title>Cinder/GuestAssistedSnapshotting - OpenStack</title>
+<meta name="generator" content="MediaWiki 1.25wmf4" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)" />
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd" />
+<link rel="alternate" hreflang="x-default" href="/wiki/Cinder/GuestAssistedSnapshotting" />
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/" />
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom" />
+<link rel="stylesheet" href="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=ext.uls.nojs%7Cmediawiki.legacy.commonPrint%2Cshared%7Cmediawiki.ui.button&amp;only=styles&amp;skin=strapping&amp;*" />
+<link rel="stylesheet" href="/w/skins/strapping/bootstrap/css/bootstrap.css?303" media="screen" />
+<link rel="stylesheet" href="/w/skins/strapping/bootstrap/awesome/css/font-awesome.css?303" media="screen" />
+<link rel="stylesheet" href="/w/skins/strapping/screen.css?303" media="screen" />
+<link rel="stylesheet" href="/w/skins/strapping/theme.css?303" media="screen" /><meta name="ResourceLoaderDynamicStyles" content="" />
+<link rel="stylesheet" href="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=site&amp;only=styles&amp;skin=strapping&amp;*" />
+<style>a:lang(ar),a:lang(kk-arab),a:lang(mzn),a:lang(ps),a:lang(ur){text-decoration:none}
+/* cache key: openstack_wiki:resourceloader:filter:minify-css:7:d3155f57bef5c67e78be5cab96908cad */</style>
+<script src="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=strapping&amp;*"></script>
+<script>if(window.mw){
+mw.config.set({"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"Cinder/GuestAssistedSnapshotting","wgTitle":"Cinder/GuestAssistedSnapshotting","wgCurRevisionId":27725,"wgRevisionId":27725,"wgArticleId":2199,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":[],"wgBreakFrames":false,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"Cinder/GuestAssistedSnapshotting","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"hidesig":true,"preview":false,"previewDialog":false,"publish":false},"wgULSAcceptLanguageList":[],"wgULSCurrentAutonym":"English","wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}"});
+}</script><script>if(window.mw){
+mw.loader.implement("user.options",function($,jQuery){mw.user.options.set({"ccmeonemails":0,"cols":80,"date":"default","diffonly":0,"disablemail":0,"editfont":"default","editondblclick":0,"editsectiononrightclick":0,"enotifminoredits":0,"enotifrevealaddr":0,"enotifusertalkpages":1,"enotifwatchlistpages":1,"extendwatchlist":1,"fancysig":0,"forceeditsummary":0,"gender":"unknown","hideminor":0,"hidepatrolled":0,"imagesize":2,"math":1,"minordefault":0,"newpageshidepatrolled":0,"nickname":"","norollbackdiff":0,"numberheadings":0,"previewonfirst":0,"previewontop":1,"rcdays":7,"rclimit":50,"rows":25,"showhiddencats":0,"shownumberswatching":1,"showtoolbar":1,"skin":"strapping","stubthreshold":0,"thumbsize":5,"underline":2,"uselivepreview":0,"usenewrc":1,"watchcreations":1,"watchdefault":1,"watchdeletion":0,"watchlistdays":3,"watchlisthideanons":0,"watchlisthidebots":0,"watchlisthideliu":0,"watchlisthideminor":0,"watchlisthideown":0,"watchlisthidepatrolled":0,"watchmoves":0,"watchrollback":0,
+"wllimit":250,"useeditwarning":1,"prefershttps":1,"openid-show-openid":true,"openid-userinfo-update-on-login-nickname":false,"openid-userinfo-update-on-login-email":false,"openid-userinfo-update-on-login-fullname":false,"openid-userinfo-update-on-login-language":false,"openid-userinfo-update-on-login-timezone":false,"usebetatoolbar":1,"usebetatoolbar-cgd":1,"translate":0,"translate-editlangs":"default","translate-recent-groups":"","translate-sandbox":"","echo-notify-show-link":true,"echo-show-alert":true,"echo-email-frequency":0,"echo-email-format":"plain-text","echo-subscriptions-email-system":true,"echo-subscriptions-web-system":true,"echo-subscriptions-email-user-rights":true,"echo-subscriptions-web-user-rights":true,"echo-subscriptions-email-other":false,"echo-subscriptions-web-other":true,"echo-subscriptions-email-edit-user-talk":false,"echo-subscriptions-web-edit-user-talk":true,"echo-subscriptions-email-reverted":false,"echo-subscriptions-web-reverted":true,
+"echo-subscriptions-email-article-linked":false,"echo-subscriptions-web-article-linked":false,"echo-subscriptions-email-mention":false,"echo-subscriptions-web-mention":true,"uls-preferences":"","language":"en","variant-gan":"gan","variant-iu":"iu","variant-kk":"kk","variant-ku":"ku","variant-shi":"shi","variant-sr":"sr","variant-tg":"tg","variant-uz":"uz","variant-zh":"zh","searchNs0":true,"searchNs1":false,"searchNs2":false,"searchNs3":false,"searchNs4":false,"searchNs5":false,"searchNs6":false,"searchNs7":false,"searchNs8":false,"searchNs9":false,"searchNs10":false,"searchNs11":false,"searchNs12":false,"searchNs13":false,"searchNs14":false,"searchNs15":false,"searchNs110":false,"searchNs111":false,"searchNs828":false,"searchNs829":false,"searchNs1198":false,"searchNs1199":false,"variant":"en"});},{},{});mw.loader.implement("user.tokens",function($,jQuery){mw.user.tokens.set({"editToken":"+\\","patrolToken":"+\\","watchToken":"+\\"});},{},{});
+/* cache key: openstack_wiki:resourceloader:filter:minify-js:7:9103c5351c1af08715851bded530c248 */
+}</script>
+<script>if(window.mw){
+mw.loader.load(["mediawiki.page.startup","mediawiki.legacy.wikibits","mediawiki.legacy.ajax","ext.uls.init","ext.uls.interface"]);
+}</script>
+<style type='text/css'>
+li#pt-openidlogin {
+background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+padding-left: 20px;
+text-transform: none;
+}
+</style>
+<!--[if lt IE 7]><style type="text/css">body{behavior:url("/w/skins/strapping/csshover.min.htc")}</style><![endif]-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="mediawiki ltr sitedir-ltr ns-0 ns-subject page-Cinder_GuestAssistedSnapshotting skin-strapping action-view">
+
+<div id="userbar" class="navbar navbar-static">
+  <div class="navbar-inner">
+    <div style="width: auto;" class="container">
+
+      <div class="pull-left">
+                          <ul class="nav logo-container" role="navigation"><li id="p-logo"><a href="/wiki/Main_Page"  title="Visit the main page"><img src="https://wiki.openstack.org/w/images/thumb/c/c4/OpenStack_Logo_-_notext.png/30px-OpenStack_Logo_-_notext.png" alt="OpenStack"></a><li></ul>
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+            <li class="dropdown" id="p-namespaces" class="vectorMenu">
+                            <a data-toggle="dropdown" class="dropdown-toggle brand" role="menu">Page <b class="caret"></b></a>
+                                                                                                      <ul aria-labelledby="Namespaces" role="menu" class="dropdown-menu" >
+
+                <li id="ca-nstab-main" class="selected"><a href="/wiki/Cinder/GuestAssistedSnapshotting"  title="View the content page [c]" accesskey="c" tabindex="-1">Page</a></li><li id="ca-talk" class="new"><a href="/w/index.php?title=Talk:Cinder/GuestAssistedSnapshotting&amp;action=edit&amp;redlink=1"  title="Discussion about the content page [t]" accesskey="t" tabindex="-1">Discussion</a></li><li id="ca-viewsource"><a href="/w/index.php?title=Cinder/GuestAssistedSnapshotting&amp;action=edit"  title="This page is protected.&#10;You can view its source [e]" accesskey="e" tabindex="-1">View source</a></li><li id="ca-history" class="collapsible"><a href="/w/index.php?title=Cinder/GuestAssistedSnapshotting&amp;action=history"  title="Past revisions of this page [h]" accesskey="h" tabindex="-1">History</a></li></ul></li></ul>
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+          <li class="dropdown" id="p-Print/export" class="vectorMenu">
+          <a data-toggle="dropdown" class="dropdown-toggle" role="menu">Print/export <b class="caret"></b></a>
+          <ul aria-labelledby="Print/export" role="menu" class="dropdown-menu" >
+                <li class=""><a id="coll-create_a_book" href="/w/index.php?title=Special:Book&amp;bookcmd=book_creator&amp;referer=Cinder%2FGuestAssistedSnapshotting">Create a book</a></li>
+                <li class=""><a id="coll-download-as-rl" href="/w/index.php?title=Special:Book&amp;bookcmd=render_article&amp;arttitle=Cinder%2FGuestAssistedSnapshotting&amp;oldid=27725&amp;writer=rl">Download as PDF</a></li>
+                <li class=""><a id="t-print" href="/w/index.php?title=Cinder/GuestAssistedSnapshotting&amp;printable=yes" title="Printable version of this page [p]" accesskey="p">Printable version</a></li>         </li>
+         </ul></ul>
+<!-- /Print/export -->
+
+<!-- 0 -->
+
+          <ul class="nav" role="navigation">
+
+            <li class="dropdown" id="p-toolbox" class="vectorMenu">
+
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">Tools <b class="caret"></b></a>
+
+              <ul aria-labelledby="Tools" role="menu" class="dropdown-menu" >
+
+                <li id="t-info"><a href="/w/index.php?title=Cinder/GuestAssistedSnapshotting&amp;action=info" title="More information about this page">Page information</a></li><li id="t-permalink"><a href="/w/index.php?title=Cinder/GuestAssistedSnapshotting&amp;oldid=27725" title="Permanent link to this revision of the page">Permanent link</a></li><li class="divider"></li><li id="t-specialpages"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q">Special pages</a></li><li id="t-recentchangeslinked"><a href="/wiki/Special:RecentChangesLinked/Cinder/GuestAssistedSnapshotting" title="Recent changes in pages linked from this page [k]" accesskey="k">Related changes</a></li><li class="divider"></li><li id="t-whatlinkshere"><a href="/wiki/Special:WhatLinksHere/Cinder/GuestAssistedSnapshotting" title="A list of all wiki pages that link here [j]" accesskey="j">What links here</a></li>              </ul>
+
+            </li>
+
+          </ul>
+          
+<!-- /0 -->
+      </div>
+
+      <div class="pull-right">
+        
+<!-- 0 -->
+            <form class="navbar-search" action="/w/index.php" id="searchform">
+              <input id="searchInput" class="search-query" type="search" accesskey="f" title="Special:Search" placeholder="Search" name="search" value="">
+              <input type="submit" name="fulltext" value="Search" title="Search the pages for this text" id="mw-searchButton" class="searchButton btn hidden" />            </form>
+
+          
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav pull-right" role="navigation">
+            <li class="dropdown" id="p-notifications" class="vectorMenu">
+                        </li>
+                        <li class="dropdown" id="p-createaccount" class="vectorMenu">
+                          </li>
+            <li class="dropdown" id="p-login" class="vectorMenu">
+            <li id="pt-login"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Cinder%2FGuestAssistedSnapshotting" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o">Log in</a></li>            </li>
+            <li class="dropdown" id="p-openidlogin" class="vectorMenu">
+            <li id="pt-openidlogin"><a href="/w/index.php?title=Special:OpenIDLogin&amp;returnto=Cinder/GuestAssistedSnapshotting">Log in / create account with OpenID</a></li>            </li>
+                                    <li class="dropdown" id="p-personaltools" class="vectorMenu">
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">
+                <i class="icon-user"></i>
+                 <b class="caret"></b></a>
+              <ul aria-labelledby="Personal tools" role="menu" class="dropdown-menu" >
+              <li id="pt-uls" class="active"><a href="#" class="uls-trigger autonym">English</a></li>              </ul>
+            </li>
+                      </ul>
+          
+<!-- /0 -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <div id="mw-page-base" class="noprint"></div>
+    <div id="mw-head-base" class="noprint"></div>
+
+    <!-- Header -->
+    <div id="page-header" class="container signed-out">
+      <section class="span12">
+
+      
+      <ul class="navigation nav nav-pills pull-right searchform-disabled">
+
+      
+<!-- 0 -->
+
+                <li class=""><a href="http://www.openstack.org" id="n-Home" rel="nofollow">Home</a></li>
+                <li class=""><a href="http://www.openstack.org/software" id="n-Software" rel="nofollow">Software</a></li>
+                <li class=""><a href="http://www.openstack.org/user-stories" id="n-User-Stories" rel="nofollow">User Stories</a></li>
+                <li class=""><a href="http://www.openstack.org/community" id="n-Community" rel="nofollow">Community</a></li>
+                <li class=""><a href="http://www.openstack.org/profile" id="n-Profile" rel="nofollow">Profile</a></li>
+                <li class=""><a href="http://www.openstack.org/blog" id="n-Blog" rel="nofollow">Blog</a></li>
+                <li class=""><a href="http://wiki.openstack.org" id="n-Wiki" rel="nofollow">Wiki</a></li>
+                <li class=""><a href="http://docs.openstack.org" id="n-Documentation" rel="nofollow">Documentation</a></li>
+<!-- /coll-print_export -->
+
+      </ul>
+
+    </section>
+    </div>
+
+    
+    
+    <!-- content -->
+    <section id="content" class="mw-body container 0">
+      <div id="top"></div>
+      <div id="mw-js-message" style="display:none;"></div>
+            <!-- bodyContent -->
+      <div id="bodyContent">
+                        <!-- jumpto -->
+        <div id="jump-to-nav" class="mw-jump">
+          Jump to: <a href="#mw-head">navigation</a>,
+          <a href="#p-search">search</a>
+        </div>
+        <!-- /jumpto -->
+        
+        <!-- innerbodycontent -->
+                  <div id="innerbodycontent" class="row nolayout"><div class="offset1 span10">
+            <h1 id="firstHeading" class="firstHeading page-header">
+              <span dir="auto">Cinder/GuestAssistedSnapshotting</span>
+            </h1>
+            <!-- subtitle -->
+            <div id="contentSub" ><span class="subpages">&lt; <a href="/wiki/Cinder" title="Cinder">Cinder</a></span></div>
+            <!-- /subtitle -->
+                        <div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#QEMU_guest-assisted_snapshotting"><span class="tocnumber">1</span> <span class="toctext">QEMU guest-assisted snapshotting</span></a>
+<ul>
+<li class="toclevel-2 tocsection-2"><a href="#Related_blueprints"><span class="tocnumber">1.1</span> <span class="toctext">Related blueprints</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#Goals"><span class="tocnumber">1.2</span> <span class="toctext">Goals</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#Prerequisites"><span class="tocnumber">1.3</span> <span class="toctext">Prerequisites</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#Overview"><span class="tocnumber">1.4</span> <span class="toctext">Overview</span></a>
+<ul>
+<li class="toclevel-3 tocsection-6"><a href="#Creation_of_Snapshot"><span class="tocnumber">1.4.1</span> <span class="toctext">Creation of Snapshot</span></a></li>
+<li class="toclevel-3 tocsection-7"><a href="#Deletion_of_Snapshot"><span class="tocnumber">1.4.2</span> <span class="toctext">Deletion of Snapshot</span></a></li>
+<li class="toclevel-3 tocsection-8"><a href="#Notes"><span class="tocnumber">1.4.3</span> <span class="toctext">Notes</span></a></li>
+<li class="toclevel-3 tocsection-9"><a href="#Volume_Attach"><span class="tocnumber">1.4.4</span> <span class="toctext">Volume Attach</span></a></li>
+<li class="toclevel-3 tocsection-10"><a href="#Snapshot_data_format"><span class="tocnumber">1.4.5</span> <span class="toctext">Snapshot data format</span></a></li>
+<li class="toclevel-3 tocsection-11"><a href="#Changes_required_for_Cinder"><span class="tocnumber">1.4.6</span> <span class="toctext">Changes required for Cinder</span></a></li>
+<li class="toclevel-3 tocsection-12"><a href="#Changes_required_for_Nova"><span class="tocnumber">1.4.7</span> <span class="toctext">Changes required for Nova</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-13"><a href="#New_API_Details"><span class="tocnumber">1.5</span> <span class="toctext">New API Details</span></a>
+<ul>
+<li class="toclevel-3 tocsection-14"><a href="#Nova"><span class="tocnumber">1.5.1</span> <span class="toctext">Nova</span></a>
+<ul>
+<li class="toclevel-4 tocsection-15"><a href="#New_create_volume_snapshot.28.29_call"><span class="tocnumber">1.5.1.1</span> <span class="toctext">New create_volume_snapshot() call</span></a></li>
+<li class="toclevel-4 tocsection-16"><a href="#New_delete_volume_snapshot.28.29_call"><span class="tocnumber">1.5.1.2</span> <span class="toctext">New delete_volume_snapshot() call</span></a></li>
+</ul>
+</li>
+<li class="toclevel-3 tocsection-17"><a href="#Cinder"><span class="tocnumber">1.5.2</span> <span class="toctext">Cinder</span></a>
+<ul>
+<li class="toclevel-4 tocsection-18"><a href="#new_volume_actions_API_.22create-snapshot-metadata.22"><span class="tocnumber">1.5.2.1</span> <span class="toctext">new volume_actions API "create-snapshot-metadata"</span></a></li>
+<li class="toclevel-4 tocsection-19"><a href="#new_snapshot_actions_module_to_be_added.2C_similar_to_volume_actions"><span class="tocnumber">1.5.2.2</span> <span class="toctext">new snapshot_actions module to be added, similar to volume_actions</span></a></li>
+<li class="toclevel-4 tocsection-20"><a href="#new_snapshot_actions_API_.22finalize-snapshot-metadata.22"><span class="tocnumber">1.5.2.3</span> <span class="toctext">new snapshot_actions API "finalize-snapshot-metadata"</span></a></li>
+<li class="toclevel-4 tocsection-21"><a href="#new_snapshot_actions_API_.22snapshot-delete-metadata.22"><span class="tocnumber">1.5.2.4</span> <span class="toctext">new snapshot_actions API "snapshot-delete-metadata"</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-22"><a href="#Next_Phases"><span class="tocnumber">1.6</span> <span class="toctext">Next Phases</span></a></li>
+<li class="toclevel-2 tocsection-23"><a href="#Related_Notes"><span class="tocnumber">1.7</span> <span class="toctext">Related Notes</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h1><span class="mw-headline" id="QEMU_guest-assisted_snapshotting">QEMU guest-assisted snapshotting</span></h1>
+<h2><span class="mw-headline" id="Related_blueprints">Related blueprints</span></h2>
+<ul><li> <a rel="nofollow" class="external free" href="https://blueprints.launchpad.net/nova/+spec/qemu-assisted-snapshots">https://blueprints.launchpad.net/nova/+spec/qemu-assisted-snapshots</a></li>
+<li> <a rel="nofollow" class="external free" href="https://blueprints.launchpad.net/cinder/+spec/qemu-assisted-snapshots">https://blueprints.launchpad.net/cinder/+spec/qemu-assisted-snapshots</a></li>
+<li> Gerrit topic: <a rel="nofollow" class="external free" href="https://review.openstack.org/#/q/status:open+branch:master+topic:bp/qemu-assisted-snapshots,n,z">https://review.openstack.org/#/q/status:open+branch:master+topic:bp/qemu-assisted-snapshots,n,z</a></li></ul>
+<h2><span class="mw-headline" id="Goals">Goals</span></h2>
+<ol><li>  Add snapshot support for Cinder backing stores which lack internal snapshots (NFS, Gluster, etc.)</li>
+<li>  Create snapshots w/ quiesced I/O</li>
+<li>  (Phase 2) Enable snapshotting of all volumes on a VM</li></ol>
+<h2><span class="mw-headline" id="Prerequisites">Prerequisites</span></h2>
+<ul><li> QEMU guest agent installed (for quiescing), but will still work if not installed</li></ul>
+<h2><span class="mw-headline" id="Overview">Overview</span></h2>
+<p>Currently, GlusterFS + Cinder does not support snapshots.  Snapshot support can be enabled by storing volume data as QCOW2 files on Cinder volumes rather than as flat raw files (as is done today), and leveraging QCOW2's snapshot functionality.
+</p><p><br />
+</p>
+<h4><span class="mw-headline" id="Creation_of_Snapshot">Creation of Snapshot</span></h4>
+<ol><li> User calls Cinder's snapshot-create API</li>
+<li> If the volume is detached, Cinder's GlusterFS driver will manipulate the qcow2 files with qemu-img to create a snapshot, skip to below.</li>
+<li> If the volume is attached, Cinder will:
+<ol><li>   Create a new snapshot with status 'creating'</li>
+<li>   Create a new (empty) qcow2 file on the GlusterFS share which references the current image as its backing file</li>
+<li>   Call Nova's create_volume_snapshot() via novaclient and give it this filename and type 'qcow2'</li>
+<li>   Nova (compute/libvirt): scan VM for volumes matching the supplied volume_id (disk serial)</li>
+<li>   Nova (compute/libvirt): calls libvirt's createSnapshotXML() operation with REUSE_EXT to create a snapshot
+<ul><li>    First w/ QUIESCE flag, again w/o QUIESCE if that fails</li>
+<li> The new qcow2 file (created by Cinder, populated by libvirt) becomes the active image for the VM</li></ul></li></ol></li>
+<li>   Record information about current qcow2 active file into volume's snapshot info store (this will be a file stored alongside the volume-&lt;uuid&gt; files, like volume-&lt;uuid&gt;.info.</li>
+<li>   Update the snapshot's status to 'available' or 'error' based on the above</li></ol>
+<p><br />
+</p>
+<h4><span class="mw-headline" id="Deletion_of_Snapshot">Deletion of Snapshot</span></h4>
+<ol><li> User calls Cinder's snapshot-delete API</li>
+<li> If the volume is detached, Cinder's GlusterFS driver will manipulate the qcow2 files with qemu-img to merge the snapshot, skip to below.</li>
+<li> If the volume is attached, Cinder will:
+<ol><li>   Set snapshot status to 'deleting'</li>
+<li>   Call Nova's delete_volume_snapshot() operation via novaclient with the identifier(*) of the snapshot being merged</li>
+<li>   Nova will call libvirt's blockPull/blockCommit operations as appropriate to merge the snapshot data</li>
+<li>   Nova/libvirt will delete the qcow2 file that is no longer needed</li></ol></li>
+<li>   Update volume's snapshot info store as needed (if this snapshot was the active one, change active image file)</li>
+<li>   Update the snapshot's status to 'deleted' or 'error_deleting'</li></ol>
+<h4><span class="mw-headline" id="Notes">Notes</span></h4>
+<ol><li> With this system, the snapshot can be managed like any other Cinder snapshot.  This implies Horizon support as well.</li>
+<li> The Nova APIs will not be exposed to end users.  They will be extensions only present via the internal admin API.  This API will be similar to keystone's admin API in that it is only intended to be exposed internally to the deployment.  This API does not exist yet, but is being added now for this feature (among other ideas that people have for this for the future).</li></ol>
+<h4><span class="mw-headline" id="Volume_Attach">Volume Attach</span></h4>
+<ol><li> GlusterFS driver's initialize_connection must read the volume's snapshot info store to determine the appropriate filename for the active image
+<ul><li> This filename is passed to Nova (as it is today)</li></ul></li></ol>
+<p><br />
+</p>
+<h4><span class="mw-headline" id="Snapshot_data_format">Snapshot data format</span></h4>
+<ul><li> Initial volume filename is still volume-&lt;uuid&gt;</li>
+<li> When a snapshot is created, the filename will be volume-&lt;uuid&gt;.&lt;snap_uuid&gt;
+<ul><li> This qcow2 image has a backing file pointer to another volume-&lt;uuid&gt;[.&lt;snap_uuid&gt;] file.</li></ul></li></ul>
+<p><br />
+</p>
+<h4><span class="mw-headline" id="Changes_required_for_Cinder">Changes required for Cinder</span></h4>
+<ul><li> Cinder code to create qcow2 snapshots (per-driver code &amp; options)</li>
+<li> Cinder code to translate/process qcow2 snapshots for operations like upload-to-image, backup_create, clone</li>
+<li> Cinder code to track active image's filename (qcow2 chain information) and use this to determine filename for initialize_connection()</li>
+<li> Cinder needs to embed novaclient</li></ul>
+<h4><span class="mw-headline" id="Changes_required_for_Nova">Changes required for Nova</span></h4>
+<ul><li> libvirt driver implementation of volume_snapshot()</li>
+<li> compute API support for volume_snapshot()    (nova/compute/api.py, rpcapi.py)</li>
+<li> Nova API changes for volume_snapshot</li></ul>
+<ul><li> libvirt driver implementation of volume_snapshot_delete()</li>
+<li> compute API support for volume_snapshot_delete()    (nova/compute/api.py, rpcapi.py)</li>
+<li> Nova API changes for volume_snapshot_delete()</li></ul>
+<h2><span class="mw-headline" id="New_API_Details">New API Details</span></h2>
+<h3><span class="mw-headline" id="Nova">Nova</span></h3>
+<h4><span class="mw-headline" id="New_create_volume_snapshot.28.29_call">New create_volume_snapshot() call</span></h4>
+<ul><li> Can create a single snapshot
+<ul><li> Each volume passed in will be provided with the information { volume_uuid, type&#160;: 'qcow2' or 'cinder', path: '/path/to/new/qcow2.img' }</li>
+<li> type 'qcow2' = handle via libvirt in Nova</li>
+<li> type 'cinder' = call cinderclient to snapshot a non-qcow2 volume (used if snapshotting multiple volumes at once)</li></ul></li>
+<li> Intended to be called by Cinder</li>
+<li> Needs to be added to novaclient so that Cinder can call it</li></ul>
+<h4><span class="mw-headline" id="New_delete_volume_snapshot.28.29_call">New delete_volume_snapshot() call</span></h4>
+<ul><li> Deletes a single volume snapshot
+<ul><li> Takes parameters { volume_uuid, path }</li>
+<li> Interacts with libvirt, using blockpull or blockcommit operations to merge the snapshot into the qcow2 chain</li></ul></li></ul>
+<h3><span class="mw-headline" id="Cinder">Cinder</span></h3>
+<p><b>Note: the below Cinder APIs are not required at this time and will likely be dropped.</b>
+</p>
+<h4><span class="mw-headline" id="new_volume_actions_API_.22create-snapshot-metadata.22">new volume_actions API "create-snapshot-metadata"</span></h4>
+<ul><li> Allow creation of a snapshot by providing metadata rather than Cinder creating snapshot. (i.e. it was created by Nova.)  Cinder driver snapshot code is not called.</li>
+<li> Metadata:
+<ul><li> volume_id</li></ul></li>
+<li> Leave snapshot in "creating" status</li>
+<li> This will be implemented as a volume_action</li></ul>
+<h4><span class="mw-headline" id="new_snapshot_actions_module_to_be_added.2C_similar_to_volume_actions">new snapshot_actions module to be added, similar to volume_actions</span></h4>
+<h4><span class="mw-headline" id="new_snapshot_actions_API_.22finalize-snapshot-metadata.22">new snapshot_actions API "finalize-snapshot-metadata"</span></h4>
+<ul><li> Finalize snapshot creation process, set status to available or failed</li>
+<li> This will be implemented as a snapshot_action</li></ul>
+<h4><span class="mw-headline" id="new_snapshot_actions_API_.22snapshot-delete-metadata.22">new snapshot_actions API "snapshot-delete-metadata"</span></h4>
+<ul><li> Deletes a snapshot without performing any real storage operation</li></ul>
+<p><br />
+</p>
+<h2><span class="mw-headline" id="Next_Phases">Next Phases</span></h2>
+<p>Port Cinder code out of GlusterFS driver as much as possible so that drivers like NFS can use this same scheme.
+</p>
+<h2><span class="mw-headline" id="Related_Notes">Related Notes</span></h2>
+<ul><li> Some examples on libvirt's blockcommit and blockpull -- <a rel="nofollow" class="external free" href="http://kashyapc.fedorapeople.org/virt/lc-2012/snapshots-handout.html">http://kashyapc.fedorapeople.org/virt/lc-2012/snapshots-handout.html</a></li>
+<li> More notes on libvirt qcow2 based block operations -- <a rel="nofollow" class="external free" href="http://kashyapc.fedorapeople.org/virt/lc-2012">http://kashyapc.fedorapeople.org/virt/lc-2012</a></li></ul>
+
+<!-- 
+NewPP limit report
+CPU time usage: 0.036 seconds
+Real time usage: 0.035 seconds
+Preprocessor visited node count: 90/1000000
+Preprocessor generated node count: 96/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+-->
+
+<!-- Saved in parser cache with key openstack_wiki:pcache:idhash:2199-0!*!*!!en!*!* and timestamp 20160610012107 and revision id 27725
+ -->
+</div>          </div></div>
+                <!-- /innerbodycontent -->
+
+                <!-- printfooter -->
+        <div class="printfooter">
+        Retrieved from "<a dir="ltr" href="https://wiki.openstack.org/w/index.php?title=Cinder/GuestAssistedSnapshotting&amp;oldid=27725">https://wiki.openstack.org/w/index.php?title=Cinder/GuestAssistedSnapshotting&amp;oldid=27725</a>"        </div>
+        <!-- /printfooter -->
+                        <!-- catlinks -->
+        <div id='catlinks' class='catlinks catlinks-allhidden'></div>        <!-- /catlinks -->
+                        <div class="visualClear"></div>
+        <!-- debughtml -->
+                <!-- /debughtml -->
+      </div>
+      <!-- /bodyContent -->
+    </section>
+    <!-- /content -->
+
+      <!-- footer -->
+
+      
+      <div id="footer" class="footer container">
+        <div class="row">
+    
+            <ul id="footer-places">
+                              <li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy policy</a></li>
+                              <li id="footer-places-about"><a href="/wiki/OpenStack:About" title="OpenStack:About">About OpenStack</a></li>
+                              <li id="footer-places-disclaimer"><a href="/wiki/OpenStack:General_disclaimer" title="OpenStack:General disclaimer">Disclaimers</a></li>
+                              <li id="footer-places-mobileview"><a href="https://wiki.openstack.org/w/index.php?title=Cinder/GuestAssistedSnapshotting&amp;mobileaction=toggle_view_mobile" class="noprint stopMobileRedirectToggle">Mobile view</a></li>
+                                        </ul>
+                                <ul id="footer-icons" class="noprint">
+                  <li id="footer-copyrightico">
+                    <a href="http://creativecommons.org/licenses/by/3.0/"><img src="/w/resources/assets/licenses/cc-by.png" alt="Attribution 3.0 Unported (CC BY 3.0)" width="88" height="31" /></a>
+                  </li>
+                  <li id="footer-poweredbyico">
+                    <a href="//www.mediawiki.org/"><img src="/w/resources/assets/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" width="88" height="31" /></a>
+                  </li>
+                </ul>
+                  </div>
+      </div>
+      <!-- /footer -->
+
+
+    <script>/*<![CDATA[*/window.jQuery && jQuery.ready();/*]]>*/</script><script>if(window.mw){
+mw.loader.state({"skins.strapping":"loading","site":"loading","user":"ready","user.groups":"ready"});
+}</script>
+<script>if(window.mw){
+document.write("\u003Cscript src=\"https://wiki.openstack.org/w/load.php?debug=false\u0026amp;lang=en\u0026amp;modules=skins.strapping\u0026amp;only=scripts\u0026amp;skin=strapping\u0026amp;*\"\u003E\u003C/script\u003E");
+}</script>
+<script>if(window.mw){
+mw.loader.load(["mediawiki.toc","mediawiki.action.view.postEdit","mediawiki.user","mediawiki.hidpi","mediawiki.page.ready","mediawiki.searchSuggest","ext.uls.pt"],null,true);
+}</script>
+<script src="//bits.wikimedia.org/geoiplookup"></script>
+<script>if(window.mw){
+document.write("\u003Cscript src=\"https://wiki.openstack.org/w/load.php?debug=false\u0026amp;lang=en\u0026amp;modules=site\u0026amp;only=scripts\u0026amp;skin=strapping\u0026amp;*\"\u003E\u003C/script\u003E");
+}</script>
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("UA-17511903-1");
+pageTracker._trackPageview();
+} catch(err) {}
+</script><script>if(window.mw){
+mw.config.set({"wgBackendResponseTime":409});
+}</script>
+  </body>
+</html>

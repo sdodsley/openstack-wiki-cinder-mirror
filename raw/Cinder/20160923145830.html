@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="client-nojs">
+<head>
+<meta charset="UTF-8"/>
+<title>Cinder - OpenStack</title>
+<script>document.documentElement.className = document.documentElement.className.replace( /(^|\s)client-nojs(\s|$)/, "$1client-js$2" );</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"Cinder","wgTitle":"Cinder","wgCurRevisionId":132441,"wgRevisionId":132441,"wgArticleId":756,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["Cinder"],"wgBreakFrames":false,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"Cinder","wgRelevantArticleId":756,"wgRequestId":"798f63b013b7d57b301b0601","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgULSAcceptLanguageList":[],"wgULSCurrentAutonym":"English","wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"preview":false,"publish":false},"wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}"});mw.loader.implement("user.options",function($,jQuery,require,module){mw.user.options.set({"variant":"en"});});mw.loader.implement("user.tokens",function ( $, jQuery, require, module ) {
+mw.user.tokens.set({"editToken":"+\\","patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});/*@nomin*/;
+
+});mw.loader.load(["mediawiki.page.startup","ext.uls.init","ext.uls.interface"]);});</script>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=ext.uls.nojs%7Cmediawiki.legacy.commonPrint%2Cshared%7Cmediawiki.sectionAnchor&amp;only=styles&amp;skin=strapping"/>
+<link rel="stylesheet" href="/w/skins/strapping/bootstrap/css/bootstrap.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/bootstrap/awesome/css/font-awesome.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/screen.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/theme.css?303" media="screen"/>
+<meta name="ResourceLoaderDynamicStyles" content=""/>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=site&amp;only=styles&amp;skin=strapping"/>
+<script async="" src="/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=strapping"></script>
+<meta name="generator" content="MediaWiki 1.27.1"/>
+<link rel="shortcut icon" href="/favicon.ico"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)"/>
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd"/>
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/"/>
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom"/>
+<style type='text/css'>
+li#pt-openidlogin {
+background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+padding-left: 20px;
+text-transform: none;
+}
+</style>
+<!--[if lt IE 7]><style type="text/css">body{behavior:url("/w/skins/strapping/csshover.min.htc")}</style><![endif]-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="mediawiki ltr sitedir-ltr ns-0 ns-subject page-Cinder rootpage-Cinder skin-strapping action-view">
+
+<div id="userbar" class="navbar navbar-static">
+  <div class="navbar-inner">
+    <div style="width: auto;" class="container">
+
+      <div class="pull-left">
+                          <ul class="nav logo-container" role="navigation"><li id="p-logo"><a href="/wiki/Main_Page"  title="Visit the main page"><img src="https://wiki.openstack.org/w/images/thumb/c/c4/OpenStack_Logo_-_notext.png/30px-OpenStack_Logo_-_notext.png" alt="OpenStack"></a><li></ul>
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+            <li class="dropdown" id="p-namespaces" class="vectorMenu">
+                            <a data-toggle="dropdown" class="dropdown-toggle brand" role="menu">Page <b class="caret"></b></a>
+                                                                                                      <ul aria-labelledby="Namespaces" role="menu" class="dropdown-menu" >
+
+                <li id="ca-nstab-main" class="selected"><a href="/wiki/Cinder"  title="View the content page [c]" accesskey="c" tabindex="-1">Page</a></li><li id="ca-talk" class="new"><a href="/w/index.php?title=Talk:Cinder&amp;action=edit&amp;redlink=1"  title="Discussion about the content page [t]" accesskey="t" tabindex="-1">Discussion</a></li><li id="ca-viewsource"><a href="/w/index.php?title=Cinder&amp;action=edit"  title="This page is protected.&#10;You can view its source [e]" accesskey="e" tabindex="-1">View source</a></li><li id="ca-history" class="collapsible"><a href="/w/index.php?title=Cinder&amp;action=history"  title="Past revisions of this page [h]" accesskey="h" tabindex="-1">History</a></li></ul></li></ul>
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+          <li class="dropdown" id="p-Print/export" class="vectorMenu">
+          <a data-toggle="dropdown" class="dropdown-toggle" role="menu">Print/export <b class="caret"></b></a>
+          <ul aria-labelledby="Print/export" role="menu" class="dropdown-menu" >
+                <li class=""><a id="coll-create_a_book" href="/w/index.php?title=Special:Book&amp;bookcmd=book_creator&amp;referer=Cinder">Create a book</a></li>
+                <li class=""><a id="coll-download-as-rl" href="/w/index.php?title=Special:Book&amp;bookcmd=render_article&amp;arttitle=Cinder&amp;oldid=132441&amp;writer=rl">Download as PDF</a></li>
+                <li class=""><a id="t-print" href="/w/index.php?title=Cinder&amp;printable=yes" title="Printable version of this page [p]" accesskey="p">Printable version</a></li>         </li>
+         </ul></ul>
+<!-- /Print/export -->
+
+<!-- 0 -->
+
+          <ul class="nav" role="navigation">
+
+            <li class="dropdown" id="p-toolbox" class="vectorMenu">
+
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">Tools <b class="caret"></b></a>
+
+              <ul aria-labelledby="Tools" role="menu" class="dropdown-menu" >
+
+                <li id="t-info"><a href="/w/index.php?title=Cinder&amp;action=info" title="More information about this page">Page information</a></li><li id="t-permalink"><a href="/w/index.php?title=Cinder&amp;oldid=132441" title="Permanent link to this revision of the page">Permanent link</a></li><li class="divider"></li><li id="t-specialpages"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q">Special pages</a></li><li id="t-recentchangeslinked"><a href="/wiki/Special:RecentChangesLinked/Cinder" title="Recent changes in pages linked from this page [k]" accesskey="k">Related changes</a></li><li class="divider"></li><li id="t-whatlinkshere"><a href="/wiki/Special:WhatLinksHere/Cinder" title="A list of all wiki pages that link here [j]" accesskey="j">What links here</a></li>              </ul>
+
+            </li>
+
+          </ul>
+          
+<!-- /0 -->
+      </div>
+
+      <div class="pull-right">
+        
+<!-- 0 -->
+            <form class="navbar-search" action="/w/index.php" id="searchform">
+              <input id="searchInput" class="search-query" type="search" accesskey="f" title="Special:Search" placeholder="Search" name="search" value="">
+              <input type="submit" name="fulltext" value="Search" title="Search the pages for this text" id="mw-searchButton" class="searchButton btn hidden"/>            </form>
+
+          
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav pull-right" role="navigation">
+            <li class="dropdown" id="p-notifications" class="vectorMenu">
+                        </li>
+                        <li class="dropdown" id="p-createaccount" class="vectorMenu">
+              <li id="pt-createaccount"><a href="/w/index.php?title=Special:CreateAccount&amp;returnto=Cinder" title="You are encouraged to create an account and log in; however, it is not mandatory">Create account</a></li>            </li>
+            <li class="dropdown" id="p-login" class="vectorMenu">
+            <li id="pt-login"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Cinder" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o">Log in</a></li>            </li>
+            <li class="dropdown" id="p-openidlogin" class="vectorMenu">
+            <li id="pt-openidlogin"><a href="/w/index.php?title=Special:OpenIDLogin&amp;returnto=Cinder">Log in / create account with OpenID</a></li>            </li>
+                                    <li class="dropdown" id="p-personaltools" class="vectorMenu">
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">
+                <i class="icon-user"></i>
+                 <b class="caret"></b></a>
+              <ul aria-labelledby="Personal tools" role="menu" class="dropdown-menu" >
+              <li id="pt-uls" class="active"><a href="#" class="uls-trigger autonym">English</a></li>              </ul>
+            </li>
+                      </ul>
+          
+<!-- /0 -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <div id="mw-page-base" class="noprint"></div>
+    <div id="mw-head-base" class="noprint"></div>
+
+    <!-- Header -->
+    <div id="page-header" class="container signed-out">
+      <section class="span12">
+
+      
+      <ul class="navigation nav nav-pills pull-right searchform-disabled">
+
+      
+<!-- 0 -->
+
+                <li class=""><a href="http://www.openstack.org" id="n-Home" rel="nofollow">Home</a></li>
+                <li class=""><a href="http://www.openstack.org/software" id="n-Software" rel="nofollow">Software</a></li>
+                <li class=""><a href="http://www.openstack.org/user-stories" id="n-User-Stories" rel="nofollow">User Stories</a></li>
+                <li class=""><a href="http://www.openstack.org/community" id="n-Community" rel="nofollow">Community</a></li>
+                <li class=""><a href="http://www.openstack.org/profile" id="n-Profile" rel="nofollow">Profile</a></li>
+                <li class=""><a href="http://www.openstack.org/blog" id="n-Blog" rel="nofollow">Blog</a></li>
+                <li class=""><a href="http://wiki.openstack.org" id="n-Wiki" rel="nofollow">Wiki</a></li>
+                <li class=""><a href="http://docs.openstack.org" id="n-Documentation" rel="nofollow">Documentation</a></li>
+<!-- /coll-print_export -->
+
+      </ul>
+
+    </section>
+    </div>
+
+    
+    
+    <!-- content -->
+    <section id="content" class="mw-body container 0">
+      <div id="top"></div>
+      <div id="mw-js-message" style="display:none;"></div>
+            <!-- bodyContent -->
+      <div id="bodyContent">
+                        <!-- jumpto -->
+        <div id="jump-to-nav" class="mw-jump">
+          Jump to: <a href="#mw-head">navigation</a>,
+          <a href="#p-search">search</a>
+        </div>
+        <!-- /jumpto -->
+        
+        <!-- innerbodycontent -->
+                  <div id="innerbodycontent" class="row nolayout"><div class="offset1 span10">
+            <h1 id="firstHeading" class="firstHeading page-header">
+              <span dir="auto">Cinder</span>
+            </h1>
+            <!-- subtitle -->
+            <div id="contentSub" ></div>
+            <!-- /subtitle -->
+                        <div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr"><p><b>Official Title:</b> OpenStack Block Storage Cinder<br />
+</p><p><b>PTL:</b> Sean McGinnis &lt;sean d0t mcginnis at gmail d0t com&gt;<br />
+</p>
+<b>Mission Statement:</b> <blockquote>To implement services and libraries to provide on demand, self-service access to Block Storage resources.  Provide Software Defined Block Storage via abstraction and automation on top of various traditional backend block storage devices.</blockquote>
+<div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Description"><span class="tocnumber">1</span> <span class="toctext">Description</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#Core_Team"><span class="tocnumber">2</span> <span class="toctext">Core Team</span></a></li>
+<li class="toclevel-1 tocsection-3"><a href="#Project_Meetings"><span class="tocnumber">3</span> <span class="toctext">Project Meetings</span></a></li>
+<li class="toclevel-1 tocsection-4"><a href="#Getting_in_Touch"><span class="tocnumber">4</span> <span class="toctext">Getting in Touch</span></a></li>
+<li class="toclevel-1 tocsection-5"><a href="#Related_projects"><span class="tocnumber">5</span> <span class="toctext">Related projects</span></a></li>
+<li class="toclevel-1 tocsection-6"><a href="#Core_Volume_Drivers"><span class="tocnumber">6</span> <span class="toctext">Core Volume Drivers</span></a></li>
+<li class="toclevel-1 tocsection-7"><a href="#Contributing_Code"><span class="tocnumber">7</span> <span class="toctext">Contributing Code</span></a>
+<ul>
+<li class="toclevel-2 tocsection-8"><a href="#How_To_Contribute_A_Driver"><span class="tocnumber">7.1</span> <span class="toctext">How To Contribute A Driver</span></a></li>
+<li class="toclevel-2 tocsection-9"><a href="#How_To_Contribute_A_New_Feature"><span class="tocnumber">7.2</span> <span class="toctext">How To Contribute A New Feature</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-10"><a href="#Sample_cinder.conf"><span class="tocnumber">8</span> <span class="toctext">Sample cinder.conf</span></a></li>
+<li class="toclevel-1 tocsection-11"><a href="#Resources"><span class="tocnumber">9</span> <span class="toctext">Resources</span></a>
+<ul>
+<li class="toclevel-2 tocsection-12"><a href="#Etherpads"><span class="tocnumber">9.1</span> <span class="toctext">Etherpads</span></a>
+<ul>
+<li class="toclevel-3 tocsection-13"><a href="#Active"><span class="tocnumber">9.1.1</span> <span class="toctext">Active</span></a></li>
+<li class="toclevel-3 tocsection-14"><a href="#Historic"><span class="tocnumber">9.1.2</span> <span class="toctext">Historic</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-15"><a href="#Review_Links"><span class="tocnumber">9.2</span> <span class="toctext">Review Links</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h2><span class="mw-headline" id="Description">Description</span></h2>
+<p>Cinder is a Block Storage service for OpenStack.  It's designed to present storage resources to end users that can be consumed by the OpenStack Compute Project (Nova).  This is done through the use of either a reference implementation (LVM) or plugin drivers for other storage. The short description of Cinder is that it virtualizes the management of block storage devices and provides end users with a self service API to request and consume those resources without requiring any knowledge of where their storage is actually deployed or on what type of device.
+</p>
+<h2><span class="mw-headline" id="Core_Team">Core Team</span></h2>
+<p>See <a rel="nofollow" class="external text" href="https://review.openstack.org/#/admin/groups/83,members">current members</a>.
+</p>
+<h2><span class="mw-headline" id="Project_Meetings">Project Meetings</span></h2>
+<p>See <a href="/wiki/CinderMeetings" title="CinderMeetings">Meetings/Cinder</a>.
+</p>
+<h2><span class="mw-headline" id="Getting_in_Touch">Getting in Touch</span></h2>
+<p>We use the <a rel="nofollow" class="external text" href="http://lists.openstack.org/cgi-bin/mailman/listinfo/openstack-dev">openstack-dev@lists.openstack.org</a> mailing list for discussions using subjects with the prefix "[cinder]". We also hang out on IRC in #openstack-cinder on freenode. IRC logs are available in: <a rel="nofollow" class="external text" href="http://eavesdrop.openstack.org/irclogs/%23openstack-cinder/">http://eavesdrop.openstack.org/irclogs/#openstack-cinder/</a>
+</p>
+<h2><span class="mw-headline" id="Related_projects">Related projects</span></h2>
+<ul><li> <a rel="nofollow" class="external text" href="https://github.com/openstack/python-cinderclient">Python Cinder client</a></li>
+<li> <a rel="nofollow" class="external text" href="https://wiki.openstack.org/wiki/CinderBrick">Brick</a></li></ul>
+<h2><span class="mw-headline" id="Core_Volume_Drivers">Core Volume Drivers</span></h2>
+<p>For a list of the core drivers in each OpenStack release and the volume operations they support, see <a rel="nofollow" class="external free" href="https://wiki.openstack.org/wiki/CinderSupportMatrix">https://wiki.openstack.org/wiki/CinderSupportMatrix</a>
+</p>
+<h2><span class="mw-headline" id="Contributing_Code">Contributing Code</span></h2>
+<p>For any new features, significant code changes, new drivers, or major bug fixes, please add a release note along with your patch. See the <a rel="nofollow" class="external text" href="http://docs.openstack.org/developer/reno/usage.html#creating-new-release-notes">Reno Documentation</a> for details on how to generate new release notes.
+</p>
+<h3><span class="mw-headline" id="How_To_Contribute_A_Driver">How To Contribute A Driver</span></h3>
+<p>See <a rel="nofollow" class="external text" href="https://wiki.openstack.org/wiki/Cinder/how-to-contribute-a-driver">How to contribute a driver</a>
+</p>
+<h3><span class="mw-headline" id="How_To_Contribute_A_New_Feature">How To Contribute A New Feature</span></h3>
+<p>See <a rel="nofollow" class="external text" href="https://wiki.openstack.org/wiki/Cinder/how-to-contribute-new-feature">How to contribute a new feature</a>
+</p>
+<h2><span class="mw-headline" id="Sample_cinder.conf">Sample cinder.conf</span></h2>
+<p>The cinder.conf.sample is no longer maintained and tested in the source tree.  Currently you can obtain a copy by running the command 'tox -e genconfig' in a cloned version of the Cinder project and then look in etc/cinder/ for the cinder.conf.sample file. 
+</p><p>The newly generated file will have all options in the Cinder project, driver options included.
+</p><p>For more information about the generation of the file, please see: <a rel="nofollow" class="external text" href="https://github.com/openstack/cinder/blob/master/doc/source/devref/genconfig.rst">Cinder Sample Configuration Devref</a>
+</p>
+<h2><span class="mw-headline" id="Resources">Resources</span></h2>
+<h3><span class="mw-headline" id="Etherpads">Etherpads</span></h3>
+<h4><span class="mw-headline" id="Active">Active</span></h4>
+<ul><li><a rel="nofollow" class="external text" href="https://etherpad.openstack.org/p/newton-cinder-midcycle">Newton Midcycle</a></li>
+<li><a rel="nofollow" class="external text" href="https://etherpad.openstack.org/p/cinder-spec-review-tracking">Newton Spec Review Tracking</a></li>
+<li><a rel="nofollow" class="external text" href="https://etherpad.openstack.org/p/cinder-outreachy-project-ideas">Outreachy Project Ideas</a></li>
+<li><a rel="nofollow" class="external text" href="https://etherpad.openstack.org/p/cinder-default-iscsihelper-lio">Default iscsihelper LIO</a></li>
+<li><a rel="nofollow" class="external text" href="https://etherpad.openstack.org/p/cinder-nova-api-changes">Cinder/Nova API Changes</a></li></ul>
+<h4><span class="mw-headline" id="Historic">Historic</span></h4>
+<ul><li><a rel="nofollow" class="external text" href="https://etherpad.openstack.org/p/newton-cinder-summit-ideas">Newton Summit Ideas</a></li>
+<li><a rel="nofollow" class="external text" href="https://etherpad.openstack.org/p/cinder-mataka-release-final-push">Mitaka Final Push</a></li>
+<li><a rel="nofollow" class="external text" href="https://etherpad.openstack.org/p/mitaka-cinder-spec-review-tracking">Mitaka Spec Review Tracking</a></li>
+<li><a rel="nofollow" class="external text" href="https://etherpad.openstack.org/p/mitaka-cinder-midcycle">Mitaka Midcycle Meetup- Planning</a></li>
+<li><a rel="nofollow" class="external text" href="https://etherpad.openstack.org/p/cinder-mitaka-summit-topics">Mitaka Summit- Planning</a></li>
+<li><a rel="nofollow" class="external text" href="https://etherpad.openstack.org/p/cinder-meetup-summer-2015">Liberty Midcycle Meetup- Notes</a></li>
+<li><a rel="nofollow" class="external text" href="https://etherpad.openstack.org/p/cinder-liberty-midcycle-meetup">Liberty Midcycle Meetup- Planning</a></li></ul>
+<h3><span class="mw-headline" id="Review_Links">Review Links</span></h3>
+<ul><li> <a rel="nofollow" class="external text" href="https://review.openstack.org/#/dashboard/?foreach=project%3A%5Eopenstack%2F.%2Acinder.%2A+status%3Aopen+NOT+owner%3Aself+NOT+label%3AWorkflow%3C%3D%252D1+label%3AVerified%3E%3D1+NOT+label%3ACode%252DReview%3C%3D%252D1%252cself+NOT+label%3ACode%252DReview%3E%3D1%252cself&amp;title=Cinder+Review+Inbox&amp;Cinder+Specs=project%3Aopenstack%2Fcinder%252Dspecs&amp;Bug+Fixes=topic%3A%5Ebug%2F.%2A&amp;Needs+Feedback+%28Changes+older+than+5+days+that+have+not+been+reviewed+by+anyone%29=NOT+label%3ACode%252DReview%3C%3D2+age%3A5d&amp;You+are+a+reviewer%252c+but+haven%27t+voted+in+the+current+revision=reviewer%3Aself&amp;Needs+final+%2B2=label%3ACode%252DReview%3E%3D2+limit%3A50&amp;New+Contributors=reviewer%3A10068&amp;Passed+Jenkins%252c+No+Negative+Feedback=NOT+label%3ACode%252DReview%3E%3D2+NOT+label%3ACode%252DReview%3C%3D%252D1+limit%3A50&amp;Wayward+Changes+%28Changes+with+no+code+review+in+the+last+2days%29=NOT+label%3ACode%252DReview%3C%3D2+age%3A2d">Cinder Projects Review Inbox</a></li>
+<li> <a rel="nofollow" class="external text" href="https://bugs.launchpad.net/cinder/+bugs?field.searchtext=&amp;orderby=-importance&amp;search=Search&amp;field.status%3Alist=INPROGRESS&amp;assignee_option=any&amp;field.assignee=&amp;field.bug_reporter=&amp;field.bug_commenter=&amp;field.subscriber=&amp;field.structural_subscriber=&amp;field.tag=-drivers&amp;field.tags_combinator=ANY&amp;field.has_cve.used=&amp;field.omit_dupes.used=&amp;field.omit_dupes=on&amp;field.affects_me.used=&amp;field.has_patch.used=&amp;field.has_branches.used=&amp;field.has_no_branches.used=&amp;field.has_blueprints.used=&amp;field.has_no_blueprints.used=">In progress bugs</a></li>
+<li> <a rel="nofollow" class="external text" href="https://review.openstack.org/#/dashboard/?foreach=project%3A%5Eopenstack%2F.%2Aos-brick.%2A+status%3Aopen+NOT+owner%3Aself+NOT+label%3AWorkflow%3C%3D%252D1+label%3AVerified%3E%3D1+NOT+label%3ACode%252DReview%3C%3D%252D1%252cself+NOT+label%3ACode%252DReview%3E%3D1%252cself&amp;title=OS-Brick+Review+Inbox&amp;Cinder+Specs=project%3Aopenstack%2Fcinder%252Dspecs&amp;Bug+Fixes=topic%3A%5Ebug%2F.%2A&amp;Needs+Feedback+%28Changes+older+than+5+days+that+have+not+been+reviewed+by+anyone%29=NOT+label%3ACode%252DReview%3C%3D2+age%3A5d&amp;You+are+a+reviewer%252c+but+haven%27t+voted+in+the+current+revision=reviewer%3Aself&amp;Needs+final+%2B2=label%3ACode%252DReview%3E%3D2+limit%3A50&amp;New+Contributors=reviewer%3A10068&amp;Passed+Jenkins%252c+No+Negative+Feedback=NOT+label%3ACode%252DReview%3E%3D2+NOT+label%3ACode%252DReview%3C%3D%252D1+limit%3A50&amp;Wayward+Changes+%28Changes+with+no+code+review+in+the+last+2days%29=NOT+label%3ACode%252DReview%3C%3D2+age%3A2d">os-brick Review Inbox</a></li>
+<li> <a rel="nofollow" class="external text" href="https://review.openstack.org/#/dashboard/?foreach=project:%5Eopenstack/.*python-brick-cinderclient-ext.*%20status:open%20NOT%20owner:self%20NOT%20label:Workflow%3C=%252D1%20label:Verified%3E=1%20NOT%20label:Code%252DReview%3C=%252D1%252cself%20NOT%20label:Code%252DReview%3E=1%252cself&amp;title=python-brick-cinderclient-ext%20Review%20Inbox&amp;Cinder%20Specs=project:openstack/cinder%252Dspecs&amp;Bug%20Fixes=topic:%5Ebug/.*&amp;Needs%20Feedback%20(Changes%20older%20than%205%20days%20that%20have%20not%20been%20reviewed%20by%20anyone)=NOT%20label:Code%252DReview%3C=2%20age:5d&amp;You%20are%20a%20reviewer%252c%20but%20haven't%20voted%20in%20the%20current%20revision=reviewer:self&amp;Needs%20final%20+2=label:Code%252DReview%3E=2%20limit:50&amp;New%20Contributors=reviewer:10068&amp;Passed%20Jenkins%252c%20No%20Negative%20Feedback=NOT%20label:Code%252DReview%3E=2%20NOT%20label:Code%252DReview%3C=%252D1%20limit:50&amp;Wayward%20Changes%20(Changes%20with%20no%20code%20review%20in%20the%20last%202days)=NOT%20label:Code%252DReview%3C=2%20age:2d">python-brick-cinderclient-ext Review Inbox</a></li></ul>
+
+<!-- 
+NewPP limit report
+Cached time: 20160922164916
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.019 seconds
+Real time usage: 0.020 seconds
+Preprocessor visited node count: 61/1000000
+Preprocessor generated node count: 68/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+-->
+
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+
+<!-- Saved in parser cache with key openstack_wiki:pcache:idhash:756-0!*!0!!en!*!* and timestamp 20160922164916 and revision id 132441
+ -->
+</div>          </div></div>
+                <!-- /innerbodycontent -->
+
+                <!-- printfooter -->
+        <div class="printfooter">
+        Retrieved from "<a dir="ltr" href="https://wiki.openstack.org/w/index.php?title=Cinder&amp;oldid=132441">https://wiki.openstack.org/w/index.php?title=Cinder&amp;oldid=132441</a>"        </div>
+        <!-- /printfooter -->
+                        <!-- catlinks -->
+        <div id="catlinks" class="catlinks" data-mw="interface"><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="/wiki/Special:Categories" title="Special:Categories">Category</a>: <ul><li><a href="/wiki/Category:Cinder" title="Category:Cinder">Cinder</a></li></ul></div></div>        <!-- /catlinks -->
+                        <div class="visualClear"></div>
+        <!-- debughtml -->
+                <!-- /debughtml -->
+      </div>
+      <!-- /bodyContent -->
+    </section>
+    <!-- /content -->
+
+      <!-- footer -->
+
+      
+      <div id="footer" class="footer container">
+        <div class="row">
+    
+            <ul id="footer-places">
+                              <li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy policy</a></li>
+                              <li id="footer-places-about"><a href="/wiki/OpenStack:About" title="OpenStack:About">About OpenStack</a></li>
+                              <li id="footer-places-disclaimer"><a href="/wiki/OpenStack:General_disclaimer" title="OpenStack:General disclaimer">Disclaimers</a></li>
+                                        </ul>
+                                <ul id="footer-icons" class="noprint">
+                  <li id="footer-copyrightico">
+                    <a href="http://creativecommons.org/licenses/by/3.0/"><img src="/w/resources/assets/licenses/cc-by.png" alt="Attribution 3.0 Unported (CC BY 3.0)" width="88" height="31"/></a>
+                  </li>
+                  <li id="footer-poweredbyico">
+                    <a href="//www.mediawiki.org/"><img src="/w/resources/assets/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" srcset="/w/resources/assets/poweredby_mediawiki_132x47.png 1.5x, /w/resources/assets/poweredby_mediawiki_176x62.png 2x" width="88" height="31"/></a>
+                  </li>
+                </ul>
+                  </div>
+      </div>
+      <!-- /footer -->
+
+
+    <script>(window.RLQ=window.RLQ||[]).push(function(){mw.loader.state({"skins.strapping":"loading","user":"ready","user.groups":"ready"});mw.loader.load("/w/load.php?debug=false\u0026lang=en\u0026modules=skins.strapping\u0026only=scripts\u0026skin=strapping");mw.loader.load(["mediawiki.toc","mediawiki.action.view.postEdit","site","mediawiki.user","mediawiki.hidpi","mediawiki.page.ready","mediawiki.searchSuggest","ext.uls.pt"]);});</script>
+<script src="//bits.wikimedia.org/geoiplookup"></script><script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("UA-17511903-1");
+pageTracker._trackPageview();
+} catch(err) {}
+</script><script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":76});});</script>
+  </body>
+</html>

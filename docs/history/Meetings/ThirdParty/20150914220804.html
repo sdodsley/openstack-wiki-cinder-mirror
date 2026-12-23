@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Meetings/ThirdParty - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../../index.html">wiki.openstack.org archive</a>
+<a href="../../../index.html">All pages</a>
+<a href="../../../ci-systems.html">CI systems</a>
+<a href="../../../files.html">Files</a>
+<form action="../../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../../index.html">All pages</a> / Meetings</div>
+<h1 class="wa-title">Meetings/ThirdParty</h1>
+<div class="wa-old">This is an older version of the page. <a href="../../../pages/Meetings/ThirdParty.html">Go to the newest archived version</a>.</div><div class="wa-meta"><b>Archived copy.</b> This content was captured 2015-09-14<span class="wa-sep">|</span><a href="https://web.archive.org/web/20150914220804/https://wiki.openstack.org/wiki/Meetings/ThirdParty" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Meetings/ThirdParty<details><summary>5 archived versions of this page</summary><ol reversed><li><a href="../../../pages/Meetings/ThirdParty.html">2019-01-07 to 2026-08-26 (newest)</a> - revision 160837</li><li><a href="20170701212112.html">2017-07-01</a> - revision 143228</li><li><a href="20160331164217.html">2016-03-31</a> - revision 122004</li><li><b>2015-09-14</b> - this version</li><li><a href="20150407135757.html">2015-04-07</a> - revision 76762</li></ol></details></div>
+<article class="wa-content">			<div>
+</div><h1><span id="Weekly_Third_Party_meetings" class="mw-headline">Weekly Third Party meetings</span></h1><div>
+<ul><li>Third Party meeting for all aspects of Third Party needs:
+<ul><li> Mondays at 1500 UTC and Tuesdays at 0800 UTC in <code>#openstack-meeting</code>. Everyone interested in any aspect Third Party process is encouraged to attend.</li>
+<li> Chair: Anita Kuno (anteaya)</li>
+<li> Please feel free to add agenda items (and your IRC nick in parenthesis).</li></ul></li>
+<li> Working Group: Third party CI operators interested in working to improving the consumability of infra CI components and sharing best practices are encouraged to attend. Details on the Third Party CI Working Group: <a href="../../../pages/ThirdPartyCIWorkingGroup.html">https://wiki.openstack.org/wiki/ThirdPartyCIWorkingGroup</a>
+<ul><li> in <code>#openstack-meeting</code>, Bi-weekly Tuesdays at 1700 UTC (alternating weeks on even weeks)</li>
+<li> Chairs: Kurt Taylor (krtaylor) and Ramy Asselin (asselin)</li>
+<li> Please feel free to add agenda items (and your IRC nick in parenthesis).</li></ul></li></ul>
+<h2><span id="Goals_for_Third_Party_meetings" class="mw-headline">Goals for Third Party meetings</span></h2>
+<ul><li> drive the collection/aggregation of  documentation towards a single place</li>
+<li> get OpenStack leads talking to other OpenStack leads about issues and solutions in the third party space</li>
+<li> to work towards a common interface for third party folks who may have contact with multiple projects
+<ul><li> document the process to get started in the third party testing space</li>
+<li> document information in a common interface both for projects and for third party organizations</li></ul></li>
+<li> to provide a forum for the curious and for OpenStack programs who are not yet in this space but may be in the future</li>
+<li> to encourage questions from third party folks and support the sourcing of answers</li>
+<li> work with infra to improve consumability of infra components, this can include refactoring code, offering documentation patches and reviewing current code</li></ul>
+<h2><span id="Logs_from_past_meetings" class="mw-headline">Logs from past meetings</span></h2>
+<p>Previous meetings, with their notes and logs, can be found at 
+</p>
+<ul><li> Starting May 2014: <a rel="noopener noreferrer" href="http://eavesdrop.openstack.org/meetings/third_party/" class="wa-ext">http://eavesdrop.openstack.org/meetings/third_party/</a> </li>
+<li> Before May 2014: <a rel="noopener noreferrer" href="http://eavesdrop.openstack.org/meetings/third_party_ci/" class="wa-ext">http://eavesdrop.openstack.org/meetings/third_party_ci/</a></li></ul>
+<h2><span id="Agenda_for_next_Working_Group_meeting" class="mw-headline">Agenda for next Working Group meeting</span></h2>
+<h3><span id="9.2F1.2F15_1700_UTC" class="mw-headline">9/1/15 1700 UTC</span></h3>
+<ul><li> Announcements</li>
+<li> Active work
+<ul><li> Common CI (asselin)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:downstream-puppet,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:downstream-puppet,n,z</a></li>
+<li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/common-ci-sprint" class="wa-ext">https://etherpad.openstack.org/p/common-ci-sprint</a></li></ul></li>
+<li> Spec to have infra host scoreboard (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/194437/" class="wa-ext">https://review.openstack.org/#/c/194437/</a></li></ul></li>
+<li> CI Watch - Third-party CI monitoring project (skylerberg)
+<ul><li> Review to add project: <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/216840/" class="wa-ext">https://review.openstack.org/#/c/216840/</a></li>
+<li> Running instance of project: <a rel="noopener noreferrer" href="http://ci-watch.tintri.com" class="wa-ext">http://ci-watch.tintri.com</a></li></ul></li>
+<li> Patches for review
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/project:stackforge/third-party-ci-tools+status:open,n,z" class="wa-ext">https://review.openstack.org/#/q/project:stackforge/third-party-ci-tools+status:open,n,z</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h2><span id="Past_Meetings" class="mw-headline">Past Meetings</span></h2>
+<h3><span id="8.2F18.2F15_1700_UTC" class="mw-headline">8/18/15 1700 UTC</span></h3>
+<ul><li> Announcements</li>
+<li> Active work
+<ul><li> Common CI (asselin)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:downstream-puppet,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:downstream-puppet,n,z</a></li>
+<li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/common-ci-sprint" class="wa-ext">https://etherpad.openstack.org/p/common-ci-sprint</a></li></ul></li>
+<li> Spec to have infra host scoreboard (krtaylor &amp; mmedvede)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/194437/" class="wa-ext">https://review.openstack.org/#/c/194437/</a></li>
+<li> <a rel="noopener noreferrer" href="https://storyboard.openstack.org/#!/story/2000303" class="wa-ext">https://storyboard.openstack.org/#!/story/2000303</a></li></ul></li>
+<li> Radar spec
+<ul><li> sweston moved existing spec to third party ci tools repo</li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/211713/" class="wa-ext">https://review.openstack.org/#/c/211713/</a></li></ul></li>
+<li> Patches for review
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/project:stackforge/third-party-ci-tools+status:open,n,z" class="wa-ext">https://review.openstack.org/#/q/project:stackforge/third-party-ci-tools+status:open,n,z</a></li></ul></li>
+<li> Migration of stackforge repos (mmedvede)
+<ul><li> <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-infra/2015-August/003069.html" class="wa-ext">http://lists.openstack.org/pipermail/openstack-infra/2015-August/003069.html</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="8.2F4.2F15_1700_UTC" class="mw-headline">8/4/15 1700 UTC</span></h3>
+<ul><li> Announcements</li>
+<li> Active work
+<ul><li> Common CI (asselin)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:downstream-puppet,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:downstream-puppet,n,z</a></li>
+<li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/common-ci-sprint" class="wa-ext">https://etherpad.openstack.org/p/common-ci-sprint</a></li></ul></li>
+<li> Spec to have infra host scoreboard (krtaylor)
+<ul><li> sweston to try reassigning a project in gerrit to move existing spec to tools repo</li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/194437/" class="wa-ext">https://review.openstack.org/#/c/194437/</a></li>
+<li> <a rel="noopener noreferrer" href="https://storyboard.openstack.org/#!/story/2000303" class="wa-ext">https://storyboard.openstack.org/#!/story/2000303</a></li>
+<li> Scoreboard: <a rel="noopener noreferrer" href="https://github.com/stackforge/third-party-ci-tools/tree/master/monitoring/scoreboard" class="wa-ext">https://github.com/stackforge/third-party-ci-tools/tree/master/monitoring/scoreboard</a></li></ul></li>
+<li> Last comment
+<ul><li> <a rel="noopener noreferrer" href="https://github.com/stackforge/third-party-ci-tools/tree/master/monitoring/lastcomment-scoreboard" class="wa-ext">https://github.com/stackforge/third-party-ci-tools/tree/master/monitoring/lastcomment-scoreboard</a></li></ul></li>
+<li> Patches for review
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/project:stackforge/third-party-ci-tools+status:open,n,z" class="wa-ext">https://review.openstack.org/#/q/project:stackforge/third-party-ci-tools+status:open,n,z</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="7.2F21.2F15_1700_UTC" class="mw-headline">7/21/15 1700 UTC</span></h3>
+<ul><li> Announcements</li>
+<li> Active work
+<ul><li> Common CI virtual sprint recap (asselin)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:downstream-puppet,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:downstream-puppet,n,z</a></li>
+<li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/common-ci-sprint" class="wa-ext">https://etherpad.openstack.org/p/common-ci-sprint</a></li></ul></li>
+<li> Spec to have infra host scoreboard (krtaylor)
+<ul><li> sweston to try reassigning a project in gerrit to move existing spec to tools repo</li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/194437/" class="wa-ext">https://review.openstack.org/#/c/194437/</a></li>
+<li> <a rel="noopener noreferrer" href="https://storyboard.openstack.org/#!/story/2000303" class="wa-ext">https://storyboard.openstack.org/#!/story/2000303</a></li>
+<li> Scoreboard: <a rel="noopener noreferrer" href="https://github.com/stackforge/third-party-ci-tools/tree/master/monitoring/scoreboard" class="wa-ext">https://github.com/stackforge/third-party-ci-tools/tree/master/monitoring/scoreboard</a></li>
+<li> What about jogo's? 
+<ul><li> <a rel="noopener noreferrer" href="https://github.com/jogo/lastcomment" class="wa-ext">https://github.com/jogo/lastcomment</a>  </li>
+<li> <a rel="noopener noreferrer" href="http://jogo.github.io/lastcomment/" class="wa-ext">http://jogo.github.io/lastcomment/</a></li></ul></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="7.2F7.2F15_1700_UTC" class="mw-headline">7/7/15 1700 UTC</span></h3>
+<ul><li> Announcements
+<ul><li> Note new time for meeting, spread the word, this time, every other week</li></ul></li>
+<li> Active work
+<ul><li> Common CI virtual sprint preparation July 8,9 (asselin)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:downstream-puppet,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:downstream-puppet,n,z</a></li>
+<li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/common-ci-sprint" class="wa-ext">https://etherpad.openstack.org/p/common-ci-sprint</a></li></ul></li>
+<li> Spec to have infra host scoreboard (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/194437/" class="wa-ext">https://review.openstack.org/#/c/194437/</a></li>
+<li> <a rel="noopener noreferrer" href="https://storyboard.openstack.org/#!/story/2000303" class="wa-ext">https://storyboard.openstack.org/#!/story/2000303</a></li>
+<li> Scoreboard: <a rel="noopener noreferrer" href="https://github.com/stackforge/third-party-ci-tools/tree/master/monitoring/scoreboard" class="wa-ext">https://github.com/stackforge/third-party-ci-tools/tree/master/monitoring/scoreboard</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="6.2F23.2F15_1700_UTC" class="mw-headline">6/23/15 1700 UTC</span></h3>
+<ul><li> Announcement: Note new time for meeting, spread the word, this time, every other week</li>
+<li> Active work
+<ul><li> Common CI virtual sprint preparation July 8,9 (asselin)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:downstream-puppet,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:downstream-puppet,n,z</a></li>
+<li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/common-ci-sprint" class="wa-ext">https://etherpad.openstack.org/p/common-ci-sprint</a></li></ul></li>
+<li> Move spec to third-party-ci-tools repo, continue to refine there (krtaylor)
+<ul><li> Waiting until hosting spec proposed and settled</li>
+<li> Spec: <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170/" class="wa-ext">https://review.openstack.org/#/c/135170/</a></li></ul></li>
+<li> Spec to have infra host scoreboard (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/194437/" class="wa-ext">https://review.openstack.org/#/c/194437/</a></li>
+<li> Scoreboard: <a rel="noopener noreferrer" href="https://github.com/stackforge/third-party-ci-tools/tree/master/monitoring/scoreboard" class="wa-ext">https://github.com/stackforge/third-party-ci-tools/tree/master/monitoring/scoreboard</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="6.2F10.2F15_1500_UTC" class="mw-headline">6/10/15 1500 UTC</span></h3>
+<ul><li> Announcement: Deadline for Cinder Volume Driver, June 19th</li>
+<li> Active work
+<ul><li> Monitoring dashboard status (sweston)
+<ul><li> Discuss monitoring dashboard tools</li>
+<li> New Radar <a rel="noopener noreferrer" href="https://github.com/stackforge/radar" class="wa-ext">https://github.com/stackforge/radar</a></li>
+<li> Spec: <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170/" class="wa-ext">https://review.openstack.org/#/c/135170/</a></li>
+<li> Scoreboard: <a rel="noopener noreferrer" href="https://github.com/stackforge/third-party-ci-tools/tree/master/monitoring/scoreboard" class="wa-ext">https://github.com/stackforge/third-party-ci-tools/tree/master/monitoring/scoreboard</a></li></ul></li>
+<li> Meeting frequency (krtaylor)
+<ul><li> Held additional meeting time for working group for a cycle, not sure it is working</li>
+<li> Feedback from BoF was more than half of the room wasn't aware there even was a meeting
+<ul><li> <a rel="noopener noreferrer" href="http://www.kurttaylor.com/blog/2015/06/third-party-ci-working-group-at-liberty-summit/" class="wa-ext">http://www.kurttaylor.com/blog/2015/06/third-party-ci-working-group-at-liberty-summit/</a></li></ul></li>
+<li> Email proposal for consolidating down to every other week, one time, picked to not conflict with other projects with CI
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/190221/" class="wa-ext">https://review.openstack.org/#/c/190221/</a></li></ul></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="6.2F3.2F15_0400_UTC" class="mw-headline">6/3/15 0400 UTC</span></h3>
+<ul><li> Announcement: Deadline for Cinder Volume Driver, June 19th</li>
+<li> Active work
+<ul><li> Monitoring dashboard status (sweston)
+<ul><li> Spec: <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170/" class="wa-ext">https://review.openstack.org/#/c/135170/</a></li>
+<li> waiting on +2</li></ul></li>
+<li>  Common CI (asselin)
+<ul><li> Infra work sessions at summit</li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:downstream-puppet,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:downstream-puppet,n,z</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="5.2F27.2F15_1500_UTC" class="mw-headline">5/27/15 1500 UTC</span></h3>
+<ul><li> Announcement: Deadline for Cinder Volume Driver, June 19th?</li>
+<li> Active work
+<ul><li> Vancouver BoF session recap (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/liberty-ci-loops-bof" class="wa-ext">https://etherpad.openstack.org/p/liberty-ci-loops-bof</a></li>
+<li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/liberty-third-party-ci-working-group" class="wa-ext">https://etherpad.openstack.org/p/liberty-third-party-ci-working-group</a></li></ul></li>
+<li> Meeting frequency (krtaylor)
+<ul><li> Held additional meeting time for working group for a cycle, not sure it is working</li>
+<li> Feedback from BoF was more than half of the room wasn't aware there even was a meeting</li></ul></li>
+<li> Monitoring dashboard status (sweston)
+<ul><li> Decided to keep project on its own in <a rel="noopener noreferrer" href="https://github.com/stackforge/radar" class="wa-ext">https://github.com/stackforge/radar</a></li>
+<li> Spec: <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170/" class="wa-ext">https://review.openstack.org/#/c/135170/</a></li>
+<li> waiting on +2</li></ul></li>
+<li>  Common CI (asselin)
+<ul><li> Infra work sessions at summit</li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:downstream-puppet,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:downstream-puppet,n,z</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="5.2F20.2F15_0400_UTC_Meeting_Cancelled_Due_to_Summit" class="mw-headline">5/20/15 0400 UTC Meeting Cancelled Due to Summit</span></h3>
+<h3><span id="5.2F13.2F15_1500_UTC" class="mw-headline">5/13/15 1500 UTC</span></h3>
+<ul><li> Announcement: The 5/20 meeting will be cancelled due to Vancouver Summit</li>
+<li> Active work
+<ul><li> Topics for Liberty cross-project summit session in Vancouver - session not accepted
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/liberty-third-party-ci-working-group" class="wa-ext">https://etherpad.openstack.org/p/liberty-third-party-ci-working-group</a></li>
+<li> 2 other CI meetings proposed - we will need to attend these and discuss agenda there
+<ul><li> Infra: <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/infra-liberty-summit-planning" class="wa-ext">https://etherpad.openstack.org/p/infra-liberty-summit-planning</a></li>
+<li> BoF: <a rel="noopener noreferrer" href="https://openstacksummitmay2015vancouver.sched.org/event/3d1a571f8e295eaeedee9af0ac03de57" class="wa-ext">https://openstacksummitmay2015vancouver.sched.org/event/3d1a571f8e295eaeedee9af0ac03de57</a></li></ul></li></ul></li>
+<li> Repo for third party tools (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://github.com/stackforge/third-party-ci-tools" class="wa-ext">https://github.com/stackforge/third-party-ci-tools</a></li></ul></li>
+<li> Monitoring dashboard status
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170/" class="wa-ext">https://review.openstack.org/#/c/135170/</a></li>
+<li> waiting on +2</li></ul></li>
+<li>  In-tree 3rd party ci status (downstream-puppet)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:downstream-puppet,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:downstream-puppet,n,z</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="5.2F6.2F15_0400_UTC" class="mw-headline">5/6/15 0400 UTC</span></h3>
+<ul><li> Announcement: Gerrit 2.9 upgrade Saturday May 9, 2015</li>
+<li> Active work
+<ul><li> Topics for Liberty cross-project summit session in Vancouver
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/liberty-third-party-ci-working-group" class="wa-ext">https://etherpad.openstack.org/p/liberty-third-party-ci-working-group</a></li>
+<li> 2 other CI meetings proposed
+<ul><li> Infra TBD</li>
+<li> BoF: <a rel="noopener noreferrer" href="https://openstacksummitmay2015vancouver.sched.org/event/3d1a571f8e295eaeedee9af0ac03de57" class="wa-ext">https://openstacksummitmay2015vancouver.sched.org/event/3d1a571f8e295eaeedee9af0ac03de57</a></li></ul></li></ul></li>
+<li> Repo for third party tools (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://github.com/stackforge/third-party-ci-tools" class="wa-ext">https://github.com/stackforge/third-party-ci-tools</a></li>
+<li> asselin, patrickeast, mmedvede, sweston, krtaylor cores</li></ul></li>
+<li> Monitoring dashboard status
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170/" class="wa-ext">https://review.openstack.org/#/c/135170/</a></li>
+<li> waiting on +2</li></ul></li>
+<li>  In-tree 3rd party ci status (downstream-puppet)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:downstream-puppet,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:downstream-puppet,n,z</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="4.2F29.2F15_1500_UTC" class="mw-headline">4/29/15 1500 UTC</span></h3>
+<ul><li> Announcement: Gerrit 2.9 upgrade Saturday May 9, 2015</li>
+<li> Active work
+<ul><li> Prioritize topics for discussion at Liberty summit in Vancouver
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/liberty-third-party-ci-working-group" class="wa-ext">https://etherpad.openstack.org/p/liberty-third-party-ci-working-group</a></li>
+<li> Proposed as cross-project session, need to resolve 2 other CI meetings proposed (Infra, cross-project BoF)</li></ul></li>
+<li> Repo for third party tools (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/175520" class="wa-ext">https://review.openstack.org/#/c/175520</a></li>
+<li> <a rel="noopener noreferrer" href="https://github.com/stackforge/third-party-ci-tools" class="wa-ext">https://github.com/stackforge/third-party-ci-tools</a></li>
+<li> Proposal: Add asselin, patrickeast, mmedvede, sweston as cores</li></ul></li>
+<li> Monitoring dashboard status
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170/" class="wa-ext">https://review.openstack.org/#/c/135170/</a></li>
+<li> Contact Timothy Chavez, holding up a possible merge with a neg question that was already addressed</li></ul></li>
+<li>  In-tree 3rd party ci status (downstream-puppet)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:downstream-puppet,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:downstream-puppet,n,z</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="4.2F22.2F15_0400_UTC" class="mw-headline">4/22/15 0400 UTC</span></h3>
+<ul><li> Announcement: Gerrit 2.9 upgrade Saturday May 9, 2015</li>
+<li> Active work
+<ul><li> Topics for discussion at Liberty summit in Vancouver
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/liberty-third-party-ci-working-group" class="wa-ext">https://etherpad.openstack.org/p/liberty-third-party-ci-working-group</a></li>
+<li> proposed as cross-project session
+<ul><li> <a rel="noopener noreferrer" href="https://docs.google.com/spreadsheets/d/1vCTZBJKCMZ2xBhglnuK3ciKo3E8UMFo5S5lmIAYMCSE/" class="wa-ext">https://docs.google.com/spreadsheets/d/1vCTZBJKCMZ2xBhglnuK3ciKo3E8UMFo5S5lmIAYMCSE/</a></li></ul></li></ul></li>
+<li> Repo for third party tools (krtaylor)
+<ul><li> Place to put tools that third party CI systems have written and find useful</li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/175520" class="wa-ext">https://review.openstack.org/#/c/175520</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="4.2F15.2F15_1500_UTC" class="mw-headline">4/15/15 1500 UTC</span></h3>
+<ul><li> Announcement: Gerrit 2.9 upgrade Saturday May 9, 2015</li>
+<li> Active work
+<ul><li> Topics for discussion at Liberty summit in Vancouver
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/liberty-third-party-ci-working-group" class="wa-ext">https://etherpad.openstack.org/p/liberty-third-party-ci-working-group</a></li>
+<li> proposed as cross-project session
+<ul><li> <a rel="noopener noreferrer" href="https://docs.google.com/spreadsheets/d/1vCTZBJKCMZ2xBhglnuK3ciKo3E8UMFo5S5lmIAYMCSE/" class="wa-ext">https://docs.google.com/spreadsheets/d/1vCTZBJKCMZ2xBhglnuK3ciKo3E8UMFo5S5lmIAYMCSE/</a></li></ul></li></ul></li>
+<li>  In-tree 3rd party ci (downstream-puppet)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:downstream-puppet,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:downstream-puppet,n,z</a></li></ul></li>
+<li> Repo for third party tools (krtaylor)
+<ul><li> Place to put tools that third party CI systems have written and find useful</li>
+<li> Proposal ideas: <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-wg-repo" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-wg-repo</a></li></ul></li>
+<li> Monitoring dashboard
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170/" class="wa-ext">https://review.openstack.org/#/c/135170/</a></li></ul></li></ul></li>
+<li> Highlighting Third-Party CI Service
+<ul><li> HP Storage CI (asselin)</li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="4.2F8.2F15_0400_UTC" class="mw-headline">4/8/15 0400 UTC</span></h3>
+<ul><li> Announcement: Gerrit 2.9 upgrade Saturday May 9, 2015</li>
+<li> Active work
+<ul><li> Topics for discussion at Liberty summit in Vancouver
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/liberty-third-party-ci-working-group" class="wa-ext">https://etherpad.openstack.org/p/liberty-third-party-ci-working-group</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="4.2F1.2F15_1500_UTC" class="mw-headline">4/1/15 1500 UTC</span></h3>
+<ul><li> Announcement: Gerrit 2.9 upgrade Saturday May 9, 2015</li>
+<li> Active work
+<ul><li> Topics for discussion at Liberty summit in Vancouver
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/liberty-third-party-ci-working-group" class="wa-ext">https://etherpad.openstack.org/p/liberty-third-party-ci-working-group</a></li></ul></li>
+<li>  In-tree 3rd party ci solution (was openstackci or openstack-ci, now downstream-puppet)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/139745/" class="wa-ext">https://review.openstack.org/#/c/139745/</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:downstream-puppet,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:downstream-puppet,n,z</a></li></ul></li>
+<li> Repo for third party tools (krtaylor)
+<ul><li> Place to put tools that third party CI systems have written and find useful</li>
+<li> Proposal ideas: <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-wg-repo" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-wg-repo</a></li>
+<li> Index started in Third Party Working Group wiki page
+<ul><li> <a href="../../../pages/ThirdPartyCIWorkingGroup.html#Third_Party_CI_System_Tools_Index">https://wiki.openstack.org/wiki/ThirdPartyCIWorkingGroup#Third_Party_CI_System_Tools_Index</a></li></ul></li></ul></li>
+<li> What to do with monitoring dashboard
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170/" class="wa-ext">https://review.openstack.org/#/c/135170/</a></li>
+<li> Action to resolve this spec and move forward with simplified solution (krtaylor)</li></ul></li></ul></li>
+<li> Highlighting Third-Party CI Service
+<ul><li> Linaro ARM CI (ctlaugh)</li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="3.2F25.2F15_0400_UTC" class="mw-headline">3/25/15 0400 UTC</span></h3>
+<ul><li> Announcement: Gerrit 2.9 upgrade Saturday May 9, 2015</li>
+<li> Active work
+<ul><li>  In-tree 3rd party ci solution (was openstackci or openstack-ci, now downstream-puppet)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/139745/" class="wa-ext">https://review.openstack.org/#/c/139745/</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:downstream-puppet,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:downstream-puppet,n,z</a></li></ul></li>
+<li> Repo for third party tools (krtaylor)
+<ul><li> Place to put tools that third party CI systems have written and find useful</li>
+<li> Proposal ideas: <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-wg-repo" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-wg-repo</a></li>
+<li> Index started in Third Party Working Group wiki page
+<ul><li> <a href="../../../pages/ThirdPartyCIWorkingGroup.html#Third_Party_CI_System_Tools_Index">https://wiki.openstack.org/wiki/ThirdPartyCIWorkingGroup#Third_Party_CI_System_Tools_Index</a></li></ul></li></ul></li>
+<li> What to do with monitoring dashboard
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170/" class="wa-ext">https://review.openstack.org/#/c/135170/</a></li>
+<li> Action to resolve this spec and move forward with simplified solution (krtaylor)</li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="3.2F18.2F15_1500_UTC" class="mw-headline">3/18/15 1500 UTC</span></h3>
+<ul><li> Active work
+<ul><li> Third-party CI documentation (krtaylor) 
+<ul><li> tabled until after downstream-puppet</li>
+<li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-documentation" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-documentation</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:third-party-ci-documentation,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:third-party-ci-documentation,n,z</a></li></ul></li>
+<li>  In-tree 3rd party ci solution (was openstackci or openstack-ci, now downstream-puppet)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/139745/" class="wa-ext">https://review.openstack.org/#/c/139745/</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:downstream-puppet,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:downstream-puppet,n,z</a></li></ul></li>
+<li> Repo for third party tools (krtaylor)
+<ul><li> Need a place to put tools that third party CI systems have written and find useful</li>
+<li> Proposal ideas: <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-wg-repo" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-wg-repo</a></li>
+<li> Index started in Third Party Working Group wiki page
+<ul><li> <a href="../../../pages/ThirdPartyCIWorkingGroup.html#Third_Party_CI_System_Tools_Index">https://wiki.openstack.org/wiki/ThirdPartyCIWorkingGroup#Third_Party_CI_System_Tools_Index</a></li></ul></li></ul></li>
+<li> What to do with monitoring dashboard
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170/" class="wa-ext">https://review.openstack.org/#/c/135170/</a></li></ul></li></ul></li>
+<li> Highlighting Third-Party CI Service
+<ul><li> Intel Networking CI (wznoinsk)</li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="3.2F11.2F15_0400_UTC" class="mw-headline">3/11/15 0400 UTC</span></h3>
+<ul><li> Active work
+<ul><li> Third-party CI documentation (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-documentation" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-documentation</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:third-party-ci-documentation,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:third-party-ci-documentation,n,z</a></li></ul></li>
+<li>  In-tree 3rd party ci solution (was openstackci or openstack-ci, now downstream-puppet)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/139745/" class="wa-ext">https://review.openstack.org/#/c/139745/</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:downstream-puppet,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:downstream-puppet,n,z</a></li></ul></li>
+<li> Repo for third party tools (krtaylor)
+<ul><li> Need a place to put tools that third party CI systems have written and find useful</li>
+<li> Proposal ideas: <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-wg-repo" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-wg-repo</a></li></ul></li>
+<li> What to do with monitoring dashboard
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170/" class="wa-ext">https://review.openstack.org/#/c/135170/</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="3.2F4.2F15_1500_UTC" class="mw-headline">3/4/15 1500 UTC</span></h3>
+<ul><li> Active work
+<ul><li> Third-party CI documentation (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-documentation" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-documentation</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:third-party-ci-documentation,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:third-party-ci-documentation,n,z</a></li></ul></li>
+<li> Spec for in-tree 3rd party ci solution merged
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/139745/" class="wa-ext">https://review.openstack.org/#/c/139745/</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/137471/" class="wa-ext">https://review.openstack.org/#/c/137471/</a></li></ul></li>
+<li> Repo for third party tools (krtaylor)
+<ul><li> Need a place to put tools that third party CI systems have written and find useful</li>
+<li> Proposal ideas: <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-wg-repo" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-wg-repo</a></li></ul></li>
+<li> What to do with monitoring dashboard
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170/" class="wa-ext">https://review.openstack.org/#/c/135170/</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="2.2F25.2F15_0400_UTC" class="mw-headline">2/25/15  0400 UTC</span></h3>
+<ul><li> Active work
+<ul><li> <b>Announcement</b>: review.openstack.org (gerrit) is being upgraded March 21st, be ready for an IP address change, you may need to update your firewall rules
+<ul><li> <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-dev/2015-February/056508.html" class="wa-ext">http://lists.openstack.org/pipermail/openstack-dev/2015-February/056508.html</a></li></ul></li>
+<li> Third-party CI documentation (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-documentation" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-documentation</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:third-party-ci-documentation,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:third-party-ci-documentation,n,z</a></li></ul></li>
+<li> Spec for in-tree 3rd party ci solution
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/139745/" class="wa-ext">https://review.openstack.org/#/c/139745/</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/137471/" class="wa-ext">https://review.openstack.org/#/c/137471/</a></li></ul></li>
+<li> Repo for third party tools (krtaylor)
+<ul><li> Need a place to put tools that third party CI systems have written and find useful</li>
+<li> Proposal ideas: <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-wg-repo" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-wg-repo</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="2.2F18.2F15_1500_UTC" class="mw-headline">2/18/15 1500 UTC</span></h3>
+<ul><li> Active work
+<ul><li> <b>Announcement</b>: review.openstack.org (gerrit) is being upgraded March 21st, be ready for an IP address change, you may need to update your firewall rules
+<ul><li> <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-dev/2015-February/056508.html" class="wa-ext">http://lists.openstack.org/pipermail/openstack-dev/2015-February/056508.html</a></li></ul></li>
+<li> Third-party CI documentation (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-documentation" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-documentation</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:third-party-ci-documentation,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:third-party-ci-documentation,n,z</a></li></ul></li>
+<li> Spec for in-tree 3rd party ci solution (asselin)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/139745/" class="wa-ext">https://review.openstack.org/#/c/139745/</a></li></ul></li>
+<li> Repo for third party tools?
+<ul><li> Need a place to put tools that third party CI systems have written and find useful</li></ul></li>
+<li> Restart monitoring dashboard effort? (sweston)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170/" class="wa-ext">https://review.openstack.org/#/c/135170/</a></li></ul></li></ul></li>
+<li> Highlighting Third-Party CI Service
+<ul><li> Pure Storage CI (patrickeast)
+<ul><li> <a href="../../../pages/ThirdPartySystems/Pure_Storage_CI.html">https://wiki.openstack.org/wiki/ThirdPartySystems/Pure_Storage_CI</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="2.2F11.2F15_0400_UTC" class="mw-headline">2/11/15  0400 UTC</span></h3>
+<ul><li> Active work
+<ul><li> <b>Announcement</b>: review.openstack.org (gerrit) is being upgraded March 21st, be ready for an IP address change, you may need to update your firewall rules</li>
+<li> Third-party CI documentation - still have work to do! (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-documentation" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-documentation</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:third-party-ci-documentation,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:third-party-ci-documentation,n,z</a></li></ul></li>
+<li> Spec for in-tree 3rd party ci solution (asselin)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/139745/" class="wa-ext">https://review.openstack.org/#/c/139745/</a></li></ul></li>
+<li> Repo for third party tools?
+<ul><li> Need a place to put tools that third party CI systems have written and find useful</li></ul></li>
+<li> Restart monitoring dashboard effort? (sweston)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170/" class="wa-ext">https://review.openstack.org/#/c/135170/</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="2.2F4.2F15_1500_UTC" class="mw-headline">2/4/15 1500 UTC</span></h3>
+<ul><li> Active work
+<ul><li> Third-party CI documentation - still have work to do! (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-documentation" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-documentation</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:third-party-ci-documentation,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:third-party-ci-documentation,n,z</a></li></ul></li>
+<li> Splitting out puppet modules - tremendous success! (asselin)
+<ul><li> mini-sprint January 28th  <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/puppet-module-split-sprint" class="wa-ext">https://etherpad.openstack.org/p/puppet-module-split-sprint</a></li></ul></li>
+<li> Spec for in-tree 3rd party ci solution, need reviews (asselin)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/139745/" class="wa-ext">https://review.openstack.org/#/c/139745/</a></li></ul></li></ul></li>
+<li> Highlighting Third-Party CI Service
+<ul><li> PowerKVM CI (rfolco)
+<ul><li> <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/PowerKVM" class="wa-wb">https://wiki.openstack.org/wiki/PowerKVM</a></li>
+<li> <a rel="noopener noreferrer" href="https://www.ibm.com/developerworks/community/blogs/fe313521-2e95-46f2-817d-44a4f27eba32/entry/building_your_openstack_3rd_party_ci_system1?lang=en" class="wa-ext">https://www.ibm.com/developerworks/community/blogs/fe313521-2e95-46f2-817d-44a4f27eba32/entry/building_your_openstack_3rd_party_ci_system1?lang=en</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="1.2F28.2F15_0400_UTC" class="mw-headline">1/28/15 0400 UTC</span></h3>
+<ul><li> Active work
+<ul><li> Third-party CI documentation - virtual sprint results
+<ul><li> <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/VirtualSprints#OpenStack_third-party_CI_documentation" class="wa-wb">https://wiki.openstack.org/wiki/VirtualSprints#OpenStack_third-party_CI_documentation</a></li>
+<li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-documentation" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-documentation</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:third-party-ci-documentation,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:third-party-ci-documentation,n,z</a></li></ul></li>
+<li> Splitting out puppet modules:
+<ul><li> mini-sprint January 28th  <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/puppet-module-split-sprint" class="wa-ext">https://etherpad.openstack.org/p/puppet-module-split-sprint</a></li>
+<li>  <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:module-split,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:module-split,n,z</a></li></ul></li>
+<li> Spec for in-tree 3rd party ci solution, need reviews 
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:thirdpartyci,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:thirdpartyci,n,z</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="1.2F21.2F15_1500_UTC" class="mw-headline">1/21/15 1500 UTC</span></h3>
+<ul><li> Active work
+<ul><li> Third-party CI documentation - prep for virtual sprint
+<ul><li> <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/VirtualSprints#OpenStack_third-party_CI_documentation" class="wa-wb">https://wiki.openstack.org/wiki/VirtualSprints#OpenStack_third-party_CI_documentation</a></li>
+<li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-documentation" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-documentation</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:third-party-ci-documentation,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:third-party-ci-documentation,n,z</a></li></ul></li>
+<li> Splitting out puppet modules:
+<ul><li> mini-sprint January 28th  <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/puppet-module-split-sprint" class="wa-ext">https://etherpad.openstack.org/p/puppet-module-split-sprint</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/140523/" class="wa-ext">https://review.openstack.org/#/c/140523/</a> merged</li>
+<li>  <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:module-split,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:module-split,n,z</a></li></ul></li>
+<li> Spec for in-tree 3rd party ci solution, need reviews 
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:thirdpartyci,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:thirdpartyci,n,z</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="1.2F14.2F15_0400_UTC" class="mw-headline">1/14/15 0400 UTC</span></h3>
+<ul><li> Active work
+<ul><li> Third-party CI documentation - <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-documentation" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-documentation</a></li>
+<li> Third Party CI Monitoring Dashboard - <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170" class="wa-ext">https://review.openstack.org/#/c/135170</a></li>
+<li> Splitting out puppet modules:
+<ul><li> mini-sprint January 28th  <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/puppet-module-split-sprint" class="wa-ext">https://etherpad.openstack.org/p/puppet-module-split-sprint</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/140523/" class="wa-ext">https://review.openstack.org/#/c/140523/</a> merged</li>
+<li>  <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:module-split,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:module-split,n,z</a></li>
+<li> What do we do with -&gt; <a rel="noopener noreferrer" href="https://storyboard.openstack.org/#!/story/302" class="wa-ext">https://storyboard.openstack.org/#!/story/302</a></li></ul></li>
+<li> Spec for in-tree 3rd party ci solution, need reviews 
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:thirdpartyci,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:thirdpartyci,n,z</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="1.2F7.2F15_1500_UTC" class="mw-headline">1/7/15 1500 UTC</span></h3>
+<ul><li> Active work
+<ul><li> CI documentation WG (krtaylor) - <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-documentation" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-documentation</a></li>
+<li> Spec for Third Party CI Dashboard - <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170" class="wa-ext">https://review.openstack.org/#/c/135170</a></li>
+<li> Patches for splitting out puppet modules
+<ul><li>  <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:module-split,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:module-split,n,z</a></li>
+<li> <a rel="noopener noreferrer" href="https://storyboard.openstack.org/#!/story/302" class="wa-ext">https://storyboard.openstack.org/#!/story/302</a></li></ul></li>
+<li> Spec for in-tree 3rd party ci solution
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:thirdpartyci,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:thirdpartyci,n,z</a></li></ul></li></ul></li>
+<li> Highlighting Third-Party CI Service</li>
+<li> Reviews for CI system issues</li>
+<li> Open Discussion</li></ul>
+<h3><span id="12.2F29.2F14" class="mw-headline">12/29/14</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items</li>
+<li> Announcements</li>
+<li> OpenStack Program items
+<ul><li> CI documentation WG (krtaylor) - <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-documentation" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-documentation</a></li>
+<li> Spec for Third Party CI Dashboard - <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170" class="wa-ext">https://review.openstack.org/#/c/135170</a></li>
+<li> Third-party meetings (krtaylor)
+<ul><li> Mentoring: 2 times per week - Monday 1500 UTC and Tuesday 0800 UTC</li>
+<li> Working Group: Once per week on Wednesday, time finalized today - starting next week, January 7th, 2015</li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Third-Party CI Service</li>
+<li> CI system issues</li>
+<li> Open Discussion</li></ul>
+<h3><span id="12.2F22.2F14" class="mw-headline">12/22/14</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items</li>
+<li> Announcements
+<ul><li> Third-party self service account creation  - <a rel="noopener noreferrer" href="http://ci.openstack.org/third_party.html#creating-a-service-account" class="wa-ext">http://ci.openstack.org/third_party.html#creating-a-service-account</a></li></ul></li>
+<li> OpenStack Program items
+<ul><li> CI documentation WG (krtaylor) - <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-documentation" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-documentation</a>
+<ul><li> See FAQ patch (omrim) <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/141817" class="wa-ext">https://review.openstack.org/#/c/141817</a></li></ul></li>
+<li> Spec for Third Party CI Dashboard - <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170" class="wa-ext">https://review.openstack.org/#/c/135170</a></li>
+<li> Third-party meetings splitting (krtaylor)
+<ul><li> Mentoring: Monday and Tuesday</li>
+<li> Working Group: Wednesday, time being decided in vote <a rel="noopener noreferrer" href="https://www.google.com/moderator/#16/e=21b93c" class="wa-ext">https://www.google.com/moderator/#16/e=21b93c</a></li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations
+<ul><li> Cinder
+<ul><li> Existing drivers need CI working by K-2, new drivers need it by the end of Kilo</li>
+<li> <a href="../../../pages/Cinder/tested-3rdParty-drivers.html">https://wiki.openstack.org/wiki/Cinder/tested-3rdParty-drivers</a></li></ul></li></ul></li>
+<li> Highlighting a Program or Third-Party CI Service</li>
+<li> CI system issues</li>
+<li> Open Discussion</li></ul>
+<h3><span id="12.2F15.2F14" class="mw-headline">12/15/14</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items</li>
+<li> Announcements
+<ul><li> Third-party self service account creation  - <a rel="noopener noreferrer" href="http://ci.openstack.org/third_party.html#creating-a-service-account" class="wa-ext">http://ci.openstack.org/third_party.html#creating-a-service-account</a></li></ul></li>
+<li> OpenStack Program items
+<ul><li> CI documentation WG (krtaylor) - <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-documentation" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-documentation</a></li>
+<li> Spec for Third Party CI Dashboard - <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170" class="wa-ext">https://review.openstack.org/#/c/135170</a></li>
+<li> Patches for splitting out puppet modules
+<ul><li>  <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:module-split,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:module-split,n,z</a></li>
+<li> <a rel="noopener noreferrer" href="https://storyboard.openstack.org/#!/story/302" class="wa-ext">https://storyboard.openstack.org/#!/story/302</a></li></ul></li>
+<li> In-tree Third Party CI Solution (asselin):
+<ul><li> Gerrit Topic: <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/status:open+topic:thirdpartyci,n,z" class="wa-ext">https://review.openstack.org/#/q/status:open+topic:thirdpartyci,n,z</a></li>
+<li> Spec for In-tree Third Party CI Solutions proposed - <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/139745/" class="wa-ext">https://review.openstack.org/#/c/139745/</a></li>
+<li> Patch to refactor system-config puppet scripts to allow 3rd party ci to create a log-server 'identical' to -infra's - <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/138913/" class="wa-ext">https://review.openstack.org/#/c/138913/</a></li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations
+<ul><li> Cinder
+<ul><li> Existing drivers need CI working by K-2, new drivers need it by the end of Kilo</li>
+<li> <a href="../../../pages/Cinder/tested-3rdParty-drivers.html">https://wiki.openstack.org/wiki/Cinder/tested-3rdParty-drivers</a></li></ul></li></ul></li>
+<li> Highlighting a Program or Third-Party CI Service</li>
+<li> CI system issues</li>
+<li> Open Discussion</li></ul>
+<h3><span id="12.2F8.2F14" class="mw-headline">12/8/14</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items</li>
+<li> Announcements</li>
+<li> OpenStack Program items
+<ul><li> CI documentation WG (krtaylor) - <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-documentation" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-documentation</a></li>
+<li> Spec for Third Party CI Dashboard - <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170" class="wa-ext">https://review.openstack.org/#/c/135170</a></li>
+<li> Third-party self service account creation - <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/137240" class="wa-ext">https://review.openstack.org/#/c/137240</a></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Third-Party CI Service
+<ul><li> Patches for splitting out puppet modules
+<ul><li>  <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:module-split,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:module-split,n,z</a></li>
+<li> <a rel="noopener noreferrer" href="https://storyboard.openstack.org/#!/story/302" class="wa-ext">https://storyboard.openstack.org/#!/story/302</a></li></ul></li>
+<li> In-tree Third Party CI Solution (asselin):
+<ul><li> Gerrit Topic: <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/status:open+topic:thirdpartyci,n,z" class="wa-ext">https://review.openstack.org/#/q/status:open+topic:thirdpartyci,n,z</a></li>
+<li> Spec for In-tree Third Party CI Solutions proposed:
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/139745/" class="wa-ext">https://review.openstack.org/#/c/139745/</a></li></ul></li>
+<li> Patch to refactor system-config puppet scripts to allow 3rd party ci to create a log-server 'identical' to -infra's
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/138913/" class="wa-ext">https://review.openstack.org/#/c/138913/</a></li>
+<li> Replaces my own copy-paste version (and hopefully many other people's!): <a rel="noopener noreferrer" href="https://github.com/rasselin/os-ext-testing/blob/master/puppet/modules/logging/manifests/master.pp" class="wa-ext">https://github.com/rasselin/os-ext-testing/blob/master/puppet/modules/logging/manifests/master.pp</a></li></ul></li></ul></li></ul></li>
+<li> CI system issues</li>
+<li> Open Discussion</li></ul>
+<h3><span id="12.2F1.2F14" class="mw-headline">12/1/14</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items</li>
+<li> Announcements</li>
+<li> OpenStack Program items
+<ul><li> CI documentation WG (krtaylor) - <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-documentation" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-documentation</a></li>
+<li> Spec for Third Party CI Dashboard - <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170" class="wa-ext">https://review.openstack.org/#/c/135170</a></li>
+<li> Third-party self service account creation - <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/137240" class="wa-ext">https://review.openstack.org/#/c/137240</a></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Third-Party CI Service
+<ul><li> Patches for splitting out puppet modules
+<ul><li>  <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:module-split,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:module-split,n,z</a></li>
+<li> <a rel="noopener noreferrer" href="https://storyboard.openstack.org/#!/story/302" class="wa-ext">https://storyboard.openstack.org/#!/story/302</a></li></ul></li>
+<li> Third Party System: (none this week)</li></ul></li>
+<li> CI system issues</li>
+<li> Open Discussion</li></ul>
+<h3><span id="11.2F24.2F14" class="mw-headline">11/24/14</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items</li>
+<li> Announcements</li>
+<li> OpenStack Program items
+<ul><li> CI documentation WG (krtaylor)
+<ul><li><a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-ci-documentation" class="wa-ext">https://etherpad.openstack.org/p/third-party-ci-documentation</a></li></ul></li>
+<li> CI Monitoring (krtaylor)
+<ul><li> group forming from discussions at summit</li>
+<li> Discuss spec for Third Party CI Dashboard - <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/135170" class="wa-ext">https://review.openstack.org/#/c/135170</a></li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Third-Party CI Service
+<ul><li> Patches for splitting out puppet modules
+<ul><li>  <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:module-split,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:module-split,n,z</a></li>
+<li> <a rel="noopener noreferrer" href="https://storyboard.openstack.org/#!/story/302" class="wa-ext">https://storyboard.openstack.org/#!/story/302</a></li></ul></li>
+<li> Third Party System: (none this week)</li></ul></li>
+<li> CI system issues</li>
+<li> Open Discussion</li></ul>
+<h3><span id="11.2F17.2F14" class="mw-headline">11/17/14</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items</li>
+<li> Announcements</li>
+<li> OpenStack Program items
+<ul><li> Summit session (krtaylor)
+<ul><li><a rel="noopener noreferrer" href="http://kilodesignsummit.sched.org/event/9902dac01525691e60ac94bf236569c6#" class="wa-ext">http://kilodesignsummit.sched.org/event/9902dac01525691e60ac94bf236569c6#</a></li>
+<li><a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/kilo-third-party-items" class="wa-ext">https://etherpad.openstack.org/p/kilo-third-party-items</a></li></ul></li>
+<li> CI documentation WG (krtaylor)
+<ul><li> Should this be a part of the Infra manual effort? <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/kilo-infra-manual" class="wa-ext">https://etherpad.openstack.org/p/kilo-infra-manual</a></li></ul></li>
+<li> CI Monitoring (krtaylor)
+<ul><li> group forming from various discussions at summit</li>
+<li> Steve Weston's planning etherpad <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/Third-Party-CI-Dashboard-InitialPlanning" class="wa-ext">https://etherpad.openstack.org/p/Third-Party-CI-Dashboard-InitialPlanning</a></li>
+<li> Discuss infra spec for Third Party CI Dashboard (link posted soon)</li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Third-Party CI Service
+<ul><li> Patches for splitting out puppet modules
+<ul><li>  <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:module-split,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:module-split,n,z</a></li>
+<li> <a rel="noopener noreferrer" href="https://storyboard.openstack.org/#!/story/302" class="wa-ext">https://storyboard.openstack.org/#!/story/302</a></li>
+<li> <a rel="noopener noreferrer" href="http://specs.openstack.org/openstack-infra/infra-specs/specs/puppet-modules.html" class="wa-ext">http://specs.openstack.org/openstack-infra/infra-specs/specs/puppet-modules.html</a></li></ul></li></ul></li>
+<li> CI system issues</li>
+<li> Open Discussion</li></ul>
+<h3><span id="11.2F10.2F14" class="mw-headline">11/10/14</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items</li>
+<li> Announcements</li>
+<li> OpenStack Program items
+<ul><li> Summit session (krtaylor)
+<ul><li><a rel="noopener noreferrer" href="http://kilodesignsummit.sched.org/event/9902dac01525691e60ac94bf236569c6#" class="wa-ext">http://kilodesignsummit.sched.org/event/9902dac01525691e60ac94bf236569c6#</a></li>
+<li><a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/kilo-third-party-items" class="wa-ext">https://etherpad.openstack.org/p/kilo-third-party-items</a></li></ul></li>
+<li> CI documentation WG (krtaylor)
+<ul><li> Should this be a part of the Infra manual effort? <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/kilo-infra-manual" class="wa-ext">https://etherpad.openstack.org/p/kilo-infra-manual</a></li></ul></li>
+<li> CI Monitoring (krtaylor)
+<ul><li> group forming from various discussions at summit</li>
+<li> Steve Weston's planning etherpad <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/Third-Party-CI-Dashboard-InitialPlanning" class="wa-ext">https://etherpad.openstack.org/p/Third-Party-CI-Dashboard-InitialPlanning</a></li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Third-Party CI Service
+<ul><li> Patches for splitting out puppet modules
+<ul><li>  <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:module-split,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:module-split,n,z</a></li>
+<li> <a rel="noopener noreferrer" href="https://storyboard.openstack.org/#!/story/302" class="wa-ext">https://storyboard.openstack.org/#!/story/302</a></li>
+<li> <a rel="noopener noreferrer" href="http://specs.openstack.org/openstack-infra/infra-specs/specs/puppet-modules.html" class="wa-ext">http://specs.openstack.org/openstack-infra/infra-specs/specs/puppet-modules.html</a></li></ul></li></ul></li>
+<li> CI system issues</li>
+<li> Open Discussion</li></ul>
+<h3><span id="11.2F3.2F14_meeting_cancelled_because_of_Summit" class="mw-headline">11/3/14 meeting cancelled because of Summit</span></h3>
+<h3><span id="10.2F27.2F14" class="mw-headline">10/27/14</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items</li>
+<li> Announcements</li>
+<li> OpenStack Program items
+<ul><li> Preparing for Summit - session schedule (krtaylor)
+<ul><li><a rel="noopener noreferrer" href="http://kilodesignsummit.sched.org/event/9902dac01525691e60ac94bf236569c6#" class="wa-ext">http://kilodesignsummit.sched.org/event/9902dac01525691e60ac94bf236569c6#</a></li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Third-Party CI Service
+<ul><li> Patches for splitting out puppet modules
+<ul><li>  <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/topic:module-split,n,z" class="wa-ext">https://review.openstack.org/#/q/topic:module-split,n,z</a></li>
+<li> <a rel="noopener noreferrer" href="https://storyboard.openstack.org/#!/story/302" class="wa-ext">https://storyboard.openstack.org/#!/story/302</a></li>
+<li> <a rel="noopener noreferrer" href="http://specs.openstack.org/openstack-infra/infra-specs/specs/puppet-modules.html" class="wa-ext">http://specs.openstack.org/openstack-infra/infra-specs/specs/puppet-modules.html</a></li></ul></li>
+<li> Remove pypi mirror from static.openstack.org
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/119466/" class="wa-ext">https://review.openstack.org/#/c/119466/</a></li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="10.2F20.2F14" class="mw-headline">10/20/14</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items</li>
+<li> Announcements</li>
+<li> OpenStack Program items
+<ul><li> Preparing for Summit - session schedule (krtaylor)
+<ul><li><a rel="noopener noreferrer" href="http://kilodesignsummit.sched.org/event/9902dac01525691e60ac94bf236569c6#" class="wa-ext">http://kilodesignsummit.sched.org/event/9902dac01525691e60ac94bf236569c6#</a></li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Third-Party CI Service</li>
+<li> Open Discussion</li></ul>
+<h3><span id="10.2F13.2F14" class="mw-headline">10/13/14</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items</li>
+<li> Announcements</li>
+<li> OpenStack Program items
+<ul><li> Preparing for Summit (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/kilo-third-party-items" class="wa-ext">https://etherpad.openstack.org/p/kilo-third-party-items</a></li>
+<li><a rel="noopener noreferrer" href="http://kilodesignsummit.sched.org/event/9902dac01525691e60ac94bf236569c6#" class="wa-ext">http://kilodesignsummit.sched.org/event/9902dac01525691e60ac94bf236569c6#</a></li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Third-Party CI Service</li>
+<li> Open Discussion</li></ul>
+<h3><span id="10.2F06.2F14" class="mw-headline">10/06/14</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items
+<ul><li> ACTION: krtaylor to refine third-party design summit session ideas in <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/kilo-third-party-items" class="wa-ext">https://etherpad.openstack.org/p/kilo-third-party-items</a></li></ul></li>
+<li> Announcements</li>
+<li> OpenStack Program items
+<ul><li> Impacts of Project-Config and upcoming system-config (anteaya)
+<ul><li> <a rel="noopener noreferrer" href="https://github.com/openstack-infra/project-config" class="wa-ext">https://github.com/openstack-infra/project-config</a></li></ul></li>
+<li> Preparing for Summit (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/kilo-third-party-items" class="wa-ext">https://etherpad.openstack.org/p/kilo-third-party-items</a></li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Third-Party CI Service</li>
+<li> Open Discussion</li></ul>
+<h3><span id="09.2F29.2F14" class="mw-headline">09/29/14</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items</li>
+<li> Announcements</li>
+<li> OpenStack Program items
+<ul><li> Preparing for Summit (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/kilo-third-party-items" class="wa-ext">https://etherpad.openstack.org/p/kilo-third-party-items</a></li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Gerrit Account</li>
+<li> Open Discussion</li></ul>
+<h3><span id="09.2F22.2F14" class="mw-headline">09/22/14</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items</li>
+<li> Announcements
+<ul><li> Infra would support work on this feature (anteaya)
+<ul><li> <a rel="noopener noreferrer" href="https://bugs.launchpad.net/zuul/+bug/1370105" class="wa-ext">https://bugs.launchpad.net/zuul/+bug/1370105</a></li></ul></li>
+<li> Would like 3rd party ci folks to review this devstack-gate change (asselin)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/122896" class="wa-ext">https://review.openstack.org/122896</a></li></ul></li></ul></li>
+<li> OpenStack Program items
+<ul><li> Preparing for Summit (anteaya)
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/kilo-third-party-items" class="wa-ext">https://etherpad.openstack.org/p/kilo-third-party-items</a></li></ul></li>
+<li> Reach agreement on recheck syntax for third-party systems
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/118623/" class="wa-ext">https://review.openstack.org/#/c/118623/</a></li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Gerrit Account</li>
+<li> Open Discussion</li></ul>
+<h3><span id="09.2F15.2F14" class="mw-headline">09/15/14</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items
+<ul><li> Reminder - <a rel="noopener noreferrer" href="http://lists.openstack.org/cgi-bin/mailman/listinfo" class="wa-ext">http://lists.openstack.org/cgi-bin/mailman/listinfo</a></li></ul></li>
+<li> Announcements
+<ul><li> third party items etherpad for cross project discussion at summit is now up (anteaya)
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/kilo-third-party-items" class="wa-ext">https://etherpad.openstack.org/p/kilo-third-party-items</a></li></ul></li></ul></li>
+<li> OpenStack Program items
+<ul><li> third party team to review 2 open doc changes: <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/status:open+project:openstack-infra/config+branch:master+topic:third-party,n,z" class="wa-ext">https://review.openstack.org/#/q/status:open+project:openstack-infra/config+branch:master+topic:third-party,n,z</a></li>
+<li> re-open discussion on recheck syntax
+<ul><li>no third-party specific system rechecks, a recommendation if supported (current proposal), or requirement for third-party?</li>
+<li>want to bring up in the infra meeting this week</li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Gerrit Account</li>
+<li> Open Discussion</li></ul>
+<h3><span id="9.2F8.2F2014" class="mw-headline">9/8/2014</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items
+<ul><li> third party team to review <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/99990/" class="wa-ext">https://review.openstack.org/#/c/99990/</a></li></ul></li>
+<li> Announcements
+<ul><li> <a rel="noopener noreferrer" href="http://lists.openstack.org/cgi-bin/mailman/listinfo" class="wa-ext">http://lists.openstack.org/cgi-bin/mailman/listinfo</a></li></ul></li>
+<li> OpenStack Program items</li>
+<li> Deadlines &amp; Deprecations
+<ul><li> Cinder</li>
+<li> Neutron</li>
+<li> Nova</li>
+<li> Anyone Else</li></ul></li>
+<li> Highlighting a Program or Gerrit Account
+<ul><li> CI validation process (emagana)</li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="9.2F1.2F2014" class="mw-headline">9/1/2014</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items</li>
+<li> Announcements
+<ul><li> <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-dev/2014-August/042917.html" class="wa-ext">http://lists.openstack.org/pipermail/openstack-dev/2014-August/042917.html</a></li></ul></li>
+<li> OpenStack Program items</li>
+<li> Deadlines &amp; Deprecations
+<ul><li> Cinder</li>
+<li> Neutron</li>
+<li> Nova</li>
+<li> Anyone Else</li></ul></li>
+<li> Highlighting a Program or Gerrit Account</li>
+<li> Open Discussion</li></ul>
+<h3><span id="8.2F25.2F2014" class="mw-headline">8/25/2014</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items</li>
+<li> Announcements
+<ul><li> Use the ThirdPartySystems wiki page to notify changes in status
+<ul><li> <a href="../../../pages/ThirdPartySystems.html">https://wiki.openstack.org/wiki/ThirdPartySystems</a></li></ul></li>
+<li> We have two new mailing lists, please subscribe (anteaya)
+<ul><li> <a rel="noopener noreferrer" href="http://lists.openstack.org/cgi-bin/mailman/listinfo/third-party-request" class="wa-ext">http://lists.openstack.org/cgi-bin/mailman/listinfo/third-party-request</a></li>
+<li> <a rel="noopener noreferrer" href="http://lists.openstack.org/cgi-bin/mailman/listinfo/third-party-announce" class="wa-ext">http://lists.openstack.org/cgi-bin/mailman/listinfo/third-party-announce</a></li></ul></li></ul></li>
+<li> OpenStack Program items
+<ul><li> Update from Cinder Mid-Cycle Meet-up (jungleboyj)</li></ul></li>
+<li> Deadlines &amp; Deprecations
+<ul><li> Cinder</li>
+<li> Neutron</li>
+<li> Nova</li>
+<li> Anyone Else</li></ul></li>
+<li> Highlighting a Program or Gerrit Account
+<ul><li> How to vote when blocked by un-merged fixes or HW-enabling commits (dane_leblanc)</li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="8.2F18.2F2014" class="mw-headline">8/18/2014</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items</li>
+<li> Announcements
+<ul><li> Avoid comment generator scripts (anteaya)
+<ul><li> <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-dev/2014-August/042880.html" class="wa-ext">http://lists.openstack.org/pipermail/openstack-dev/2014-August/042880.html</a></li></ul></li></ul></li>
+<li> Helping out on the mailing list
+<ul><li> <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-dev/2014-August/043392.html" class="wa-ext">http://lists.openstack.org/pipermail/openstack-dev/2014-August/043392.html</a></li></ul></li>
+<li> OpenStack Program items
+<ul><li> Review Nova requirements progress and timeline <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/HypervisorSupportMatrix/Requirements" class="wa-wb">https://wiki.openstack.org/wiki/HypervisorSupportMatrix/Requirements</a> (jaypipes)</li></ul></li>
+<li> Deadlines &amp; Deprecations
+<ul><li> Cinder:
+<ul><li> DuncanT is sending another note to driver owners who have not indicated ThirdParty CI Testing progress this week (8/18).</li>
+<li> Next week a note will go the the mailing list.</li>
+<li> Drivers will start being removed if no response received.</li></ul></li></ul></li>
+<li> Highlighting a Program or Gerrit Account
+<ul><li> Communicating CI status changes and updates, posting to the -dev ml becomes seen as spam, options?</li></ul></li>
+<li> Open Discussion
+<ul><li> Update from Cinder Mid-Cycle Meet-up (jungleboyj)</li></ul></li></ul>
+<h3><span id="8.2F11.2F2014" class="mw-headline">8/11/2014</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items
+<ul><li> terminology proposal for test completion criteria, success, fail, pass, etc (sweston) <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/109800/" class="wa-ext">https://review.openstack.org/#/c/109800/</a></li>
+<li> attend Infra meeting and propose /config location for template configuration files (asselin and krtaylor)</li>
+<li> New Nova requirements specifics, from mid-cycle meetup <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/HypervisorSupportMatrix/Requirements" class="wa-wb">https://wiki.openstack.org/wiki/HypervisorSupportMatrix/Requirements</a> see if Nova rep can come talk about (krtaylor)</li></ul></li>
+<li> Announcements
+<ul><li> Difference between program and project (anteaya)
+<ul><li> a program is the top level group, a program has projects, a project is a repository reference: <a rel="noopener noreferrer" href="http://git.openstack.org/cgit/openstack/governance/tree/reference/programs.yaml" class="wa-ext">http://git.openstack.org/cgit/openstack/governance/tree/reference/programs.yaml</a></li></ul></li>
+<li> Sometime this week third party ci accounts will all be evaluated to ensure " CI" is on the end of the name (anteaya)
+<ul><li> so this patch works: <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/95743/" class="wa-ext">https://review.openstack.org/#/c/95743/</a></li></ul></li></ul></li>
+<li> OpenStack Program items
+<ul><li> patches up for third_party.rst <a rel="noopener noreferrer" href="http://ci.openstack.org/third_party.html" class="wa-ext">http://ci.openstack.org/third_party.html</a> (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/status:open+project:openstack-infra/config+branch:master+topic:third-party,n,z" class="wa-ext">https://review.openstack.org/#/q/status:open+project:openstack-infra/config+branch:master+topic:third-party,n,z</a></li>
+<li> Related (joa): Patch to infra/manuals that should land in ci.openstack.org/third_party.html <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/110651/" class="wa-ext">https://review.openstack.org/#/c/110651/</a></li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Gerrit Account</li>
+<li> Open Discussion</li></ul>
+<h3><span id="8.2F4.2F2014" class="mw-headline">8/4/2014</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items
+<ul><li> terminology proposal for test completion criteria, success, fail, pass, etc (sweston) <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/109800/" class="wa-ext">https://review.openstack.org/#/c/109800/</a></li>
+<li> attend Infra meeting and propose /config location for template configuration files (asselin and krtaylor)</li>
+<li> also infra meeting bring up recheck syntax clarification, comments (krtaylor)</li></ul></li>
+<li> Announcements</li>
+<li> OpenStack Program items
+<ul><li> New Nova requirements specifics, from mid-cycle meetup <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/HypervisorSupportMatrix/Requirements" class="wa-wb">https://wiki.openstack.org/wiki/HypervisorSupportMatrix/Requirements</a></li>
+<li> patches up for third_party.rst <a rel="noopener noreferrer" href="http://ci.openstack.org/third_party.html" class="wa-ext">http://ci.openstack.org/third_party.html</a> (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/status:open+project:openstack-infra/config+branch:master+topic:third-party,n,z" class="wa-ext">https://review.openstack.org/#/q/status:open+project:openstack-infra/config+branch:master+topic:third-party,n,z</a></li>
+<li> Related (joa): Patch to infra/manuals that should land in ci.openstack.org/third_party.html <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/110651/" class="wa-ext">https://review.openstack.org/#/c/110651/</a></li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Gerrit Account</li>
+<li> Open Discussion</li></ul>
+<h3><span id="7.2F28.2F2014" class="mw-headline">7/28/2014</span></h3>
+<ul><li>Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items
+<ul><li> terminology proposal for test completion criteria, success, fail, pass, etc (sweston &amp; krtaylor)</li></ul></li>
+<li> Announcements</li>
+<li> OpenStack Program items
+<ul><li> Ease Third-party CI setup for newcomers, both in guides to help and documentation to explain how CI infra currently works (joa)
+<ul><li> See more details and some ideas at: <a rel="noopener noreferrer" href="http://paste.openstack.org/show/86125/" class="wa-ext">http://paste.openstack.org/show/86125/</a></li></ul></li>
+<li> patches up for third_party.rst <a rel="noopener noreferrer" href="http://ci.openstack.org/third_party.html" class="wa-ext">http://ci.openstack.org/third_party.html</a> (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/status:open+project:openstack-infra/config+branch:master+topic:third-party,n,z" class="wa-ext">https://review.openstack.org/#/q/status:open+project:openstack-infra/config+branch:master+topic:third-party,n,z</a></li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Gerrit Account</li>
+<li> Open Discussion</li></ul>
+<h3><span id="7.2F21.2F2014" class="mw-headline">7/21/2014</span></h3>
+<ul><li> Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items
+<ul><li> terminology proposal for test completion criteria, success, fail, pass, etc (sweston &amp; krtaylor)</li></ul></li>
+<li> Announcements</li>
+<li> OpenStack Program items
+<ul><li> Highlights of Infra mid-cycle meetup (anteaya)</li>
+<li> Ease Third-party CI setup for newcomers, both in guides to help and documentation to explain how CI infra currently works (joa)
+<ul><li> See more details and some ideas at: <a rel="noopener noreferrer" href="http://paste.openstack.org/show/86125/" class="wa-ext">http://paste.openstack.org/show/86125/</a></li></ul></li>
+<li> patches up for third_party.rst <a rel="noopener noreferrer" href="http://ci.openstack.org/third_party.html" class="wa-ext">http://ci.openstack.org/third_party.html</a> (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/status:open+project:openstack-infra/config+branch:master+topic:third-party,n,z" class="wa-ext">https://review.openstack.org/#/q/status:open+project:openstack-infra/config+branch:master+topic:third-party,n,z</a></li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Gerrit Account
+<ul><li> Cinder CI timeline and status discussion (jungleboyj)</li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="7.2F14.2F2014" class="mw-headline">7/14/2014</span></h3>
+<ul><li> Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items
+<ul><li> verify communication of cinder and neutron time lines (krtaylor &amp; sweston)</li>
+<li> propose terminology for test completion criteria, success, fail, pass, etc (sweston)</li></ul></li>
+<li> Announcements</li>
+<li> OpenStack Program items
+<ul><li> Ease Third-party CI setup for newcomers, both in guides to help and documentation to explain how CI infra currently works (joa, take the sujbect for yourself if you feel like it)
+<ul><li> See more details and some ideas at: <a rel="noopener noreferrer" href="http://paste.openstack.org/show/86125/" class="wa-ext">http://paste.openstack.org/show/86125/</a></li></ul></li>
+<li> patches up for third_party.rst <a rel="noopener noreferrer" href="http://ci.openstack.org/third_party.html" class="wa-ext">http://ci.openstack.org/third_party.html</a> (krtaylor)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/status:open+project:openstack-infra/config+branch:master+topic:third-party,n,z" class="wa-ext">https://review.openstack.org/#/q/status:open+project:openstack-infra/config+branch:master+topic:third-party,n,z</a></li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Gerrit Account
+<ul><li> Neutron CI timeline and status discussion (mestery)</li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="7.2F7.2F2014" class="mw-headline">7/7/2014</span></h3>
+<ul><li> Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/LogServerGeneralRecommendations" class="wa-ext">https://etherpad.openstack.org/p/LogServerGeneralRecommendations</a></li>
+<li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/ThirdPartyTimeLimits" class="wa-ext">https://etherpad.openstack.org/p/ThirdPartyTimeLimits</a></li></ul></li>
+<li> Announcements</li>
+<li> OpenStack Program items
+<ul><li> patches up for third_party.rst <a rel="noopener noreferrer" href="http://ci.openstack.org/third_party.html" class="wa-ext">http://ci.openstack.org/third_party.html</a> (anteaya)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/status:open+project:openstack-infra/config+branch:master+topic:third-party,n,z" class="wa-ext">https://review.openstack.org/#/q/status:open+project:openstack-infra/config+branch:master+topic:third-party,n,z</a></li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Gerrit Account
+<ul><li> Integrating the openATTIC CI system (s0nea and svedrin)</li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="6.2F30.2F2014" class="mw-headline">6/30/2014</span></h3>
+<ul><li> Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/LogServerGeneralRecommendations" class="wa-ext">https://etherpad.openstack.org/p/LogServerGeneralRecommendations</a></li>
+<li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/ThirdPartyTimeLimits" class="wa-ext">https://etherpad.openstack.org/p/ThirdPartyTimeLimits</a></li></ul></li>
+<li> Announcements</li>
+<li> OpenStack Program items
+<ul><li> patches up for third_party.rst <a rel="noopener noreferrer" href="http://ci.openstack.org/third_party.html" class="wa-ext">http://ci.openstack.org/third_party.html</a> (anteaya)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/q/status:open+project:openstack-infra/config+branch:master+topic:third-party,n,z" class="wa-ext">https://review.openstack.org/#/q/status:open+project:openstack-infra/config+branch:master+topic:third-party,n,z</a></li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Gerrit Account</li>
+<li> Discussion from Luke Gorrie around "Simple CI setup" (mestery and lukego)
+<ul><li> <span>https://wiki.openstack.org/wiki/Meetings/ThirdParty</span></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="6.2F23.2F2014" class="mw-headline">6/23/2014</span></h3>
+<ul><li> Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items
+<ul><li> ilyashakhat__ to rename driverlog ci tested? to ci exists</li></ul></li>
+<li> Announcements</li>
+<li> OpenStack Program items
+<ul><li> patches up for third_party.rst <a rel="noopener noreferrer" href="http://ci.openstack.org/third_party.html" class="wa-ext">http://ci.openstack.org/third_party.html</a> (anteaya)
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/101013/" class="wa-ext">https://review.openstack.org/#/c/101013/</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/101227/" class="wa-ext">https://review.openstack.org/#/c/101227/</a></li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Gerrit Account</li>
+<li> Open Discussion</li></ul>
+<h3><span id="6.2F16.2F2014" class="mw-headline">6/16/2014</span></h3>
+<ul><li> Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items
+<ul><li> none</li></ul></li>
+<li> Announcements</li>
+<li> OpenStack Program items
+<ul><li> Review of Neutron 3rd party driver/plugin requirements wiki page (mestery):
+<ul><li> <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/NeutronPlugins" class="wa-wb">https://wiki.openstack.org/wiki/NeutronPlugins</a></li></ul></li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Gerrit Account
+<ul><li> How DriverLog can help tracking 3rd party CIs status</li>
+<li>Discussion on Improving CI performance and Multi Node setup (trinaths)
+<ul><li>How to decrease the running time of each build?</li>
+<li>How to bring up multi node setup?</li></ul></li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="6.2F9.2F2014" class="mw-headline">6/9/2014</span></h3>
+<ul><li> Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items</li>
+<li> Announcements
+<ul><li> Documentation: <a rel="noopener noreferrer" href="http://ci.openstack.org/third_party.html" class="wa-ext">http://ci.openstack.org/third_party.html</a></li>
+<li> How To Ask Questions The Smart Way: <a rel="noopener noreferrer" href="http://www.catb.org/esr/faqs/smart-questions.html" class="wa-ext">http://www.catb.org/esr/faqs/smart-questions.html</a></li>
+<li> anteaya continues to address the items brought forward during the Juno summit: <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/juno-infra-improving-3rd-party-testing" class="wa-ext">https://etherpad.openstack.org/p/juno-infra-improving-3rd-party-testing</a> one item is standardized naming of automated gerrit accounts: <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/automated-gerrit-account-naming-format" class="wa-ext">https://etherpad.openstack.org/p/automated-gerrit-account-naming-format</a></li></ul></li>
+<li> OpenStack Program items</li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Gerrit Account</li>
+<li> Open Discussion</li></ul>
+<h3><span id="6.2F2.2F2014" class="mw-headline">6/2/2014</span></h3>
+<ul><li> Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items
+<ul><li> Anita (anteaya) to polish the Purposes/Goals section from the etherpad
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/polished-third-party-goals" class="wa-ext">https://etherpad.openstack.org/p/polished-third-party-goals</a></li></ul></li></ul></li>
+<li> Announcements
+<ul><li> <a rel="noopener noreferrer" href="http://www.mail-archive.com/openstack-dev@lists.openstack.org/msg25513.html" class="wa-ext">http://www.mail-archive.com/openstack-dev@lists.openstack.org/msg25513.html</a> Mid-Cycle Meet-up Darmstadt</li>
+<li> Documentation: <a rel="noopener noreferrer" href="http://ci.openstack.org/third_party.html" class="wa-ext">http://ci.openstack.org/third_party.html</a></li>
+<li> How To Ask Questions The Smart Way: <a rel="noopener noreferrer" href="http://www.catb.org/esr/faqs/smart-questions.html" class="wa-ext">http://www.catb.org/esr/faqs/smart-questions.html</a></li></ul></li>
+<li> OpenStack Program items
+<ul><li> What are the requirements for test environments for non-CI use? When patches are proposed that require 3rd party extension functionality to exercise, validating the patch on systems configured with the 3rd party software/hardware. This is a growing concern for Horizon. (david-lyle)</li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Gerrit Account
+<ul><li> thstack-ci and freescale-ci</li></ul></li>
+<li> Open Discussion</li></ul>
+<h3><span id="5.2F26.2F2014" class="mw-headline">5/26/2014</span></h3>
+<ul><li> Welcome &amp; Reminder of OpenStack Mission
+<ul><li> The OpenStack Open Source Cloud Mission:  to produce the ubiquitous Open Source Cloud Computing platform that  will meet the needs of public and private clouds regardless of size, by  being simple to implement and massively scalable.</li></ul></li>
+<li> Review of previous week's open action items (4-5 minutes)
+<ul><li> Anita (anteaya) has to get better at using the #action tag</li>
+<li> Anita (anteaya) to polish the Purposes/Goals section from the etherpad
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/polished-third-party-goals" class="wa-ext">https://etherpad.openstack.org/p/polished-third-party-goals</a></li></ul></li></ul></li>
+<li> Announcements
+<ul><li> Documentation: <a rel="noopener noreferrer" href="http://ci.openstack.org/third_party.html" class="wa-ext">http://ci.openstack.org/third_party.html</a></li></ul></li>
+<li> OpenStack Program items
+<ul><li> What are the requirements for test environments for non-CI use? When patches are proposed that require 3rd party extension functionality to exercise, validating the patch on systems configured with the 3rd party software/hardware. This is a growing concern for Horizon. (david-lyle)</li></ul></li>
+<li> Deadlines &amp; Deprecations</li>
+<li> Highlighting a Program or Gerrit Account</li>
+<li> Open Discussion</li></ul>
+<h3><span id="5.2F19.2F2014" class="mw-headline">5/19/2014</span></h3>
+<ul><li> Welcome and discussion of format and goals (anteaya)
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/third-party-meeting-format" class="wa-ext">https://etherpad.openstack.org/p/third-party-meeting-format</a></li></ul></li>
+<li> Recognition of OpenStack Programs affected by Third Party testing
+<ul><li> Infra (anteaya)</li>
+<li> Ironic (devananda)</li>
+<li> other programs please identify and represent</li></ul></li>
+<li> Recognition of what process we currently have for Third Party testing
+<ul><li> documentation (anteaya)
+<ul><li> <a rel="noopener noreferrer" href="http://ci.openstack.org/third_party.html" class="wa-ext">http://ci.openstack.org/third_party.html</a></li></ul></li>
+<li> Ironic
+<ul><li> <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Ironic/Testing#Third_party_CI" class="wa-wb">https://wiki.openstack.org/wiki/Ironic/Testing#Third_party_CI</a></li></ul></li>
+<li> requirements from summit design session
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/juno-infra-improving-3rd-party-testing" class="wa-ext">https://etherpad.openstack.org/p/juno-infra-improving-3rd-party-testing</a></li></ul></li></ul></li>
+<li> Hearing from Third Party testing CI
+<ul><li> VMware wiki status page: <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/NovaVMware/Minesweeper/Status" class="wa-wb">https://wiki.openstack.org/wiki/NovaVMware/Minesweeper/Status</a></li></ul></li>
+<li> Open Discussion</li></ul>
+
+
+
+
+</div><div id="page-secondary-actions"></div>			</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

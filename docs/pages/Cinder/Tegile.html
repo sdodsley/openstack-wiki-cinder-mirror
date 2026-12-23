@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Cinder/Tegile - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / <a href="../Cinder.html">Cinder</a></div>
+<h1 class="wa-title">Cinder/Tegile</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2019-07-20 to 2025-08-25<span class="wa-sep">|</span><a href="https://web.archive.org/web/20190720161002/https://wiki.openstack.org/wiki/Cinder/Tegile" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Cinder/Tegile<span class="wa-sep">|</span>Wiki revision 100467</div>
+<article class="wa-content"><h3><span id="Tegile_Cinder_Driver_Information" class="mw-headline">Tegile Cinder Driver Information</span></h3>
+<p>The Cinder driver for Tegile IntelliFlash Array is part of Mitaka release. The driver supports iSCSI and FC protocols.
+</p><p>The Tegile driver introduces 2 addition configuration options:
+</p>
+<dl><dd> </dd>
+<dt>tegile_default_pool</dt>
+<dd> Default pool to create and manage volumes, if none is passed on the Tegile driver by Cinder Scheduler.</dd>
+<dt>tegile_default_project </dt>
+<dd> Default project where newly created volumes are going to be placed. Projects provide a mechanism to groups LUNs and shares in Tegile IntelliFlash arrays.</dd></dl>
+<p>Example in <i>/etc/cinder/cinder.conf</i>:
+</p>
+<div><pre><span>[default]</span>
+<span>enabled_backends</span><span>=</span><span>tegileISCSI</span>
+<span>default_volume_type</span><span>=</span><span>tegileISCSI</span>
+
+<span>[tegileISCSI]</span>        
+<span>volume_backend_name</span> <span>=</span> <span>tegileISCSI</span>
+<span>volume_driver</span> <span>=</span> <span>cinder.volume.drivers.tegile.TegileISCSIDriver</span>
+<span>san_ip</span> <span>=</span> <span>10.68.130.130</span>
+<span>san_login</span> <span>=</span> <span>user</span>
+<span>san_password</span> <span>=</span> <span>password</span>
+<span>tegile_default_pool</span> <span>=</span> <span>tegilepool</span>
+<span>tegile_default_project</span> <span>=</span> <span>tegileciiscsi</span>
+<span>use_multipath_for_image_xfer</span> <span>=</span> <span>True</span>
+<span>enforce_multipath_for_image_xfer</span> <span>=</span> <span>true</span>
+</pre></div>
+
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

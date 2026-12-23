@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="client-nojs">
+<head>
+<meta charset="UTF-8" /><title>CinderSupportMatrix - OpenStack</title>
+<meta name="generator" content="MediaWiki 1.22wmf22" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)" />
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd" />
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/" />
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom" />
+<link rel="stylesheet" href="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=ext.rtlcite%7Cext.uls.nojs%7Cmediawiki.legacy.commonPrint%2Cshared&amp;only=styles&amp;skin=strapping&amp;*" />
+<link rel="stylesheet" href="/w/skins/strapping/bootstrap/css/bootstrap.css?303" media="screen" />
+<link rel="stylesheet" href="/w/skins/strapping/bootstrap/awesome/css/font-awesome.css?303" media="screen" />
+<link rel="stylesheet" href="/w/skins/strapping/screen.css?303" media="screen" />
+<link rel="stylesheet" href="/w/skins/strapping/theme.css?303" media="screen" /><meta name="ResourceLoaderDynamicStyles" content="" />
+<link rel="stylesheet" href="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=site&amp;only=styles&amp;skin=strapping&amp;*" />
+<style>a:lang(ar),a:lang(ckb),a:lang(kk-arab),a:lang(mzn),a:lang(ps),a:lang(ur){text-decoration:none}
+/* cache key: openstack_wiki:resourceloader:filter:minify-css:7:a19090dd50c563cd2df3adbf5c3bbfe6 */</style>
+
+<script src="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=strapping&amp;*"></script>
+<script>if(window.mw){
+mw.config.set({"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"CinderSupportMatrix","wgTitle":"CinderSupportMatrix","wgCurRevisionId":37159,"wgRevisionId":37159,"wgArticleId":1238,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":[],"wgBreakFrames":false,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"CinderSupportMatrix","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"hidesig":true,"templateEditor":false,"templates":false,"preview":false,"previewDialog":false,"publish":false,"toc":false},"wgULSAcceptLanguageList":[],"wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}"});
+}</script><script>if(window.mw){
+mw.loader.implement("user.options",function(){mw.user.options.set({"ccmeonemails":0,"cols":80,"date":"default","diffonly":0,"disablemail":0,"disablesuggest":0,"editfont":"default","editondblclick":0,"editsection":1,"editsectiononrightclick":0,"enotifminoredits":0,"enotifrevealaddr":0,"enotifusertalkpages":1,"enotifwatchlistpages":0,"extendwatchlist":0,"fancysig":0,"forceeditsummary":0,"gender":"unknown","hideminor":0,"hidepatrolled":0,"imagesize":2,"justify":0,"math":1,"minordefault":0,"newpageshidepatrolled":0,"nocache":0,"noconvertlink":0,"norollbackdiff":0,"numberheadings":0,"previewonfirst":0,"previewontop":1,"rcdays":7,"rclimit":50,"rememberpassword":0,"rows":25,"searchlimit":20,"showhiddencats":0,"shownumberswatching":1,"showtoc":1,"showtoolbar":1,"skin":"strapping","stubthreshold":0,"thumbsize":2,"underline":2,"uselivepreview":0,"usenewrc":0,"vector-simplesearch":1,"watchcreations":0,"watchdefault":0,"watchdeletion":0,"watchlistdays":3,"watchlisthideanons":0,"watchlisthidebots":
+0,"watchlisthideliu":0,"watchlisthideminor":0,"watchlisthideown":0,"watchlisthidepatrolled":0,"watchmoves":0,"wllimit":250,"useeditwarning":1,"prefershttps":1,"openid-hide":0,"openid-update-on-login-nickname":false,"openid-update-on-login-email":false,"openid-update-on-login-fullname":false,"openid-update-on-login-language":false,"openid-update-on-login-timezone":false,"usebetatoolbar":1,"usebetatoolbar-cgd":1,"translate":0,"translate-editlangs":"default","translate-jsedit":1,"translate-recent-groups":"","echo-notify-show-link":true,"echo-show-alert":true,"echo-email-frequency":0,"echo-email-format":"plain-text","echo-subscriptions-email-system":true,"echo-subscriptions-web-system":true,"echo-subscriptions-email-other":false,"echo-subscriptions-web-other":true,"echo-subscriptions-email-edit-user-talk":false,"echo-subscriptions-web-edit-user-talk":true,"echo-subscriptions-email-reverted":false,"echo-subscriptions-web-reverted":true,"echo-subscriptions-email-article-linked":false,
+"echo-subscriptions-web-article-linked":false,"echo-subscriptions-email-mention":false,"echo-subscriptions-web-mention":true,"uls-preferences":"","language":"en","variant-gan":"gan","variant-iu":"iu","variant-kk":"kk","variant-ku":"ku","variant-shi":"shi","variant-sr":"sr","variant-tg":"tg","variant-uz":"uz","variant-zh":"zh","searchNs0":true,"searchNs1":false,"searchNs2":false,"searchNs3":false,"searchNs4":false,"searchNs5":false,"searchNs6":false,"searchNs7":false,"searchNs8":false,"searchNs9":false,"searchNs10":false,"searchNs11":false,"searchNs12":false,"searchNs13":false,"searchNs14":false,"searchNs15":false,"searchNs110":false,"searchNs111":false,"searchNs828":false,"searchNs829":false,"searchNs1198":false,"searchNs1199":false,"variant":"en"});},{},{});mw.loader.implement("user.tokens",function(){mw.user.tokens.set({"editToken":"+\\","patrolToken":false,"watchToken":false});},{},{});
+/* cache key: openstack_wiki:resourceloader:filter:minify-js:7:144629f15673708a5a37a6d7cc0f82dd */
+}</script>
+<script>if(window.mw){
+mw.loader.load(["mediawiki.page.startup","mediawiki.legacy.wikibits","mediawiki.legacy.ajax","ext.uls.init","ext.uls.interface"]);
+}</script>
+		<style type='text/css'>
+		li#pt-openidlogin {
+		  background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+		  padding-left: 20px;
+		  text-transform: none;
+		}
+		</style>
+<!--[if lt IE 7]><style type="text/css">body{behavior:url("/w/skins/strapping/csshover.min.htc")}</style><![endif]--><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+<body class="mediawiki ltr sitedir-ltr ns-0 ns-subject page-CinderSupportMatrix skin-strapping action-view">
+
+<div id="userbar" class="navbar navbar-static">
+  <div class="navbar-inner">
+    <div style="width: auto;" class="container">
+
+      <div class="pull-left">
+                          <ul class="nav logo-container" role="navigation"><li id="p-logo"><a href="/wiki/Main_Page"  title="Visit the main page"><img src="https://wiki.openstack.org/w/images/thumb/c/c4/OpenStack_Logo_-_notext.png/30px-OpenStack_Logo_-_notext.png" alt="OpenStack"></a><li></ul>
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+            <li class="dropdown" id="p-namespaces" class="vectorMenu">
+                            <a data-toggle="dropdown" class="dropdown-toggle brand" role="menu">Page <b class="caret"></b></a>
+                                                                                                      <ul aria-labelledby="Namespaces" role="menu" class="dropdown-menu" >
+
+                <li id="ca-nstab-main" class="selected"><a href="/wiki/CinderSupportMatrix"  title="View the content page [c]" accesskey="c" tabindex="-1">Page</a></li><li id="ca-talk" class="new"><a href="/w/index.php?title=Talk:CinderSupportMatrix&amp;action=edit&amp;redlink=1"  title="Discussion about the content page [t]" accesskey="t" tabindex="-1">Discussion</a></li><li id="ca-viewsource"><a href="/w/index.php?title=CinderSupportMatrix&amp;action=edit"  title="This page is protected.&#10;You can view its source [e]" accesskey="e" tabindex="-1">View source</a></li><li id="ca-history" class="collapsible"><a href="/w/index.php?title=CinderSupportMatrix&amp;action=history"  title="Past revisions of this page [h]" accesskey="h" tabindex="-1">History</a></li></ul></li></ul>
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+          <li class="dropdown" id="p-Print/export" class="vectorMenu">
+          <a data-toggle="dropdown" class="dropdown-toggle" role="menu">Print/export <b class="caret"></b></a>
+          <ul aria-labelledby="Print/export" role="menu" class="dropdown-menu" >
+                <li class=""><a id="coll-create_a_book" href="/w/index.php?title=Special:Book&amp;bookcmd=book_creator&amp;referer=CinderSupportMatrix">Create a book</a></li>
+                <li class=""><a id="coll-download-as-rl" href="/w/index.php?title=Special:Book&amp;bookcmd=render_article&amp;arttitle=CinderSupportMatrix&amp;oldid=37159&amp;writer=rl">Download as PDF</a></li>
+                <li class=""><a id="t-print" href="/w/index.php?title=CinderSupportMatrix&amp;printable=yes" title="Printable version of this page [p]" accesskey="p">Printable version</a></li>         </li>
+         </ul></ul>
+<!-- /Print/export -->
+
+<!-- 0 -->
+
+          <ul class="nav" role="navigation">
+
+            <li class="dropdown" id="p-toolbox" class="vectorMenu">
+
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">Toolbox <b class="caret"></b></a>
+
+              <ul aria-labelledby="Toolbox" role="menu" class="dropdown-menu" >
+
+                <li id="t-info"><a href="/w/index.php?title=CinderSupportMatrix&amp;action=info">Page information</a></li><li id="t-permalink"><a href="/w/index.php?title=CinderSupportMatrix&amp;oldid=37159" title="Permanent link to this revision of the page">Permanent link</a></li><li class="divider"></li><li id="t-specialpages"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q">Special pages</a></li><li id="t-recentchangeslinked"><a href="/wiki/Special:RecentChangesLinked/CinderSupportMatrix" title="Recent changes in pages linked from this page [k]" accesskey="k">Related changes</a></li><li class="divider"></li><li id="t-whatlinkshere"><a href="/wiki/Special:WhatLinksHere/CinderSupportMatrix" title="A list of all wiki pages that link here [j]" accesskey="j">What links here</a></li>              </ul>
+
+            </li>
+
+          </ul>
+          
+<!-- /0 -->
+      </div>
+
+      <div class="pull-right">
+        
+<!-- 0 -->
+            <form class="navbar-search" action="/w/index.php" id="searchform">
+              <input id="searchInput" class="search-query" type="search" accesskey="f" title="Special:Search" placeholder="Search" name="search" value="">
+              <input type="submit" name="fulltext" value="Search" title="Search the pages for this text" id="mw-searchButton" class="searchButton btn hidden" />            </form>
+
+          
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav pull-right" role="navigation">
+            <li class="dropdown" id="p-notifications" class="vectorMenu">
+                        </li>
+                        <li class="dropdown" id="p-createaccount" class="vectorMenu">
+                          </li>
+            <li class="dropdown" id="p-login" class="vectorMenu">
+                        </li>
+            <li class="dropdown" id="p-openidlogin" class="vectorMenu">
+            <li id="pt-openidlogin"><a href="/w/index.php?title=Special:OpenIDLogin&amp;returnto=CinderSupportMatrix">Log in / create account with OpenID</a></li>            </li>
+                                    <li class="dropdown" id="p-personaltools" class="vectorMenu">
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">
+                <i class="icon-user"></i>
+                 <b class="caret"></b></a>
+              <ul aria-labelledby="Personal tools" role="menu" class="dropdown-menu" >
+              <li id="pt-uls" class="active"><a href="#" class="uls-trigger">English</a></li>              </ul>
+            </li>
+                      </ul>
+          
+<!-- /0 -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <div id="mw-page-base" class="noprint"></div>
+    <div id="mw-head-base" class="noprint"></div>
+
+    <!-- Header -->
+    <div id="page-header" class="container signed-out">
+      <section class="span12">
+
+      
+      <ul class="navigation nav nav-pills pull-right searchform-disabled">
+
+      
+<!-- 0 -->
+
+                <li class=""><a href="http://www.openstack.org" id="n-Home" rel="nofollow">Home</a></li>
+                <li class=""><a href="http://www.openstack.org/software" id="n-Software" rel="nofollow">Software</a></li>
+                <li class=""><a href="http://www.openstack.org/user-stories" id="n-User-Stories" rel="nofollow">User Stories</a></li>
+                <li class=""><a href="http://www.openstack.org/community" id="n-Community" rel="nofollow">Community</a></li>
+                <li class=""><a href="http://www.openstack.org/profile" id="n-Profile" rel="nofollow">Profile</a></li>
+                <li class=""><a href="http://www.openstack.org/blog" id="n-Blog" rel="nofollow">Blog</a></li>
+                <li class=""><a href="http://wiki.openstack.org" id="n-Wiki" rel="nofollow">Wiki</a></li>
+                <li class=""><a href="http://docs.openstack.org" id="n-Documentation" rel="nofollow">Documentation</a></li>
+<!-- /coll-print_export -->
+
+      </ul>
+
+    </section>
+    </div>
+
+    
+    
+    <!-- content -->
+    <section id="content" class="mw-body container 0">
+      <div id="top"></div>
+      <div id="mw-js-message" style="display:none;"></div>
+            <!-- bodyContent -->
+      <div id="bodyContent">
+                        <!-- jumpto -->
+        <div id="jump-to-nav" class="mw-jump">
+          Jump to: <a href="#mw-head">navigation</a>,
+          <a href="#p-search">search</a>
+        </div>
+        <!-- /jumpto -->
+        
+        <!-- innerbodycontent -->
+                  <div id="innerbodycontent" class="row nolayout"><div class="offset1 span10">
+            <h1 id="firstHeading" class="firstHeading page-header">
+              <span dir="auto">CinderSupportMatrix</span>
+            </h1>
+            <!-- subtitle -->
+            <div id="contentSub" ></div>
+            <!-- /subtitle -->
+                        <div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr"><p><i> Please be aware that the accuracy / completeness of the following (and given the basic characteristics of a wiki) is generally evolving and given its state of flux should be considered in draft state.  Please refer to respective vendor's documentation for a more authoritative indication of support.</i>
+</p>
+<h2><span class="mw-headline" id="OpenStack_Block_Storage_.28aka_Cinder.29_Drivers">OpenStack Block Storage (aka Cinder) Drivers</span></h2>
+<p><b>Note(s):</b>
+</p>
+<ul><li> OpenStack releases are commonly referred to by their <a href="/wiki/ReleaseNaming" title="ReleaseNaming" class="mw-redirect">development codename</a>. Each successive release increments alphabetically (B follows A... and so on).
+</li><li> The below matrix indicates whether or not a particular feature is supported, and additionally the first release of OpenStack that it is supported in.
+</li><li> Indication of a particular capability in Folsom or later connotes Cinder support.  Essex or prior refers to support for Cinder's predecessor, nova-volume.
+</li><li> Columns are ordered strictly in alphabetical order and do not specify precedence.
+</li></ul>
+<p><br />
+<small>
+</p>
+<table class="wikitable sortable" style="text-align: center;">
+
+<tr>
+<th> Driver </th>
+<th> Create Volume </th>
+<th> Delete Volume </th>
+<th> Attach Volume </th>
+<th> Detach Volume </th>
+<th> Extend Volume </th>
+<th> Create Snapshot </th>
+<th> Delete Snapshot </th>
+<th> List Snapshots </th>
+<th> Create Volume from Snapshot </th>
+<th> Create Volume from Image </th>
+<th> Create Volume from Volume (Clone) </th>
+<th> Create Image from Volume </th>
+<th> Volume Migration (host assisted) </th>
+<th> Volume Migration (storage assisted) </th>
+<th> Supported Protocols
+</th></tr>
+<tr>
+<td> Coraid </td>
+<td>  </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  AoE (Grizzly)
+</td></tr>
+<tr>
+<td> Dell EqualLogic </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  </td>
+<td>  iSCSI (Havana)
+</td></tr>
+<tr>
+<td> EMC VMAX/VNX </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  </td>
+<td>  iSCSI (Grizzly)
+</td></tr>
+<tr>
+<td> GlusterFS </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  </td>
+<td>  GlusterFS (Grizzly)
+</td></tr>
+<tr>
+<td> HDS (HUS) </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  </td>
+<td>  iSCSI (Havana)
+</td></tr>
+<tr>
+<td> HP 3PAR (StoreServ) </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly (iSCSI) Havana(FC) </td>
+<td>  Grizzly </td>
+<td>  Grizzly (iSCSI) Havana(FC) </td>
+<td>  Havana </td>
+<td>  </td>
+<td> iSCSI (Grizzly), FC (Grizzly)
+</td></tr>
+<tr>
+<td> HP Lefthand (StoreVirtual) </td>
+<td>  Diablo </td>
+<td>  Diablo </td>
+<td>  Diablo </td>
+<td>  Diablo </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Grizzly </td>
+<td>  </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  </td>
+<td>  iSCSI (Diablo)
+</td></tr>
+<tr>
+<td> Huawei T/Dorado </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  </td>
+<td> iSCSI (Grizzly), FC (Havana)
+</td></tr>
+<tr>
+<td> Huawei HVS </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  </td>
+<td> iSCSI (Havana), FC (Havana)
+</td></tr>
+<tr>
+<td> IBM GPFS </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  </td>
+<td>  GPFS NSD
+</td></tr>
+<tr>
+<td> IBM Storwize family/SVC </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Havana </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Havana </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td> iSCSI (Folsom), FC (Grizzly)
+</td></tr>
+<tr>
+<td> IBM XIV </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td> Havana </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  </td>
+<td> iSCSI (Folsom), FC (Grizzly)
+</td></tr>
+<tr>
+<td> LVM (Reference) </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td> Havana </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  </td>
+<td>  iSCSI (Folsom)
+</td></tr>
+<tr>
+<td> NetApp </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Havana </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  </td>
+<td> iSCSI (Folsom), NFS (Folsom)
+</td></tr>
+<tr>
+<td> Nexenta </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Havana </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  </td>
+<td> iSCSI (Essex), NFS (Havana)
+</td></tr>
+<tr>
+<td> NFS (Reference) </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  Folsom </td>
+<td>  </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  </td>
+<td>  NFS (Folsom)
+</td></tr>
+<tr>
+<td> RBD (Ceph) </td>
+<td>  Cactus </td>
+<td>  Cactus </td>
+<td>  Cactus </td>
+<td>  Cactus </td>
+<td>  Havana </td>
+<td>  Diablo </td>
+<td>  Diablo </td>
+<td>  Diablo </td>
+<td>  Folsom </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  Grizzly </td>
+<td>  </td>
+<td>  </td>
+<td>  RBD (Cactus)
+</td></tr>
+<tr>
+<td> Scality </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  Grizzly </td>
+<td>  </td>
+<td>  </td>
+<td>  Scality (Grizzly)
+</td></tr>
+<tr>
+<td> SolidFire </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Havana </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  </td>
+<td>  iSCSI (Folsom)
+</td></tr>
+<tr>
+<td> VMware </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  </td>
+<td>  </td>
+<td> iSCSI (Havana), FC (Havana), NFS (Havana), Shared SAS (Havana)
+</td></tr>
+<tr>
+<td> Windows Server 2012 </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  </td>
+<td>  </td>
+<td>  Havana </td>
+<td>  </td>
+<td>  iSCSI (Grizzly)
+</td></tr>
+<tr>
+<td> Zadara Storage </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  </td>
+<td> iSCSI (Folsom), NFS (Havana)
+</td></tr>
+<tr>
+<td> Solaris (ZFS) </td>
+<td>  Diablo </td>
+<td>  Diablo </td>
+<td>  Diablo </td>
+<td>  Diablo </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  iSCSI (Diablo)
+</td></tr></table>
+<p></small>
+</p>
+<!-- 
+NewPP limit report
+CPU time usage: 0.040 seconds
+Real time usage: 0.042 seconds
+Preprocessor visited node count: 3/1000000
+Preprocessor generated node count: 8/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+-->
+
+<!-- Saved in parser cache with key openstack_wiki:pcache:idhash:1238-0!*!0!*!*!*!* and timestamp 20131204065805
+ -->
+</div>          </div></div>
+                <!-- /innerbodycontent -->
+
+                <!-- printfooter -->
+        <div class="printfooter">
+        Retrieved from "<a href="https://wiki.openstack.org/w/index.php?title=CinderSupportMatrix&amp;oldid=37159">https://wiki.openstack.org/w/index.php?title=CinderSupportMatrix&amp;oldid=37159</a>"        </div>
+        <!-- /printfooter -->
+                        <!-- catlinks -->
+        <div id='catlinks' class='catlinks catlinks-allhidden'></div>        <!-- /catlinks -->
+                        <div class="visualClear"></div>
+        <!-- debughtml -->
+                <!-- /debughtml -->
+      </div>
+      <!-- /bodyContent -->
+    </section>
+    <!-- /content -->
+
+      <!-- footer -->
+
+      
+      <div id="footer" class="footer container">
+        <div class="row">
+    
+            <ul id="footer-places">
+                              <li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy policy</a></li>
+                              <li id="footer-places-about"><a href="/wiki/OpenStack:About" title="OpenStack:About">About OpenStack</a></li>
+                              <li id="footer-places-disclaimer"><a href="/wiki/OpenStack:General_disclaimer" title="OpenStack:General disclaimer">Disclaimers</a></li>
+                              <li id="footer-places-mobileview"><a href="https://wiki.openstack.org/w/index.php?title=CinderSupportMatrix&amp;mobileaction=toggle_view_mobile" class="noprint stopMobileRedirectToggle">Mobile view</a></li>
+                                        </ul>
+                                <ul id="footer-icons" class="noprint">
+                  <li id="footer-copyrightico">
+                    <a href="http://creativecommons.org/licenses/by/3.0/"><img src="/w/skins/common/images/cc-by.png" alt="Attribution 3.0 Unported (CC BY 3.0)" width="88" height="31" /></a>
+                  </li>
+                  <li id="footer-poweredbyico">
+                    <a href="//www.mediawiki.org/"><img src="/w/skins/common/images/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" width="88" height="31" /></a>
+                  </li>
+                </ul>
+                  </div>
+      </div>
+      <!-- /footer -->
+
+
+    <script>/*<![CDATA[*/window.jQuery && jQuery.ready();/*]]>*/</script><script>if(window.mw){
+mw.loader.state({"site":"loading","user":"ready","user.groups":"ready"});
+}</script>
+<script src="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=skins.strapping&amp;only=scripts&amp;skin=strapping&amp;*"></script>
+<script>if(window.mw){
+mw.loader.load(["mediawiki.action.view.postEdit","mediawiki.user","mediawiki.hidpi","mediawiki.page.ready","mediawiki.searchSuggest","ext.cite"],null,true);
+}</script>
+<script src="//bits.wikimedia.org/geoiplookup"></script>
+<script src="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=site&amp;only=scripts&amp;skin=strapping&amp;*"></script>
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+var pageTracker = _gat._getTracker("UA-17511903-1");
+pageTracker._trackPageview();
+</script><!-- Served in 0.339 secs. -->
+  </body>
+</html>

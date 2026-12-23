@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Ironic/ThirdPartyVendorToolsDeveloperDoc - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../../index.html">wiki.openstack.org archive</a>
+<a href="../../../index.html">All pages</a>
+<a href="../../../ci-systems.html">CI systems</a>
+<a href="../../../files.html">Files</a>
+<form action="../../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../../index.html">All pages</a> / Ironic</div>
+<h1 class="wa-title">Ironic/ThirdPartyVendorToolsDeveloperDoc</h1>
+<div class="wa-old">This is an older version of the page. <a href="../../../pages/Ironic/ThirdPartyVendorToolsDeveloperDoc.html">Go to the newest archived version</a>.</div><div class="wa-meta"><b>Archived copy.</b> This content was captured 2015-09-13 to 2020-06-12<span class="wa-sep">|</span><a href="https://web.archive.org/web/20150913015629/https://wiki.openstack.org/wiki/Ironic/ThirdPartyVendorToolsDeveloperDoc" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Ironic/ThirdPartyVendorToolsDeveloperDoc<details><summary>2 archived versions of this page</summary><ol reversed><li><a href="../../../pages/Ironic/ThirdPartyVendorToolsDeveloperDoc.html">2025-08-21 to 2026-08-31 (newest)</a> - revision 179565</li><li><b>2015-09-13 to 2020-06-12</b> - this version</li></ol></details></div>
+<article class="wa-content">			<div></div><h1><span id="Third_party_vendor_tools_developer_documentation" class="mw-headline">Third party vendor tools developer documentation</span></h1><div>
+<p>Third party vendors are encouraged to share the tools/scripts that operators can use with vendor hardware when using Ironic to provision them.  Such tools can be located anywhere (in personal github repositories, stackforge/openstack github repositories, etc), and should be easily consumable to the operators.  Roughly, the step-by-step instruction for sharing a new vendor tool is as follows:
+</p>
+<ol><li> You have an idea for a tool that can help operators using your hardware.</li>
+<li> Check the current vendor tool list [1] to see if similar tools already exist.  If so, talk to the owner of that tool to see if similar work already done can be leveraged OR similar interface can be provided to the operator for your hardware also.  Ironic encourages vendors to share and leverage each other's work.</li>
+<li> If it's not in the current vendor tool list, talk to the Ironic community in #openstack-ironic channel to check the usability of such a tool and get a general consensus that it fits in as a tool related to Ironic.</li>
+<li> Provide an easy mechanism for operators to download and use your tool.  We encourage usage of github repositories - under personal namespace OR stackforge/openstack [2] namespace.</li>
+<li> Add your tool to third party vendor tools list [1] with email address of maintainer of the tool.</li>
+<li> Maintain the tool, by providing defect fixes and enhancements as and when required and encourage other folks using the tool to develop it.</li></ol>
+<p><br>
+<b>NOTE:</b> Ironic community will not be responsible for fixing issues and maintaining vendor tools.  Vendor tool developers are encouraged to use publicly available API or ironicclient to talk to Ironic within the tool.
+</p><p>[1] <a href="../../../pages/Ironic/ThirdPartyVendorToolsList.html">https://wiki.openstack.org/wiki/Ironic/ThirdPartyVendorToolsList</a>
+</p><p>[2] <a rel="noopener noreferrer" href="http://docs.openstack.org/infra/manual/creators.html" class="wa-ext">http://docs.openstack.org/infra/manual/creators.html</a>
+</p>
+
+
+
+</div><div id="page-secondary-actions"></div>			</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

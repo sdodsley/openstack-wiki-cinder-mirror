@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html class="client-nojs" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<title>Trove/volume-data-snapshot-design - OpenStack</title>
+<script>document.documentElement.className = document.documentElement.className.replace( /(^|\s)client-nojs(\s|$)/, "$1client-js$2" );</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"Trove/volume-data-snapshot-design","wgTitle":"Trove/volume-data-snapshot-design","wgCurRevisionId":58501,"wgRevisionId":58501,"wgArticleId":3859,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":[],"wgBreakFrames":false,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"Trove/volume-data-snapshot-design","wgRelevantArticleId":3859,"wgRequestId":"4538fdc4ad1500ab2cfedd15","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"preview":false,"publish":false},"wgULSAcceptLanguageList":[],"wgULSCurrentAutonym":"English","wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}"});mw.loader.state({"site.styles":"ready","noscript":"ready","user.styles":"ready","user.cssprefs":"ready","user":"ready","user.options":"loading","user.tokens":"loading","ext.uls.pt":"ready","mediawiki.legacy.shared":"ready","mediawiki.legacy.commonPrint":"ready","mediawiki.sectionAnchor":"ready","skins.strapping":"loading"});mw.loader.implement("user.options@0j3lz3q",function($,jQuery,require,module){mw.user.options.set({"variant":"en"});});mw.loader.implement("user.tokens@1s7arvx",function ( $, jQuery, require, module ) {
+mw.user.tokens.set({"editToken":"+\\","patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});/*@nomin*/;
+
+});mw.loader.load(["mediawiki.page.startup","ext.uls.interface"]);});</script>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=ext.uls.pt%7Cmediawiki.legacy.commonPrint%2Cshared%7Cmediawiki.sectionAnchor&amp;only=styles&amp;skin=strapping"/>
+<script async="" src="/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=strapping"></script>
+<link rel="stylesheet" href="/w/skins/strapping/bootstrap/css/bootstrap.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/bootstrap/awesome/css/font-awesome.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/screen.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/theme.css?303" media="screen"/>
+<meta name="ResourceLoaderDynamicStyles" content=""/>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=strapping"/>
+<meta name="generator" content="MediaWiki 1.28.2"/>
+<link rel="shortcut icon" href="/favicon.ico"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)"/>
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd"/>
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/"/>
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom"/>
+<style type='text/css'>
+li#pt-openidlogin {
+background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+padding-left: 20px;
+text-transform: none;
+}
+</style>
+<!--[if lt IE 7]><style type="text/css">body{behavior:url("/w/skins/strapping/csshover.min.htc")}</style><![endif]-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-Trove_volume-data-snapshot-design rootpage-Trove skin-strapping action-view">
+<div id="userbar" class="navbar navbar-static">
+  <div class="navbar-inner">
+    <div style="width: auto;" class="container">
+
+      <div class="pull-left">
+                          <ul class="nav logo-container" role="navigation"><li id="p-logo"><a href="/wiki/Main_Page"  title="Visit the main page"><img src="https://wiki.openstack.org/w/images/thumb/c/c4/OpenStack_Logo_-_notext.png/30px-OpenStack_Logo_-_notext.png" alt="OpenStack"></a><li></ul>
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+            <li class="dropdown" id="p-namespaces" class="vectorMenu">
+                            <a data-toggle="dropdown" class="dropdown-toggle brand" role="menu">Page <b class="caret"></b></a>
+                                                                                                      <ul aria-labelledby="Namespaces" role="menu" class="dropdown-menu" >
+
+                <li id="ca-nstab-main" class="selected"><a href="/wiki/Trove/volume-data-snapshot-design"  title="View the content page [c]" accesskey="c" tabindex="-1">Page</a></li><li id="ca-talk" class="new"><a href="/w/index.php?title=Talk:Trove/volume-data-snapshot-design&amp;action=edit&amp;redlink=1"  title="Discussion about the content page [t]" accesskey="t" tabindex="-1">Discussion</a></li><li id="ca-viewsource"><a href="/w/index.php?title=Trove/volume-data-snapshot-design&amp;action=edit"  title="This page is protected.&#10;You can view its source [e]" accesskey="e" tabindex="-1">View source</a></li><li id="ca-history" class="collapsible"><a href="/w/index.php?title=Trove/volume-data-snapshot-design&amp;action=history"  title="Past revisions of this page [h]" accesskey="h" tabindex="-1">History</a></li></ul></li></ul>
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+          <li class="dropdown" id="p-Print/export" class="vectorMenu">
+          <a data-toggle="dropdown" class="dropdown-toggle" role="menu">Print/export <b class="caret"></b></a>
+          <ul aria-labelledby="Print/export" role="menu" class="dropdown-menu" >
+                <li class=""><a id="coll-create_a_book" href="/w/index.php?title=Special:Book&amp;bookcmd=book_creator&amp;referer=Trove%2Fvolume-data-snapshot-design">Create a book</a></li>
+                <li class=""><a id="coll-download-as-rl" href="/w/index.php?title=Special:Book&amp;bookcmd=render_article&amp;arttitle=Trove%2Fvolume-data-snapshot-design&amp;returnto=Trove%2Fvolume-data-snapshot-design&amp;oldid=58501&amp;writer=rl">Download as PDF</a></li>
+                <li class=""><a id="t-print" href="/w/index.php?title=Trove/volume-data-snapshot-design&amp;printable=yes" title="Printable version of this page [p]" accesskey="p">Printable version</a></li>         </li>
+         </ul></ul>
+<!-- /Print/export -->
+
+<!-- 0 -->
+
+          <ul class="nav" role="navigation">
+
+            <li class="dropdown" id="p-toolbox" class="vectorMenu">
+
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">Tools <b class="caret"></b></a>
+
+              <ul aria-labelledby="Tools" role="menu" class="dropdown-menu" >
+
+                <li id="t-info"><a href="/w/index.php?title=Trove/volume-data-snapshot-design&amp;action=info" title="More information about this page">Page information</a></li><li id="t-permalink"><a href="/w/index.php?title=Trove/volume-data-snapshot-design&amp;oldid=58501" title="Permanent link to this revision of the page">Permanent link</a></li><li class="divider"></li><li id="t-specialpages"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q">Special pages</a></li><li id="t-recentchangeslinked"><a href="/wiki/Special:RecentChangesLinked/Trove/volume-data-snapshot-design" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k">Related changes</a></li><li class="divider"></li><li id="t-whatlinkshere"><a href="/wiki/Special:WhatLinksHere/Trove/volume-data-snapshot-design" title="A list of all wiki pages that link here [j]" accesskey="j">What links here</a></li>              </ul>
+
+            </li>
+
+          </ul>
+          
+<!-- /0 -->
+      </div>
+
+      <div class="pull-right">
+        
+<!-- 0 -->
+            <form class="navbar-search" action="/w/index.php" id="searchform">
+              <input id="searchInput" class="search-query" type="search" accesskey="f" title="Special:Search" placeholder="Search" name="search" value="">
+              <input type="submit" name="fulltext" value="Search" title="Search the pages for this text" id="mw-searchButton" class="searchButton btn hidden"/>            </form>
+
+          
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav pull-right" role="navigation">
+            <li class="dropdown" id="p-notifications" class="vectorMenu">
+                        </li>
+                        <li class="dropdown" id="p-createaccount" class="vectorMenu">
+              <li id="pt-createaccount"><a href="/w/index.php?title=Special:CreateAccount&amp;returnto=Trove%2Fvolume-data-snapshot-design" title="You are encouraged to create an account and log in; however, it is not mandatory">Create account</a></li>            </li>
+            <li class="dropdown" id="p-login" class="vectorMenu">
+            <li id="pt-login"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Trove%2Fvolume-data-snapshot-design" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o">Log in</a></li>            </li>
+            <li class="dropdown" id="p-openidlogin" class="vectorMenu">
+            <li id="pt-openidlogin"><a href="/w/index.php?title=Special:OpenIDLogin&amp;returnto=Trove/volume-data-snapshot-design">Log in / create account with OpenID</a></li>            </li>
+                                    <li class="dropdown" id="p-personaltools" class="vectorMenu">
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">
+                <i class="icon-user"></i>
+                 <b class="caret"></b></a>
+              <ul aria-labelledby="Personal tools" role="menu" class="dropdown-menu" >
+              <li id="pt-uls" class="active"><a href="#" class="uls-trigger autonym">English</a></li>              </ul>
+            </li>
+                      </ul>
+          
+<!-- /0 -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <div id="mw-page-base" class="noprint"></div>
+    <div id="mw-head-base" class="noprint"></div>
+
+    <!-- Header -->
+    <div id="page-header" class="container signed-out">
+      <section class="span12">
+
+      
+      <ul class="navigation nav nav-pills pull-right searchform-disabled">
+
+      
+<!-- 0 -->
+
+                <li class=""><a href="http://www.openstack.org" id="n-Home" rel="nofollow">Home</a></li>
+                <li class=""><a href="http://www.openstack.org/software" id="n-Software" rel="nofollow">Software</a></li>
+                <li class=""><a href="http://www.openstack.org/user-stories" id="n-User-Stories" rel="nofollow">User Stories</a></li>
+                <li class=""><a href="http://www.openstack.org/community" id="n-Community" rel="nofollow">Community</a></li>
+                <li class=""><a href="http://www.openstack.org/profile" id="n-Profile" rel="nofollow">Profile</a></li>
+                <li class=""><a href="http://www.openstack.org/blog" id="n-Blog" rel="nofollow">Blog</a></li>
+                <li class=""><a href="http://wiki.openstack.org" id="n-Wiki" rel="nofollow">Wiki</a></li>
+                <li class=""><a href="http://docs.openstack.org" id="n-Documentation" rel="nofollow">Documentation</a></li>
+<!-- /coll-print_export -->
+
+      </ul>
+
+    </section>
+    </div>
+
+    
+    
+    <!-- content -->
+    <section id="content" class="mw-body container 0">
+      <div id="top"></div>
+      <div id="mw-js-message" style="display:none;"></div>
+            <!-- bodyContent -->
+      <div id="bodyContent">
+                        <!-- jumpto -->
+        <div id="jump-to-nav" class="mw-jump">
+          Jump to: <a href="#mw-head">navigation</a>,
+          <a href="#p-search">search</a>
+        </div>
+        <!-- /jumpto -->
+        
+        <!-- innerbodycontent -->
+                  <div id="innerbodycontent" class="row nolayout"><div class="offset1 span10">
+            <h1 id="firstHeading" class="firstHeading page-header">
+              <span dir="auto">Trove/volume-data-snapshot-design</span>
+            </h1>
+            <!-- subtitle -->
+            <div id="contentSub" ><span class="subpages">&lt; <a href="/wiki/Trove" title="Trove">Trove</a></span></div>
+            <!-- /subtitle -->
+                        <div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Data_volume_snapshot"><span class="tocnumber">1</span> <span class="toctext">Data volume snapshot</span></a>
+<ul>
+<li class="toclevel-2 tocsection-2"><a href="#Description"><span class="tocnumber">1.1</span> <span class="toctext">Description</span></a>
+<ul>
+<li class="toclevel-3 tocsection-3"><a href="#Volumes_Snapshots"><span class="tocnumber">1.1.1</span> <span class="toctext">Volumes Snapshots</span></a></li>
+<li class="toclevel-3 tocsection-4"><a href="#Volumes"><span class="tocnumber">1.1.2</span> <span class="toctext">Volumes</span></a></li>
+<li class="toclevel-3 tocsection-5"><a href="#Snapshots"><span class="tocnumber">1.1.3</span> <span class="toctext">Snapshots</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-6"><a href="#Backup_workflow"><span class="tocnumber">1.2</span> <span class="toctext">Backup workflow</span></a></li>
+<li class="toclevel-2 tocsection-7"><a href="#Restore_workflow"><span class="tocnumber">1.3</span> <span class="toctext">Restore workflow</span></a></li>
+<li class="toclevel-2 tocsection-8"><a href="#Recovery_process"><span class="tocnumber">1.4</span> <span class="toctext">Recovery process</span></a></li>
+<li class="toclevel-2 tocsection-9"><a href="#Justification.2FBenefits"><span class="tocnumber">1.5</span> <span class="toctext">Justification/Benefits</span></a>
+<ul>
+<li class="toclevel-3 tocsection-10"><a href="#Justification"><span class="tocnumber">1.5.1</span> <span class="toctext">Justification</span></a></li>
+<li class="toclevel-3 tocsection-11"><a href="#Benefits"><span class="tocnumber">1.5.2</span> <span class="toctext">Benefits</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-12"><a href="#Impacts"><span class="tocnumber">1.6</span> <span class="toctext">Impacts</span></a>
+<ul>
+<li class="toclevel-3 tocsection-13"><a href="#Configuration"><span class="tocnumber">1.6.1</span> <span class="toctext">Configuration</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-14"><a href="#Database"><span class="tocnumber">1.7</span> <span class="toctext">Database</span></a></li>
+<li class="toclevel-2 tocsection-15"><a href="#Public_API"><span class="tocnumber">1.8</span> <span class="toctext">Public API</span></a></li>
+<li class="toclevel-2 tocsection-16"><a href="#Internal_API"><span class="tocnumber">1.9</span> <span class="toctext">Internal API</span></a>
+<ul>
+<li class="toclevel-3 tocsection-17"><a href="#From_trove-api_to_trove-taskamanger"><span class="tocnumber">1.9.1</span> <span class="toctext">From trove-api to trove-taskamanger</span></a></li>
+<li class="toclevel-3 tocsection-18"><a href="#From_trove-taskamanger_to_trove-guestagent"><span class="tocnumber">1.9.2</span> <span class="toctext">From trove-taskamanger to trove-guestagent</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-19"><a href="#Guest_Agent"><span class="tocnumber">1.10</span> <span class="toctext">Guest Agent</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h2><span class="mw-headline" id="Data_volume_snapshot">Data volume snapshot</span></h2>
+<h3><span class="mw-headline" id="Description">Description</span></h3>
+<dl><dd>This feature is being proposed as the addition backup/restore strategy</dd></dl>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) Can you please clarify this? You mention that it will be an "addition", but nowhere do you mention how a user will be able to specify through the API how to actually take a database backup through a volume snapshot. Or is it meant as an "alternative" rather than an "addition"?
+</p>
+<h4><span class="mw-headline" id="Volumes_Snapshots">Volumes Snapshots</span></h4>
+<dl><dd>This introduction provides a high level overview of the two basic resources offered by the OpenStack Block Storage service. The first is Volumes and the second is Snapshots which are derived from Volumes.</dd></dl>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) The BP / spec is supposed to contain relevant information about requirements for the spec, and what changes are proposed to meet the requirements. If you feel that the intended audience might need more background about Volumes, or Snapshots you can link to the Cinder wiki / docs (eg. <a rel="nofollow" class="external free" href="https://wiki.openstack.org/wiki/Cinder">https://wiki.openstack.org/wiki/Cinder</a>), rather than try and cover all background details in the spec, since it distracts from the purpose of the spec.
+</p>
+<h4><span class="mw-headline" id="Volumes">Volumes</span></h4>
+<dl><dd>Volumes are allocated block storage resources that can be attached to instances as secondary storage or they can be used as the root store to boot instances. Volumes are persistent R/W Block Storage devices most commonly attached to the Compute node via iSCSI.</dd></dl>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) See note above
+</p>
+<h4><span class="mw-headline" id="Snapshots">Snapshots</span></h4>
+<dl><dd>A Snapshot in OpenStack Block Storage is a read-only point in time copy of a Volume. The Snapshot can be created from a Volume that is currently in use (via the use of '--force True') or in an available state. The Snapshot can then be used to create a new volume via create from snapshot.</dd></dl>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) See note above
+</p>
+<hr />
+<h3><span class="mw-headline" id="Backup_workflow">Backup workflow</span></h3>
+<dl><dd>The actual flow will be:</dd></dl>
+<ol><li> ask if instance if it has the volume</li></ol>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) Who is asking whom, and based on what? Can we get some details here? 
+</p>
+<ol><li> prepare database for storage snapshot</li></ol>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) Once again which components are "preparing" the database? What needs to be done to "prepare" the database? Does the FS need to be quiesced? What API calls need to be made?
+</p>
+<ol><li> snapshot</li></ol>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) Can a consistent snapshot be guaranteed based on the prepare steps above? Does it depend on the API calls made previously? Do all cinder drivers support and API call to quiesce the FS?  
+</p>
+<ol><li> return database in to the normal state</li></ol>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) What does this entail? Is this even a task or a no-op?
+</p>
+<h3><span class="mw-headline" id="Restore_workflow">Restore workflow</span></h3>
+<ol><li> create a new volume from the given snapshot</li></ol>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>)Again, what API calls are involved here?
+</p>
+<ol><li> swap the volume</li></ol>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) Swap with what? How does the swap occur? Does the instance come up fully (i.e. prepare call is finished), and then the swap occurs? Or does it happen as part of prepare? If it's the former, what if the user writes data before the swap occurs? If it's the latter, how do you handle failures in prepare?
+</p>
+<ol><li> update backend record</li></ol>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) Are we proposing to extend the backend record? What new updates need to be made, and to what fields? How do we deal with incremental backups?
+</p>
+<ol><li> delete initial volume</li></ol>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) Seems extra work to create it just to delete it. Why can't we just boot an instance and attach the restored volume instead?
+</p>
+<h3><span class="mw-headline" id="Recovery_process">Recovery process</span></h3>
+<dl><dd>So, lets say, cinder failed to create the snapshot, for the Trove it's like - no problem, lets mark it as FAILED and thats all.</dd></dl>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) I'm unsure what this section is addressing. Are you trying to detail out areas where failures may occur which we have to handle? If so, I definitely see at least a few cases:
+</p>
+<ul><li> Unable to connect to cinder - (this probably already exists and can be reused)</li>
+<li> Able to connect to cinder, but unable to snapshot and instance</li>
+<li> Unable to quiesce FS so consistent snapshots are not possible</li>
+<li> Able to snapshot, but restore volume from snapshot fails</li>
+<li> Restore succeed, but we're unable to "swap-out" volumes.</li></ul>
+<p>This is just a quick list and there are probably other error cases that I'm missing - so this needs to be given some more thought.
+</p>
+<h3><span class="mw-headline" id="Justification.2FBenefits">Justification/Benefits</span></h3>
+<h4><span class="mw-headline" id="Justification">Justification</span></h4>
+<dl><dd>Data could be backued in two ways:</dd></dl>
+<ol><li> Standart backup strategies (innobackupex, nodetoolsnapshot) + Swift container (already implemented).</li>
+<li> Snapshot of the attached block storage (not implemented).</li></ol>
+<dl><dd>Basically, its the another way of backupin' data through standard OpenStack capabilities.</dd></dl>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) Well if it's _just_ another way of doing it, why do it at all? We already have a perfectly good way of doing it today, so what's the benefit in adding something else like this if it is just more code to write / maintain?
+</p>
+<hr />
+<h4><span class="mw-headline" id="Benefits">Benefits</span></h4>
+<dl><dd>Generic way to backup the data. This feature is not the datastore-type/version specific. Makes Swift storage optional.</dd></dl>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) These are all good points for the justification. You should expand on these.
+</p>
+<h3><span class="mw-headline" id="Impacts">Impacts</span></h3>
+<p>Changes the behavior to the backups made by Trove, it impacts at already implemented backuping process through native database tools (mysqldump, nodetool, etc.) and the Swift as storage container service. Changes are backward compatible.
+</p><p><br />
+<a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) How are changes backwards compatible? What if I was using innobackupex for backups so far, and now I want to switch to using Volumes? What happens to my existing backups? How can I restore from these? You haven't touched upon any of these scenarios.
+</p>
+<hr />
+<h4><span class="mw-headline" id="Configuration">Configuration</span></h4>
+<dl><dd>Configuration parameters are guest specific.</dd></dl>
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) What do you mean by "guest specific"? Are they meant to be different on different guest agents? Please clarify 
+</p>
+<table class="wikitable">
+
+<tr>
+<th> Name </th>
+<th> Type </th>
+<th> Default </th>
+<th> Available variants
+</th></tr>
+<tr>
+<td> backup_agent </td>
+<td> String </td>
+<td> trove.guestagent.backup.backupagent.SwiftAgent </td>
+<td> trove.guestagent.backup.backupagent.CinderAgent
+</td></tr>
+<tr>
+<td> storage_strategy </td>
+<td> String </td>
+<td>Swift </td>
+<td> Cinder
+</td></tr>
+</table>
+<hr />
+<p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) What if I have existing backups using Swift Storage Strategy, and then you switch to Cinder? How do we handle that?
+</p>
+<h3><span class="mw-headline" id="Database">Database</span></h3>
+<p>No changes
+</p><p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) How will we be able to distinguish a swift backup from a cinder backup if there are no DB changes to the backup?
+</p>
+<hr />
+<h3><span class="mw-headline" id="Public_API">Public API</span></h3>
+<p>No changes
+</p><p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) How does one specify which backup to take if there are no API changes?
+</p>
+<h3><span class="mw-headline" id="Internal_API">Internal API</span></h3>
+<hr />
+<h4><span class="mw-headline" id="From_trove-api_to_trove-taskamanger">From trove-api to trove-taskamanger</span></h4>
+<p>No changes
+</p>
+<hr />
+<h4><span class="mw-headline" id="From_trove-taskamanger_to_trove-guestagent">From trove-taskamanger to trove-guestagent</span></h4>
+<p>No changes
+</p><p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) How does the trove guest know which backup / storage strategy to pick / use if there are no internal API changes?
+</p>
+<h3><span class="mw-headline" id="Guest_Agent">Guest Agent</span></h3>
+<hr />
+<p>Changes are backward compatible. Changes will be available for all datastores. This method of the backuping is generic for the all datastores types/versions.
+</p><p><a href="/wiki/User:Slicknik" title="User:Slicknik">slicknik</a> (<a href="/w/index.php?title=User_talk:Slicknik&amp;action=edit&amp;redlink=1" class="new" title="User talk:Slicknik (page does not exist)">talk</a>) How are changes backwards compatible? What if I was using innobackupex for backups so far, and now I want to switch to using Volumes? What happens to my existing backups? How can I restore from these? You haven't touched upon any of these scenarios. 
+</p>
+<hr />
+
+<!-- 
+NewPP limit report
+Cached time: 20260830031905
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.032 seconds
+Real time usage: 0.485 seconds
+Preprocessor visited node count: 74/1000000
+Preprocessor generated node count: 80/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+-->
+
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+
+<!-- Saved in parser cache with key openstack_wiki:pcache:idhash:3859-0!*!0!!en!*!* and timestamp 20260830031904 and revision id 58501
+ -->
+</div>          </div></div>
+                <!-- /innerbodycontent -->
+
+                <!-- printfooter -->
+        <div class="printfooter">
+        Retrieved from "<a dir="ltr" href="https://wiki.openstack.org/w/index.php?title=Trove/volume-data-snapshot-design&amp;oldid=58501">https://wiki.openstack.org/w/index.php?title=Trove/volume-data-snapshot-design&amp;oldid=58501</a>"        </div>
+        <!-- /printfooter -->
+                        <!-- catlinks -->
+        <div id="catlinks" class="catlinks catlinks-allhidden" data-mw="interface"></div>        <!-- /catlinks -->
+                        <div class="visualClear"></div>
+        <!-- debughtml -->
+                <!-- /debughtml -->
+      </div>
+      <!-- /bodyContent -->
+    </section>
+    <!-- /content -->
+
+      <!-- footer -->
+
+      
+      <div id="footer" class="footer container">
+        <div class="row">
+    
+            <ul id="footer-places">
+                              <li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy policy</a></li>
+                              <li id="footer-places-about"><a href="/wiki/OpenStack:About" title="OpenStack:About">About OpenStack</a></li>
+                              <li id="footer-places-disclaimer"><a href="/wiki/OpenStack:General_disclaimer" title="OpenStack:General disclaimer">Disclaimers</a></li>
+                                        </ul>
+                                <ul id="footer-icons" class="noprint">
+                  <li id="footer-copyrightico">
+                    <a href="http://creativecommons.org/licenses/by/3.0/"><img src="/w/resources/assets/licenses/cc-by.png" alt="Attribution 3.0 Unported (CC BY 3.0)" width="88" height="31"/></a>
+                  </li>
+                  <li id="footer-poweredbyico">
+                    <a href="//www.mediawiki.org/"><img src="/w/resources/assets/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" srcset="/w/resources/assets/poweredby_mediawiki_132x47.png 1.5x, /w/resources/assets/poweredby_mediawiki_176x62.png 2x" width="88" height="31"/></a>
+                  </li>
+                </ul>
+                  </div>
+      </div>
+      <!-- /footer -->
+
+
+    <script>(window.RLQ=window.RLQ||[]).push(function(){mw.loader.load("/w/load.php?debug=false\u0026lang=en\u0026modules=skins.strapping\u0026only=scripts\u0026skin=strapping");mw.loader.load(["mediawiki.toc","mediawiki.action.view.postEdit","site","mediawiki.user","mediawiki.hidpi","mediawiki.page.ready","mediawiki.searchSuggest","ext.uls.init","ext.uls.geoclient"]);});</script><script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-17511903-5', 'auto');
+  ga('set', 'anonymizeIp', true);
+  ga('send', 'pageview');
+
+</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":1972});});</script>
+  </body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+
+    <link rel="shortcut icon" href="/favicon.ico">
+    <script type="text/javascript">
+
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-17511903-5']);
+      _gaq.push(['_setDomainName', '.openstack.org']);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+
+     </script>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<meta name="robots" content="index,nofollow">
+
+<title>xenapi-sm-volume-driver - Wiki</title>
+<script type="text/javascript" src="/moin_static192/common/js/common.js"></script>
+
+<script type="text/javascript">
+<!--
+var search_hint = "Search";
+//-->
+</script>
+
+
+<link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static192/OpenStack/css/common.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="/moin_static192/OpenStack/css/screen.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="print" href="/moin_static192/OpenStack/css/print.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="projection" href="/moin_static192/OpenStack/css/projection.css">
+
+<!-- css only for MS IE6/IE7 browsers -->
+<!--[if lt IE 8]>
+   <link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static192/OpenStack/css/msie.css">
+<![endif]-->
+
+
+
+
+
+<link rel="Start" href="/StartingPage">
+<link rel="Alternate" title="Wiki Markup" href="/xenapi-sm-volume-driver?action=raw">
+<link rel="Alternate" media="print" title="Print View" href="/xenapi-sm-volume-driver?action=print">
+<link rel="Search" href="/FindPage">
+<link rel="Index" href="/TitleIndex">
+<link rel="Glossary" href="/WordIndex">
+<link rel="Help" href="/HelpOnFormatting">
+</head>
+
+<body  lang="en" dir="ltr">
+
+<div id="header">
+
+<form id="searchform" method="get" action="/xenapi-sm-volume-driver">
+<div>
+<input type="hidden" name="action" value="fullsearch">
+<input type="hidden" name="context" value="180">
+<label for="searchinput">Search:</label>
+<input id="searchinput" type="text" name="value" value="" size="20"
+    onfocus="searchFocus(this)" onblur="searchBlur(this)"
+    onkeyup="searchChange(this)" onchange="searchChange(this)" alt="Search">
+<input id="titlesearch" name="titlesearch" type="submit"
+    value="Titles" alt="Search Titles">
+<input id="fullsearch" name="fullsearch" type="submit"
+    value="Text" alt="Search Full Text">
+</div>
+</form>
+<script type="text/javascript">
+<!--// Initialize search form
+var f = document.getElementById('searchform');
+f.getElementsByTagName('label')[0].style.display = 'none';
+var e = document.getElementById('searchinput');
+searchChange(e);
+searchBlur(e);
+//-->
+</script>
+
+
+<div id="locationline">
+<div id="interwiki"><span><a href="/StartingPage" rel="nofollow">Wiki</a></span></div>
+
+<ul id="pagelocation">
+<li><a class="backlink" href="/xenapi-sm-volume-driver?action=fullsearch&amp;context=180&amp;value=linkto%3A%22xenapi-sm-volume-driver%22" rel="nofollow" title="Click to do a full-text search for this title">xenapi-sm-volume-driver</a></li>
+</ul>
+
+</div>
+
+</div>
+
+<div id="sidebar">
+<div class="sidepanel">
+<h1>Wiki</h1>
+
+<ul id="navibar">
+<li class="wikilink"><a href="/StartingPage">StartingPage</a></li><li class="wikilink"><a href="/RecentChanges">RecentChanges</a></li><li class="wikilink"><a href="/FindPage">FindPage</a></li><li class="wikilink"><a href="/HelpContents">HelpContents</a></li><li class="current"><a href="/xenapi-sm-volume-driver">xenapi-sm-volume-driver</a></li>
+</ul>
+
+</div>
+<div class="sidepanel">
+<h1>Page</h1>
+<ul class="editbar"><li><span class="disabled">Immutable Page</span></li><li class="toggleCommentsButton" style="display:none;"><a href="#" class="nbcomment" onClick="toggleComments();return false;">Comments</a></li><li><a class="nbinfo" href="/xenapi-sm-volume-driver?action=info" rel="nofollow">Info</a></li><li><a class="nbattachments" href="/xenapi-sm-volume-driver?action=AttachFile" rel="nofollow">Attachments</a></li><li>
+<form class="actionsmenu" method="GET" action="/xenapi-sm-volume-driver">
+<div>
+    <label>More Actions:</label>
+    <select name="action"
+        onchange="if ((this.selectedIndex != 0) &&
+                      (this.options[this.selectedIndex].disabled == false)) {
+                this.form.submit();
+            }
+            this.selectedIndex = 0;">
+        <option value="raw">Raw Text</option>
+<option value="print">Print View</option>
+<option value="refresh">Delete Cache</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="SpellCheck">Check Spelling</option>
+<option value="LikePages">Like Pages</option>
+<option value="LocalSiteMap">Local Site Map</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="RenamePage" disabled class="disabled">Rename Page</option>
+<option value="DeletePage" disabled class="disabled">Delete Page</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Subscribe User</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Remove Spam</option>
+<option value="show" disabled class="disabled">Revert to this revision</option>
+<option value="PackagePages">Package Pages</option>
+<option value="SyncPages">Sync Pages</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="Load">Load</option>
+<option value="Save">Save</option>
+<option value="SlideShow">SlideShow</option>
+    </select>
+    <input type="submit" value="Do">
+    
+</div>
+<script type="text/javascript">
+<!--// Init menu
+actionsMenuInit('More Actions:');
+//-->
+</script>
+</form>
+</li></ul>
+
+</div>
+<div class="sidepanel">
+<h1>User</h1>
+<ul id="username"><li><a href="/xenapi-sm-volume-driver?action=login" id="login" rel="nofollow">Login</a></li></ul>
+</div>
+</div>
+
+<div id="page" lang="en" dir="ltr">
+<div dir="ltr" id="content" lang="en"><span class="anchor" id="top"></span>
+<span class="anchor" id="line-1"></span><span class="anchor" id="line-2"></span><ul><li><p class="line891"><strong>Launchpad Entry</strong>: <a class="interwiki" href="https://blueprints.launchpad.net/nova/+spec/xenapi-sm-support" title="NovaSpec">xenapi-sm-support</a> <span class="anchor" id="line-3"></span></li><li><p class="line891"><strong>Created</strong>: 1 February 2011 <span class="anchor" id="line-4"></span></li><li><p class="line891"><strong>Contributors</strong>: Armando Migliaccio <span class="anchor" id="line-5"></span><span class="anchor" id="line-6"></span></li></ul><p class="line867">
+<h2 id="Summary">Summary</h2>
+<span class="anchor" id="line-7"></span><p class="line874">Design and implement a new driver for Nova-Volume, based on XenAPI Storage Manager. This will provide basic storage functionality (like volume creation, and destruction) on a number of different storage back-ends, but it will enable the capability of using more sophisticated storage back-ends for operations like cloning/snapshotting etc. To have an idea of the benefits of using XenAPI SM to provide back-end storage services, the list below shows some of the storage plugins already supported in XenServer/XCP: <span class="anchor" id="line-8"></span><span class="anchor" id="line-9"></span><ul><li>NFS VHD: SR plugin which stores disks as VHD files on a remote NFS filesystem <span class="anchor" id="line-10"></span></li><li>Local VHD on LVM: SR plugin which represents disks as VHD disks on Logical Volumes within a locally-attached Volume Group  <span class="anchor" id="line-11"></span></li><li>HBA LUN-per-VDI driver: SR plugin which represents LUNs as VDIs sourced by hardware HBA adapters, e.g. hardware-based iSCSI or FC support  <span class="anchor" id="line-12"></span></li><li><p class="line891"><a class="nonexistent" href="/NetApp">NetApp</a>: SR driver for mapping of LUNs to VDIs on a NETAPP server, providing use of fast snapshot and clone features on the filer  <span class="anchor" id="line-13"></span></li><li>LVHD over FC:  SR plugin which represents disks as VHDs on Logical Volumes within a Volume Group created on an HBA LUN, e.g. hardware-based iSCSI or FC support  <span class="anchor" id="line-14"></span></li><li>iSCSI: Base ISCSI SR driver, provides a LUN-per-VDI. Does not support creation of VDIs but accesses existing LUNs on a target.  <span class="anchor" id="line-15"></span></li><li>LVHD over iSCSI: SR plugin which represents disks as Logical Volumes within a Volume Group created on an iSCSI LUN  <span class="anchor" id="line-16"></span></li><li><p class="line891"><a class="nonexistent" href="/EqualLogic">EqualLogic</a>: SR driver for mapping of LUNs to VDIs on a EQUALLOGIC array group, providing use of fast snapshot and clone features on the array <span class="anchor" id="line-17"></span><span class="anchor" id="line-18"></span></li></ul><p class="line867">
+<h2 id="Glossary">Glossary</h2>
+<span class="anchor" id="line-19"></span><span class="anchor" id="line-20"></span><ul><li><p class="line891"><a class="nonexistent" href="/XenServer">XenServer</a>: Commercial, supported product from Citrix <span class="anchor" id="line-21"></span></li><li><p class="line862">Xen Cloud Platform (XCP): Open-source equivalent of <a class="nonexistent" href="/XenServer">XenServer</a> (and the development project for the toolstack). Everything said about <a class="nonexistent" href="/XenServer">XenServer</a> below applies equally to XCP <span class="anchor" id="line-22"></span></li><li><p class="line862">XenAPI: The management API exposed by <a class="nonexistent" href="/XenServer">XenServer</a> and XCP <span class="anchor" id="line-23"></span></li><li><p class="line862">xapi: The primary daemon on <a class="nonexistent" href="/XenServer">XenServer</a> and Xen Cloud Platform; the one that exposes the XenAPI  <span class="anchor" id="line-24"></span><span class="anchor" id="line-25"></span></li></ul><p class="line867">
+<h2 id="Release_Note">Release Note</h2>
+<span class="anchor" id="line-26"></span><span class="anchor" id="line-27"></span><p class="line874">No direct impact on user consuming the external HTTP API services. This blueprint enables the use of several storage back-ends by writing a single nova-volume driver, rather than several ones, as many as the specific storage back-ends required to be supported are needed. In due course, leveraging capabilities of specific back-ends, will enable operations like volume snapshotting, cloning, etc. that can be exposed via official API. <span class="anchor" id="line-28"></span><span class="anchor" id="line-29"></span><p class="line867">
+<h2 id="Rationale">Rationale</h2>
+<span class="anchor" id="line-30"></span><span class="anchor" id="line-31"></span><p class="line874">This new driver will sit alongside drivers already developed like AoE, iSCSI and SAN (both running on commodity boxes running Linux). However, the latter is slightly different as it will still run on commodity hardware, but it access remote controllers on SAN hardware by some protocol like SSH, CLI or custom API. This is clearly undesirable because every time there is a need to support new hardware, a new driver must be designed and developed. The adoption of XenAPI SM will enable a number of storage back-end that are abstracted by a common API. Moreover, this becomes premium value to customers of service providers and may become differentiator for enterprise private clouds. <span class="anchor" id="line-32"></span><span class="anchor" id="line-33"></span><p class="line867">
+<h2 id="User_stories">User stories</h2>
+<span class="anchor" id="line-34"></span><span class="anchor" id="line-35"></span><p class="line862">The system administrator of a medium sized company deploys a private cloud based on <a href="/OpenStack">OpenStack</a>. He had previously bought and deployed a <a class="nonexistent" href="/NetApp">NetApp</a> filer to provide back-end storage to employees' virtual machines. He now uses XenAPISM volume driver to provide block storage to VMs created using the <a href="/OpenStack">OpenStack</a> private cloud. <span class="anchor" id="line-36"></span><span class="anchor" id="line-37"></span><p class="line862">A service provider wants to deliver premium storage to its customers. Storage back-ends like <a class="nonexistent" href="/NetApp">NetApp</a> or <a class="nonexistent" href="/EqualLogic">EqualLogic</a> can be easily supported using XenAPISM volume driver. <span class="anchor" id="line-38"></span><span class="anchor" id="line-39"></span><p class="line867">
+<h2 id="Assumptions">Assumptions</h2>
+<span class="anchor" id="line-40"></span><span class="anchor" id="line-41"></span><p class="line874">For the design and implementation of the new Nova-Volume driver, XenAPI for XenServer/XCP is going to be used. <span class="anchor" id="line-42"></span><span class="anchor" id="line-43"></span><p class="line867">
+<h2 id="Design">Design</h2>
+<span class="anchor" id="line-44"></span><span class="anchor" id="line-45"></span><p class="line874">The steps involved in order to support this activity are: <span class="anchor" id="line-46"></span><span class="anchor" id="line-47"></span><ul><li>Define a number of flags that are going to be used to customize the driver <span class="anchor" id="line-48"></span></li><li><p class="line862">Develop a XenAPISMVolumeDriver class that derives from <a class="nonexistent" href="/VolumeDriver">VolumeDriver</a> <span class="anchor" id="line-49"></span><span class="anchor" id="line-50"></span></li></ul><p class="line867">
+<h2 id="Implementation">Implementation</h2>
+<span class="anchor" id="line-51"></span><span class="anchor" id="line-52"></span><span class="anchor" id="line-53"></span><p class="line867">
+<h3 id="UI_Changes">UI Changes</h3>
+<span class="anchor" id="line-54"></span><span class="anchor" id="line-55"></span><p class="line874">There should be no visible changes to the end users, all this work will be behind the API servers.  <span class="anchor" id="line-56"></span><span class="anchor" id="line-57"></span><p class="line867">
+<h3 id="Code_Changes">Code Changes</h3>
+<span class="anchor" id="line-58"></span><span class="anchor" id="line-59"></span><p class="line874">Most of the changes will be on top of the current code, however there is a possibility where some changes to Nova-Volume Manager are required to make it more general and accommodate the use of XenAPI SM. More when the actual implementation starts. <span class="anchor" id="line-60"></span><span class="anchor" id="line-61"></span><p class="line867">
+<h3 id="Migration">Migration</h3>
+<span class="anchor" id="line-62"></span><span class="anchor" id="line-63"></span><p class="line874">This new driver may require changes to the database schema, more to follow once the actual implementation starts. However procedures to migrate DB schema will be provided. <span class="anchor" id="line-64"></span><span class="anchor" id="line-65"></span><p class="line867">
+<h2 id="Test.2BAC8-Demo_Plan">Test/Demo Plan</h2>
+<span class="anchor" id="line-66"></span><span class="anchor" id="line-67"></span><p class="line874">Unit tests will be provided as code is developed.  <span class="anchor" id="line-68"></span><span class="anchor" id="line-69"></span><p class="line867">
+<h2 id="Unresolved_issues">Unresolved issues</h2>
+<span class="anchor" id="line-70"></span><span class="anchor" id="line-71"></span><p class="line874">None at the time of writing <span class="anchor" id="line-72"></span><span class="anchor" id="line-73"></span><p class="line867">
+<h2 id="BoF_agenda_and_discussion">BoF agenda and discussion</h2>
+<span class="anchor" id="line-74"></span><span class="anchor" id="line-75"></span><p class="line874">Related topics: <span class="anchor" id="line-76"></span><span class="anchor" id="line-77"></span><ul><li>Having VM's root devices running on block storage <span class="anchor" id="line-78"></span></li><li>Thin provisioning <span class="anchor" id="line-79"></span></li><li>Fast cloning <span class="anchor" id="line-80"></span></li><li>Advanced volume API (Volume as a Service) <span class="anchor" id="line-81"></span></li><li><p class="line862">Fibre channel and <a class="nonexistent" href="/StorageLink">StorageLink</a> <span class="anchor" id="line-82"></span></li><li>Dedup <span class="anchor" id="line-83"></span><span class="anchor" id="line-84"></span></li></ul><p class="line867"><hr /><p class="line874"> <span class="anchor" id="line-85"></span><a href="/CategorySpec">CategorySpec</a> <span class="anchor" id="line-86"></span><span class="anchor" id="bottom"></span></div><p id="pageinfo" class="info" lang="en" dir="ltr">Wiki: xenapi-sm-volume-driver  (last edited 2011-03-28 16:48:05 by <span title="Armando Migliaccio @ firewall.ctxuk.citrix.com[62.200.22.2]"><a class="nonexistent" href="/Armando%20Migliaccio" title="Armando Migliaccio @ firewall.ctxuk.citrix.com[62.200.22.2]">Armando Migliaccio</a></span>)</p>
+
+<div id="pagebottom"></div>
+</div>
+
+
+<div id="footer">
+
+    <ul id="credits">
+    <li>The OpenStack project is provided under the Apache 2.0 license.
+    wiki.openstack.org is powered by <a href="http://moinmo.in">MoinMoin</a> and  <a href="http://www.rackspacecloud.com/">Rackspace Cloud Computing</a>.
+    </li>
+    </ul> 
+
+</div>
+</body>
+</html>
+

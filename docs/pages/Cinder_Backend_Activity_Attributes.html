@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Cinder Backend Activity Attributes - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">Cinder Backend Activity Attributes</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2015-10-31<span class="wa-sep">|</span><a href="https://web.archive.org/web/20151031020848/https://wiki.openstack.org/wiki/Cinder_Backend_Activity_Attributes" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Cinder_Backend_Activity_Attributes<span class="wa-sep">|</span>Wiki revision 30797</div>
+<article class="wa-content"><h2><span id="Cinder_Backend_Activity_Attributes" class="mw-headline">Cinder Backend Activity Attributes</span></h2>
+<p>A Cinder Backend Activity is some process, thread, job or state machine which is launched by a Cinder Volume Driver on another machine that is not directly under Compute's control.
+For Cinder this would typically be an iSCSI target or an NFS server.
+</p><p>Volume Drivers have a great deal of flexibility on how to perform specific functions, which typically involves replicating the content of a volume or snapshot to somewhere. The different possible activities, and how their implementations can very is discussed in <a href="Cinder_Backend_Activities.html">Cinder_Backend_Activities</a>.
+</p><p>These attributes would be published as read-only attributes. Non-publication of a given attribute implies a default action. A python dictionary that would be an attribute of the Volume Driver is suggested as the implementation.
+</p><p>These attributes would include:
+</p><p>Stateless Activities: list of methods which the Volume Driver can perform without needing to modify the Volume state.
+</p>
+<pre>   If an method to be invoked is <b>not</b> in this list then the taskflow should ensure that the Volume is quiesced before invoking the method.
+</pre>
+<p>Snapshot Replication: Snapshots can be replicated from one target to another within the same Volume Driver family.
+</p>
+<pre>  If this method is not supported the taskflow should clone an anonymous volume from the snapshot, migrate said volume to the destination, take a snapshot there and
+  then delete both volumes.
+</pre>
+<p>Backup Compression Techniques: list of compression algorithms that the Volume Driver can apply when taking a Backup.
+</p>
+<pre>  The taskflow may chose to do directly control performing the compression work itself if not satisfied with an available option.
+</pre>
+<p>Handle Scope: What is the scope of a backend activity handle?
+</p>
+<pre> * Connection-specific: the activity cannot be accessed on another connection.
+   Once this connection is broken the activity will eventually terminate,
+    but there is no way to reference it.
+ * Source-specific: Connection can be re-opened, but only from the same host.
+ * User specific: connection can be re-opened on a different machine, but only by the same user.
+ * Unrestricted: connection can be re-opened on any machine by any user.
+</pre>
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

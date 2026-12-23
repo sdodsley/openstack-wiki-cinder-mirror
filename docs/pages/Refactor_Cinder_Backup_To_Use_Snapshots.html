@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Refactor Cinder Backup To Use Snapshots - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">Refactor Cinder Backup To Use Snapshots</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2019-08-22 to 2021-09-18<span class="wa-sep">|</span><a href="https://web.archive.org/web/20190822175947/https://wiki.openstack.org/wiki/Refactor_Cinder_Backup_To_Use_Snapshots" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Refactor_Cinder_Backup_To_Use_Snapshots<span class="wa-sep">|</span>Wiki revision 35744</div>
+<article class="wa-content"><p>Backups can be more efficient, and not require any lien on the volume being backed up, if they are based on a snapshot rather than a volume.
+</p><p>This can be enabled by making snapshots full objects. See <a href="Snapshot_as_full_objects.html">Snapshot_as_full_objects</a> which is part of the <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/CERSS" class="wa-wb">CERSS</a> initiative.
+</p><p>The steps to backing up a Volume would be:
+</p>
+<ul><li> Create an anonymous snapshot.</li>
+<li> Put Backup objects from the anonymous snapshot.</li>
+<li> Delete the anonymous snapshot.</li></ul>
+<p>Requests would also be allowed to use an existing snapshot and to create a named snapshot which would then be backed up.
+</p><p>As with snapshot replication, the Volume Driver will have the option to instruct the storage backend to directly post the backup to the object storage system without having to transfer the payload through the cinder node.
+</p>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>SnapshotVolume - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / Pre-2013 wiki</div>
+<h1 class="wa-title">SnapshotVolume</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2012-11-12<span class="wa-sep">|</span><a href="https://web.archive.org/web/20121112000822/http://wiki.openstack.org:80/SnapshotVolume" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/SnapshotVolume</div>
+<article class="wa-content"><span id="top"></span>
+<span id="line-1"></span><ul><li><p><strong>Launchpad Entry</strong>: <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/nova/+spec/snapshot-volume" class="wa-ext">snapshot-volume</a> <span id="line-2"></span></p></li><li><p><strong>Created</strong>: 2011-4-19 <span id="line-3"></span></p></li><li><p><strong>Contributors</strong>: Kazutaka Morita <span id="line-4"></span><span id="line-5"></span></p></li></ul><p>
+</p><h2 id="Summary">Summary</h2>
+<span id="line-6"></span><p>Snapshot nova volumes with the EC2 api <span id="line-7"></span><span id="line-8"></span></p><p>
+</p><h2 id="Release_Note">Release Note</h2>
+<span id="line-9"></span><p>This adds support for taking snapshots of volumes (EBS snapshot). <span id="line-10"></span>The <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/OpenStack" class="wa-wb">OpenStack</a> API doesn't support a volume snapshot, <span id="line-11"></span>so we start from implementing the feature with the EC2 API. <span id="line-12"></span><span id="line-13"></span></p><p>This only invokes a snapshot command of the backend block storage system. <span id="line-14"></span>In future, we should backup the created volume snapshots to Swift <span id="line-15"></span>as Amazon EBS backups the snapshots to S3. <span id="line-16"></span><span id="line-17"></span></p><p>
+</p><h2 id="Rationale">Rationale</h2>
+<span id="line-18"></span><p>This is necessary to take a consistent image of a volume, which is used for backups or golden volume creation. <span id="line-19"></span><span id="line-20"></span></p><p>
+</p><h2 id="User_stories">User stories</h2>
+<span id="line-21"></span><ul><li>User takes snapshots to backup volumes <span id="line-22"></span></li><li>User creates golden volumes to provide services quickly <span id="line-23"></span><span id="line-24"></span></li></ul><p><span id="line-25"></span><span id="line-26"></span><span id="line-27"></span><span id="line-28"></span><span id="line-29"></span></p><pre><span id="line-1"></span>$ euca-create-volume -s 4 -z 0
+<span id="line-2"></span>VOLUME  vol-00000001    4       creating (admin, None, None, None)      2011-04-19T20:18:10Z
+<span id="line-3"></span>$ euca-create-snapshot vol-00000001
+<span id="line-4"></span>SNAPSHOT        snap-00000001   vol-00000001    creating        2011-04-19T20:18:19Z    0%  </pre><span id="line-30"></span><p>
+</p><h2 id="Assumptions">Assumptions</h2>
+<span id="line-31"></span><p>A backend storage of nova-volume must support instant snapshotting. <span id="line-32"></span><span id="line-33"></span></p><p>
+</p><h2 id="Implementation">Implementation</h2>
+<span id="line-34"></span><p>This adds a new table 'snapshots' to the database <span id="line-35"></span><span id="line-36"></span><span id="line-37"></span><span id="line-38"></span><span id="line-39"></span><span id="line-40"></span><span id="line-41"></span><span id="line-42"></span><span id="line-43"></span><span id="line-44"></span><span id="line-45"></span><span id="line-46"></span><span id="line-47"></span><span id="line-48"></span><span id="line-49"></span><span id="line-50"></span><span id="line-51"></span><span id="line-52"></span><span id="line-53"></span><span id="line-54"></span><span id="line-55"></span><span id="line-56"></span><span id="line-57"></span><span id="line-58"></span><span id="line-59"></span><span id="line-60"></span><span id="line-61"></span><span id="line-62"></span><span id="line-63"></span><span id="line-64"></span></p><pre><span id="line-1-1"></span>snapshots = Table('snapshots', meta,
+<span id="line-2-1"></span>        Column('created_at', DateTime(timezone=False)),
+<span id="line-3-1"></span>        Column('updated_at', DateTime(timezone=False)),
+<span id="line-4-1"></span>        Column('deleted_at', DateTime(timezone=False)),
+<span id="line-5"></span>        Column('deleted', Boolean(create_constraint=True, name=None)),
+<span id="line-6"></span>        Column('id', Integer(),  primary_key=True, nullable=False),
+<span id="line-7"></span>        Column('volume_id', Integer(), nullable=False),
+<span id="line-8"></span>        Column('user_id',
+<span id="line-9"></span>               String(length=255, convert_unicode=False, assert_unicode=None,
+<span id="line-10"></span>                      unicode_error=None, _warn_on_bytestring=False)),
+<span id="line-11"></span>        Column('project_id',
+<span id="line-12"></span>               String(length=255, convert_unicode=False, assert_unicode=None,
+<span id="line-13"></span>                      unicode_error=None, _warn_on_bytestring=False)),
+<span id="line-14"></span>        Column('status',
+<span id="line-15"></span>               String(length=255, convert_unicode=False, assert_unicode=None,
+<span id="line-16"></span>                      unicode_error=None, _warn_on_bytestring=False)),
+<span id="line-17"></span>        Column('progress',
+<span id="line-18"></span>               String(length=255, convert_unicode=False, assert_unicode=None,
+<span id="line-19"></span>                      unicode_error=None, _warn_on_bytestring=False)),
+<span id="line-20"></span>        Column('volume_size', Integer()),
+<span id="line-21"></span>        Column('scheduled_at', DateTime(timezone=False)),
+<span id="line-22"></span>        Column('display_name',
+<span id="line-23"></span>               String(length=255, convert_unicode=False, assert_unicode=None,
+<span id="line-24"></span>                      unicode_error=None, _warn_on_bytestring=False)),
+<span id="line-25"></span>        Column('display_description',
+<span id="line-26"></span>               String(length=255, convert_unicode=False, assert_unicode=None,
+<span id="line-27"></span>                      unicode_error=None, _warn_on_bytestring=False))
+<span id="line-28"></span>        )</pre><span id="line-65"></span><span id="line-66"></span><p>and adds two interfaces in the volume driver <span id="line-67"></span><span id="line-68"></span><span id="line-69"></span><span id="line-70"></span><span id="line-71"></span><span id="line-72"></span><span id="line-73"></span><span id="line-74"></span><span id="line-75"></span><span id="line-76"></span><span id="line-77"></span><span id="line-78"></span><span id="line-79"></span></p><pre><span id="line-1-2"></span>class VolumeDriver(object):
+<span id="line-2-2"></span>
+<span id="line-3-2"></span>    ...
+<span id="line-4-2"></span>
+<span id="line-5-1"></span>    def create_snapshot(self, snapshot):
+<span id="line-6-1"></span>        """Creates a snapshot."""
+<span id="line-7-1"></span>        raise NotImplementedError()
+<span id="line-8-1"></span>
+<span id="line-9-1"></span>    def delete_snapshot(self, snapshot):
+<span id="line-10-1"></span>        """Deletes a snapshot."""
+<span id="line-11-1"></span>        raise NotImplementedError()</pre><span id="line-80"></span><span id="line-81"></span><span id="line-82"></span><p><hr></p><p> <span id="line-83"></span><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/CategorySpec" class="wa-wb">CategorySpec</a> <span id="line-84"></span><span id="bottom"></span></p></article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

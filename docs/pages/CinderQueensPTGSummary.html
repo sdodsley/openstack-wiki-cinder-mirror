@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CinderQueensPTGSummary - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">CinderQueensPTGSummary</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2019-06-13 to 2024-01-21<span class="wa-sep">|</span><a href="https://web.archive.org/web/20190613085559/https://wiki.openstack.org/wiki/CinderQueensPTGSummary" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CinderQueensPTGSummary<span class="wa-sep">|</span>Wiki revision 156847</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1"><a href="#Wednesday_9.2F13.2F2017"><span class="tocnumber">2</span> <span class="toctext">Wednesday 9/13/2017</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Cinder_T-Shirt_Discussion"><span class="tocnumber">2.1</span> <span class="toctext">Cinder T-Shirt Discussion</span></a></li>
+<li class="toclevel-2"><a href="#Replication_Failback"><span class="tocnumber">2.2</span> <span class="toctext">Replication Failback</span></a></li>
+<li class="toclevel-2"><a href="#Using_Constants_for_Microversions"><span class="tocnumber">2.3</span> <span class="toctext">Using Constants for Microversions</span></a></li>
+<li class="toclevel-2"><a href="#Review_of_Base_Required_Features"><span class="tocnumber">2.4</span> <span class="toctext">Review of Base Required Features</span></a></li>
+<li class="toclevel-2"><a href="#Default_Policy_in_Code"><span class="tocnumber">2.5</span> <span class="toctext">Default Policy in Code</span></a></li>
+<li class="toclevel-2"><a href="#Multi-Attach_Discussion"><span class="tocnumber">2.6</span> <span class="toctext">Multi-Attach Discussion</span></a></li>
+<li class="toclevel-2"><a href="#Documentation"><span class="tocnumber">2.7</span> <span class="toctext">Documentation</span></a></li>
+<li class="toclevel-2"><a href="#Grouping_Release_Note_Changes"><span class="tocnumber">2.8</span> <span class="toctext">Grouping Release Note Changes</span></a></li>
+<li class="toclevel-2"><a href="#Add_the_ability_to_collect_resource.27s_count"><span class="tocnumber">2.9</span> <span class="toctext">Add the ability to collect resource's count</span></a></li>
+<li class="toclevel-2"><a href="#Appropriately_Handling_Microversions_and_the_CLI"><span class="tocnumber">2.10</span> <span class="toctext">Appropriately Handling Microversions and the CLI</span></a></li>
+<li class="toclevel-2"><a href="#Discuss_cut-off_Deadlines_for_Queens"><span class="tocnumber">2.11</span> <span class="toctext">Discuss cut-off Deadlines for Queens</span></a></li>
+<li class="toclevel-2"><a href="#Automatic_Configuration_Generation"><span class="tocnumber">2.12</span> <span class="toctext">Automatic Configuration Generation</span></a></li>
+<li class="toclevel-2"><a href="#Condense.2FStandardize_on_Base_Set_of_Config_Options"><span class="tocnumber">2.13</span> <span class="toctext">Condense/Standardize on Base Set of Config Options</span></a></li>
+<li class="toclevel-2"><a href="#Support_Reverting_Volume_to_any_Snapshot"><span class="tocnumber">2.14</span> <span class="toctext">Support Reverting Volume to any Snapshot</span></a></li>
+<li class="toclevel-2"><a href="#Installation_Guide_Validation"><span class="tocnumber">2.15</span> <span class="toctext">Installation Guide Validation</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Thursday_9.2F14.2F2017"><span class="tocnumber">3</span> <span class="toctext">Thursday 9/14/2017</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Terminate_Connections_on_the_Source_Host_During_Shelve_Offload_Instance"><span class="tocnumber">3.1</span> <span class="toctext">Terminate Connections on the Source Host During Shelve Offload Instance</span></a></li>
+<li class="toclevel-2"><a href="#Cinder_.3C--.3E_Nova_API_Update"><span class="tocnumber">3.2</span> <span class="toctext">Cinder &lt;--&gt; Nova API Update</span></a></li>
+<li class="toclevel-2"><a href="#Multi-Attach_Impacts_on_Cinder"><span class="tocnumber">3.3</span> <span class="toctext">Multi-Attach Impacts on Cinder</span></a></li>
+<li class="toclevel-2"><a href="#API_to_refresh_volume_connection_info"><span class="tocnumber">3.4</span> <span class="toctext">API to refresh volume connection info</span></a></li>
+<li class="toclevel-2"><a href="#Cinder_Ephemeral_Storage"><span class="tocnumber">3.5</span> <span class="toctext">Cinder Ephemeral Storage</span></a></li>
+<li class="toclevel-2"><a href="#Volume_Encryption"><span class="tocnumber">3.6</span> <span class="toctext">Volume Encryption</span></a></li>
+<li class="toclevel-2"><a href="#Use_Alembic_for_DB_Migration_in_Cinder"><span class="tocnumber">3.7</span> <span class="toctext">Use Alembic for DB Migration in Cinder</span></a></li>
+<li class="toclevel-2"><a href="#Improve_Quota_Management_Performance"><span class="tocnumber">3.8</span> <span class="toctext">Improve Quota Management Performance</span></a></li>
+<li class="toclevel-2"><a href="#Apply_Encryption_and_QoS_per_Volume"><span class="tocnumber">3.9</span> <span class="toctext">Apply Encryption and QoS per Volume</span></a></li>
+<li class="toclevel-2"><a href="#Generic_Backup_Implementation"><span class="tocnumber">3.10</span> <span class="toctext">Generic Backup Implementation</span></a></li>
+<li class="toclevel-2"><a href="#Fibre_Channel_Zone_Manager"><span class="tocnumber">3.11</span> <span class="toctext">Fibre Channel Zone Manager</span></a></li>
+<li class="toclevel-2"><a href="#Create_Volume_from_Backup"><span class="tocnumber">3.12</span> <span class="toctext">Create Volume from Backup</span></a></li>
+<li class="toclevel-2"><a href="#Oslo_Deprecation.2FCleanup_Impact"><span class="tocnumber">3.13</span> <span class="toctext">Oslo Deprecation/Cleanup Impact</span></a></li>
+<li class="toclevel-2"><a href="#Active.2FActive_HA_Testing"><span class="tocnumber">3.14</span> <span class="toctext">Active/Active HA Testing</span></a></li>
+<li class="toclevel-2"><a href="#Review_Queens_Development_Priorities"><span class="tocnumber">3.15</span> <span class="toctext">Review Queens Development Priorities</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Friday_9.2F15.2F2017"><span class="tocnumber">4</span> <span class="toctext">Friday 9/15/2017</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Spend_Time_Looking_at.2Fverifying_the_Install_Guide"><span class="tocnumber">4.1</span> <span class="toctext">Spend Time Looking at/verifying the Install Guide</span></a></li>
+<li class="toclevel-2"><a href="#Discuss_Bulk_Volume_Create"><span class="tocnumber">4.2</span> <span class="toctext">Discuss Bulk Volume Create</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h3><span id="Introduction" class="mw-headline">Introduction</span></h3>
+<p>This page contains a summary of the subjects covered during the Queens PTG in Denver, Colorado Wednesday September 13th, through Friday September 15th, 2017.
+</p><p>The full etherpad and all associated notes may be found  <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-ptg-queens" class="wa-ext">here.</a>
+<br>
+<br>
+<br>
+</p>
+<h2><span id="Wednesday_9.2F13.2F2017" class="mw-headline">Wednesday 9/13/2017</span></h2>
+<p><a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-ptg-queens-wednesday-notes" class="wa-ext">Etherpad with Detailed Notes</a>
+</p><p>VIDEO LINK
+</p>
+<h3><span id="Cinder_T-Shirt_Discussion" class="mw-headline">Cinder T-Shirt Discussion</span></h3>
+<ul><li><b>Decision:</b> Team does want to do a Cinder team T-Shirt with just our new Logo on the front.</li>
+<li><b>Action:</b> Jay to work on making this happen before the next PTG.</li></ul>
+<h3><span id="Replication_Failback" class="mw-headline">Replication Failback</span></h3>
+<ul><li><b>Action:</b> (jbernard) Going to propose a spec that describes a two step process for promoting a backend to be primary for failback.</li>
+<li><b>Action:</b> (jungleboyj) Add the spec, when available, to the priority review list so that this get attention early in the release.</li>
+<li><b>Action:</b> (jungleboyj) Follow up with Xing to find out how this impacts group replication.</li></ul>
+<h3><span id="Using_Constants_for_Microversions" class="mw-headline">Using Constants for Microversions</span></h3>
+<ul><li><b>Agreement:</b>  We want to move to using constants to track microversions.</li>
+<li><b>Agreement:</b>  Reviewers in the future should enforce using constants for microversions.</li>
+<li><b>Action:</b>  (smcginnis)  A patch will be posted with a proposal on how to do this.  Core team needs to review and use it as the example going forward.</li>
+<li><b>Action:</b>  (smcginnis)  Share the review with Ben so that Manila can do something similar.</li></ul>
+<h3><span id="Review_of_Base_Required_Features" class="mw-headline">Review of Base Required Features</span></h3>
+<ul><li><b>Agreement:</b>  Nothing needs to be changed right now.  As features continue to evolve we can readdress again in the future.</li></ul>
+<p>VIDEO LINK
+</p>
+<h3><span id="Default_Policy_in_Code" class="mw-headline">Default Policy in Code</span></h3>
+<ul><li><b>Agreement:</b>  We don't want to mix changing our policy granularity, defaults, naming, etc. at the same time as moving the default in code.</li>
+<li><b>Agreement:</b>  Do patches as a dependency chain.</li>
+<li><b>Action:</b>  (TommyLikeHu) Existing patches will be updated soon based on the agreed upon items above.</li>
+<li><b>Action:</b>  Core team to work to merge these as soon as possible to avoid merge conflicts, etc.</li></ul>
+<h3><span id="Multi-Attach_Discussion" class="mw-headline">Multi-Attach Discussion</span></h3>
+<ul><li><b>Info:</b>  Concerns about each driver needing changes to support multi-attach.  Could be handled by having a capability of multi_attach = False by default unless drivers enable it.</li>
+<li><b>Agreement:</b>  Need some way for drivers to indicate when a connection is shared.  This can then be used to help Brick handle things properly.</li>
+<li><b>Agreement:</b>  Need good documentation on how this works so that the driver maintainers can properly implement it.</li></ul>
+<p>VIDEO LINK
+</p>
+<h3><span id="Documentation" class="mw-headline">Documentation</span></h3>
+<ul><li><b>Action:</b> (jungleboyj) Talk to the documentation team about pointing to the 'latest' documentation for Developer Guide, Contributor Guide and API-REF.</li>
+<li><b>Action:</b> (smcginnis)  Sean will look at moving the microversion information to the API ref when working on the constants.</li>
+<li><b>Info:</b>  Release Notes work differently than other code changes.  If you need to change a release note in a stable branch it shouldn't go into master first.</li>
+<li><b>Agreement:</b> Don't need to be opening bugs for every change to the documentation.  Just fix it.</li>
+<li><b>Agreement:</b> Do not need to make documentation build a part of our default tox runs.  People need to run 'tox -e docs' on their own if they have touch documentation or strings.</li></ul>
+<h3><span id="Grouping_Release_Note_Changes" class="mw-headline">Grouping Release Note Changes</span></h3>
+<ul><li><b>Agreement:</b>  We would like developers to group together release note changes.  I.E. all the notes on the VMAX driver go into one release note that is updated during the development cycle.</li>
+<li><b>Action:</b> (jungleboyj)  Bring up at the next weekly team meeting.</li>
+<li><b>Action:</b> (jungleboyj)  Send a note to the mailing list.</li>
+<li><b>Action:</b> (jungleboyj)  Update devref on release notes.</li></ul>
+<h3><span id="Add_the_ability_to_collect_resource.27s_count" class="mw-headline">Add the ability to collect resource's count</span></h3>
+<ul><li><b>Info:</b>  Issues were already addressed and further discussion was not needed.</li></ul>
+<h3><span id="Appropriately_Handling_Microversions_and_the_CLI" class="mw-headline">Appropriately Handling Microversions and the CLI</span></h3>
+<ul><li><b>Agreement:</b>  For each microversion bump on the server we need to have a change that bumps the max microversion, at a minimum, in the client.</li>
+<li><b>Action:</b>  Core reviewers need to make sure that for a microversion change in the server we find a corresponding change in the client.</li></ul>
+<h3><span id="Discuss_cut-off_Deadlines_for_Queens" class="mw-headline">Discuss cut-off Deadlines for Queens</span></h3>
+<ul><li><b>Agreement:</b>  We will follow the same schedule as far as deadlines as was followed in Pike.</li></ul>
+<h3><span id="Automatic_Configuration_Generation" class="mw-headline">Automatic Configuration Generation</span></h3>
+<ul><li><b>Action:</b>  (jungleboyj) To look at spinxext plugin and see how we can use that to better generate tables for the configuration reference.</li></ul>
+<h3><span id="Condense.2FStandardize_on_Base_Set_of_Config_Options" class="mw-headline">Condense/Standardize on Base Set of Config Options</span></h3>
+<ul><li><b>Agreement:</b>  We want to go forward with the consolidation.  We will do it for drivers all at once.  Kendall will do it for the drivers rather than trying to get each owner to do it.</li>
+<li><b>Agreement:</b>  Merge the code regardless of CI state and then look at marking the driver unsupported as we find more without CI running.</li>
+<li><b>Action:</b>  (diablo_rojo)  Start implementing the consolidation.</li>
+<li><b>Action:</b>  (diablo_rojo)  Update the 'How to Contribute a Driver documentation to point to common config options that should be used.</li>
+<li><b>Action:</b>  Reviewers need to watch for proliferation of configuration options in new drivers and discourage use of the addition of new ones.</li></ul>
+<p>VIDEO LINK
+</p>
+<h3><span id="Support_Reverting_Volume_to_any_Snapshot" class="mw-headline">Support Reverting Volume to any Snapshot</span></h3>
+<ul><li><b>Agreement:</b>  We are not going to change the functionality at this point in time.  There isn't a good solution to make this possible for all drivers right now.</li></ul>
+<h3><span id="Installation_Guide_Validation" class="mw-headline">Installation Guide Validation</span></h3>
+<ul><li><b>Action</b>  (jungleboyj)  Common content at the start of the install guide needs to be replaced with a reference to the openstack-manuals version of the content.</li>
+<li><b>Action</b>  (jungleboyj)  Rather than having 3 different installation guides it would be good to collapse common content down into individual files as much as possible.</li></ul>
+<p><br>
+<br>
+<br>
+</p>
+<h2><span id="Thursday_9.2F14.2F2017" class="mw-headline">Thursday 9/14/2017</span></h2>
+<p><a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-ptg-queens-thursday-notes" class="wa-ext">Etherpad with Detailed Notes</a>
+</p><p>VIDEO LINK
+</p>
+<h3><span id="Terminate_Connections_on_the_Source_Host_During_Shelve_Offload_Instance" class="mw-headline">Terminate Connections on the Source Host During Shelve Offload Instance</span></h3>
+<ul><li><b>Action:</b>  (jgriffith)  Going to make it so they can request another attachment (at least reserve) before the first one is deleted.</li>
+<li><b>Action:</b>  (mriedem)  Work to get the following patch in  <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/257275/" class="wa-ext">https://review.openstack.org/#/c/257275/</a></li>
+<li><b>Action:</b>  (mriedem)  Make sure that the new style attachment patch (<a rel="noopener noreferrer" href="https://review.openstack.org/#/c/330285/" class="wa-ext">https://review.openstack.org/#/c/330285/</a>) is creating an 'empty' attachment to keep the volume in-use before detaching the existing attachment from the old host.</li></ul>
+<h3><span id="Cinder_.3C--.3E_Nova_API_Update" class="mw-headline">Cinder &lt;--&gt; Nova API Update</span></h3>
+<ul><li><b>Info</b>  Very close to supporting multi-attach.</li>
+<li><b>Info</b>  Old APIs:  reserve, os-initialize_connection, os-attach, begin_detaching, os-terminate_connection, os-detach</li>
+<li><b>Info:</b>  New APIs:  attachment_create, attachment_update, attachment_complete, attachment_delete</li></ul>
+<p>VIDEO LINK
+</p>
+<h3><span id="Multi-Attach_Impacts_on_Cinder" class="mw-headline">Multi-Attach Impacts on Cinder</span></h3>
+<ul><li><b>Action:</b>  (jgriffith)  Will propose a patch that uses something like the host and attachment to create a lock when working with shared connections.</li>
+<li><b>Agreed:</b>  Policy controls are needed for:  Multi-attach, Read-only, Read/Write.</li>
+<li><b>Action:</b> (jgriffith)  New microversion will be written for the new attachment APIs/multi-attach patches.</li>
+<li><b>Action:</b> (ildikov)  Spec will be updated with regards to what we have agreed upon in the session.</li></ul>
+<h3><span id="API_to_refresh_volume_connection_info" class="mw-headline">API to refresh volume connection info</span></h3>
+<ul><li><b>Agreed:</b>  Cold migrate/resize, stop.start, suspend/resume and rebuild should refresh the connection information, but they should.  They will do this but not backport.  Add a release note and add a flag so that if the refresh fails the operation doesn't fail.</li>
+<li><b>Action:</b> (mriedem)  To own implementation.</li></ul>
+<h3><span id="Cinder_Ephemeral_Storage" class="mw-headline">Cinder Ephemeral Storage</span></h3>
+<ul><li><b>Action</b>:  (mriedem)  To wruite up the spec he planned to write up for the function.</li>
+<li><b>Action:</b>  (cburgess)  To look into writing a Cinder image backend.</li></ul>
+<p>VIDEO LINK
+</p>
+<h3><span id="Volume_Encryption" class="mw-headline">Volume Encryption</span></h3>
+<ul><li><b>Agreed:</b>  Though Huawei would like to be able to specify encryption keys we have talked about doing this in the past and decided not to do so.</li>
+<li><b>Action:</b>  (eharney)  To write spec proposing how to migrate volumes encrypted using the old approach to using the new approach.</li></ul>
+<h3><span id="Use_Alembic_for_DB_Migration_in_Cinder" class="mw-headline">Use Alembic for DB Migration in Cinder</span></h3>
+<ul><li><b>Agreed:</b>  Team wasn't particularly interested in taking on this change as it is counter to what Nova had done.</li>
+<li><b>Action:</b>  (tommylikehu)  To work with Huawei to see if there is way to avoid carrying custom code or to determine a way to handle their own DB migrations.</li></ul>
+<h3><span id="Improve_Quota_Management_Performance" class="mw-headline">Improve Quota Management Performance</span></h3>
+<ul><li><b>Agreed:</b>  That we would like to get the performance improvements into Cinder.</li>
+<li><b>Action:</b>  (tommylikehu)  Will start to implement the improvements for Cinder.  <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/496562/" class="wa-ext">https://review.openstack.org/#/c/496562/</a></li></ul>
+<h3><span id="Apply_Encryption_and_QoS_per_Volume" class="mw-headline">Apply Encryption and QoS per Volume</span></h3>
+<ul><li><b>Info:</b>  Another topic that has been brought up repeatedly.  Seems like customers need better education on how to use QoS and volume types.</li>
+<li><b>Action:</b>  (tommylikehu)  To go back to customer and better understand the need.  Hopefully providing some education will alleviate the need for this change.</li></ul>
+<p>VIDEO LINK
+</p>
+<h3><span id="Generic_Backup_Implementation" class="mw-headline">Generic Backup Implementation</span></h3>
+<ul><li><b>Agreed:</b>  Need to add knowledge of backups to the scheduler to make the generic implementation possible.  Don't want to write a new scheduler, the existing scheduler can just be made aware of the backup providers.</li>
+<li><b>Action:</b>  (e0ne)  Will add support for backup services to the scheduler.</li>
+<li><b>Action:</b>  (e0ne)  To set up a 3rd Party CI for the NFS backup target.  Documentation on the process will be written as it is completed for others to follow.</li>
+<li><b>Action:</b>  (jungleboyj)  Future discussion on what our 3rd Party CI requirement is for backup drivers after we know what work is required to get the 3rd Party CI working.</li></ul>
+<h3><span id="Fibre_Channel_Zone_Manager" class="mw-headline">Fibre Channel Zone Manager</span></h3>
+<ul><li><b>Agreed:</b>  Need to mark Cisco driver as unsupported due to lack of 3rd Party CI.</li>
+<li><b>Action:</b>  (jungleboyj)  Mark it unsupported.</li>
+<li><b>Action:</b>  (jungleboyj)  Send e-mail to openstack-dev and the operators mailing list nothing that we will remove the driver in Rocky unless someone can pick up running 3rd Party CI for it.</li></ul>
+<h3><span id="Create_Volume_from_Backup" class="mw-headline">Create Volume from Backup</span></h3>
+<ul><li><b>Agreed:</b>  We will allow users to specify a size and error if it is smaller than required for restoration of the backup.  The size value will not be required.</li>
+<li><b>Agreed:</b>  We need to update OSC so that it doesn't require you to indicate a size when restoring data from snapshot, backup, clone, etc.</li>
+<li><b>Agreed:</b>  We do not want to yet deprecate the existing backup restore commands.  There are still slightly different use cases.  We will readdress this in the future.</li>
+<li><b>Action:</b>  (tommylikehu)  To implement the new create volume from backup as an additional option to the existing 'cinder create' command.</li></ul>
+<h3><span id="Oslo_Deprecation.2FCleanup_Impact" class="mw-headline">Oslo Deprecation/Cleanup Impact</span></h3>
+<ul><li><b>Action:</b>  (smcginnis)  To follow up on notes from Oslo team and work on implementing any changes to Cinder where necessary.</li></ul>
+<h3><span id="Active.2FActive_HA_Testing" class="mw-headline">Active/Active HA Testing</span></h3>
+<ul><li><b>Action:</b>  (geguileo)  To look into the RBD driver and provide some guidance as to what are the kinds of testing that he would like to see done there with the idea that it can serve as an example for others.</li>
+<li><b>Action:</b> (geguileo)  To continue working on test injection framework.</li></ul>
+<h3><span id="Review_Queens_Development_Priorities" class="mw-headline">Review Queens Development Priorities</span></h3>
+<ul><li><b>Info:</b>  Priorities set in the <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-spec-review-tracking" class="wa-ext">Spec Review Tracking etherpad</a> .</li></ul>
+<p><br>
+<br>
+<br>
+</p>
+<h2><span id="Friday_9.2F15.2F2017" class="mw-headline">Friday 9/15/2017</span></h2>
+<p><a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-ptg-queens-friday-notes" class="wa-ext">Etherpad with Detailed Notes</a>
+</p>
+<h3><span id="Spend_Time_Looking_at.2Fverifying_the_Install_Guide" class="mw-headline">Spend Time Looking at/verifying the Install Guide</span></h3>
+<ul><li><b>Action:</b>  (jungleboyj)  To work with Hagen to run through the installation process for RedHat and Ubuntu</li>
+<li><b>Action:</b>  (jungleboyj)  Work on reducing duplication of content in the installation guide.</li></ul>
+<h3><span id="Discuss_Bulk_Volume_Create" class="mw-headline">Discuss Bulk Volume Create</span></h3>
+<ul><li><b>Action:</b>  (walshh and gman-tx)  To talk to the Nova team and see how agreeable they are to the idea of doing bulk attach.</li>
+<li><b>Action:</b>  (walshh and gman-tx)  To write a Cinder spec proposing how bulk attach could work.  It is likely that it will be more complicated than first anticipated.</li></ul>
+
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

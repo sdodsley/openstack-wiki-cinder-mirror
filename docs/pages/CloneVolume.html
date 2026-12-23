@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CloneVolume - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">CloneVolume</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2016-06-23<span class="wa-sep">|</span><a href="https://web.archive.org/web/20160623154258/https://wiki.openstack.org/wiki/CloneVolume" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CloneVolume<span class="wa-sep">|</span>Wiki revision 17729</div>
+<article class="wa-content"><ul><li> <b>Launchpad Entry</b>: NovaSpec:clone-volume</li>
+<li> <b>Created</b>: 2011-4-19</li>
+<li> <b>Contributors</b>: Kazutaka Morita</li></ul>
+<div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Summary"><span class="tocnumber">1</span> <span class="toctext">Summary</span></a></li>
+<li class="toclevel-1"><a href="#Release_Note"><span class="tocnumber">2</span> <span class="toctext">Release Note</span></a></li>
+<li class="toclevel-1"><a href="#Rationale"><span class="tocnumber">3</span> <span class="toctext">Rationale</span></a></li>
+<li class="toclevel-1"><a href="#User_stories"><span class="tocnumber">4</span> <span class="toctext">User stories</span></a></li>
+<li class="toclevel-1"><a href="#Assumptions"><span class="tocnumber">5</span> <span class="toctext">Assumptions</span></a></li>
+<li class="toclevel-1"><a href="#Implementation"><span class="tocnumber">6</span> <span class="toctext">Implementation</span></a></li>
+</ul>
+</div>
+
+<h2><span id="Summary" class="mw-headline">Summary</span></h2>
+<p>Create a new volume from a snapshot with the EC2 api
+</p>
+<h2><span id="Release_Note" class="mw-headline">Release Note</span></h2>
+<p>This adds support for "--snapshot" option of euca-create-volume, and enable us to create a new volume from a existing snapshot volume.
+</p>
+<h2><span id="Rationale" class="mw-headline">Rationale</span></h2>
+<p>It is useful for hosting companies to
+create lots of same volumes from one golden snapshot.
+</p>
+<h2><span id="User_stories" class="mw-headline">User stories</span></h2>
+<ul><li> User can create a same volume instantly from a golden snapshot.</li>
+<li> User can create a new image from a backuped snapshot volume.</li></ul>
+<pre>
+$ euca-describe-snapshots
+SNAPSHOT        snap-00000001   vol-00000001    available       2011-04-19T20:18:19Z    100%
+$ euca-create-volume -z 0 --snapshot snap-00000001
+VOLUME  vol-00000002    4       snap-00000001   creating (admin, None, None, None)      2011-04-19T20:53:46Z
+$ euca-describe-volumes
+VOLUME  vol-00000001     4              nova    available (admin, lucid64, None, None)  2011-04-19T20:18:10Z
+VOLUME  vol-00000002     4      snap-00000001   nova    available (admin, lucid64, None, None)  2011-04-19T20:53:46Z
+</pre>
+<p><br>
+</p>
+<h2><span id="Assumptions" class="mw-headline">Assumptions</span></h2>
+<p>A backend storage of nova-volume must support snapshotting.
+</p>
+<h2><span id="Implementation" class="mw-headline">Implementation</span></h2>
+<p>This adds a new column 'snapshot_id' to the table 'volumes' in the database
+</p>
+<pre>
+snapshot_id = Column('snapshot_id', Integer())
+</pre>
+<p><br>
+</p>
+<hr>
+
+
+
+
+</article>
+<div class="wa-cats">Categories: Spec</div>
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

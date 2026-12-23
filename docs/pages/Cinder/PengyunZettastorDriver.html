@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Cinder/PengyunZettastorDriver - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / <a href="../Cinder.html">Cinder</a></div>
+<h1 class="wa-title">Cinder/PengyunZettastorDriver</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2022-01-16<span class="wa-sep">|</span><a href="https://web.archive.org/web/20220116200346/https://wiki.openstack.org/wiki/Cinder/PengyunZettastorDriver" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Cinder/PengyunZettastorDriver<span class="wa-sep">|</span>Wiki revision 172254</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Add_Pengyun_Zettastor_Driver_to_Cinder"><span class="tocnumber">1</span> <span class="toctext">Add Pengyun Zettastor Driver to Cinder</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Related_blueprints"><span class="tocnumber">1.1</span> <span class="toctext">Related blueprints</span></a></li>
+<li class="toclevel-2"><a href="#Overview"><span class="tocnumber">1.2</span> <span class="toctext">Overview</span></a></li>
+<li class="toclevel-2"><a href="#Benefits_of_this_driver"><span class="tocnumber">1.3</span> <span class="toctext">Benefits of this driver</span></a></li>
+<li class="toclevel-2"><a href="#Deployment"><span class="tocnumber">1.4</span> <span class="toctext">Deployment</span></a></li>
+<li class="toclevel-2"><a href="#Work_Item"><span class="tocnumber">1.5</span> <span class="toctext">Work Item</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Cinder"><span class="tocnumber">1.5.1</span> <span class="toctext">Cinder</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h2><span id="Add_Pengyun_Zettastor_Driver_to_Cinder" class="mw-headline">Add Pengyun Zettastor Driver to Cinder</span></h2>
+<h3><span id="Related_blueprints" class="mw-headline">Related blueprints</span></h3>
+<p><a rel="noopener noreferrer" href="https://blueprints.launchpad.net/cinder/+spec/pengyun-cinder-driver" class="wa-ext">https://blueprints.launchpad.net/cinder/+spec/pengyun-cinder-driver</a>
+</p>
+<h3><span id="Overview" class="mw-headline">Overview</span></h3>
+<p>Pengyun Zettastor is a software defined storage product, and a software running in host. the goal is to keep data more safe. 
+Pengyun Zettastor driver interacts with the storage device both in control plane and data plane. 
+Through control plane to send Rest request and Through data plane to transfer data, it can afford more pressure.
+</p><p>The purpose of this blue print is to add Pengyun Zettastor Driver to Cinder.
+</p><p><br>
+</p>
+<h3><span id="Benefits_of_this_driver" class="mw-headline">Benefits of this driver</span></h3>
+<p>Adding the Pengyun Zettastor driver will bring the following advantages:
+</p>
+<ul><li> Better I/O performance using Zettastor cache feature when there is a SSD in host.</li>
+<li> Easier Qos control.</li>
+<li> More stable backend storage.</li></ul>
+<h3><span id="Deployment" class="mw-headline">Deployment</span></h3>
+<div><div><a href="../../files/Cinder-plugin-2.png"><img src="../../files/Cinder-plugin-2.png" alt="Cinder-plugin-2.png" loading="lazy" width="1094" height="534"></a></div></div>
+<h3><span id="Work_Item" class="mw-headline">Work Item</span></h3>
+<h4><span id="Cinder" class="mw-headline">Cinder</span></h4>
+<p>Add new driver in /cinder/volume/drivers path that uses iSCSI interact with Pengyun Zettastor storage., and realize cinder driver
+minimum features:
+</p>
+<ul><li> Volume Create/Delete</li>
+<li> Volume Attach/Detach</li>
+<li> Snapshot Create/Delete</li>
+<li> Create Volume from Snapshot</li>
+<li> Get Volume Stats</li>
+<li> Copy Image to Volume</li>
+<li> Copy Volume to Image</li>
+<li> Clone Volume</li>
+<li> Extend Volume</li></ul>
+
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

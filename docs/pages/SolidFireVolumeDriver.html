@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>SolidFireVolumeDriver - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">SolidFireVolumeDriver</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2016-12-06 to 2021-02-26<span class="wa-sep">|</span><a href="https://web.archive.org/web/20161206040223/https://wiki.openstack.org/wiki/SolidFireVolumeDriver" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/SolidFireVolumeDriver<span class="wa-sep">|</span>Wiki revision 31024</div>
+<article class="wa-content"><div class="wa-tablewrap"><table style="color:#000000;background-color:#FFFFFF;vertical-align:middle">
+<tr>
+<td> <a href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/File:Warning.svg"><img src="https://web.archive.org/web/2026im_/https://wiki.openstack.org/w/images/thumb/1/17/Warning.svg/40px-Warning.svg.png" alt="Warning.svg" loading="lazy" width="40" height="40"></a>
+</td>
+<td> <b>Old Design Page</b>
+<p>This page was used to help design a feature that has been implemented. 
+As a result, this page is unlikely to be updated and could contain outdated information.
+It was last updated on 2013-09-30
+</p>
+</td></tr></table></div>
+<ul><li> <b>Launchpad Entry</b>:</li>
+<li> <b>Created</b>: 14 Nov 2011</li>
+<li> <b>Contributors</b>: John Griffith</li></ul>
+<div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Summary"><span class="tocnumber">1</span> <span class="toctext">Summary</span></a></li>
+<li class="toclevel-1"><a href="#Release_Note"><span class="tocnumber">2</span> <span class="toctext">Release Note</span></a></li>
+<li class="toclevel-1"><a href="#Rationale"><span class="tocnumber">3</span> <span class="toctext">Rationale</span></a></li>
+<li class="toclevel-1"><a href="#User_stories"><span class="tocnumber">4</span> <span class="toctext">User stories</span></a></li>
+<li class="toclevel-1"><a href="#Assumptions"><span class="tocnumber">5</span> <span class="toctext">Assumptions</span></a></li>
+<li class="toclevel-1"><a href="#Notes"><span class="tocnumber">6</span> <span class="toctext">Notes</span></a></li>
+<li class="toclevel-1"><a href="#Design"><span class="tocnumber">7</span> <span class="toctext">Design</span></a></li>
+</ul>
+</div>
+
+<h2><span id="Summary" class="mw-headline">Summary</span></h2>
+<p>We would like to introduce support for <span class="wa-redlink" title="This page did not exist on the wiki">SolidFire</span> ISCSI applianace in the nova-volume service.  This blueprint proposes a driver based on the existing SanISCSIDriver, with the ability to create/delete and export volumes.
+</p><p>The driver will interact with the <span class="wa-redlink" title="This page did not exist on the wiki">SolidFire</span> appliance using it's REST API.
+</p>
+<h2><span id="Release_Note" class="mw-headline">Release Note</span></h2>
+<p>The <span class="wa-redlink" title="This page did not exist on the wiki">SolidFire</span> appliance is an iSCSI storage appliance utilizing solid state drives and providing enhancements including de-duplication, compression and QoS.  For the initial implementation we would like to provide the ability to attach <span class="wa-redlink" title="This page did not exist on the wiki">SolidFire</span> volumes to nova-compute VM's via iSCSI.
+</p>
+<h2><span id="Rationale" class="mw-headline">Rationale</span></h2>
+<h2><span id="User_stories" class="mw-headline">User stories</span></h2>
+<p>User sets iSCSI san Flags in nova.conf, and starts/restarts nova-volume service.
+</p><p>Example cinder.conf entries:
+</p><p>--volume_driver=cinder.volume.solidfire.<span class="wa-redlink" title="This page did not exist on the wiki">SolidFire</span>
+</p><p>--iscsi_ip_prefix=192.168.69.211
+</p><p>--san_ip=192.168.69.210
+</p><p>--san_login=cluster_login
+</p><p>--san_password=password
+</p><p>The same driver is also available in Nova-Volume, same entries are used in nova.conf as cinder.conf just remember to subsitute nova in the path for the volume_driver (--volume_driver=nova.volume.solidfire.<span class="wa-redlink" title="This page did not exist on the wiki">SolidFire</span>).
+</p><p>The <span class="wa-redlink" title="This page did not exist on the wiki">SolidFire</span> appliance should now be available for use by <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/OpenStack" class="wa-wb">OpenStack</a> for additional block storage.
+</p><p>volume-create:
+</p>
+<ul><li> <span class="wa-redlink" title="This page did not exist on the wiki">SolidFire</span> driver first builds a <span class="wa-redlink" title="This page did not exist on the wiki">SolidFire</span> user account based on a concatenation of the compute nodes hostname and the nov-volume objects project_id. For example if the compute nodes hostname is: 'mycomputenode' and the project_id is '1', then the <span class="wa-redlink" title="This page did not exist on the wiki">SolidFire</span> account will be 'mycomputenode-1'. This account is critical for using the <span class="wa-redlink" title="This page did not exist on the wiki">SolidFire</span> device, it determines ownership of the volumes on the system and is also used to store/configure all of the CHAP information. The next step is to querie the <span class="wa-redlink" title="This page did not exist on the wiki">SolidFire</span> system and see if the account exists, if it does we extract the information we pull the information we need from the system (CHAP and accountID info) and use it in volume creation. If the account does now exist, then we create it using a randomly generated 12 character string for CHAP passwords. Using the accountID the requested volume is created</li></ul>
+<p>volume-attach:
+</p>
+<ul><li> Volume is attached using the current iSCSI/nova api methods.  Model updates are done during creation as well as export to avoid re-scans.</li></ul>
+<p>volume-delete:
+</p>
+<ul><li> The <span class="wa-redlink" title="This page did not exist on the wiki">SolidFire</span> driver verifies the volume_name from the database as well as the account and issues the <span class="wa-redlink" title="This page did not exist on the wiki">SolidFire</span> API call to delete the volume.</li></ul>
+<p>On volume_create()
+</p>
+<ul><li> A user account name is built based on a concatenation of the compute nodes hostname and the project-id ie on compute node with hostname 'myhost' and a project_if of '1' the result would be:
+<ul><li> 'myhost-1'</li></ul></li></ul>
+<p>This has been tested with the current Diablo release using the nova api, as well as with the current Trunk release of Essex (devstack install) using dashboard.
+</p>
+<h2><span id="Assumptions" class="mw-headline">Assumptions</span></h2>
+<h2><span id="Notes" class="mw-headline">Notes</span></h2>
+<h2><span id="Design" class="mw-headline">Design</span></h2>
+<p>Subclass implementation of the SanISCSIDriver in nova/volume/san.py
+</p><p>Based off of existing Solaris and HP modules.
+</p>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

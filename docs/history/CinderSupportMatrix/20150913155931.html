@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CinderSupportMatrix - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a></div>
+<h1 class="wa-title">CinderSupportMatrix</h1>
+<div class="wa-old">This is an older version of the page. <a href="../../pages/CinderSupportMatrix.html">Go to the newest archived version</a>.</div><div class="wa-meta"><b>Archived copy.</b> This content was captured 2015-09-13<span class="wa-sep">|</span><a href="https://web.archive.org/web/20150913155931/https://wiki.openstack.org/wiki/CinderSupportMatrix" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CinderSupportMatrix<details><summary>14 archived versions of this page</summary><ol reversed><li><a href="../../pages/CinderSupportMatrix.html">2019-02-08 to 2026-08-30 (newest)</a> - revision 168200</li><li><a href="20180725070820.html">2018-07-25 to 2018-08-18</a> - revision 162950</li><li><a href="20180220152825.html">2018-02-20</a> - revision 159562</li><li><a href="20170713072419.html">2017-07-13</a> - revision 154946</li><li><a href="20170611005106.html">2017-06-11</a> - revision 154213</li><li><a href="20170226131026.html">2017-02-26</a> - revision 151450</li><li><a href="20170221004505.html">2017-02-21</a> - revision 149910</li><li><a href="20161221225130.html">2016-12-21</a> - revision 145832</li><li><a href="20160402062207.html">2016-04-02 to 2016-04-18</a> - revision 122970</li><li><a href="20160118133142.html">2016-01-18</a> - revision 101304</li><li><b>2015-09-13</b> - this version</li><li><a href="20150315093719.html">2015-03-15</a> - revision 75440</li><li><a href="20131205001514.html">2013-12-05</a> - revision 37159</li><li><a href="20130512144308.html">2013-05-12</a> - revision 21232</li></ol></details></div>
+<article class="wa-content">			<div><p><i> Please be aware that the accuracy / completeness of the following (and given the basic characteristics of a wiki) is generally evolving and given its state of flux should be considered in draft state.  Please refer to respective vendor's documentation for a more authoritative indication of support.</i>
+</p>
+</div><h2><span id="OpenStack_Block_Storage_.28aka_Cinder.29_Drivers" class="mw-headline">OpenStack Block Storage (aka Cinder) Drivers</span></h2><div>
+<p><b>Note(s):</b>
+</p>
+<ul><li> OpenStack releases are commonly referred to by their <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/ReleaseNaming" class="wa-wb">development codename</a>. Each successive release increments alphabetically (B follows A... and so on).</li>
+<li> The below matrix indicates whether or not a particular feature is supported, and additionally the first release of OpenStack that it is supported in.</li>
+<li> Indication of a particular capability in Folsom or later connotes Cinder support.  Essex or prior refers to support for Cinder's predecessor, nova-volume.</li>
+<li> Rows are ordered alphabetically and are not intended to specify precedence.</li>
+<li> Drivers listed in this support matrix are all merged upstream in the OpenStack github. If a driver is not available under <a rel="noopener noreferrer" href="https://github.com/openstack/cinder/tree/master/cinder/volume/drivers" class="wa-ext">https://github.com/openstack/cinder/tree/master/cinder/volume/drivers</a>, please do NOT add to this matrix!</li></ul>
+<p><br>
+<small>
+</small></p>
+<div class="wa-tablewrap"><table class="wikitable" style="text-align:center">
+
+<tr>
+<th> Driver </th>
+<th> Create Volume </th>
+<th> Delete Volume </th>
+<th> Attach Volume </th>
+<th> Detach Volume </th>
+<th> Extend Volume </th>
+<th> Create Snapshot </th>
+<th> Delete Snapshot </th>
+<th> List Snapshots </th>
+<th> Create Volume from Snapshot </th>
+<th> Create Volume from Image </th>
+<th> Create Volume from Volume (Clone) </th>
+<th> Create Image from Volume </th>
+<th> Volume Migration (host assisted)</th>
+<th> QoS </th>
+<th> Volume Replication</th>
+<th> Consistency Group</th>
+<th> Supported Protocols
+</th></tr>
+<tr>
+<td> CloudByte </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td> Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>    </td>
+<td>    </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Kilo)
+</td></tr>
+<tr>
+<td> Coraid </td>
+<td> Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td> Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>    </td>
+<td>   </td>
+<td>   </td>
+<td> AoE (Grizzly)
+</td></tr>
+<tr>
+<td> Datera </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno</td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  </td>
+<td>     </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Juno)
+</td></tr>
+<tr>
+<td> Dell EqualLogic </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td> Icehouse </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>    </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Havana)
+</td></tr>
+<tr>
+<td> Dell Storage Center</td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td> Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>    </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Kilo), FC (Kilo)
+</td></tr>
+<tr>
+<td> EMC VMAX </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td> Juno </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>    </td>
+<td>   </td>
+<td>   Kilo </td>
+<td> iSCSI (Grizzly), FC (Icehouse)
+</td></tr>
+<tr>
+<td> EMC VNX Direct </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>    </td>
+<td>   </td>
+<td> Juno </td>
+<td> iSCSI (Icehouse), FC (Juno)
+</td></tr>
+<tr>
+<td> EMC XtremIO </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td> Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td> Juno </td>
+<td>   </td>
+<td>   </td>
+<td> Liberty </td>
+<td> iSCSI (Juno), FC (Juno)
+</td></tr>
+<tr>
+<td> Fujitsu ETERNUS </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno</td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>    </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Juno), FC (Juno)
+</td></tr>
+<tr>
+<td> GlusterFS </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>    </td>
+<td>   </td>
+<td>   </td>
+<td> GlusterFS (Grizzly)
+</td></tr>
+<tr>
+<td> Hitachi (HUS) </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>    </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Havana), FC (Juno)
+</td></tr>
+<tr>
+<td> Hitachi (HUS-VM) </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno</td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>    </td>
+<td>   </td>
+<td>   </td>
+<td> FC (Juno)
+</td></tr>
+<tr>
+<td> Hitachi (VSP, VSP G1000) </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno</td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>    </td>
+<td>   </td>
+<td>   </td>
+<td> FC (Juno), FCOE (Juno)
+</td></tr>
+<tr>
+<td> Hitachi (VSP G200-G600) </td>
+<td>  Kilo  </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>    </td>
+<td>   </td>
+<td>   </td>
+<td> FC (Kilo)
+</td></tr>
+<tr>
+<td> Hitachi (HNAS) </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno</td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>    </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Juno), NFS (Juno)
+</td></tr>
+<tr>
+<td> HP 3PAR (StoreServ) </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly (iSCSI) Havana(FC) </td>
+<td>  Grizzly </td>
+<td>  Grizzly (iSCSI) Havana(FC) </td>
+<td>  Havana </td>
+<td>  Icehouse  </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Grizzly), FC (Grizzly)
+</td></tr>
+<tr>
+<td> HP Lefthand (StoreVirtual) </td>
+<td>  Diablo </td>
+<td>  Diablo </td>
+<td>  Diablo </td>
+<td>  Diablo </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Grizzly </td>
+<td> Icehouse </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>    </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Diablo)
+</td></tr>
+<tr>
+<td> HP MSA </td>
+<td> Icehouse </td>
+<td> Icehouse </td>
+<td> Icehouse </td>
+<td> Icehouse </td>
+<td> Icehouse </td>
+<td> Icehouse </td>
+<td> Icehouse </td>
+<td> Icehouse </td>
+<td> Icehouse </td>
+<td> Icehouse </td>
+<td> Icehouse </td>
+<td> Icehouse </td>
+<td>   </td>
+<td>    </td>
+<td>   </td>
+<td>   </td>
+<td> FC (Icehouse)
+</td></tr>
+<tr>
+<td> Huawei T Series V1  </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td> Havana  </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>   </td>
+<td>    </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Havana), FC (Havana)
+</td></tr>
+<tr>
+<td> Huawei T Series V2  </td>
+<td> Kilo </td>
+<td>   Kilo </td>
+<td>  Kilo </td>
+<td>   Kilo </td>
+<td> Kilo </td>
+<td>   Kilo </td>
+<td>   Kilo </td>
+<td>   Kilo </td>
+<td>   Kilo </td>
+<td>   Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>   </td>
+<td>  Kilo </td>
+<td>    </td>
+<td>   </td>
+<td> iSCSI (Kilo), FC (Kilo)
+</td></tr>
+<tr>
+<td> Huawei V3 Series   </td>
+<td> Kilo </td>
+<td>   Kilo </td>
+<td>  Kilo </td>
+<td>   Kilo </td>
+<td> Kilo </td>
+<td>   Kilo </td>
+<td>   Kilo </td>
+<td>   Kilo </td>
+<td>   Kilo </td>
+<td>   Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>   </td>
+<td>  Kilo  </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Kilo), FC (Kilo)
+</td></tr>
+<tr>
+<td> Huawei 18000 Series  </td>
+<td> Kilo </td>
+<td>   Kilo </td>
+<td>  Kilo </td>
+<td>   Kilo </td>
+<td> Kilo </td>
+<td>   Kilo </td>
+<td>   Kilo </td>
+<td>   Kilo </td>
+<td>   Kilo </td>
+<td>   Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  </td>
+<td>   Kilo </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Kilo), FC (Kilo)
+</td></tr>
+<tr>
+<td> IBM DS8000 </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td> Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Folsom </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  </td>
+<td> Juno  </td>
+<td> Kilo </td>
+<td> FC (Havana)
+</td></tr>
+<tr>
+<td> IBM FlashSystem </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td> Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  </td>
+<td>   </td>
+<td>   </td>
+<td> FC (Kilo)
+</td></tr>
+<tr>
+<td> IBM GPFS </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td> Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>    </td>
+<td>   </td>
+<td>   </td>
+<td> GPFS NSD
+</td></tr>
+<tr>
+<td> IBM Storwize family/SVC </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Havana </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Havana </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana  </td>
+<td> Juno </td>
+<td> Juno </td>
+<td>  Kilo </td>
+<td> iSCSI (Folsom), FC (Grizzly)
+</td></tr>
+<tr>
+<td> IBM NAS </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td> Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>   </td>
+<td>    </td>
+<td>   </td>
+<td>   </td>
+<td> NFS
+</td></tr>
+<tr>
+<td> IBM XIV </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td> Havana </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana  </td>
+<td>   </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Folsom), FC (Grizzly)
+</td></tr>
+
+<tr>
+<td> LVM (Reference) </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td> Havana </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana  </td>
+<td>   </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Folsom)
+</td></tr>
+<tr>
+<td> NetApp Data ONTAP </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Havana </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana  </td>
+<td>   </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Folsom), NFS (Folsom), FC (Kilo)
+</td></tr>
+<tr>
+<td> NetApp E/EF-series </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>  Icehouse </td>
+<td>   </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI
+</td></tr>
+<tr>
+<td> Nexenta </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Havana </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Essex </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>   </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Essex), NFS (Havana)
+</td></tr>
+<tr>
+<td> NFS (Reference) </td>
+<td> Folsom </td>
+<td> Folsom </td>
+<td> Folsom </td>
+<td> Folsom </td>
+<td> Havana </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  Grizzly </td>
+<td> Grizzly </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>   </td>
+<td>   </td>
+<td>   </td>
+<td> NFS (Folsom)
+</td></tr>
+<tr>
+<td> Nimble Storage </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td>   </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Juno)
+</td></tr>
+<tr>
+<td> Pure Storage </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td>   </td>
+<td>   </td>
+<td>  Kilo </td>
+<td> iSCSI (Juno)
+</td></tr>
+<tr>
+<td> Quobyte </td>
+<td> Kilo </td>
+<td> Kilo </td>
+<td> Kilo </td>
+<td> Kilo </td>
+<td> Kilo </td>
+<td> Kilo </td>
+<td> Kilo </td>
+<td> Kilo </td>
+<td> Kilo </td>
+<td> Kilo </td>
+<td> Kilo </td>
+<td> Kilo </td>
+<td> Kilo </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> quobyte
+</td></tr>
+<tr>
+<td> RBD (Ceph) </td>
+<td>  Cactus </td>
+<td>  Cactus </td>
+<td>  Cactus </td>
+<td>  Cactus </td>
+<td>  Havana </td>
+<td>  Diablo </td>
+<td>  Diablo </td>
+<td>  Diablo </td>
+<td>  Folsom </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  Grizzly </td>
+<td>  </td>
+<td>   </td>
+<td>   </td>
+<td>   </td>
+<td> RBD (Cactus)
+</td></tr>
+<tr>
+<td> Scality </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  Grizzly </td>
+<td>  </td>
+<td>   </td>
+<td>   </td>
+<td>   </td>
+<td> Scality (Grizzly)
+</td></tr>
+<tr>
+<td> SMB </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> Juno </td>
+<td> </td>
+<td> Juno </td>
+<td>  </td>
+<td>   </td>
+<td> </td>
+<td> </td>
+<td> SMB (Juno)
+</td></tr>
+<tr>
+<td> SolidFire </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Havana </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td> Icehouse </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Folsom)
+</td></tr>
+<tr>
+<td> StorPool </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>   </td>
+<td>   </td>
+<td>   </td>
+<td> StorPool (Kilo)
+</td></tr>
+<tr>
+<td> Symantec </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>   </td>
+<td>   </td>
+<td>   </td>
+<td> NFS (Kilo)
+</td></tr>
+<tr>
+<td> Tintri </td>
+<td>  Liberty </td>
+<td>  Liberty </td>
+<td>  Liberty </td>
+<td>  Liberty </td>
+<td>  Liberty </td>
+<td>  Liberty </td>
+<td>  Liberty </td>
+<td>  Liberty </td>
+<td>  Liberty </td>
+<td>  Liberty </td>
+<td>  Liberty </td>
+<td>  Liberty </td>
+<td>  Liberty </td>
+<td>   </td>
+<td>   </td>
+<td>   </td>
+<td> NFS (Liberty)
+</td></tr>
+<tr>
+<td> Violin Memory </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td> n/a </td>
+<td> n/a </td>
+<td> n/a </td>
+<td> iSCSI (Kilo), FC (Kilo)
+</td></tr>
+<tr>
+<td> VMware </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td> Icehouse </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  </td>
+<td>   </td>
+<td>   </td>
+<td>   </td>
+<td> VMware vmdk (Havana)
+</td></tr>
+<tr>
+<td> Windows Server 2012 </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Grizzly </td>
+<td>  Havana </td>
+<td>  </td>
+<td>  </td>
+<td>  Havana </td>
+<td>   </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Grizzly)
+</td></tr>
+<tr>
+<td> X-IO technologies </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo </td>
+<td>  Kilo  </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Kilo), FC (Kilo)
+</td></tr>
+<tr>
+<td> Zadara Storage </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Folsom </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>  Havana </td>
+<td>   </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Folsom), NFS (Havana)
+</td></tr>
+<tr>
+<td> Solaris (ZFS) </td>
+<td>  Diablo </td>
+<td>  Diablo </td>
+<td>  Diablo </td>
+<td>  Diablo </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>  </td>
+<td>   </td>
+<td>   </td>
+<td>   </td>
+<td> iSCSI (Diablo)
+</td></tr>
+<tr>
+<td> ProphetStor (Flexvisor) </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>  Juno </td>
+<td>   </td>
+<td>   </td>
+<td>   </td>
+<td> Kilo </td>
+<td> iSCSI (Juno), FC (Juno)
+</td></tr></table></div>
+<p>
+</p>
+
+
+
+</div><div id="page-secondary-actions"></div>			</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

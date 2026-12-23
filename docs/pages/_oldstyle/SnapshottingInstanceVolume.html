@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>SnapshottingInstanceVolume - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / Pre-2013 wiki</div>
+<h1 class="wa-title">SnapshottingInstanceVolume</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2011-04-27 to 2013-02-15<span class="wa-sep">|</span><a href="https://web.archive.org/web/20110427231740/http://wiki.openstack.org:80/SnapshottingInstanceVolume" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/SnapshottingInstanceVolume</div>
+<article class="wa-content"><span id="top"></span>
+<span id="line-1"></span><span id="line-2"></span><span id="line-3"></span><ul><li><p><strong>Launchpad Entry</strong>: <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/nova/+spec/snapshot-instance" class="wa-ext">snapshot-instance</a> <span id="line-4"></span></p></li><li><p><strong>Created</strong>: 2010-09-01 <span id="line-5"></span></p></li><li><p><strong>Contributors</strong>: <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/JesseAndrews" class="wa-wb">JesseAndrews</a> <span id="line-6"></span><span id="line-7"></span></p></li></ul><p>Develop a feature to allow users to snapshot, using vdi on <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/XenServer" class="wa-wb">XenServer</a> snapshots, and store the snapshot in <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/OpenStack" class="wa-wb">OpenStack</a> Swift with user's credentials. <span id="line-8"></span><span id="line-9"></span></p><p>
+</p><h2 id="Summary">Summary</h2>
+<span id="line-10"></span><span id="line-11"></span><p>Snapshotting the filesystem of an instance can allow recovery if anything bad happens.  By implementing the <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/OpenStack" class="wa-wb">OpenStack</a> API for snapshotting an instance filesystem, we allow users to control their own destiny. <span id="line-12"></span><span id="line-13"></span></p><p>
+</p><h2 id="Release_Note">Release Note</h2>
+<span id="line-14"></span><span id="line-15"></span><p>A method has been added to <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/OpenStack" class="wa-wb">OpenStack</a> compute to create a snapshot of an instance. <span id="line-16"></span><span id="line-17"></span></p><p>
+</p><h2 id="Rationale">Rationale</h2>
+<span id="line-18"></span><span id="line-19"></span><p>Rackspace/Slicehost parity <span id="line-20"></span><span id="line-21"></span></p><p>
+</p><h2 id="User_stories">User stories</h2>
+<span id="line-22"></span><span id="line-23"></span><p>Before performing a major upgrade a user can snapshot their instance, which allows rollback if the upgrade goes wrong. <span id="line-24"></span><span id="line-25"></span></p><p>
+</p><h2 id="Assumptions">Assumptions</h2>
+<span id="line-26"></span><span id="line-27"></span><ul><li>Xen VDI (priority 1) without quiesce <span id="line-28"></span></li><li>KVM's LVM (priority 2) with cow <span id="line-29"></span><span id="line-30"></span></li></ul><p>
+</p><h2 id="Design">Design</h2>
+<span id="line-31"></span><span id="line-32"></span><p>The code to create a snapshot is added to the compute node service.   <span id="line-33"></span><span id="line-34"></span></p><p>When a snapshot is requested, the state of the snapshot is periodically monitored by the service to verify completion. <span id="line-35"></span><span id="line-36"></span></p><p>
+</p><h2 id="Implementation">Implementation</h2>
+<span id="line-37"></span><span id="line-38"></span><p>The <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/OpenStack" class="wa-wb">OpenStack</a> API methods are /images <span id="line-39"></span><span id="line-40"></span></p><ul><li>create snapshot <span id="line-41"></span></li><li>list snapshots <span id="line-42"></span></li><li>delete snapshot <span id="line-43"></span><span id="line-44"></span></li></ul><p>Snapshots are created an them uploaded to Swift using the user's credentials. <span id="line-45"></span><span id="line-46"></span></p><p>
+</p><h2 id="Test.2BAC8-Demo_Plan">Test/Demo Plan</h2>
+<span id="line-47"></span><span id="line-48"></span><p><hr></p><p> <span id="line-49"></span><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/CategorySpec" class="wa-wb">CategorySpec</a> <span id="line-50"></span><span id="bottom"></span></p></article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

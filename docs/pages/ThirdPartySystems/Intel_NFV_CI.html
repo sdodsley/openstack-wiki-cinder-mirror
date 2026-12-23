@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>ThirdPartySystems/Intel NFV CI - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / <a href="../ThirdPartySystems.html">ThirdPartySystems</a></div>
+<h1 class="wa-title">ThirdPartySystems/Intel NFV CI</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2026-08-30 to 2026-08-30<span class="wa-sep">|</span><a href="https://web.archive.org/web/20260830050147/https://wiki.openstack.org/w/index.php?title=ThirdPartySystems/Intel_NFV_CI" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/ThirdPartySystems/Intel_NFV_CI<span class="wa-sep">|</span>Wiki revision 177748<details><summary>2 archived versions of this page</summary><ol reversed><li><b>2026-08-30 to 2026-08-30 (newest)</b> - revision 177748 - this version</li><li><a href="../../history/ThirdPartySystems/Intel_NFV_CI/20190824000253.html">2019-08-24 to 2019-09-22</a> - revision 168074</li></ol></details></div>
+<article class="wa-content"><div class="wa-tablewrap"><table>
+<caption><b>3rd party system:</b> Intel NFV CI</caption>
+<tr><td colspan="2" style="text-align:left"><b>Gerrit Account</b>: intel-nfv-ci</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Contact Information</b>: &lt;timothy.gresham@intel.com&gt;, &lt;openstack-nfv-ci@intel.com&gt;, &lt;lianhao.lu@intel.com&gt;</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Intent</b>: test OVS-DPDK + NFV features (NUMA, Huge Page and CPU pinning support etc.) scenario and api networking tempest tests on changes to Nova, Neutron and networking-ovs-dpdk projects, test TEMPEST_FULL test suite with NFV-enabled flavors on changes to Nova project, test intel-nfv-ci-tests on changes to Nova and intel-nfv-ci-tests projects, test OVS-DPDK+ODL on changes to Neutron, networking-odl and Devstack projects</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Structure</b>: Zuul, Gearman, Jenkins, Nodepool, Openstack Cloud stable/newton, KVM/QEMU Virtual Machines</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Method</b>: Deploy single-node Openstack with devstack using proposed code change: devstack-gate + tempest. Use either full tempest test suite, unit or custom intel-nfv-ci-tests (<a rel="noopener noreferrer" href="https://github.com/openstack/intel-nfv-ci-tests" class="wa-ext">https://github.com/openstack/intel-nfv-ci-tests</a>). Recheck comment: intel-nfv-ci recheck.</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>OpenStack Programs</b>: Neutron, Nova, OVS-DPDK, ODL, devstack, devstack-gate, Tempest</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Current Status</b>: Our CI Is currently in the Process of Being upgraded to ZuulV3</td></tr>
+</table></div>
+<hr>
+
+
+
+
+
+
+</article>
+<div class="wa-cats">Categories: <a href="../Category_ThirdPartySystems.html">ThirdPartySystems</a></div>
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

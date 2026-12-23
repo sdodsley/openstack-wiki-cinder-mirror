@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Extend volume notifications to include usage statistics - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / Pre-2013 wiki</div>
+<h1 class="wa-title">Extend volume notifications to include usage statistics</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2012-07-27 to 2013-02-16<span class="wa-sep">|</span><a href="https://web.archive.org/web/20120727010324/http://wiki.openstack.org:80/Extend%20volume%20notifications%20to%20include%20usage%20statistics" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/Extend volume notifications to include usage statistics</div>
+<article class="wa-content"><span id="top"></span>
+<span id="line-1"></span><span id="line-2"></span><p>
+</p><h1 id="Extend_volume_notifications_to_include_usage_statistics">Extend volume notifications to include usage statistics</h1>
+<span id="line-3"></span><span id="line-4"></span><p>
+</p><h2 id="Summary">Summary</h2>
+<span id="line-5"></span><span id="line-6"></span><p>Nova administrators want data on nova volume usage(number of reads, bytes read, number of writes, bytes written) for billing, chargeback, or monitoring purposes. <span id="line-7"></span><span id="line-8"></span></p><p>
+</p><h2 id="User_Stories">User Stories</h2>
+<span id="line-9"></span><span id="line-10"></span><p>As a systems integrator, I need to retrieve volume usage data so that I can properly bill my customers. <span id="line-11"></span><span id="line-12"></span></p><p>
+</p><h2 id="Design">Design</h2>
+<span id="line-13"></span><span id="line-14"></span><p>1. Add database table to store volume usage statistics (volume_usage_cache). <span id="line-15"></span><span id="line-16"></span></p><p>2. Add function to virt driver to get all volume usage statistics given a list of volumes (raise Not implemented). <span id="line-17"></span><span id="line-18"></span></p><p>3. Add periodic task to compute manager that calls get_all_volume_usage and write statistics to  volume_usage_cache  table (_poll_volume_usage) <span id="line-19"></span><span id="line-20"></span></p><p>4. Add usage notification in attach/detach in volume/manager.py to write usage statistics to volume usage table. <span id="line-21"></span><span id="line-22"></span></p><p>5. Extend volume-usage-auditor to read statistics from volume_usage_cache table and generate notification. <span id="line-23"></span><span id="line-24"></span></p><ul><li><p><strong>This volume usage design will follow the same model as currently implemented network usage model</strong> <span id="line-25"></span><span id="line-26"></span></p></li></ul><p>Thinks to consider when using libvirt and domblkstat: <span id="line-27"></span></p><ul><li><p><strong>On an instance reboot/shutdown/kill the results of domblkstat will be reset to zero</strong> <span id="line-28"></span></p></li><li><p><strong>After a detach domblkstat will return “not found” for a the device</strong> <span id="line-29"></span><span id="line-30"></span><span id="line-31"></span></p></li></ul><p>
+</p><h2 id="Volume_usage_cache_table_design">Volume_usage_cache table design</h2>
+<span id="line-32"></span><span id="line-33"></span><p>ID(Primay key) <span id="line-34"></span><span id="line-35"></span></p><p>Nova Volume Name(Foreign key) <span id="line-36"></span><span id="line-37"></span></p><p>Total last updated(timestamp) <span id="line-38"></span><span id="line-39"></span></p><p>Total Reads(long int) <span id="line-40"></span><span id="line-41"></span></p><p>Total Read Bytes(long int) <span id="line-42"></span><span id="line-43"></span></p><p>Total Writes(long int) <span id="line-44"></span><span id="line-45"></span></p><p>Total Write Bytes(long int) <span id="line-46"></span><span id="line-47"></span></p><p>Current last updated(timestamp) <span id="line-48"></span><span id="line-49"></span></p><p>Current Reads(long int) <span id="line-50"></span><span id="line-51"></span></p><p>Current Read Bytes(long int) <span id="line-52"></span><span id="line-53"></span></p><p>Current Writes(long int) <span id="line-54"></span><span id="line-55"></span></p><p>Current Write Bytes(long int) <span id="line-56"></span><span id="line-57"></span><span id="line-58"></span></p><p>
+</p><h2 id="Volume_usage_cache_table_interaction">Volume_usage_cache table interaction</h2>
+<span id="line-59"></span><span id="line-60"></span><p>1. On a first attach of a volume to vm(create then attach). Nova volume id will not be found in volume_usage_cache table, so create. Stats columns will default to zero <span id="line-61"></span><span id="line-62"></span></p><p>2. Periodic task (_poll_volume_usage) will run and update Current last updated, Current Reads, Current Read Bytes, Current Writes, Current Write Bytes with usage information for attach volumes on a specific compute host. <span id="line-63"></span><span id="line-64"></span></p><p>3. On a detach update database. Get current stats(Current Reads, Current Read Bytes, Current Writes, Current Write Bytes) and add to total stats(Total Reads, Total Read Bytes, Total Writes, Total Write Bytes) putting result in total stats. Set current stats to zero <span id="line-65"></span><span id="line-66"></span></p><p>4. On a subsequent attach verify that current stats are zero <span id="line-67"></span><span id="line-68"></span></p><p>5. Periodic task (_poll_volume_usage) will run and update current stats and so on <span id="line-69"></span><span id="line-70"></span></p><p>
+</p><h2 id="A_poll_volume_usage_implementation_using_libvirt_domblkstat">_poll_volume_usage implementation using libvirt domblkstat</h2>
+<span id="line-71"></span><span id="line-72"></span><ul><li>_poll_volume_usage will call self.db.volume_get_all_by_host(ctxt, self.host) - returns a list of volumes for this compute host <span id="line-73"></span><span id="line-74"></span></li><li>Using this volume list call get_all_vol_usage (will have a very similar signature as get_all_bw_usage) - function will take the list of volumes mounted on this compute host as an arg <span id="line-75"></span><span id="line-76"></span></li><li>add get_all_vol_usage in virt driver (NO OP), add implementation of get_all_vol_usage in libvirt driver <span id="line-77"></span><span id="line-78"></span></li><li>get_all_vol_usage in libvirt will take a list of volumes as an arg (return of self.db.volume_get_all_by_host(ctxt, self.host)), iterates over the list of volumes running bock_stats on each and append to a list of stats <span id="line-79"></span><span id="line-80"></span></li><li>returns the list of vol stats once completed <span id="line-81"></span><span id="line-82"></span></li><li>return up to poll_volume_usage with list of stats <span id="line-83"></span><span id="line-84"></span></li><li>_poll_volume_usage iterate over list of stats and updates volume_usage_cache table. <span id="line-85"></span></li></ul><span id="bottom"></span></article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

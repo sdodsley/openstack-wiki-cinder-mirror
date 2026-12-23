@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Cinder/Specs/NVMEConnectorMDSupport - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../../index.html">wiki.openstack.org archive</a>
+<a href="../../../index.html">All pages</a>
+<a href="../../../ci-systems.html">CI systems</a>
+<a href="../../../files.html">Files</a>
+<form action="../../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../../index.html">All pages</a> / <a href="../../Cinder.html">Cinder</a> / Specs</div>
+<h1 class="wa-title">Cinder/Specs/NVMEConnectorMDSupport</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2021-04-23<span class="wa-sep">|</span><a href="https://web.archive.org/web/20210423092637/https://wiki.openstack.org/wiki/Cinder/Specs/NVMEConnectorMDSupport" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Cinder/Specs/NVMEConnectorMDSupport<span class="wa-sep">|</span>Wiki revision 176978</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#NVMeoF.2BMD_Connector"><span class="tocnumber">1</span> <span class="toctext">NVMeoF+MD Connector</span></a>
+<ul>
+<li class="toclevel-2"><a href="#get_connector_properties"><span class="tocnumber">1.1</span> <span class="toctext">get_connector_properties</span></a></li>
+<li class="toclevel-2"><a href="#connect_volume"><span class="tocnumber">1.2</span> <span class="toctext">connect_volume</span></a></li>
+<li class="toclevel-2"><a href="#disconnect_volume"><span class="tocnumber">1.3</span> <span class="toctext">disconnect_volume</span></a></li>
+<li class="toclevel-2"><a href="#extend_volume"><span class="tocnumber">1.4</span> <span class="toctext">extend_volume</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h3><span id="NVMeoF.2BMD_Connector" class="mw-headline">NVMeoF+MD Connector</span></h3>
+<h5><span id="get_connector_properties" class="mw-headline">get_connector_properties</span></h5>
+<p>Get host uuid
+Get host initiator nqn
+/etc/nvme/hostnqn - If nqn not generated yet, generate it.
+</p><p>return:
+</p>
+<pre>  dict:
+      uuid
+      nqn
+</pre>
+<p><br>
+</p>
+<h5><span id="connect_volume" class="mw-headline">connect_volume</span></h5>
+<pre>  connection_properties:
+      volume_replicas:
+          target_nqn
+          portals
+          vol_uuid
+          alias
+          writable
+      &lt;flat volume properties if not replicated&gt;
+</pre>
+<p>Check if healing agent is running, if not, launch it by calling its init method
+</p><p>NVMe connect to portals of volume replicas for targets that are not connected.
+If volume is not replicated, after connect to portals: return path to bare NVMe device
+If the target was already connected, async re-scan was supposed to be initiated by the driver create_volume call to provisioner publish (in driver spec above.)
+</p>
+<pre>  nvme connect -a &lt;portal_address&gt; -s &lt;portal_port&gt; -t &lt;portal_transport&gt; -n &lt;target_nqn&gt; -Q 128 -l -1
+</pre>
+<p>For all above replicas (now host should be connected to all their targets) get the host device path:
+Scan through ALL host NVMe devices and match by target_nqn
+Then match by volume uuid in all devices from above target controller
+</p><p>Create raid from above found devices for each replica
+</p>
+<pre>  mdadm -C [-o] &lt;device_name&gt; -R [-N &lt;name&gt;] --level &lt;raid_type&gt; --raid-devices=&lt;num_drives&gt; --bitmap=internal --homehost=any --failfast --assume-clean &lt;drive1 … driveN&gt;
+</pre>
+<p>return:
+</p>
+<pre>  type='block'
+  path=&lt;device path&gt;
+</pre>
+<p><br>
+</p>
+<h5><span id="disconnect_volume" class="mw-headline">disconnect_volume</span></h5>
+<pre>  connection_properties:
+      device_path
+      volume_replicas
+      device_info:
+      path
+</pre>
+<p>Destroy RAID on device path if replicated
+After disconnect from last remaining NVMe device on a target: `nvme disconnect`
+</p><p><br>
+</p>
+<h5><span id="extend_volume" class="mw-headline">extend_volume</span></h5>
+<pre>  connection_properties:
+      device_path
+      volume_replicas
+</pre>
+<p>Grow RAID array to new size
+</p>
+<pre>  mdadm --grow /dev/mdX --size &lt;new_size&gt;
+</pre>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

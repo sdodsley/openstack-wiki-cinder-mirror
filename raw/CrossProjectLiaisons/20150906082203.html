@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="client-nojs">
+<head>
+<meta charset="UTF-8" />
+<title>CrossProjectLiaisons - OpenStack</title>
+<meta name="generator" content="MediaWiki 1.25wmf4" />
+<meta name="robots" content="noindex,nofollow" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)" />
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd" />
+<link rel="alternate" hreflang="x-default" href="/wiki/CrossProjectLiaisons" />
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/" />
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom" />
+<link rel="stylesheet" href="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=mediawiki.ui.button%7Cmobile.pagelist.styles%7Cskins.minerva.chrome.styles%7Cskins.minerva.content.styles%7Cskins.minerva.drawers.styles%7Cskins.minerva.tablet.styles&amp;only=styles&amp;skin=minerva&amp;target=mobile&amp;*" />
+<meta name="ResourceLoaderDynamicStyles" content="" />
+<script src="https://wiki.openstack.org/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=minerva&amp;target=mobile&amp;*"></script>
+<script>if(window.mw){
+mw.config.set({"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"CrossProjectLiaisons","wgTitle":"CrossProjectLiaisons","wgCurRevisionId":89590,"wgRevisionId":89590,"wgArticleId":5357,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":[],"wgBreakFrames":false,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"CrossProjectLiaisons","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"hidesig":true,"preview":false,"previewDialog":false,"publish":false},"wgULSAcceptLanguageList":[],"wgULSCurrentAutonym":"English","wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}","wgMFUseCentralAuthToken":false,"wgMFAjaxUploadProgressSupport":true,"wgMFAnonymousEditing":false,"wgMFPhotoUploadAppendToDesc":"","wgMFLeadPhotoUploadCssSelector":"img, .navbox","wgMFEnableCssAnimations":true,"wgMFPhotoUploadEndpoint":"","wgPreferredVariant":"en","wgIsPageEditable":false,"wgMFDeviceWidthTablet":768,"wgMFMode":"stable","wgMFCollapseSectionsByDefault":true,"wgTOC":true,"wgMFPageSections":true,"wgMFShowRedLinks":false,"wgMFThumbnailSizes":{"tiny":80,"small":150,"medium":300},"wgImagesDisabled":false,"wgUserCanUpload":false});
+}</script><script>if(window.mw){
+mw.loader.implement("user.options",function($,jQuery){mw.user.options.set({"ccmeonemails":0,"cols":80,"date":"default","diffonly":0,"disablemail":0,"editfont":"default","editondblclick":0,"editsectiononrightclick":0,"enotifminoredits":0,"enotifrevealaddr":0,"enotifusertalkpages":1,"enotifwatchlistpages":1,"extendwatchlist":1,"fancysig":0,"forceeditsummary":0,"gender":"unknown","hideminor":0,"hidepatrolled":0,"imagesize":2,"math":1,"minordefault":0,"newpageshidepatrolled":0,"nickname":"","norollbackdiff":0,"numberheadings":0,"previewonfirst":0,"previewontop":1,"rcdays":7,"rclimit":50,"rows":25,"showhiddencats":0,"shownumberswatching":1,"showtoolbar":1,"skin":"strapping","stubthreshold":0,"thumbsize":5,"underline":2,"uselivepreview":0,"usenewrc":1,"watchcreations":1,"watchdefault":1,"watchdeletion":0,"watchlistdays":3,"watchlisthideanons":0,"watchlisthidebots":0,"watchlisthideliu":0,"watchlisthideminor":0,"watchlisthideown":0,"watchlisthidepatrolled":0,"watchmoves":0,"watchrollback":0,
+"wllimit":250,"useeditwarning":1,"prefershttps":1,"openid-show-openid":true,"openid-userinfo-update-on-login-nickname":false,"openid-userinfo-update-on-login-email":false,"openid-userinfo-update-on-login-fullname":false,"openid-userinfo-update-on-login-language":false,"openid-userinfo-update-on-login-timezone":false,"usebetatoolbar":1,"usebetatoolbar-cgd":1,"translate":0,"translate-editlangs":"default","translate-recent-groups":"","translate-sandbox":"","echo-notify-show-link":true,"echo-show-alert":true,"echo-email-frequency":0,"echo-email-format":"plain-text","echo-subscriptions-email-system":true,"echo-subscriptions-web-system":true,"echo-subscriptions-email-user-rights":true,"echo-subscriptions-web-user-rights":true,"echo-subscriptions-email-other":false,"echo-subscriptions-web-other":true,"echo-subscriptions-email-edit-user-talk":false,"echo-subscriptions-web-edit-user-talk":true,"echo-subscriptions-email-reverted":false,"echo-subscriptions-web-reverted":true,
+"echo-subscriptions-email-article-linked":false,"echo-subscriptions-web-article-linked":false,"echo-subscriptions-email-mention":false,"echo-subscriptions-web-mention":true,"uls-preferences":"","language":"en","variant-gan":"gan","variant-iu":"iu","variant-kk":"kk","variant-ku":"ku","variant-shi":"shi","variant-sr":"sr","variant-tg":"tg","variant-uz":"uz","variant-zh":"zh","searchNs0":true,"searchNs1":false,"searchNs2":false,"searchNs3":false,"searchNs4":false,"searchNs5":false,"searchNs6":false,"searchNs7":false,"searchNs8":false,"searchNs9":false,"searchNs10":false,"searchNs11":false,"searchNs12":false,"searchNs13":false,"searchNs14":false,"searchNs15":false,"searchNs110":false,"searchNs111":false,"searchNs828":false,"searchNs829":false,"searchNs1198":false,"searchNs1199":false,"variant":"en"});},{},{});mw.loader.implement("user.tokens",function($,jQuery){mw.user.tokens.set({"editToken":"+\\","patrolToken":"+\\","watchToken":"+\\"});},{},{});
+/* cache key: openstack_wiki:resourceloader:filter:minify-js:7:9103c5351c1af08715851bded530c248 */
+}</script>
+<script>if(window.mw){
+mw.loader.load(["mediawiki.page.startup","mobile.head","mobile.site"]);
+}</script>
+<style type='text/css'>
+li#pt-openidlogin {
+background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+padding-left: 20px;
+text-transform: none;
+}
+</style>
+<meta name="viewport" content="initial-scale=1.0, user-scalable=yes, minimum-scale=0.25, maximum-scale=5.0" />
+</head>
+<body class="mediawiki ltr sitedir-ltr stable mw-mobile-mode skin-minerva action-view">
+		<div id="mw-mf-viewport">
+			<div id="mw-mf-page-left" class="navigation-drawer">
+						<ul>
+		<li><a href="/wiki/Main_Page" class="icon icon-text icon-home">Home</a></li><li><a href="/wiki/Special:Random/#/random" class="icon icon-text icon-random" id="randomButton">Random</a></li>		</ul>
+		<ul>
+		<li><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Special%3AWatchlist" class="icon icon-text icon-watchlist">Watchlist</a></li><li><a href="/w/index.php?title=Special:MobileOptions&amp;returnto=CrossProjectLiaisons" class="icon icon-text icon-settings">Settings</a></li><li><a href="/w/index.php?title=Special:UserLogin&amp;returnto=CrossProjectLiaisons&amp;returntoquery=welcome%3Dyes" class="icon icon-text icon-anon">Log in</a></li>		</ul>
+		<ul class="hlist">
+		<li><a href="/wiki/OpenStack:About">About OpenStack</a></li><li><a href="/wiki/OpenStack:General_disclaimer">Disclaimers</a></li>		</ul>
+					</div>
+			<div id="mw-mf-page-center">
+				<div id="siteNotice"></div>				<div class="header">
+					<a title="Open main menu" href="/wiki/Special:MobileMenu" class="icon icon-mainmenu" id="mw-mf-main-menu-button"></a>							<form action="/w/index.php" class="search-box">
+							<input type="search" name="search" placeholder="Search OpenStack" title="Search OpenStack [f]" accesskey="f" id="searchInput" class="search" autocomplete="off" /><input type="submit" name="fulltext" value="Search" title="Search the pages for this text" class="fulltext-search no-js-only icon icon-search" />							</form>
+											</div>
+				<div id="content_wrapper">
+				<a id="mw-mf-last-modified" data-timestamp="1441397932" href="/wiki/Special:History/CrossProjectLiaisons" data-user-name="Duane DeCapite" data-user-gender="unknown" class="top-bar truncated-text">Last modified on 4 September 2015, at 20:18</a>		<script>
+			if ( window.mw && mw.mobileFrontend ) { mw.mobileFrontend.emit( 'header-loaded' ); }
+		</script>
+				<div class="pre-content">
+			<h1 id="section_0">CrossProjectLiaisons</h1><ul id="page-actions" class="hlist"><li id="ca-edit" class="icon icon-edit icon-32px" title="Edit the lead section of this page."></li><li id="ca-talk" class="icon icon-talk icon-32px"><a href="/w/index.php?title=Talk:CrossProjectLiaisons&amp;action=edit&amp;redlink=1" title="Discussion about the content page [t]" accesskey="t">Discussion</a></li><li id="ca-watch" class="icon icon-watch icon-32px watch-this-article"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=CrossProjectLiaisons" title="Add this page to your watchlist [w]" accesskey="w"></a></li></ul>		</div>
+		<div id="content" class="content" lang="en" dir="ltr">			<div><p>Many of our cross-project teams need focused help for communicating with the other project teams. This page lists the people who have volunteered for that work.
+</p>
+
+</div><h2><span class="mw-headline" id="Oslo">Oslo</span></h2><div>
+<p>There are now more projects consuming code from the Oslo incubator than we have Oslo contributors. That means we are going to need your help to make these migrations happen. We are asking for one person from each project to serve as a liaison between the project and Oslo, and to assist with integrating changes as we move code out of the incubator into libraries.
+</p>
+<ul><li> The liaison should be active in the project and familiar with the project-specific requirements for having patches accepted, but does not need to be a core reviewer or the PTL.</li>
+<li> The liaison should be prepared to assist with writing and reviewing patches in their project as libraries are adopted, and with discussions of API changes to the libraries to make them easier to use within the project.</li>
+<li> Liaisons should pay attention to [Oslo] tagged messages on the openstack-dev mailing list.</li>
+<li> It is also useful for liaisons to be able to attend the Oslo team meeting (<a href="/wiki/Meetings/Oslo" title="Meetings/Oslo">Meetings/Oslo</a>) to participate in discussions and raise issues for real-time discussion.</li></ul>
+<table class="wikitable">
+
+<tr>
+<th> Project </th>
+<th> Liaison </th>
+<th> IRC Handle
+</th></tr>
+<tr>
+<td> Barbican </td>
+<td> Douglas Mendizábal </td>
+<td> redrobot
+</td></tr>
+<tr>
+<td> Ceilometer </td>
+<td> Julien Danjou </td>
+<td> jd__
+</td></tr>
+<tr>
+<td> Cinder </td>
+<td> Jay Bryant  </td>
+<td> jungleboyj
+</td></tr>
+<tr>
+<td> Congress </td>
+<td> Tim Hinrichs  </td>
+<td> thinrichs
+</td></tr>
+<tr>
+<td> Designate </td>
+<td>  </td>
+<td>
+</td></tr>
+<tr>
+<td> Glance </td>
+<td> Louis Taylor </td>
+<td> kragniz
+</td></tr>
+<tr>
+<td> Heat </td>
+<td> Thomas Herve </td>
+<td> therve
+</td></tr>
+<tr>
+<td> Horizon </td>
+<td> Kirill Zaitsev </td>
+<td> kzaitsev_
+</td></tr>
+<tr>
+<td> Ironic </td>
+<td> Lin Tan  </td>
+<td> lintan
+</td></tr>
+<tr>
+<td> Keystone </td>
+<td> Brant Knudson </td>
+<td> bknudson
+</td></tr>
+<tr>
+<td> Manila </td>
+<td> Thomas Bechtold </td>
+<td> toabctl
+</td></tr>
+<tr>
+<td> Murano </td>
+<td> Kirill Zaitsev </td>
+<td> kzaitsev_
+</td></tr>
+<tr>
+<td> Neutron </td>
+<td> Ihar Hrachyshka </td>
+<td> ihrachyshka
+</td></tr>
+<tr>
+<td> Nova </td>
+<td> Victor Stinner</td>
+<td> haypo
+</td></tr>
+<tr>
+<td> <a href="/wiki/Octavia" title="Octavia">Octavia</a> </td>
+<td> Michael Johnson </td>
+<td> johnsom
+</td></tr>
+<tr>
+<td> Sahara </td>
+<td> Sergey Reshetnyak </td>
+<td> sreshetnyak
+</td></tr>
+<tr>
+<td> Swift </td>
+<td>  </td>
+<td>
+</td></tr>
+<tr>
+<td> TripleO </td>
+<td> Ben Nemec </td>
+<td> bnemec
+</td></tr>
+<tr>
+<td> Trove </td>
+<td> Amrith Kumar </td>
+<td>  amrith
+</td></tr>
+<tr>
+<td> Zaqar </td>
+<td> Flavio Percoco </td>
+<td> flaper87
+</td></tr>
+</table>
+</div><h2><span class="mw-headline" id="Release_management">Release management</span></h2><div>
+<p>The Release Management Liaison is responsible for communication with the Release Management team, attending the weekly 1:1 syncs in #openstack-relmgr-office, keeping milestone plans up to date, and signing off milestone and release tags. That task has been <a href="/wiki/PTL_Guide#Interactions_with_the_Release_team" title="PTL Guide">traditionally filled by the PTL</a>, but they may now delegate this task if they wish.
+</p>
+<ul><li> By default, the liaison will be the PTL.</li>
+<li> The Release Management Liaison is considered a contributor to the Release Cycle Management Program and therefore is allowed to vote in election its PTL.</li>
+<li> The liaison may further delegate work to other subject matter experts</li></ul>
+<table class="wikitable">
+
+<tr>
+<th> Project </th>
+<th> Liaison </th>
+<th> IRC Handle
+</th></tr>
+<tr>
+<td> Nova </td>
+<td> John Garbutt </td>
+<td> johnthetubaguy
+</td></tr>
+<tr>
+<td> Cinder </td>
+<td> Mike Perez </td>
+<td> thingee
+</td></tr>
+<tr>
+<td> Swift </td>
+<td> John Dickinson  </td>
+<td> notmyname
+</td></tr>
+<tr>
+<td> Neutron </td>
+<td> Kyle Mestery </td>
+<td> mestery
+</td></tr>
+<tr>
+<td> Keystone </td>
+<td> Morgan Fainberg </td>
+<td> morganfainberg
+</td></tr>
+<tr>
+<td> Horizon </td>
+<td> David Lyle  </td>
+<td> david-lyle
+</td></tr>
+<tr>
+<td> Glance </td>
+<td> Nikhil Komawar </td>
+<td> nikhil_k
+</td></tr>
+<tr>
+<td> Ceilometer </td>
+<td> gordon chung </td>
+<td> gordc
+</td></tr>
+<tr>
+<td> Heat </td>
+<td> Angus Salkeld </td>
+<td> asalkeld
+</td></tr>
+<tr>
+<td> Oslo </td>
+<td> Doug Hellmann </td>
+<td>  dhellmann
+</td></tr>
+<tr>
+<td> Trove </td>
+<td> Nikhil Manchanda </td>
+<td> SlickNik
+</td></tr>
+<tr>
+<td> Sahara </td>
+<td> Sergey Lukjanov  </td>
+<td> SergeyLukjanov
+</td></tr>
+<tr>
+<td> Ironic </td>
+<td> Jim Rollenhagen </td>
+<td> jroll
+</td></tr>
+<tr>
+<td> Zaqar </td>
+<td>  </td>
+<td>
+</td></tr>
+<tr>
+<td> Designate </td>
+<td>  </td>
+<td>
+</td></tr>
+<tr>
+<td> Barbican </td>
+<td> Douglas Mendizábal </td>
+<td> redrobot
+</td></tr>
+<tr>
+<td> Manila </td>
+<td> Ben Swartzlander </td>
+<td> bswartz
+</td></tr>
+<tr>
+<td> Murano </td>
+<td> Serg Melikyan </td>
+<td> sergmelikyan
+</td></tr>
+<tr>
+<td> Congress </td>
+<td> Tim Hinrichs </td>
+<td> thinrichs
+</td></tr></table>
+</div><h2><span class="mw-headline" id="QA">QA</span></h2><div>
+<p>There are now more projects that are being tested by Tempest, and Grenade or a part deployable by Devstack than we have QA contributors. That means we are going to need your help to keep on top of everything. We are asking for one person from each project to serve as a liaison between the project and QA, and to assist with integrating changes as we move forward.
+</p><p>The liaison should be a core reviewer for the project, but does not need to be the PTL. The liaison should be prepared to assist with writing and reviewing patches that interact with their project, and with discussions of changes to the QA projects to make them easier to use within the project.
+</p>
+<table class="wikitable">
+
+<tr>
+<th> Project </th>
+<th> Liaison </th>
+<th> IRC Handle
+</th></tr>
+<tr>
+<td> Nova </td>
+<td> Matt Riedemann </td>
+<td> mriedem
+</td></tr>
+<tr>
+<td> Cinder </td>
+<td>  </td>
+<td>
+</td></tr>
+<tr>
+<td> Swift </td>
+<td>  </td>
+<td>
+</td></tr>
+<tr>
+<td> Neutron </td>
+<td> Salvatore Orlando </td>
+<td> salv-orlando
+</td></tr>
+<tr>
+<td> Keystone </td>
+<td> David Stanek </td>
+<td> dstanek
+</td></tr>
+<tr>
+<td> Horizon </td>
+<td>  </td>
+<td>
+</td></tr>
+<tr>
+<td> Glance </td>
+<td>  </td>
+<td>
+</td></tr>
+<tr>
+<td> Ceilometer </td>
+<td>  Chris Dent </td>
+<td> cdent
+</td></tr>
+<tr>
+<td> Heat </td>
+<td> Steve Baker </td>
+<td> stevebaker
+</td></tr>
+<tr>
+<td> Oslo </td>
+<td>  Davanum Srinivas </td>
+<td> dims
+</td></tr>
+<tr>
+<td> Trove </td>
+<td> Nikhil Manchanda and Peter Stachowski </td>
+<td> SlickNik and peterstac
+</td></tr>
+<tr>
+<td> Sahara </td>
+<td> Luigi Toscano and Sergey Lukjanov  </td>
+<td> tosky and SergeyLukjanov
+</td></tr>
+<tr>
+<td> Ironic </td>
+<td> Adam Gandelman </td>
+<td> adam_g
+</td></tr>
+<tr>
+<td> Zaqar </td>
+<td>  </td>
+<td>
+</td></tr>
+<tr>
+<td> Barbican </td>
+<td> Steve Heyman </td>
+<td> hockeynut
+</td></tr>
+<tr>
+<td> Manila </td>
+<td> Valeriy Ponomaryov </td>
+<td> vponomaryov
+</td></tr></table>
+</div><h2><span class="mw-headline" id="Documentation">Documentation</span></h2><div>
+<p>The OpenStack Documentation is centralized on docs.openstack.org but often there's a need for specialty information when reviewing patches or triaging doc bugs. A doc liaison should be available to triage doc bugs when the docs team members don't know enough to triage accurately, and be added to doc reviews that affect your project. You'd be notified through email when you're added either to a doc bug or a doc review. We also would appreciate attendance at the <a rel="nofollow" class="external text" href="https://wiki.openstack.org/wiki/Meetings/DocTeamMeeting">weekly doc team meeting</a>, We meet weekly in #openstack-meeting every Wednesday at alternating times for different timezones:
+</p>
+<table class="wikitable">
+
+<tr>
+<th> Project </th>
+<th> Liaison </th>
+<th> IRC Handle
+</th></tr>
+<tr>
+<td> Nova </td>
+<td> Joe Gordon or Michael Still </td>
+<td> Jog0 or mikal
+</td></tr>
+<tr>
+<td> Cinder </td>
+<td> Mike Perez </td>
+<td> thingee
+</td></tr>
+<tr>
+<td> Swift </td>
+<td> Atul Jha or Chuck Thier </td>
+<td> koolhead or creight
+</td></tr>
+<tr>
+<td> Neutron </td>
+<td> Edgar Magana </td>
+<td> emagana
+</td></tr>
+<tr>
+<td> Keystone </td>
+<td> Steve Martinelli </td>
+<td> stevemar
+</td></tr>
+<tr>
+<td> Horizon </td>
+<td> Rob Cresswell </td>
+<td> robcresswell
+</td></tr>
+<tr>
+<td> Glance </td>
+<td> Brian Rosmaita </td>
+<td> rosmaita
+</td></tr>
+<tr>
+<td> Ceilometer </td>
+<td> Ildiko Vancsa </td>
+<td> ildikov
+</td></tr>
+<tr>
+<td> Heat </td>
+<td> Randall Burt </td>
+<td> randallburt
+</td></tr>
+<tr>
+<td> Oslo </td>
+<td> Doug Hellmann  </td>
+<td> dhellmann
+</td></tr>
+<tr>
+<td> Trove </td>
+<td> Laurel Michaels, Matt Griffin </td>
+<td> laurelm mattgriffin
+</td></tr>
+<tr>
+<td> Sahara </td>
+<td>  Chad Roberts </td>
+<td> crobertsrh
+</td></tr>
+<tr>
+<td> Ironic </td>
+<td> Mitsuhiro SHIGEMATSU </td>
+<td> pshige
+</td></tr>
+<tr>
+<td> Zaqar </td>
+<td>  </td>
+<td>
+</td></tr>
+<tr>
+<td> Barbican </td>
+<td> Constanze Kratel </td>
+<td> constanze
+</td></tr>
+<tr>
+<td> Murano </td>
+<td> Ekaterina Chernova </td>
+<td> katyafervent
+</td></tr>
+<tr>
+<td> Manila </td>
+<td>  </td>
+<td>
+</td></tr></table>
+</div><h2><span class="mw-headline" id="Stable_Branch">Stable Branch</span></h2><div>
+<p>The Stable Branch Liaison is responsible for making sure backports are proposed for critical issues in their project, and make sure proposed backports
+are reviewed. They are also the contact point for stable branch release managers around point release times.
+</p>
+<ul><li> By default, the liaison will be the PTL.</li>
+<li> The Stable Branch Liaison is considered a contributor to the Release Cycle Management Program and therefore is allowed to vote in election its PTL.</li>
+<li> The liaison may further delegate work to other subject matter experts</li></ul>
+<table class="wikitable">
+
+<tr>
+<th> Project </th>
+<th> Liaison </th>
+<th> IRC Handle
+</th></tr>
+<tr>
+<td> Ceilometer </td>
+<td> Eoghan Glynn </td>
+<td> eglynn
+</td></tr>
+<tr>
+<td> Cinder </td>
+<td> Jay Bryant  </td>
+<td> jungleboyj
+</td></tr>
+<tr>
+<td> Glance </td>
+<td> Erno Kuvaja </td>
+<td> jokke_
+</td></tr>
+<tr>
+<td> Heat </td>
+<td> Zane Bitter </td>
+<td> zaneb
+</td></tr>
+<tr>
+<td> Horizon </td>
+<td> Matthias Runge </td>
+<td> mrunge
+</td></tr>
+<tr>
+<td> Ironic </td>
+<td> Adam Gandelman  </td>
+<td> adam_g
+</td></tr>
+<tr>
+<td> Keystone </td>
+<td> Dolph Mathews </td>
+<td> dolphm
+</td></tr>
+<tr>
+<td> Murano </td>
+<td> Kirill Zaitsev </td>
+<td> kzaitsev_
+</td></tr>
+<tr>
+<td> Neutron </td>
+<td> Kyle Mestery (Ihar Hrachyshka?) </td>
+<td> mestery (ihrachyshka?)
+</td></tr>
+<tr>
+<td> Nova </td>
+<td>  </td>
+<td>
+</td></tr>
+<tr>
+<td> Sahara </td>
+<td>  Sergey Lukjanov </td>
+<td> SergeyLukjanov
+</td></tr>
+<tr>
+<td> Swift </td>
+<td>  </td>
+<td>
+</td></tr>
+<tr>
+<td> Trove </td>
+<td> Amrith Kumar </td>
+<td> amrith
+</td></tr>
+</table>
+</div><h2><span class="mw-headline" id="Vulnerability_management">Vulnerability management</span></h2><div>
+<p>The <a href="/wiki/Vulnerability_Management" title="Vulnerability Management">Vulnerability Management</a> Team needs domain specialists to help assessing the impact of reported issues, coordinate the development of patches, review proposed patches and propose backports. The liaison should be familiar with the <a href="/wiki/Vulnerability_Management" title="Vulnerability Management">Vulnerability Management</a> process and embargo rules, and have a good grasp of security issues in software design.
+</p>
+<ul><li> The liaison should be a core reviewer for the project, but does not need to be the PTL.</li>
+<li> By default, the liaison will be the PTL.</li>
+<li> The liaison is the first line of contact for the Vulnerability Management team members</li>
+<li> The liaison is considered a contributor to the Release Cycle Management Program and therefore is allowed to vote in election its PTL</li>
+<li> The liaison may further delegate work to other subject matter experts</li>
+<li> The liaison maintains the members of the $PROJECT-coresec team in Launchpad (which can be given access to embargoed vulnerabilities)</li></ul>
+<table class="wikitable">
+
+<tr>
+<th> Project </th>
+<th> Liaison </th>
+<th> IRC Handle
+</th></tr>
+<tr>
+<td> Ceilometer </td>
+<td> Lianhao Lu or Gordon Chung </td>
+<td> llu/gordc
+</td></tr>
+<tr>
+<td> Cinder </td>
+<td>   </td>
+<td>
+</td></tr>
+<tr>
+<td> Glance </td>
+<td> Stuart McLaren or Nikhil Komawar  </td>
+<td> mclaren or nikhil_k
+</td></tr>
+<tr>
+<td> Heat </td>
+<td> Steve Hardy </td>
+<td> shardy
+</td></tr>
+<tr>
+<td> Horizon </td>
+<td> Lin Hua Cheng </td>
+<td> lhcheng
+</td></tr>
+<tr>
+<td> Ironic </td>
+<td> Jim Rollenhagen </td>
+<td> jroll
+</td></tr>
+<tr>
+<td> Keystone </td>
+<td> Dolph Mathews </td>
+<td> dolphm
+</td></tr>
+<tr>
+<td> Neutron </td>
+<td> Salvatore Orlando </td>
+<td> salv-orlando
+</td></tr>
+<tr>
+<td> Nova </td>
+<td> Michael Still </td>
+<td> mikal
+</td></tr>
+<tr>
+<td> Sahara </td>
+<td> Michael McCune or Sergey Lukjanov </td>
+<td> elmiko or SergeyLukjanov
+</td></tr>
+<tr>
+<td> Swift </td>
+<td>  </td>
+<td>
+</td></tr>
+<tr>
+<td> Trove </td>
+<td> Nikhil Manchanda </td>
+<td> SlickNik
+</td></tr>
+</table>
+</div><h2><span class="mw-headline" id="API_Working_Group">API Working Group</span></h2><div>
+<p>The <a href="/wiki/API_Working_Group" title="API Working Group">API Working Group</a> seeks API subject matter experts for each project  to communicate plans for API updates, review API guidelines with their project's view in mind, and review the API Working Group guidelines as they are drafted. The liaison should be familiar with the project's REST API design and future planning for changes to it.
+</p><p>The members of the <a rel="nofollow" class="external text" href="http://specs.openstack.org/openstack/api-wg/liaisons.html">API Working Group Cross-Project Liaisons</a> are maintained in our repo.  If you want to read the entire list of CPLs or add/remove yourself from the list, you'll need to update the <a rel="nofollow" class="external text" href="http://git.openstack.org/cgit/openstack/api-wg/tree/doc/source/liaisons.json">liaisons.json</a> file. If you don't want to make the update yourself, please ask in #openstack-api on IRC and someone can make the change for you.
+</p>
+</div><h2><span class="mw-headline" id="Logging_Working_Group">Logging Working Group</span></h2><div>
+<p>The <a href="/wiki/LogWorkingGroup" title="LogWorkingGroup">Log Working Group</a> seeks experts for each project  to assist with making the logging in projects match the new <a rel="nofollow" class="external text" href="http://specs.openstack.org/openstack/openstack-specs/specs/log-guidelines.html">Logging Guidelines</a>
+</p>
+<table class="wikitable">
+
+<tr>
+<th> Project </th>
+<th> Liaison </th>
+<th> IRC Handle
+</th></tr>
+<tr>
+<td> Glance </td>
+<td> Erno Kuvaja </td>
+<td> jokke_
+</td></tr>
+<tr>
+<td> Oslo </td>
+<td> Doug Hellmann </td>
+<td> dhellmann
+</td></tr>
+<tr>
+<td> Nova </td>
+<td> John Garbutt </td>
+<td> johnthetubaguy
+</td></tr>
+<tr>
+<td> Murano </td>
+<td> Nikolay Starodubtsev </td>
+<td> Nikolay_St
+</td></tr></table>
+</div><h2><span class="mw-headline" id="Infra">Infra</span></h2><div>
+<p>These are the project specific groups of people that Infra will look to ACK changes to that project's test configuration. Changes to project-config and devstack-gate should be +1'd by these groups when they are related to their project. Note that in an emergency this may not always be possible and Infra will ask for forgiveness but generally we should look for these +1s.
+</p>
+<table class="wikitable">
+
+<tr>
+<th> Project </th>
+<th> Liaison </th>
+<th> IRC Handle
+</th></tr>
+<tr>
+<td> Neutron </td>
+<td> Kyle Mestery, Armando Migliaccio, Doug Wiegley</td>
+<td> mestery, armax, dougwig
+</td></tr>
+<tr>
+<td> Documentation </td>
+<td> Andreas Jaeger</td>
+<td> AJaeger
+</td></tr></table>
+</div><h2><span class="mw-headline" id="Product_Working_Group">Product Working Group</span></h2><div>
+<p>The product working group consists of product managers, technologists, and operators from a diverse set of organizations.  The group is working to aggregate user stories from the market-focused teams (Enterprise, Telco, etc.) and cross-project functional teams (e.g. logging, upgrades, etc.), partner with the development community on resourcing, and help gather data to generate a multi-release roadmap.  Most of the user stories being tracked by this team consists of items that can span multiple releases and usually have cross-project dependencies.  
+</p><p>More information about the team can be found on the <a href="/wiki/ProductTeam" title="ProductTeam">Product WG wiki</a>.
+</p>
+<table class="wikitable">
+
+<tr>
+<th> Project </th>
+<th> Liaison </th>
+<th> IRC Handle
+</th></tr>
+<tr>
+<td> Ceilometer </td>
+<td>TBD </td>
+<td>
+</td></tr>
+<tr>
+<td> Manilla </td>
+<td>TBD </td>
+<td>
+</td></tr>
+<tr>
+<td> Cinder </td>
+<td> Shamail Tahir  </td>
+<td> shamail
+</td></tr>
+<tr>
+<td> Horizon </td>
+<td> Carol Barrett </td>
+<td> Barrett1
+</td></tr>
+<tr>
+<td> Keystone </td>
+<td> Sheena Gregson </td>
+<td>
+</td></tr>
+<tr>
+<td> Neutron </td>
+<td> Mike Cohen, Duane DeCapite </td>
+<td> DuaneDeC7
+</td></tr>
+<tr>
+<td> Nova </td>
+<td> Hugh Blemings </td>
+<td> hughhalf
+</td></tr>
+<tr>
+<td> Swift </td>
+<td> Phil Willains  </td>
+<td> philipw
+</td></tr>
+<tr>
+<td> Glance </td>
+<td> Nate Ziemann </td>
+<td> nate_zman
+</td></tr>
+<tr>
+<td>OSClient </td>
+<td> Megan Rossetti </td>
+<td>
+</td></tr>
+<tr>
+<td>Manila </td>
+<td> Shamail Tahir </td>
+<td> shamail
+</td></tr>
+</table>
+</div><h2><span class="mw-headline" id="Inter-project_Liaisons">Inter-project Liaisons</span></h2><div>
+<p>In some cases, it is useful to have liaisons between projects. <a rel="nofollow" class="external text" href="http://lists.openstack.org/pipermail/openstack-dev/2015-April/062327.html">For example, it is useful for the Nova and Neutron projects to have liaisons, because the projects have complex interactions and dependencies.</a> Ideally, a cross-project effort should have two members, one from each project, to facilitate communication and knowledge transfer.
+</p>
+<table class="wikitable">
+
+<tr>
+<th> Projects </th>
+<th> Name </th>
+<th> IRC Handle </th>
+<th> Role
+</th></tr>
+<tr>
+<td> Nova / Neutron </td>
+<td> </td>
+<td> </td>
+<td>
+</td></tr>
+<tr>
+<td> </td>
+<td> Sean M. Collins  </td>
+<td> sc68cal </td>
+<td> Neutron liaison for Nova
+</td></tr>
+<tr>
+<td> </td>
+<td> Brent Eagles  </td>
+<td> beagles  </td>
+<td> Nova liaison for Neutron
+</td></tr>
+<tr>
+<td> Nova / Glance </td>
+<td> </td>
+<td> </td>
+<td>
+</td></tr>
+<tr>
+<td> </td>
+<td> Fei Long Wang  </td>
+<td> flwang </td>
+<td> Glance liaison for Nova
+</td></tr>
+<tr>
+<td> </td>
+<td> Jay Pipes  </td>
+<td> jaypipes </td>
+<td> Nova liaison for Glance
+</td></tr>
+<tr>
+<td> Nova / Cinder </td>
+<td> </td>
+<td> </td>
+<td>
+</td></tr>
+<tr>
+<td> </td>
+<td> Scott DAngelo </td>
+<td> scottda </td>
+<td> Cinder liaison for Nova
+</td></tr>
+<tr>
+<td> </td>
+<td> Matt Riedemann </td>
+<td> mriedem </td>
+<td> Nova liason for Cinder
+</td></tr>
+<tr>
+<td> Nova / Ironic </td>
+<td> John Villalovos </td>
+<td> jlvillal </td>
+<td> Ironic liaison for Nova
+</td></tr>
+<tr>
+<td> </td>
+<td> Michael Davies </td>
+<td> mrda </td>
+<td> Ironic liaison for Nova
+</td></tr>
+<tr>
+<td> Neutron / Ironic </td>
+<td> </td>
+<td> </td>
+<td>
+</td></tr>
+<tr>
+<td> </td>
+<td> Sukhdev Kapur  </td>
+<td> sukhdev </td>
+<td> Neutron liaison for Ironic
+</td></tr>
+<tr>
+<td> </td>
+<td> Mitsuhiro SHIGEMATSU and Jim Rollenhagen   </td>
+<td> pshige and jroll  </td>
+<td> Ironic liaison for Neutron
+</td></tr>
+<tr>
+<td> Murano / Glance </td>
+<td> </td>
+<td> </td>
+<td>
+</td></tr>
+<tr>
+<td> </td>
+<td> Alexander Tivelkov  </td>
+<td> ativelkov </td>
+<td> Glance liaison for Murano, Murano liaison for Glance
+</td></tr></table>
+<h3><span class="mw-headline" id="Etherpads">Etherpads</span></h3>
+<p>The following is a list of etherpads that are used for inter-project liaisons, and are continuously updated.
+</p><p>Nova - Neutron: <a rel="nofollow" class="external free" href="https://etherpad.openstack.org/p/nova-neutron">https://etherpad.openstack.org/p/nova-neutron</a>
+</p>
+
+
+
+</div><div id="page-secondary-actions"></div>			</div>
+							</div>
+						<div id="footer">
+							<ul class="footer-info">
+					<li id="footer-info-mobile-switcher"><h2>OpenStack</h2>
+<ul>
+	<li>Mobile&zwnj;</li><li><a id="mw-mf-display-toggle" href="https://wiki.openstack.org/w/index.php?title=CrossProjectLiaisons&amp;mobileaction=toggle_view_desktop">Desktop</a></li>
+</ul></li><li id="footer-info-mobile-license">Content is available under <a class="external" rel="nofollow" href="http://creativecommons.org/licenses/by/3.0/">Attribution 3.0 Unported (CC BY 3.0)</a> unless otherwise noted.</li>				</ul>
+							<ul class="footer-places">
+					<li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy</a></li>				</ul>
+					</div>
+					</div>
+		</div>
+		<script>if(window.mw){
+mw.config.set({"wgBackendResponseTime":233});
+}</script><script>/*<![CDATA[*/window.jQuery && jQuery.ready();/*]]>*/</script><script>if(window.mw){
+mw.loader.state({"user.groups":"ready"});
+}</script>
+<script>if(window.mw){
+mw.loader.load(["mediawiki.toc","mediawiki.user","mediawiki.hidpi","mobile.search","mobile.startup","mobile.stable","mobile.issues","mobile.editor","mobile.languages","mobile.newusers","mobile.toggling","mobile.loggingSchemas"],null,true);
+}</script>
+<script src="//bits.wikimedia.org/geoiplookup"></script>
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("UA-17511903-1");
+pageTracker._trackPageview();
+} catch(err) {}
+</script>		</body>
+		</html>
+		

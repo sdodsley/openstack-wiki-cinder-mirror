@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>ThirdPartySystems/VMware CI - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / <a href="../ThirdPartySystems.html">ThirdPartySystems</a></div>
+<h1 class="wa-title">ThirdPartySystems/VMware CI</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2024-09-10 to 2026-09-09<span class="wa-sep">|</span><a href="https://web.archive.org/web/20240910045844/https://wiki.openstack.org/wiki/ThirdPartySystems/VMware_CI" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/ThirdPartySystems/VMware_CI<span class="wa-sep">|</span>Wiki revision 177019<details><summary>3 archived versions of this page</summary><ol reversed><li><b>2024-09-10 to 2026-09-09 (newest)</b> - revision 177019 - this version</li><li><a href="../../history/ThirdPartySystems/VMware_CI~2/20190721031605.html">2019-07-21</a> - revision 145498</li><li><a href="../../history/ThirdPartySystems/VMware_CI~2/20161018080128.html">2016-10-18</a> - revision 128623</li></ol></details></div>
+<article class="wa-content"><div class="wa-tablewrap"><table>
+<caption><b>3rd party system:</b> VMware NSX CI</caption>
+<tr><td colspan="2" style="text-align:left"><b>Gerrit Account</b>: 9008</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Contact Information</b>: Kobi Samoray (ksamoray dot vmware dot com), Hui Jiang (jhui dot vmware dot com)</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Intent</b>: Validate Neutron changes with NSX plugin backend, Validate Nova changes with vCenter driver, Validate Cinder changes with vCenter VMDK driver</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Structure</b>: customized version of devstack-gate, devstack, tempest</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Method</b>: Each test run uses a fresh devstack + VMware NSX + vCenter infrastructure. Infrastructure setup is performed with an ad hoc script and internal deployment tools. Neutron: smokeserial job, full job (non voting), largeops job. Nova: smokeserial job</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>OpenStack Programs</b>: Neutron, Nova, stackforge/vmware-nsx (which is obviously not a program)</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Current Status</b>: voting<br>
+<p>On 2014-01-09 there has been a regression in the NSX plugin which now always fails tempest.test.scenario.test_network_basic_ops when the route is put administratively down.
+The issue will be fixed soon. In the meanwhile the CI is keeping voting to try and avoid introduction of further regressions. Please ignore VMware NSX CI failures in TestNetworkBasicOps<br>
+</p><p>To run the job on a patch, leave a comment with "vmware-recheck-patch".
+</p>
+ Please see <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/NovaVMware/Minesweeper/Status" class="wa-wb">here</a> for current status and a history of service disruptions.</td></tr>
+</table></div>
+<hr>
+
+
+
+
+
+
+</article>
+<div class="wa-cats">Categories: <a href="../Category_ThirdPartySystems.html">ThirdPartySystems</a></div>
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

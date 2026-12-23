@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html class="client-nojs" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<title>Cinder/NewLVMbasedDriverForSharedStorageInCinder - OpenStack</title>
+<script>document.documentElement.className = document.documentElement.className.replace( /(^|\s)client-nojs(\s|$)/, "$1client-js$2" );</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"Cinder/NewLVMbasedDriverForSharedStorageInCinder","wgTitle":"Cinder/NewLVMbasedDriverForSharedStorageInCinder","wgCurRevisionId":55860,"wgRevisionId":55860,"wgArticleId":3608,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":[],"wgBreakFrames":false,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"Cinder/NewLVMbasedDriverForSharedStorageInCinder","wgRelevantArticleId":3608,"wgRequestId":"0dc8be4a3f09fe9985a423f9","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"preview":false,"publish":false},"wgULSAcceptLanguageList":[],"wgULSCurrentAutonym":"English","wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}"});mw.loader.state({"site.styles":"ready","noscript":"ready","user.styles":"ready","user.cssprefs":"ready","user":"ready","user.options":"loading","user.tokens":"loading","ext.uls.pt":"ready","mediawiki.legacy.shared":"ready","mediawiki.legacy.commonPrint":"ready","mediawiki.sectionAnchor":"ready","skins.strapping":"loading"});mw.loader.implement("user.options@0j3lz3q",function($,jQuery,require,module){mw.user.options.set({"variant":"en"});});mw.loader.implement("user.tokens@1s7arvx",function ( $, jQuery, require, module ) {
+mw.user.tokens.set({"editToken":"+\\","patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});/*@nomin*/;
+
+});mw.loader.load(["mediawiki.page.startup","ext.uls.interface"]);});</script>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=ext.uls.pt%7Cmediawiki.legacy.commonPrint%2Cshared%7Cmediawiki.sectionAnchor&amp;only=styles&amp;skin=strapping"/>
+<script async="" src="/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=strapping"></script>
+<link rel="stylesheet" href="/w/skins/strapping/bootstrap/css/bootstrap.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/bootstrap/awesome/css/font-awesome.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/screen.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/theme.css?303" media="screen"/>
+<meta name="ResourceLoaderDynamicStyles" content=""/>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=strapping"/>
+<meta name="generator" content="MediaWiki 1.28.2"/>
+<link rel="shortcut icon" href="/favicon.ico"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)"/>
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd"/>
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/"/>
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom"/>
+<style type='text/css'>
+li#pt-openidlogin {
+background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+padding-left: 20px;
+text-transform: none;
+}
+</style>
+<!--[if lt IE 7]><style type="text/css">body{behavior:url("/w/skins/strapping/csshover.min.htc")}</style><![endif]-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-Cinder_NewLVMbasedDriverForSharedStorageInCinder rootpage-Cinder skin-strapping action-view">
+<div id="userbar" class="navbar navbar-static">
+  <div class="navbar-inner">
+    <div style="width: auto;" class="container">
+
+      <div class="pull-left">
+                          <ul class="nav logo-container" role="navigation"><li id="p-logo"><a href="/wiki/Main_Page"  title="Visit the main page"><img src="https://wiki.openstack.org/w/images/thumb/c/c4/OpenStack_Logo_-_notext.png/30px-OpenStack_Logo_-_notext.png" alt="OpenStack"></a><li></ul>
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+            <li class="dropdown" id="p-namespaces" class="vectorMenu">
+                            <a data-toggle="dropdown" class="dropdown-toggle brand" role="menu">Page <b class="caret"></b></a>
+                                                                                                      <ul aria-labelledby="Namespaces" role="menu" class="dropdown-menu" >
+
+                <li id="ca-nstab-main" class="selected"><a href="/wiki/Cinder/NewLVMbasedDriverForSharedStorageInCinder"  title="View the content page [c]" accesskey="c" tabindex="-1">Page</a></li><li id="ca-talk" class="new"><a href="/w/index.php?title=Talk:Cinder/NewLVMbasedDriverForSharedStorageInCinder&amp;action=edit&amp;redlink=1"  title="Discussion about the content page [t]" accesskey="t" tabindex="-1">Discussion</a></li><li id="ca-viewsource"><a href="/w/index.php?title=Cinder/NewLVMbasedDriverForSharedStorageInCinder&amp;action=edit"  title="This page is protected.&#10;You can view its source [e]" accesskey="e" tabindex="-1">View source</a></li><li id="ca-history" class="collapsible"><a href="/w/index.php?title=Cinder/NewLVMbasedDriverForSharedStorageInCinder&amp;action=history"  title="Past revisions of this page [h]" accesskey="h" tabindex="-1">History</a></li></ul></li></ul>
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+          <li class="dropdown" id="p-Print/export" class="vectorMenu">
+          <a data-toggle="dropdown" class="dropdown-toggle" role="menu">Print/export <b class="caret"></b></a>
+          <ul aria-labelledby="Print/export" role="menu" class="dropdown-menu" >
+                <li class=""><a id="coll-create_a_book" href="/w/index.php?title=Special:Book&amp;bookcmd=book_creator&amp;referer=Cinder%2FNewLVMbasedDriverForSharedStorageInCinder">Create a book</a></li>
+                <li class=""><a id="coll-download-as-rl" href="/w/index.php?title=Special:Book&amp;bookcmd=render_article&amp;arttitle=Cinder%2FNewLVMbasedDriverForSharedStorageInCinder&amp;returnto=Cinder%2FNewLVMbasedDriverForSharedStorageInCinder&amp;oldid=55860&amp;writer=rl">Download as PDF</a></li>
+                <li class=""><a id="t-print" href="/w/index.php?title=Cinder/NewLVMbasedDriverForSharedStorageInCinder&amp;printable=yes" title="Printable version of this page [p]" accesskey="p">Printable version</a></li>         </li>
+         </ul></ul>
+<!-- /Print/export -->
+
+<!-- 0 -->
+
+          <ul class="nav" role="navigation">
+
+            <li class="dropdown" id="p-toolbox" class="vectorMenu">
+
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">Tools <b class="caret"></b></a>
+
+              <ul aria-labelledby="Tools" role="menu" class="dropdown-menu" >
+
+                <li id="t-info"><a href="/w/index.php?title=Cinder/NewLVMbasedDriverForSharedStorageInCinder&amp;action=info" title="More information about this page">Page information</a></li><li id="t-permalink"><a href="/w/index.php?title=Cinder/NewLVMbasedDriverForSharedStorageInCinder&amp;oldid=55860" title="Permanent link to this revision of the page">Permanent link</a></li><li class="divider"></li><li id="t-specialpages"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q">Special pages</a></li><li id="t-recentchangeslinked"><a href="/wiki/Special:RecentChangesLinked/Cinder/NewLVMbasedDriverForSharedStorageInCinder" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k">Related changes</a></li><li class="divider"></li><li id="t-whatlinkshere"><a href="/wiki/Special:WhatLinksHere/Cinder/NewLVMbasedDriverForSharedStorageInCinder" title="A list of all wiki pages that link here [j]" accesskey="j">What links here</a></li>              </ul>
+
+            </li>
+
+          </ul>
+          
+<!-- /0 -->
+      </div>
+
+      <div class="pull-right">
+        
+<!-- 0 -->
+            <form class="navbar-search" action="/w/index.php" id="searchform">
+              <input id="searchInput" class="search-query" type="search" accesskey="f" title="Special:Search" placeholder="Search" name="search" value="">
+              <input type="submit" name="fulltext" value="Search" title="Search the pages for this text" id="mw-searchButton" class="searchButton btn hidden"/>            </form>
+
+          
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav pull-right" role="navigation">
+            <li class="dropdown" id="p-notifications" class="vectorMenu">
+                        </li>
+                        <li class="dropdown" id="p-createaccount" class="vectorMenu">
+              <li id="pt-createaccount"><a href="/w/index.php?title=Special:CreateAccount&amp;returnto=Cinder%2FNewLVMbasedDriverForSharedStorageInCinder" title="You are encouraged to create an account and log in; however, it is not mandatory">Create account</a></li>            </li>
+            <li class="dropdown" id="p-login" class="vectorMenu">
+            <li id="pt-login"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Cinder%2FNewLVMbasedDriverForSharedStorageInCinder" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o">Log in</a></li>            </li>
+            <li class="dropdown" id="p-openidlogin" class="vectorMenu">
+            <li id="pt-openidlogin"><a href="/w/index.php?title=Special:OpenIDLogin&amp;returnto=Cinder/NewLVMbasedDriverForSharedStorageInCinder">Log in / create account with OpenID</a></li>            </li>
+                                    <li class="dropdown" id="p-personaltools" class="vectorMenu">
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">
+                <i class="icon-user"></i>
+                 <b class="caret"></b></a>
+              <ul aria-labelledby="Personal tools" role="menu" class="dropdown-menu" >
+              <li id="pt-uls" class="active"><a href="#" class="uls-trigger autonym">English</a></li>              </ul>
+            </li>
+                      </ul>
+          
+<!-- /0 -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <div id="mw-page-base" class="noprint"></div>
+    <div id="mw-head-base" class="noprint"></div>
+
+    <!-- Header -->
+    <div id="page-header" class="container signed-out">
+      <section class="span12">
+
+      
+      <ul class="navigation nav nav-pills pull-right searchform-disabled">
+
+      
+<!-- 0 -->
+
+                <li class=""><a href="http://www.openstack.org" id="n-Home" rel="nofollow">Home</a></li>
+                <li class=""><a href="http://www.openstack.org/software" id="n-Software" rel="nofollow">Software</a></li>
+                <li class=""><a href="http://www.openstack.org/user-stories" id="n-User-Stories" rel="nofollow">User Stories</a></li>
+                <li class=""><a href="http://www.openstack.org/community" id="n-Community" rel="nofollow">Community</a></li>
+                <li class=""><a href="http://www.openstack.org/profile" id="n-Profile" rel="nofollow">Profile</a></li>
+                <li class=""><a href="http://www.openstack.org/blog" id="n-Blog" rel="nofollow">Blog</a></li>
+                <li class=""><a href="http://wiki.openstack.org" id="n-Wiki" rel="nofollow">Wiki</a></li>
+                <li class=""><a href="http://docs.openstack.org" id="n-Documentation" rel="nofollow">Documentation</a></li>
+<!-- /coll-print_export -->
+
+      </ul>
+
+    </section>
+    </div>
+
+    
+    
+    <!-- content -->
+    <section id="content" class="mw-body container 0">
+      <div id="top"></div>
+      <div id="mw-js-message" style="display:none;"></div>
+            <!-- bodyContent -->
+      <div id="bodyContent">
+                        <!-- jumpto -->
+        <div id="jump-to-nav" class="mw-jump">
+          Jump to: <a href="#mw-head">navigation</a>,
+          <a href="#p-search">search</a>
+        </div>
+        <!-- /jumpto -->
+        
+        <!-- innerbodycontent -->
+                  <div id="innerbodycontent" class="row nolayout"><div class="offset1 span10">
+            <h1 id="firstHeading" class="firstHeading page-header">
+              <span dir="auto">Cinder/NewLVMbasedDriverForSharedStorageInCinder</span>
+            </h1>
+            <!-- subtitle -->
+            <div id="contentSub" ><span class="subpages">&lt; <a href="/wiki/Cinder" title="Cinder">Cinder</a></span></div>
+            <!-- /subtitle -->
+                        <div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Enhancement_of_LVM_driver_to_support_a_volume-group_on_shared_storage_volume"><span class="tocnumber">1</span> <span class="toctext">Enhancement of LVM driver to support a volume-group on shared storage volume</span></a>
+<ul>
+<li class="toclevel-2 tocsection-2"><a href="#Related_blueprints"><span class="tocnumber">1.1</span> <span class="toctext">Related blueprints</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#Documents:"><span class="tocnumber">1.2</span> <span class="toctext">Documents:</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#Goals"><span class="tocnumber">1.3</span> <span class="toctext">Goals</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#Overview"><span class="tocnumber">1.4</span> <span class="toctext">Overview</span></a></li>
+<li class="toclevel-2 tocsection-6"><a href="#Approach"><span class="tocnumber">1.5</span> <span class="toctext">Approach</span></a></li>
+<li class="toclevel-2 tocsection-7"><a href="#Benefits_of_this_driver"><span class="tocnumber">1.6</span> <span class="toctext">Benefits of this driver</span></a>
+<ul>
+<li class="toclevel-3 tocsection-8"><a href="#Support_target_environment"><span class="tocnumber">1.6.1</span> <span class="toctext">Support target environment</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-9"><a href="#Detail_of_Design"><span class="tocnumber">1.7</span> <span class="toctext">Detail of Design</span></a></li>
+<li class="toclevel-2 tocsection-10"><a href="#Prerequisites"><span class="tocnumber">1.8</span> <span class="toctext">Prerequisites</span></a></li>
+<li class="toclevel-2 tocsection-11"><a href="#Exclusive_access_control_for_metadata"><span class="tocnumber">1.9</span> <span class="toctext">Exclusive access control for metadata</span></a></li>
+<li class="toclevel-2 tocsection-12"><a href="#Configuration"><span class="tocnumber">1.10</span> <span class="toctext">Configuration</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h1><span class="mw-headline" id="Enhancement_of_LVM_driver_to_support_a_volume-group_on_shared_storage_volume">Enhancement of LVM driver to support a volume-group on shared storage volume</span></h1>
+<h2><span class="mw-headline" id="Related_blueprints">Related blueprints</span></h2>
+<ul><li> <a rel="nofollow" class="external free" href="https://blueprints.launchpad.net/cinder/+spec/lvm-driver-for-shared-storage">https://blueprints.launchpad.net/cinder/+spec/lvm-driver-for-shared-storage</a></li>
+<li> <a rel="nofollow" class="external free" href="https://blueprints.launchpad.net/nova/+spec/lvm-driver-for-shared-storage">https://blueprints.launchpad.net/nova/+spec/lvm-driver-for-shared-storage</a></li></ul>
+<h2><span class="mw-headline" id="Documents:">Documents:</span></h2>
+<ul><li> Cinder-Support_LVM_on_a_sharedLU: <a href="/wiki/File:Cinder-Support_LVM_on_a_sharedLU.pdf" title="File:Cinder-Support LVM on a sharedLU.pdf">File:Cinder-Support LVM on a sharedLU.pdf</a></li></ul>
+<h2><span class="mw-headline" id="Goals">Goals</span></h2>
+<ul><li> The goal of this blue print is support  a volume-group on shared storage volume which is visible from multiple nodes.</li></ul>
+<h2><span class="mw-headline" id="Overview">Overview</span></h2>
+<p>Currently, many vendor storages have vendor specific cinder driver and these drivers supports rich features to create/delete/snapshot volumes.
+On the other hands, there are also many storages which do not have specific cinder driver.
+LVM is one of an approach to provide light weight features such as volume creation/deletion/extend, snapshot, etc.
+By using "cinder LVM driver" with "a volume-group on shared storage volume", cinder will be able to handle these storages. 
+</p><p>The purpose of this blue print is support of storages which does not have specific cinder driver using LVM and VG on shared storage volume.
+</p>
+<h2><span class="mw-headline" id="Approach">Approach</span></h2>
+<p>Current LVM driver uses software iSCSI target (tgtd or LIO) on Cinder node to make logical volumes(LV) accessible from multiple nodes. 
+</p><p>When a volume-group on a shared storage volume(over fibre, iscsi or whatever) is visible from all nodes such as a cinder node and compute nodes, these nodes can access the volume-group simultaneously(*1) without software iSCSI target.
+</p><p>If LVM driver support this type of volume-group, qemu-kvm on each compute node can attach/detach a created LV to an instance via device path of “/dev/VG Name/LV Name” on each node, without a need of software iSCSI operations.(*2)
+</p><p>So the enhancement will support “a volume-group visible from multiple nodes” instead of iSCSI target.
+</p><p><br />
+</p>
+<pre>(*1) Some operations are required to exclusive access control. See the section “Exclusive access control for metadata”
+(*2) After running “lvchange -ay /dev/VG Name/LV Name” command on a compute node, the device file to access the LV is created.
+</pre>
+<h2><span class="mw-headline" id="Benefits_of_this_driver">Benefits of this driver</span></h2>
+<ul><li>General benefits</li></ul>
+<ol><li> In regard to one storage, reduce hardware based storage workload by offloading the workload to software based volume operation.</li>
+<li> Provide quicker volume creation and snapshot creation without storage workloads.</li>
+<li> Enable cinder to any kinds of shared storage volumes without specific cinder storage driver.</li>
+<li> Better I/O performance using direct volume access via fibre channel.</li></ol>
+<h3><span class="mw-headline" id="Support_target_environment">Support target environment</span></h3>
+<p>A volume-group visible from multiple nodes
+</p><p><a href="/wiki/File:SharedLVMsupport.png" class="image" title="A volume-group on shared storage volume"><img alt="A volume-group on shared storage volume" src="/w/images/thumb/b/bb/SharedLVMsupport.png/600px-SharedLVMsupport.png" width="600" height="334" class="thumbborder" srcset="/w/images/b/bb/SharedLVMsupport.png 1.5x" /></a>
+</p>
+<h2><span class="mw-headline" id="Detail_of_Design">Detail of Design</span></h2>
+<ul><li> The enhancement introduce a feature to supports a volume- group(*3) visible from multiple nodes into the LVM driver.</li>
+<li> Most parts of volume handling features can be inherited from current LVM driver.</li>
+<li> Software iSCSI operations are bypassed.</li>
+<li> Additional works are,
+<ul><li> [Cinder] 
+<ol><li> Add a new driver class as a subclass of LVMVolumeDriver and driver.VolumeDriver to store a path of the device file “/dev/VG Name/LV Name”.</li>
+<li> Add a new connector as a subclass of InitiatorConnector for volume migrate.</li></ol></li>
+<li> [Nova] 
+<ol><li> Add a new connector as a subclass of LibvirtBaseVolumeDriver to  run “lvs” and “lvchange” in order to create/delete a device file of LV.</li></ol></li></ul></li></ul>
+<p><br />
+</p>
+<pre>(*3) The volume_group is necessary to be prepared by storage administrators.
+Ex. In case of FC storage.
+(a) Create the LU1 using storage management tool.
+(b) Register WWNs of control node and compute nodes into  Host group to permit an access to the LU1. The LU1 is recognized each node as a SCSI disk(sdx) after SCSI scan or reboot.
+(c) Create VG(1) on the LU1. The VG(1) is also recognized on each node after executing “vgscan”command.
+(d) Configure the VG1 to the cinder "volume_group“ parameter.
+</pre>
+<h2><span class="mw-headline" id="Prerequisites">Prerequisites</span></h2>
+<ul><li> Use QEMU/KVM as a hypervisor (via libvirt compute driver)</li>
+<li> A volume-group on a volume attached to multiple nodes</li>
+<li> Exclude a volume group from target of lvmetad on compute nodes
+<ul><li> When compute node attaches created volume to a virtual machine, latest LVM metadata is necessary. However the lvmetad caches LVM metadata and this prevent to obtain latest LVM metadata.</li></ul></li></ul>
+<h2><span class="mw-headline" id="Exclusive_access_control_for_metadata">Exclusive access control for metadata</span></h2>
+<ul><li> LVM holds management region including metadata of volume-group configuration information. If multiple nodes update the metadata simultaneously, the metadata will be broken. Therefore, exclusive access control is necessary. </li>
+<li> Specifically, operation of updating metadata is permited only cinder node.</li></ul>
+<ul><li> The operations of updating metadata are followings.
+<ul><li> Volume creation
+<ul><li> When Cinder node create a new LV on a volume-group, metadata of LVM is renewed but the update does not notify other compute nodes. Only cinder node knows the update this point.</li></ul></li>
+<li> Volume deletion
+<ul><li> Delete a LV on a volume-group from Cinder node.</li></ul></li>
+<li> Volume extend
+<ul><li> Extend a LV on a volume-group from Cinder node.</li></ul></li>
+<li> Snapshot creation
+<ul><li> Create a snapthot of a LV on a volume-group from Cinder node.</li></ul></li>
+<li> Snapshot deletion
+<ul><li> Delete a snapthot of a LV on a volume-group from Cinder node.</li></ul></li></ul></li></ul>
+<ul><li> The operations without updating metadata are followings. These operations are permitted every compute node.
+<ul><li> Volume attachment
+<ul><li> When attaching a LV to guest instance on a compute nodes, compute node have to reload LVM metadata using "lvscan" or "lvs" because compute node does not know latest LVM metadata. </li>
+<li>After reloading metadata, compute node recognise latest status of volume-group and LVs.</li>
+<li> And then, in order to attach new LV, compute nodes need to create a device file such as /dev/"volume-group name"/"LV name" using "lvchane -ay" command.</li>
+<li> After activation of LV, nova compute can attach the LV into guest VM.</li></ul></li></ul></li></ul>
+<ul><li> Volume detachment
+<ul><li> After detaching a volume from guest VM, compute node deactivate the LV using "lvchange -an". As a result, unnecessary device file is removed from the compute node.</li></ul></li></ul>
+<table class="wikitable">
+<caption> Permitted operation matrix
+</caption>
+<tr>
+<th> Operations </th>
+<th> Volume create </th>
+<th> Volume delete </th>
+<th> Volume extend </th>
+<th> Snapshot create </th>
+<th> Snapshot delete </th>
+<th> Volume attach </th>
+<th> Volume detach
+</th></tr>
+<tr>
+<th> Cinder node
+</th>
+<td> x </td>
+<td> x </td>
+<td> x </td>
+<td> x </td>
+<td> x </td>
+<td> - </td>
+<td> -
+</td></tr>
+<tr>
+<th> Compute node
+</th>
+<td> - </td>
+<td> - </td>
+<td> - </td>
+<td> - </td>
+<td> - </td>
+<td> x </td>
+<td> x
+</td></tr>
+<tr>
+<th> Cinder node with compute
+</th>
+<td> x </td>
+<td> x </td>
+<td> x </td>
+<td> x </td>
+<td> x </td>
+<td> x </td>
+<td> x
+</td></tr></table>
+<p><br />
+</p>
+<h2><span class="mw-headline" id="Configuration">Configuration</span></h2>
+<p>In order to enable LVM multiple attached driver, need to define theses values at /etc/cinder/cinder.conf
+</p><p>Example
+</p>
+<pre>[LVM_shared]
+volume_group=cinder-volumes-shared
+volume_driver=cinder.volume.drivers.lvm.LVMSharedDriver
+volume_backend_name=LVM_shared
+</pre>
+<!-- 
+NewPP limit report
+Cached time: 20260831032322
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.036 seconds
+Real time usage: 0.748 seconds
+Preprocessor visited node count: 46/1000000
+Preprocessor generated node count: 52/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+-->
+
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+
+<!-- Saved in parser cache with key openstack_wiki:pcache:idhash:3608-0!*!*!!en!5!* and timestamp 20260831032322 and revision id 55860
+ -->
+</div>          </div></div>
+                <!-- /innerbodycontent -->
+
+                <!-- printfooter -->
+        <div class="printfooter">
+        Retrieved from "<a dir="ltr" href="https://wiki.openstack.org/w/index.php?title=Cinder/NewLVMbasedDriverForSharedStorageInCinder&amp;oldid=55860">https://wiki.openstack.org/w/index.php?title=Cinder/NewLVMbasedDriverForSharedStorageInCinder&amp;oldid=55860</a>"        </div>
+        <!-- /printfooter -->
+                        <!-- catlinks -->
+        <div id="catlinks" class="catlinks catlinks-allhidden" data-mw="interface"></div>        <!-- /catlinks -->
+                        <div class="visualClear"></div>
+        <!-- debughtml -->
+                <!-- /debughtml -->
+      </div>
+      <!-- /bodyContent -->
+    </section>
+    <!-- /content -->
+
+      <!-- footer -->
+
+      
+      <div id="footer" class="footer container">
+        <div class="row">
+    
+            <ul id="footer-places">
+                              <li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy policy</a></li>
+                              <li id="footer-places-about"><a href="/wiki/OpenStack:About" title="OpenStack:About">About OpenStack</a></li>
+                              <li id="footer-places-disclaimer"><a href="/wiki/OpenStack:General_disclaimer" title="OpenStack:General disclaimer">Disclaimers</a></li>
+                                        </ul>
+                                <ul id="footer-icons" class="noprint">
+                  <li id="footer-copyrightico">
+                    <a href="http://creativecommons.org/licenses/by/3.0/"><img src="/w/resources/assets/licenses/cc-by.png" alt="Attribution 3.0 Unported (CC BY 3.0)" width="88" height="31"/></a>
+                  </li>
+                  <li id="footer-poweredbyico">
+                    <a href="//www.mediawiki.org/"><img src="/w/resources/assets/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" srcset="/w/resources/assets/poweredby_mediawiki_132x47.png 1.5x, /w/resources/assets/poweredby_mediawiki_176x62.png 2x" width="88" height="31"/></a>
+                  </li>
+                </ul>
+                  </div>
+      </div>
+      <!-- /footer -->
+
+
+    <script>(window.RLQ=window.RLQ||[]).push(function(){mw.loader.load("/w/load.php?debug=false\u0026lang=en\u0026modules=skins.strapping\u0026only=scripts\u0026skin=strapping");mw.loader.load(["mediawiki.toc","mediawiki.action.view.postEdit","site","mediawiki.user","mediawiki.hidpi","mediawiki.page.ready","mediawiki.searchSuggest","ext.uls.init","ext.uls.geoclient"]);});</script><script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-17511903-5', 'auto');
+  ga('set', 'anonymizeIp', true);
+  ga('send', 'pageview');
+
+</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":2774});});</script>
+  </body>
+</html>

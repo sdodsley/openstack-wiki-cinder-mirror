@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>ThirdPartySystems/Nuage CI - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / <a href="../ThirdPartySystems.html">ThirdPartySystems</a></div>
+<h1 class="wa-title">ThirdPartySystems/Nuage CI</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2016-12-04 to 2019-08-19<span class="wa-sep">|</span><a href="https://web.archive.org/web/20161204124627/https://wiki.openstack.org/wiki/ThirdPartySystems/Nuage_CI" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/ThirdPartySystems/Nuage_CI<span class="wa-sep">|</span>Wiki revision 69667</div>
+<article class="wa-content"><div class="wa-tablewrap"><table>
+<caption><b>3rd party system:</b> Nuage Networks CI (Continuous Integration) System</caption>
+<tr><td colspan="2" style="text-align:left"><b>Gerrit Account</b>: nuage-ci</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Contact Information</b>: Sailaja Yanamandra &lt;y.sailaja@gmail.com&gt;, &lt;nuage-ci@nuagenetworks.net&gt;; IRC: skata</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Intent</b>: Continuous testing of the Neutron patches with the Nuage Plugin</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Structure</b>: Jenkins, devstack, tempest, vagrant, custom scripts</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Method</b>: Nuage-CI methodology
+<ol><li> Events are received with Jenkins</li>
+<li> The Jenkins job launch a custom script that spawn a VM, apply the patch and run tempest </li>
+<li> If the test is successful, the script vote +1, if the test in unsuccessful an email is sent to the Nuage CI administrator for  consideration before voting -1</li></ol></td></tr>
+<tr><td colspan="2" style="text-align:left"><b>OpenStack Programs</b>: Neutron, Tempest</td></tr>
+<tr><td colspan="2" style="text-align:left"><b>Current Status</b>: Voting</td></tr>
+</table></div>
+<hr>
+
+
+
+
+
+
+</article>
+<div class="wa-cats">Categories: <a href="../Category_ThirdPartySystems.html">ThirdPartySystems</a></div>
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

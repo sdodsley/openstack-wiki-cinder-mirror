@@ -1,0 +1,208 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+
+    <link rel="shortcut icon" href="/favicon.ico">
+    <script type="text/javascript">
+
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-17511903-5']);
+      _gaq.push(['_setDomainName', '.openstack.org']);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+
+     </script>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<meta name="robots" content="index,nofollow">
+
+<title>Cinder - Wiki</title>
+<script type="text/javascript" src="/moin_static192/common/js/common.js"></script>
+
+<script type="text/javascript">
+<!--
+var search_hint = "Search";
+//-->
+</script>
+
+
+<link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static192/OpenStack/css/common.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="/moin_static192/OpenStack/css/screen.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="print" href="/moin_static192/OpenStack/css/print.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="projection" href="/moin_static192/OpenStack/css/projection.css">
+
+<!-- css only for MS IE6/IE7 browsers -->
+<!--[if lt IE 8]>
+   <link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static192/OpenStack/css/msie.css">
+<![endif]-->
+
+
+
+
+
+<link rel="Start" href="/StartingPage">
+<link rel="Alternate" title="Wiki Markup" href="/Cinder?action=raw">
+<link rel="Alternate" media="print" title="Print View" href="/Cinder?action=print">
+<link rel="Search" href="/FindPage">
+<link rel="Index" href="/TitleIndex">
+<link rel="Glossary" href="/WordIndex">
+<link rel="Help" href="/HelpOnFormatting">
+</head>
+
+<body  lang="en" dir="ltr">
+
+<div id="header">
+
+<form id="searchform" method="get" action="/Cinder">
+<div>
+<input type="hidden" name="action" value="fullsearch">
+<input type="hidden" name="context" value="180">
+<label for="searchinput">Search:</label>
+<input id="searchinput" type="text" name="value" value="" size="20"
+    onfocus="searchFocus(this)" onblur="searchBlur(this)"
+    onkeyup="searchChange(this)" onchange="searchChange(this)" alt="Search">
+<input id="titlesearch" name="titlesearch" type="submit"
+    value="Titles" alt="Search Titles">
+<input id="fullsearch" name="fullsearch" type="submit"
+    value="Text" alt="Search Full Text">
+</div>
+</form>
+<script type="text/javascript">
+<!--// Initialize search form
+var f = document.getElementById('searchform');
+f.getElementsByTagName('label')[0].style.display = 'none';
+var e = document.getElementById('searchinput');
+searchChange(e);
+searchBlur(e);
+//-->
+</script>
+
+
+<div id="locationline">
+<div id="interwiki"><span><a href="/StartingPage" rel="nofollow">Wiki</a></span></div>
+
+<ul id="pagelocation">
+<li><a class="backlink" href="/Cinder?action=fullsearch&amp;context=180&amp;value=linkto%3A%22Cinder%22" rel="nofollow" title="Click to do a full-text search for this title">Cinder</a></li>
+</ul>
+
+</div>
+
+<ul id="pagetrail">
+<li><a href="/Cinder">Cinder</a></li>
+</ul>
+</div>
+
+<div id="sidebar">
+<div class="sidepanel">
+<h1>Wiki</h1>
+
+<ul id="navibar">
+<li class="wikilink"><a href="/StartingPage">StartingPage</a></li><li class="wikilink"><a href="/RecentChanges">RecentChanges</a></li><li class="wikilink"><a href="/FindPage">FindPage</a></li><li class="wikilink"><a href="/HelpContents">HelpContents</a></li><li class="current"><a href="/Cinder">Cinder</a></li>
+</ul>
+
+</div>
+<div class="sidepanel">
+<h1>Page</h1>
+<ul class="editbar"><li><span class="disabled">Immutable Page</span></li><li class="toggleCommentsButton" style="display:none;"><a href="#" class="nbcomment" onClick="toggleComments();return false;">Comments</a></li><li><a class="nbinfo" href="/Cinder?action=info" rel="nofollow">Info</a></li><li><a class="nbattachments" href="/Cinder?action=AttachFile" rel="nofollow">Attachments</a></li><li>
+<form class="actionsmenu" method="GET" action="/Cinder">
+<div>
+    <label>More Actions:</label>
+    <select name="action"
+        onchange="if ((this.selectedIndex != 0) &&
+                      (this.options[this.selectedIndex].disabled == false)) {
+                this.form.submit();
+            }
+            this.selectedIndex = 0;">
+        <option value="raw">Raw Text</option>
+<option value="print">Print View</option>
+<option value="refresh">Delete Cache</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="SpellCheck">Check Spelling</option>
+<option value="LikePages">Like Pages</option>
+<option value="LocalSiteMap">Local Site Map</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="RenamePage" disabled class="disabled">Rename Page</option>
+<option value="DeletePage" disabled class="disabled">Delete Page</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Subscribe User</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Remove Spam</option>
+<option value="show" disabled class="disabled">Revert to this revision</option>
+<option value="PackagePages">Package Pages</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="Load">Load</option>
+<option value="Save">Save</option>
+<option value="SlideShow">SlideShow</option>
+    </select>
+    <input type="submit" value="Do">
+    
+</div>
+<script type="text/javascript">
+<!--// Init menu
+actionsMenuInit('More Actions:');
+//-->
+</script>
+</form>
+</li></ul>
+
+</div>
+<div class="sidepanel">
+<h1>User</h1>
+<ul id="username"><li><a href="/Cinder?action=login&amp;login=1" id="login" rel="nofollow">Login</a></li></ul>
+</div>
+</div>
+
+<div id="page" lang="en" dir="ltr">
+<div dir="ltr" id="content" lang="en"><span class="anchor" id="top"></span>
+<span class="anchor" id="line-1"></span><p class="line867">
+<h1 id="OpenStack_Block_Storage_.28.22Cinder.22.29">OpenStack Block Storage ("Cinder")</h1>
+<span class="anchor" id="line-2"></span><span class="anchor" id="line-3"></span><div><table><tbody><tr>  <td><p class="line862"> Source code   </td>
+  <td><p class="line862"> <a class="https" href="https://github.com/openstack/cinder">https://github.com/openstack/cinder</a> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-4"></span><p class="line862"> Bug tracker   </td>
+  <td><p class="line862"> <a class="https" href="https://bugs.launchpad.net/cinder">https://bugs.launchpad.net/cinder</a> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-5"></span><p class="line862"> Blueprints    </td>
+  <td><p class="line862"> <a class="https" href="https://blueprints.launchpad.net/cinder">https://blueprints.launchpad.net/cinder</a> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-6"></span><p class="line862"> Developer doc </td>
+  <td><p class="line862"> <a class="http" href="http://docs.openstack.org/developer/cinder/">http://docs.openstack.org/developer/cinder/</a> </td>
+</tr>
+</tbody></table></div><span class="anchor" id="line-7"></span><span class="anchor" id="line-8"></span><p class="line867">
+<h2 id="Related_projects">Related projects</h2>
+<span class="anchor" id="line-9"></span><ul><li>Python Cinder client <span class="anchor" id="line-10"></span></li><li>Block Storage API documentation <span class="anchor" id="line-11"></span><span class="anchor" id="line-12"></span></li></ul><p class="line867">
+<h2 id="What_is_Cinder_.3F">What is Cinder ?</h2>
+<span class="anchor" id="line-13"></span><span class="anchor" id="line-14"></span><p class="line874">The goal of the Cinder project is to separate the existing nova-volume block service into its own project.   <span class="anchor" id="line-15"></span><span class="anchor" id="line-16"></span><p class="line867">
+<h2 id="Reasoning:">Reasoning:</h2>
+<span class="anchor" id="line-17"></span><ol type="1"><li>Nova is currently a very large project; managing all of the dependencies in linkages of services within Nova can make the  ability to advance new features and functionality very difficult. <span class="anchor" id="line-18"></span><span class="anchor" id="line-19"></span></li><li class="gap">As a result of the many components and dependencies in Nova, it's difficult for anybody to really have a complete view of Nova and to be a true expert.  This makes the job of core team member on Nova very difficult, and inhibits good thorough reviews of bug and blueprint submissions.  <span class="anchor" id="line-20"></span><span class="anchor" id="line-21"></span></li><li class="gap"><p class="line862">Block storage is a critical component of <a href="/OpenStack">OpenStack</a>, as such it warrants focused and dedicated attention. <span class="anchor" id="line-22"></span><span class="anchor" id="line-23"></span></li><li class="gap"><p class="line862">Having Block Storage as a dedicated core project in <a href="/OpenStack">OpenStack</a> enables the ability to greatly improve functionality and reliability of the block storage component of <a href="/OpenStack">OpenStack</a> <span class="anchor" id="line-24"></span><span class="anchor" id="line-25"></span></li></ol><p class="line867">
+<h2 id="Goals_for_Folsom_release:">Goals for Folsom release:</h2>
+<span class="anchor" id="line-26"></span><ul><li>Provide as close to a "drop in" replacement/alternative to nova-volume <span class="anchor" id="line-27"></span></li><li>Emphasis on limiting disruption <span class="anchor" id="line-28"></span></li><li>* Operate using the same novaclient commands that are used today (nova volume-create, nova volume-snapshot-create, etc) <span class="anchor" id="line-29"></span></li><li>* Utilize the same architecture and code, just separate it out of the Nova project <span class="anchor" id="line-30"></span></li><li>* Cinder is LITERALLY a copy and paste of the nova-volume code <span class="anchor" id="line-31"></span><span class="anchor" id="line-32"></span></li></ul><p class="line867">
+<h2 id="Keeping_informed_and_providing_.27.27.27CONSTRUCTIVE_INPUT.27.27.27">Keeping informed and providing '''CONSTRUCTIVE INPUT'''</h2>
+<span class="anchor" id="line-33"></span><p class="line862">The Cinder team currently meets on a weekly basis in #openstack-meeting at 16:00 UTC on Wednesdays.  I try to keep the meetings wiki agenda page <a class="http" href="http://wiki.openstack.org/NovaVolumeMeetings">http://wiki.openstack.org/NovaVolumeMeetings</a> up to date and follow it.  Also keep in mind that <strong>anybody</strong> is able to add/suggest agenda items via the meeting wiki page. <span class="anchor" id="line-34"></span><span class="anchor" id="line-35"></span><p class="line862">Of course, there's also IRC... a number of us monitor #openstack-cinder or you can always send a PM to jgriffith (that's me)<a class="http" href="http://wiki.openstack.org/NovaVolumeMeetings">http://wiki.openstack.org/NovaVolumeMeetings</a> <span class="anchor" id="line-36"></span><span class="anchor" id="line-37"></span><p class="line867">
+<h2 id="Concerns_from_the_community:">Concerns from the community:</h2>
+<span class="anchor" id="line-38"></span><p class="line867">
+<h3 id="Compatibility_and_Migration:">Compatibility and Migration:</h3>
+<span class="anchor" id="line-39"></span><p class="line874">There has been a significant amount of concern raised regarding "compatibility"; unfortunately this seems to mean different things to different people.  For those that haven't looked at the Cinder code or tried a demo in devstack, here are some question/answers: <span class="anchor" id="line-40"></span><span class="anchor" id="line-41"></span><ul><li><p class="line862">Do the same nova client commands I use for volumes today still work the same? <strong>YES</strong> <span class="anchor" id="line-42"></span></li><li><p class="line862">Do the same euca2ools that I use for volumes today still work the same? <strong>YES</strong> <span class="anchor" id="line-43"></span></li><li><p class="line862">Does block storage still work the same as it does today in terms of LVM, iSCSI and the drivers that are curently in place? <strong>YES</strong> <span class="anchor" id="line-44"></span></li><li><p class="line862">Are the associated database tables the same as they are in the current nova volume code?  <strong>For the most part YES, all volume related tables and columns are migrated, non-volume related tables however are not present</strong> <span class="anchor" id="line-45"></span></li><li><p class="line862">Does it use the same nova database as we use today? <strong>No, it does require a new independent database</strong> <span class="anchor" id="line-46"></span></li><li><p class="line862">Are you going to implement cinder with complete disregard for my current install and completely change everything out from under me?  <strong>ABSOLUTELY NOT</strong> <span class="anchor" id="line-47"></span></li><li><p class="line862">Are you going to test migrating from nova-vol to Cinder? <strong>YES</strong> <span class="anchor" id="line-48"></span></li><li><p class="line862">Are those migration tests going to be done just using fakes/unit tests?  <strong>NO, we would require running setups, most likely devstack</strong> <span class="anchor" id="line-49"></span></li><li><p class="line862">Are you planning to provide migration scripts/tools to move from nova to cinder?  <strong>YES</strong> <span class="anchor" id="line-50"></span><span class="anchor" id="line-51"></span></li></ul><p class="line867">
+<h3 id="Additional_thoughts_to_keep_in_mind:">Additional thoughts to keep in mind:</h3>
+<span class="anchor" id="line-52"></span><ul><li><p class="line862">The Cinder core team is fortunate enough to have a number of members who currently work for companies that are using <a href="/OpenStack">OpenStack</a> and nova-volumes in production environments.  There is a strong representation and the concerns of Providers is in fact a major consideration <span class="anchor" id="line-53"></span></li><li><p class="line862">The goal is <strong>NOT</strong> to throw away nova-volume as it is today, but to separate it, focus on it and improve it. <span class="anchor" id="line-54"></span></li><li>Migration is one of the top priorities for introduction of Cinder into Folsom (regardless of whether nova-volume is still in place or not).  This is something that is just considered a part of the requirements for the project. <span class="anchor" id="line-55"></span></li></ul><span class="anchor" id="bottom"></span></div><p id="pageinfo" class="info" lang="en" dir="ltr">Wiki: Cinder  (last edited 2012-09-24 13:55:01 by <span title="ThierryCarrez @ lns-bzn-48f-81-56-218-246.adsl.proxad.net[81.56.218.246]"><a href="/ThierryCarrez" title="ThierryCarrez @ lns-bzn-48f-81-56-218-246.adsl.proxad.net[81.56.218.246]">ThierryCarrez</a></span>)</p>
+
+<div id="pagebottom"></div>
+</div>
+
+
+<div id="footer">
+
+    <ul id="credits">
+    <li>The OpenStack project is provided under the Apache 2.0 license.
+    wiki.openstack.org is powered by <a href="http://moinmo.in">MoinMoin</a> and  <a href="http://www.rackspacecloud.com/">Rackspace Cloud Computing</a>.
+    </li>
+    </ul> 
+
+</div>
+</body>
+</html>
+

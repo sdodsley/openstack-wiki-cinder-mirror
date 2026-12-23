@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CinderPikePTGSummary - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">CinderPikePTGSummary</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2019-02-08 to 2026-08-30<span class="wa-sep">|</span><a href="https://web.archive.org/web/20190208135746/https://wiki.openstack.org/wiki/CinderPikePTGSummary" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CinderPikePTGSummary<span class="wa-sep">|</span>Wiki revision 151665</div>
+<article class="wa-content"><p><br>
+<br>
+</p>
+<div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1"><a href="#Wednesday.2C_2.2F22.2F2017"><span class="tocnumber">2</span> <span class="toctext">Wednesday, 2/22/2017</span></a>
+<ul>
+<li class="toclevel-2"><a href="#How_to_Capture_Decisions_and_Find_Them_Later"><span class="tocnumber">2.1</span> <span class="toctext">How to Capture Decisions and Find Them Later</span></a></li>
+<li class="toclevel-2"><a href="#Testing_Priority_for_Pike"><span class="tocnumber">2.2</span> <span class="toctext">Testing Priority for Pike</span></a></li>
+<li class="toclevel-2"><a href="#One_More_Discussion_about_Functional_Tests"><span class="tocnumber">2.3</span> <span class="toctext">One More Discussion about Functional Tests</span></a></li>
+<li class="toclevel-2"><a href="#Testing_Drivers_for_Active.2FActive_High_Availability"><span class="tocnumber">2.4</span> <span class="toctext">Testing Drivers for Active/Active High Availability</span></a></li>
+<li class="toclevel-2"><a href="#API_Philosophy_and_Reality"><span class="tocnumber">2.5</span> <span class="toctext">API Philosophy and Reality</span></a></li>
+<li class="toclevel-2"><a href="#Having_Each_API_Have_its_Own_Policy_Action"><span class="tocnumber">2.6</span> <span class="toctext">Having Each API Have its Own Policy Action</span></a></li>
+<li class="toclevel-2"><a href="#Status_of_Migration_CGs_to_Generic_Volume_Groups"><span class="tocnumber">2.7</span> <span class="toctext">Status of Migration CGs to Generic Volume Groups</span></a></li>
+<li class="toclevel-2"><a href="#Cinder_Volume_Multi-attach"><span class="tocnumber">2.8</span> <span class="toctext">Cinder Volume Multi-attach</span></a></li>
+<li class="toclevel-2"><a href="#DotHill_Driver_Deprecation_Discussion"><span class="tocnumber">2.9</span> <span class="toctext">DotHill Driver Deprecation Discussion</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Thursday.2C_2.2F23.2F2017"><span class="tocnumber">3</span> <span class="toctext">Thursday, 2/23/2017</span></a>
+<ul>
+<li class="toclevel-2"><a href="#reset-state.2C_states_of_volumes.2Fsnaps.2Fother_things"><span class="tocnumber">3.1</span> <span class="toctext">reset-state, states of volumes/snaps/other things</span></a></li>
+<li class="toclevel-2"><a href="#Quota_Tests_and_Cleanup"><span class="tocnumber">3.2</span> <span class="toctext">Quota Tests and Cleanup</span></a></li>
+<li class="toclevel-2"><a href="#DB_code_Cleanup_and_Fixes"><span class="tocnumber">3.3</span> <span class="toctext">DB code Cleanup and Fixes</span></a></li>
+<li class="toclevel-2"><a href="#Interaction_Between_Nova_and_the_New_Cinder_attach.2Fdetach_API"><span class="tocnumber">3.4</span> <span class="toctext">Interaction Between Nova and the New Cinder attach/detach API</span></a></li>
+<li class="toclevel-2"><a href="#Capacity-based_QoS"><span class="tocnumber">3.5</span> <span class="toctext">Capacity-based QoS</span></a></li>
+<li class="toclevel-2"><a href="#New_Driver_Submission_Policies"><span class="tocnumber">3.6</span> <span class="toctext">New Driver Submission Policies</span></a></li>
+<li class="toclevel-2"><a href="#Design_detail_about_Cinder_volume_revert_to_snapshot"><span class="tocnumber">3.7</span> <span class="toctext">Design detail about Cinder volume revert to snapshot</span></a></li>
+<li class="toclevel-2"><a href="#Inspection_Mechanism_For_Capacity_Limited_Host"><span class="tocnumber">3.8</span> <span class="toctext">Inspection Mechanism For Capacity Limited Host</span></a></li>
+<li class="toclevel-2"><a href="#Items_from_OpenStack_Client_Discussion"><span class="tocnumber">3.9</span> <span class="toctext">Items from OpenStack Client Discussion</span></a></li>
+<li class="toclevel-2"><a href="#Backup_Service_that_Operates_on_a_Group_of_Volumes"><span class="tocnumber">3.10</span> <span class="toctext">Backup Service that Operates on a Group of Volumes</span></a></li>
+<li class="toclevel-2"><a href="#Cinder_Client_Command_Review:"><span class="tocnumber">3.11</span> <span class="toctext">Cinder Client Command Review:</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Friday_2.2F24.2F2017"><span class="tocnumber">4</span> <span class="toctext">Friday 2/24/2017</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Cinder_Pike_Priorities"><span class="tocnumber">4.1</span> <span class="toctext">Cinder Pike Priorities</span></a></li>
+<li class="toclevel-2"><a href="#Nova_Placement_API"><span class="tocnumber">4.2</span> <span class="toctext">Nova Placement API</span></a></li>
+<li class="toclevel-2"><a href="#Removing_V1_API_Endpoint"><span class="tocnumber">4.3</span> <span class="toctext">Removing V1 API Endpoint</span></a></li>
+<li class="toclevel-2"><a href="#3rd_Party_CI_Requirements"><span class="tocnumber">4.4</span> <span class="toctext">3rd Party CI Requirements</span></a></li>
+<li class="toclevel-2"><a href="#Change_to_Make_the_Default_Section_Act_Like_the_Default_Section_and_Shared_Backend_Config"><span class="tocnumber">4.5</span> <span class="toctext">Change to Make the Default Section Act Like the Default Section and Shared Backend Config</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h3><span id="Introduction" class="mw-headline">Introduction</span></h3>
+<p>This page contains a summary of the subjects covered during the Pike PTG in Atlanta Georgia, February 22nd, through February 24th, 2017.
+</p><p>The full etherpad and all associated notes may be found  <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/ATL-cinder-ptg-notes" class="wa-ext">here.</a>  The etherpad also includes links to YouTube recordings of our sessions.
+<br>
+<br>
+<br>
+</p>
+<h2><span id="Wednesday.2C_2.2F22.2F2017" class="mw-headline">Wednesday, 2/22/2017</span></h2>
+<p><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=rxDNJ2G-odo&amp;feature=youtu.be" class="wa-ext">Video:  Cinder PTG -Pike- Day 1, Part 1 </a>
+</p>
+<h3><span id="How_to_Capture_Decisions_and_Find_Them_Later" class="mw-headline">How to Capture Decisions and Find Them Later</span></h3>
+<ul><li><b>Decision:</b> Jay will do post processing of the etherpad notes taken and summarize the the decisions on the Wiki page <a href="Cinder.html">[1]</a> Sean will also review.</li>
+<li><b>Action:</b> Jay to create this page and add links to the Cinder Wiki page accordingly.</li></ul>
+<h3><span id="Testing_Priority_for_Pike" class="mw-headline">Testing Priority for Pike</span></h3>
+<ul><li><b>Decision:</b>  Focus on getting tempest Cinder API V1 testing removed.</li>
+<li><b>Action:</b>  (jgriffith) will look at what needs to change with the tempest tests to get away from v1.</li>
+<li><b>Action:</b>  (jgriffith) will also add a README in the testing directory that will be a symbolic link to the devref that has more details about our testing infrastructure.</li></ul>
+<h3><span id="One_More_Discussion_about_Functional_Tests" class="mw-headline">One More Discussion about Functional Tests</span></h3>
+<ul><li><b>Decision:</b>  We will get some functional tests in place that are more than just extended unit tests.  We will move to actually using devstack and see how things go from there.  Moving to using our own cinder-tempest rep will hopefully be faster.  In the past getting tempest patches in took a very long time.</li>
+<li><b>Action:</b>   (e0ne) Have a devstack plugin for fake drivers.  A new repo will be needed for this.  eharney has experience with this and will help out e0ne.</li></ul>
+<p><br>
+<br>
+<a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=NlHYgqfEfjo&amp;feature=youtu.be" class="wa-ext">Video:  Cinder PTG -Pike- Day 1, Part2 </a>
+</p>
+<h3><span id="Testing_Drivers_for_Active.2FActive_High_Availability" class="mw-headline">Testing Drivers for Active/Active High Availability</span></h3>
+<ul><li><b>Decision:</b>  At this point, when someone submits a patch for A/A support we will refer the developer to the devref noted above and ask if they have read it, executed the recommended testing and feel comfortable that their driver meets the needs.  At this point, the A/A HA support is still a bit of a tech preview so it is up to the driver maintainers to help do the right thing for this support.</li>
+<li><b>Action:</b>  (gorka) is going to continue to work on getting automated tests configured but it is going to take time.</li>
+<li><b>Action:</b>  (gorka) document the tests that we feel driver maintainers should be doing to certify their driver.  The documentation will start in the etherpad linked above and then, once we have some confidence, we will move the documentation into the devref.</li></ul>
+<h3><span id="API_Philosophy_and_Reality" class="mw-headline">API Philosophy and Reality</span></h3>
+<ul><li><b>Decision:</b>  We need to stick with the program that everyone else is following.  We don't want diverge from what everyone else is doing with microversions.  If we try to bump on release boundaries we are going to break the model. </li>
+<li><b>Action:</b>  (jungleboyj)  We need somone to backfill Scott and Walt on the API Working group meeting.  Meeting is at 10 am Central time on Thursdays.</li>
+<li><b>Action:</b>  (jungleboyj)  Work on fixing up the docstrings so that we include the API version in the documentation.</li></ul>
+<h3><span id="Having_Each_API_Have_its_Own_Policy_Action" class="mw-headline">Having Each API Have its Own Policy Action</span></h3>
+<ul><li><b>Action:</b>  (rb560u) File a bug for the policies that are not granular enough and then submit patches to resolve the issue.</li></ul>
+<p><br>
+<br>
+<a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=mhChWBUHabI&amp;feature=youtu.be" class="wa-ext">Video:  Cinder PTG -Pike- Day 1, Part 3 </a>
+</p>
+<h3><span id="Status_of_Migration_CGs_to_Generic_Volume_Groups" class="mw-headline">Status of Migration CGs to Generic Volume Groups</span></h3>
+<ul><li><b>Decision:</b>  We are going to make it so you cannot modify volume types with existing volumes.  Same as group types.</li>
+<li><b>Decision:</b>  We should file bugs against the current drivers that have CG implemented but don't move to generic groups.</li>
+<li><b>Decision:</b>  Mark the CG API as deprecated in Queens.  Remove it and clean it up at some point in the future, perhaps.</li>
+<li><b>Decision:</b>  We need quotas for groups.</li>
+<li><b>Action:</b>  (jgriffith) will fix volume_types so they can't be deleted when volumes are associated - <a rel="noopener noreferrer" href="https://bugs.launchpad.net/cinder/+bug/1667071" class="wa-ext">[2]</a></li>
+<li><b>Action:</b>  Follow up with driver teams that have not moved to generic groups.</li>
+<li><b>Action:</b>  (xyang) to update CG API state in Queens.</li></ul>
+<p><br>
+<br>
+<a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=OcpY9iV--CU&amp;feature=youtu.be" class="wa-ext">Video: Cinder PTG -Pike- Day 1, Part 4 </a>
+</p>
+<h3><span id="Cinder_Volume_Multi-attach" class="mw-headline">Cinder Volume Multi-attach</span></h3>
+<ul><li><b>Action:</b>  Get a link to Ildiko and John with the Nova code: <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/330285/" class="wa-ext">https://review.openstack.org/#/c/330285/</a></li>
+<li><b>Action:</b>  Remove check_attach calls: <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/335358/" class="wa-ext">https://review.openstack.org/#/c/335358/</a></li>
+<li><b>Action:</b>  Scott's patch for Nova to switch to v3 API: <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/420201/" class="wa-ext">https://review.openstack.org/#/c/420201/</a></li></ul>
+<h3><span id="DotHill_Driver_Deprecation_Discussion" class="mw-headline">DotHill Driver Deprecation Discussion</span></h3>
+<ul><li><b>Decision:</b>  Ok to leave the driver in the volume/drivers directory.  Would like to change the name of the directory to disassociate it from DotHill.  Should have the driver so it can't be inserted by itself.</li>
+<li><b>Action:</b>   We should update the dothill driver so that the classes in there cannot be loaded as a standalone driver.</li>
+<li><b>Action:</b>   Add comments or a readme explaining why this isn't a standalone driver so we don't accidentally remove it in the future. </li></ul>
+<p><br>
+<br>
+<br>
+</p>
+<h2><span id="Thursday.2C_2.2F23.2F2017" class="mw-headline">Thursday, 2/23/2017</span></h2>
+<p><br>
+<br>
+<a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=eGhIFfk1QXk&amp;feature=youtu.be" class="wa-ext">Video:  Cinder PTG -Pike- Day 2, Part 1 </a>
+</p>
+<h3><span id="reset-state.2C_states_of_volumes.2Fsnaps.2Fother_things" class="mw-headline">reset-state, states of volumes/snaps/other things</span></h3>
+<ul><li><b>Decision:</b>   Collapse all the commands down to one 'cinder reset-state' command.  Deprecate the old &lt;name&gt;-reset-state comands.</li>
+<li><b>Decision:</b>   Change default functionality to require a state be specified.</li>
+<li><b>Action:</b>   (eharney) will work on implementing these features.</li></ul>
+<h3><span id="Quota_Tests_and_Cleanup" class="mw-headline">Quota Tests and Cleanup</span></h3>
+<ul><li><b>Decision:</b>  Team is ok with adding testing/cleaning up this code.</li>
+<li><b>Action:</b>  (bluex) will start coding up the tests.</li></ul>
+<h3><span id="DB_code_Cleanup_and_Fixes" class="mw-headline">DB code Cleanup and Fixes</span></h3>
+<ul><li><b>Decision:</b>  Team is ok with splitting up the cinder/db/sqlalchemy/api.py</li>
+<li><b>Action:</b>  (bluex) will work on proposing changes to split up the api.py file.</li></ul>
+<p><br>
+<br>
+<a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=MMTAJSYHxgA&amp;feature=youtu.be" class="wa-ext">Video:  Cinder/Nova PTG -Pike- Day 2, Part 2 </a>
+</p>
+<h3><span id="Interaction_Between_Nova_and_the_New_Cinder_attach.2Fdetach_API" class="mw-headline">Interaction Between Nova and the New Cinder attach/detach API</span></h3>
+<ul><li><b>Decision:</b>  If cinder v3 is not available, or v3 is available but 3.27 is not, nova falls back to the old (existing) behavior.</li>
+<li><b>Decision:</b>  Nova will default to Cinder API v3 in Pike.</li>
+<li><b>Decision:</b>  In nova-api, nova calls create_attachment to effectively reserve the volume and put it into 'attaching' status.</li>
+<li><b>Action:</b>  (johnthetubaguy) update the Nova spec for multi-attach.</li>
+<li><b>Action:</b>  (ildikov) will get the check_attach patch landed.</li>
+<li><b>Action:</b>  (scottda) will get support for Cinder v3 into Nova.</li>
+<li><b>Action:</b>  New attachment flow will be implemented once the above items are completed.</li></ul>
+<p><br>
+<br>
+<a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=OI55mKlm8pY&amp;feature=youtu.be" class="wa-ext">Video:  Cinder PTG -Pike- Day 2, Part 3 </a>
+</p>
+<h3><span id="Capacity-based_QoS" class="mw-headline">Capacity-based QoS</span></h3>
+<ul><li><b>Decision:</b>   John has concerns and would like to better understand it.  Thinks a spec will be helpful in creating understanding.</li>
+<li><b>Action:</b>  (eharney) will write up a spec for review.</li></ul>
+<h3><span id="New_Driver_Submission_Policies" class="mw-headline">New Driver Submission Policies</span></h3>
+<ul><li><b>Decision:</b>   Recommend that submitters start with a base functionality patch.  Not a hard requirement.  Then encourage them create additional patches per added functionality.  The separation could also be a protocol boundary for splitting the page ... I.E. iSCSI vs FibreChannel.</li>
+<li><b>Action:</b>   e0ne to add the recommendation to the 'How to Submit a Driver' wiki page.</li></ul>
+<h3><span id="Design_detail_about_Cinder_volume_revert_to_snapshot" class="mw-headline">Design detail about Cinder volume revert to snapshot</span></h3>
+<ul><li><b>Decision:</b>  After much discussion we clearly have a number of concerns with the proposal that need to be addressed.  Since we can't come to a decision now it seems that we need to handle the details through the spec review.</li>
+<li><b>Action:</b>  All need to review the spec and comment.</li></ul>
+<p><br>
+<br>
+<a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=w2eHP_CDFQc&amp;feature=youtu.be" class="wa-ext">Video:  Cinder PTG -Pike- Day 2, Part 4 </a>
+</p>
+<h3><span id="Inspection_Mechanism_For_Capacity_Limited_Host" class="mw-headline">Inspection Mechanism For Capacity Limited Host</span></h3>
+<ul><li><b>Decision:</b>   We should implement the checks in the manager now for actions that skip the scheduler.  This is a good first step.  In the future we can work on getting things routed through the scheduler.</li>
+<li><b>Action:</b>  Winston-D will update his current WIP patch to cover more things that could fail due to insufficient capacity and we will review it. (<a rel="noopener noreferrer" href="https://review.openstack.org/#/c/437677/" class="wa-ext">https://review.openstack.org/#/c/437677/</a> )</li></ul>
+<h3><span id="Items_from_OpenStack_Client_Discussion" class="mw-headline">Items from OpenStack Client Discussion</span></h3>
+<ul><li><b>Decision:</b>  manage/unmanage commands are going to be changed to adopt/abandon to be consistent with other projects.</li>
+<li><b>Decision:</b>  osc will get the latest supported microversion from Cinder and use it.</li></ul>
+<h3><span id="Backup_Service_that_Operates_on_a_Group_of_Volumes" class="mw-headline">Backup Service that Operates on a Group of Volumes</span></h3>
+<ul><li><b>Decision:</b>  It could be good to have a volume group backup feature.</li>
+<li><b>Action:</b>  (gman-tx) to write a spec for this feature.</li></ul>
+<h3><span id="Cinder_Client_Command_Review:" class="mw-headline">Cinder Client Command Review:</span></h3>
+<ul><li><b>Decision:</b>  There are some commands that could be condensed.</li>
+<li><b>Action:</b>  Anyone interested can propose patches.</li></ul>
+<p><br>
+<br>
+<br>
+</p>
+<h2><span id="Friday_2.2F24.2F2017" class="mw-headline">Friday 2/24/2017</span></h2>
+<h3><span id="Cinder_Pike_Priorities" class="mw-headline">Cinder Pike Priorities</span></h3>
+<p>Etherpad:  <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/cinder-spec-review-tracking" class="wa-ext">https://etherpad.openstack.org/p/cinder-spec-review-tracking</a>
+See Etherpad for links to associated reviews.
+</p>
+<ul><li>Attach/Detach API Changes:</li>
+<li>CG to Generic Group migration:</li>
+<li>Generic Volume Group Driver Updates.x</li>
+<li>Cinderclient microversion support</li>
+<li>Finish getting replication v2.1 patches in place.</li>
+<li>Replication Group (Tiramisu)</li>
+<li>New Driver Reviews.</li>
+<li>Driver Refactors</li>
+<li>Dynamic Reconfiguration:</li>
+<li>Cinder Ephemeral Driver:</li></ul>
+<h3><span id="Nova_Placement_API" class="mw-headline">Nova Placement API</span></h3>
+<ul><li><b>Action:</b>  We need to add the type of traits (capabilities) we want to report up to the placement API by updating os-traits.</li></ul>
+<h3><span id="Removing_V1_API_Endpoint" class="mw-headline">Removing V1 API Endpoint</span></h3>
+<ul><li><b>Action:</b>  Sean is going to test V2 with V1 tempest.  We will then redirect V1 to V2 internally if that works.</li></ul>
+<h3><span id="3rd_Party_CI_Requirements" class="mw-headline">3rd Party CI Requirements</span></h3>
+<ul><li><b>Decision:</b>   Everyone will continue to run as we currently have it.  We enforce a passing vendor CI for patches against that vendor's driver.  We will then have a no-op patch that we rebase once a week that we use to verify that your CI is running and able to pass.  We will also run a test that should cause all CI's to fail.  Run the two tests back-to-back.</li>
+<li><b>Action:</b> (jgriffith) is going to bring this proposal up to the community in next Wednesday's meeting.</li>
+<li><b>Action:</b>  Propose public shaming of drivers that are not working sufficiently will be done at the first community meeting of the month.</li>
+<li><b>Action:</b>   Propose adding a patch that should fail for every CI.</li></ul>
+<h3><span id="Change_to_Make_the_Default_Section_Act_Like_the_Default_Section_and_Shared_Backend_Config" class="mw-headline">Change to Make the Default Section Act Like the Default Section and Shared Backend Config</span></h3>
+<ul><li><b>Action:</b>  Get the spec merged for Pike and review Patrick's code change.</li></ul>
+
+
+
+
+
+
+</article>
+<div class="wa-cats">Categories: <a href="Category_Cinder.html">Cinder</a></div>
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

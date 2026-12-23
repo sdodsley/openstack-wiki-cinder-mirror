@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CinderDalmatianPTGSummary - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">CinderDalmatianPTGSummary</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2024-06-24 to 2026-08-29<span class="wa-sep">|</span><a href="https://web.archive.org/web/20240624030819/https://wiki.openstack.org/wiki/CinderDalmatianPTGSummary" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/CinderDalmatianPTGSummary<span class="wa-sep">|</span>Wiki revision 184749</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1"><a href="#Summary"><span class="tocnumber">2</span> <span class="toctext">Summary</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Improve_driver_documentation"><span class="tocnumber">2.1</span> <span class="toctext">Improve driver documentation</span></a></li>
+<li class="toclevel-2"><a href="#User_visible_information_in_volume_types"><span class="tocnumber">2.2</span> <span class="toctext">User visible information in volume types</span></a></li>
+<li class="toclevel-2"><a href="#Optional_backup_driver_dependencies"><span class="tocnumber">2.3</span> <span class="toctext">Optional backup driver dependencies</span></a></li>
+<li class="toclevel-2"><a href="#Simplify_deployments"><span class="tocnumber">2.4</span> <span class="toctext">Simplify deployments</span></a></li>
+<li class="toclevel-2"><a href="#Response_schema_validation"><span class="tocnumber">2.5</span> <span class="toctext">Response schema validation</span></a></li>
+<li class="toclevel-2"><a href="#Documentation_of_Ceph_auth_requirements"><span class="tocnumber">2.6</span> <span class="toctext">Documentation of Ceph auth requirements</span></a></li>
+<li class="toclevel-2"><a href="#Cinder_backup_improvements"><span class="tocnumber">2.7</span> <span class="toctext">Cinder backup improvements</span></a></li>
+<li class="toclevel-2"><a href="#Migrating_backups_between_multiple_backends"><span class="tocnumber">2.8</span> <span class="toctext">Migrating backups between multiple backends</span></a></li>
+<li class="toclevel-2"><a href="#Cross-project_with_Glance"><span class="tocnumber">2.9</span> <span class="toctext">Cross-project with Glance</span></a></li>
+<li class="toclevel-2"><a href="#Cross-project_with_Nova"><span class="tocnumber">2.10</span> <span class="toctext">Cross-project with Nova</span></a></li>
+<li class="toclevel-2"><a href="#Active-Active_support_for_NetApp"><span class="tocnumber">2.11</span> <span class="toctext">Active-Active support for NetApp</span></a></li>
+<li class="toclevel-2"><a href="#Performance_of_parallel_clone_operations"><span class="tocnumber">2.12</span> <span class="toctext">Performance of parallel clone operations</span></a></li>
+<li class="toclevel-2"><a href="#Volume_encryption_with_user_defined_keys"><span class="tocnumber">2.13</span> <span class="toctext">Volume encryption with user defined keys</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Tuesday_9_April"><span class="tocnumber">3</span> <span class="toctext">Tuesday 9 April</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Improve_driver_documentation_.28whoami-rajat.29"><span class="tocnumber">3.1</span> <span class="toctext">Improve driver documentation (whoami-rajat)</span></a></li>
+<li class="toclevel-2"><a href="#User_visible_information_in_volume_types_2"><span class="tocnumber">3.2</span> <span class="toctext">User visible information in volume types</span></a></li>
+<li class="toclevel-2"><a href="#Make_backup_driver.27s_dependencies_optional"><span class="tocnumber">3.3</span> <span class="toctext">Make backup driver's dependencies optional</span></a></li>
+<li class="toclevel-2"><a href="#Simplify_deployments_2"><span class="tocnumber">3.4</span> <span class="toctext">Simplify deployments</span></a></li>
+<li class="toclevel-2"><a href="#Add_reponse_schema_validation_.28and_fix_gaps_in_our_request_body_and_query_string_validation"><span class="tocnumber">3.5</span> <span class="toctext">Add reponse schema validation (and fix gaps in our request body and query string validation</span></a></li>
+<li class="toclevel-2"><a href="#Documentation_of_Ceph_auth_caps_for_RBD_clients_used_by_Cinder_.2F_Glance_.2F_Nova_is_missing_or_inconsistent"><span class="tocnumber">3.6</span> <span class="toctext">Documentation of  Ceph auth caps for RBD clients used by Cinder / Glance / Nova is missing or inconsistent</span></a></li>
+<li class="toclevel-2"><a href="#Cinder_Backup_improvements_2"><span class="tocnumber">3.7</span> <span class="toctext">Cinder Backup improvements</span></a></li>
+<li class="toclevel-2"><a href="#Migrate_cinder_backup_backend_transparently"><span class="tocnumber">3.8</span> <span class="toctext">Migrate cinder backup backend transparently</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Wednesday_10_April"><span class="tocnumber">4</span> <span class="toctext">Wednesday 10 April</span></a>
+<ul>
+<li class="toclevel-2"><a href="#general_info.2Fobservations"><span class="tocnumber">4.1</span> <span class="toctext">general info/observations</span></a></li>
+<li class="toclevel-2"><a href="#Continue_doc_conversation_from_day_before"><span class="tocnumber">4.2</span> <span class="toctext">Continue doc conversation from day before</span></a></li>
+<li class="toclevel-2"><a href="#Cross_project_with_glance_about_same_store_image_migration_.28whoami-rajat.29"><span class="tocnumber">4.3</span> <span class="toctext">Cross project with glance about same store image migration (whoami-rajat)</span></a></li>
+<li class="toclevel-2"><a href="#Cross_project_session_with_nova_and_glance_about_in-flight_image_encryption_.28rosmaita.29"><span class="tocnumber">4.4</span> <span class="toctext">Cross project session with nova and glance about in-flight image encryption (rosmaita)</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Thursday_11_April"><span class="tocnumber">5</span> <span class="toctext">Thursday 11 April</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Add_Active-Active_support_for_NetApp_iSCSI.2FFCP_drivers"><span class="tocnumber">5.1</span> <span class="toctext">Add Active-Active support for NetApp iSCSI/FCP drivers</span></a></li>
+<li class="toclevel-2"><a href="#Discuss_bug_https:.2F.2Fbugs.launchpad.net.2Fcinder.2F.2Bbug.2F2060830"><span class="tocnumber">5.2</span> <span class="toctext">Discuss bug https://bugs.launchpad.net/cinder/+bug/2060830</span></a></li>
+<li class="toclevel-2"><a href="#Volume_encryption_with_user_defined_keys_2"><span class="tocnumber">5.3</span> <span class="toctext">Volume encryption with user defined keys</span></a></li>
+<li class="toclevel-2"><a href="#Review_CI_updates"><span class="tocnumber">5.4</span> <span class="toctext">Review CI updates</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Friday_12_April"><span class="tocnumber">6</span> <span class="toctext">Friday 12 April</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Review_development_cycle_processes_.26_schedule_.26_documentation_--.3E_postpone"><span class="tocnumber">6.1</span> <span class="toctext">Review development cycle processes &amp; schedule &amp; documentation --&gt; postpone</span></a></li>
+<li class="toclevel-2"><a href="#Cinder_Backup_improvements_3"><span class="tocnumber">6.2</span> <span class="toctext">Cinder Backup improvements</span></a></li>
+<li class="toclevel-2"><a href="#Just_FYI:_new_Spec_for_Image_Encryption_with_LUKS"><span class="tocnumber">6.3</span> <span class="toctext">Just FYI: new Spec for Image Encryption with LUKS</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h3><span id="Introduction" class="mw-headline">Introduction</span></h3>
+<p>The Ninth virtual PTG for the 2024.2 (Dalmatian) cycle of Cinder was conducted
+from Tuesday, 9th April, 2024 to Friday, 12th April, 2024, 4 hours each day
+(1300-1700 UTC).  This page will provide a summary of all the topics discussed
+throughout the PTG.
+</p>
+<div><div><div><a href="../files/2024.2_Dalmatian_PTG_Cinder.png"><img src="../files/2024.2_Dalmatian_PTG_Cinder.png" alt="" loading="lazy" width="1000" height="967"></a>  <div><div></div>Cinder 2024.2 (Dalmatian) Virtual PTG 10 April 2024</div></div></div></div>
+<p><br>
+This document aims to give a summary of each session.  More information is
+available on the cinder 2024.2 Dalmatian PTG etherpad:
+</p>
+<ul><li> <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/dalmatian-ptg-cinder" class="wa-ext">https://etherpad.opendev.org/p/dalmatian-ptg-cinder</a></li></ul>
+<p><br>
+The sessions were recorded, so to get all the details of any discussion, you
+can watch/listen to the recording.  Links to the recordings for each day are
+below their respective day's heading.
+</p>
+<h2><span id="Summary" class="mw-headline">Summary</span></h2>
+<p><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=Y-JRibtRa_s" class="wa-ext">Recording - Day1, Part 1</a>
+</p>
+<h3><span id="Improve_driver_documentation" class="mw-headline">Improve driver documentation</span></h3>
+<p>When proposing new or updating existing drivers, our interface can be
+confusing.  We agreed on an effort to migrate class documentation to the
+interface definitions, make clear the mandatory and optional methods for
+drivers, and maintain this documentation going forward.
+</p>
+<h3><span id="User_visible_information_in_volume_types" class="mw-headline">User visible information in volume types</span></h3>
+<p>Volume type metadata and extra specs are not visible to users, making it
+difficult to ascertain whether a volume type will lead to encryption or
+replication.  Agreement was reached on metadata fields similar to
+Glance's metadefs, allowing drivers to report capabilities in a standard
+way and allowing that metadata to become visible to admins and users.
+</p>
+<h3><span id="Optional_backup_driver_dependencies" class="mw-headline">Optional backup driver dependencies</span></h3>
+<p>Although volume driver dependencies are optional, those of our backup
+drivers are listed in requirements and are therefore always installed
+irrespective of deployment configuration.  Agreement was reached to move
+these dependencies to driver-requirements.  This should simplify efforts
+of both deployers and packagers.
+</p>
+<h3><span id="Simplify_deployments" class="mw-headline">Simplify deployments</span></h3>
+<p>A few ideas were proposed to improve our deployment:
+</p>
+<ul><li> When cinder-volume is deployed in an active-active configuration, our backend_host parameter must be updated on every backend to have the same value, we would like to remove this additional step.  </li>
+<li> Use of predictable names to define tenants, instead of unique IDs.</li>
+<li> Have dedicated quote section in our configuration for quote-related options.</li></ul>
+<p><br>
+<a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=b4_vsoCs29A" class="wa-ext">Recording - Day 1, Part 2</a>
+</p>
+<h3><span id="Response_schema_validation" class="mw-headline">Response schema validation</span></h3>
+<p>A spec to add response schema validation in addition to our existing
+request validation was proposed.  With adequate coverage, clients in
+various languages could be autogenerated (in theory).  No significant
+objects were raised, agreement to review related patches this cycle.
+</p>
+<h3><span id="Documentation_of_Ceph_auth_requirements" class="mw-headline">Documentation of Ceph auth requirements</span></h3>
+<p>We do not provide comprehensive and easy-to-find documentation on
+exactly what authentication/permission expectations there are between
+different services, leading deployers troubleshoot themselves and not be
+able to rely on upstream best practices.  Agreement to improve this
+situation in the current cycle.
+</p>
+<h3><span id="Cinder_backup_improvements" class="mw-headline">Cinder backup improvements</span></h3>
+<p>An accumulation of bug fixes and performance improvements have stalled
+in the review queue.  We went through the major ones as a team to
+attempt to bring awareness and unblock the remaining review
+requirements.  See WIKI notes for specific details.
+</p>
+<h3><span id="Migrating_backups_between_multiple_backends" class="mw-headline">Migrating backups between multiple backends</span></h3>
+<p>There is desire to support multiple backup backends where new backups go
+to a new backend while backups in an old backend remain readable.  We
+want to avoid needing to create a full backup in the new backend to
+support incremental snapshots (and the associated charge).  A spec will
+be proposed for review and work towards this goal will proceed during
+this cycle.
+</p><p><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=dsLNI1w4Lps" class="wa-ext">Recording - Day 2, Part 1</a>
+</p>
+<h3><span id="Cross-project_with_Glance" class="mw-headline">Cross-project with Glance</span></h3>
+<p>In a cross-project collaboration with the Glance team, an improved
+method for image migration was proposed.  Agreement to introduce a new
+migration operation in Glance.  Cinder context was provided and a
+consensus on path forward was reached.
+</p><p><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=lvlRz5qTTUE" class="wa-ext">Recording - Day 2, Part 2</a>
+</p>
+<h3><span id="Cross-project_with_Nova" class="mw-headline">Cross-project with Nova</span></h3>
+<p>In a cross-project collaboration with both Nova and Glance, the topic of
+image encryption was discussed.  Dan Smith from the Nova team provided
+input from the Nova side.  Cinder and Nova expect LUKS formatted images,
+but Glance currently supports GPG encrypted images - requiring
+re-encryption prior to use.  It was noted that LUKS encrypted images can
+be created without root permission and the Glance team is now looking to
+drop GPG support and consolidate around LUKS as our unified format.
+</p><p><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=1962xH1yQDQ" class="wa-ext">Recording - Day 3</a>
+</p>
+<h3><span id="Active-Active_support_for_NetApp" class="mw-headline">Active-Active support for NetApp</span></h3>
+<p>A NetApp engineer raised questions about adding active-active support to
+the driver.  Questions were answered and that work should proceed in
+this cycle.
+</p>
+<h3><span id="Performance_of_parallel_clone_operations" class="mw-headline">Performance of parallel clone operations</span></h3>
+<p>For the clone operation in cinder we're using a single distributed lock
+to prevent the source volume from being deleted mid-operation.  This
+causes multiple concurrent clone operations to block.  Under the right
+conditions, this can cause a significant performance degradation.
+Multiple possible solutions were discussed (read-write locks) and a
+consensus to use the DB was reached.  Some details are unclear, awaiting
+a spec before moving forward.
+</p>
+<h3><span id="Volume_encryption_with_user_defined_keys" class="mw-headline">Volume encryption with user defined keys</span></h3>
+<p>Cinder does not currently support encryption with key provided by the
+user.  Users could both manage their own keys and data could be
+recovered even if keys are lost at the deployment.  There are several
+technical challenges to support this.  Several of these hurdles were
+raised, more thought and research is needed before we have a spec that
+could be reviewed.
+</p><p><a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=AeqU8Im2cqU" class="wa-ext">Recording - Day 4</a>
+</p>
+<h2><span id="Tuesday_9_April" class="mw-headline">Tuesday 9 April</span></h2>
+<h3><span id="Improve_driver_documentation_.28whoami-rajat.29" class="mw-headline">Improve driver documentation (whoami-rajat)</span></h3>
+<ul><li>    This was initially discussed during the Zed PTG
+<ul><li>    <a href="CinderZedPTGSummary.html#Documenting_the_Driver_Interface">https://wiki.openstack.org/wiki/CinderZedPTGSummary#Documenting_the_Driver_Interface</a></li></ul></li>
+<li>    It would help driver vendors and reviewers if we improve our driver interface documentation</li>
+<li>    Efforts are tracked here
+<ul><li>    <a rel="noopener noreferrer" href="https://review.opendev.org/q/topic:%22improve-driver-docstring%22" class="wa-ext">https://review.opendev.org/q/topic:%22improve-driver-docstring%22</a></li></ul></li>
+<li>    Meeting Notes:
+<ul><li>    when new drivers proposed, interface confusing</li>
+<li>    trying to improve doc strings for driver authors to help implementors</li>
+<li>    effort started, gorka has setup patch</li>
+<li>    activity has paused</li>
+<li>    proposal
+<ul><li>    more verbosity</li>
+<li>    mandatory, optional, etc for methods</li>
+<li>    need a list of items, assignments may be required to move this forward</li>
+<li>    this could be in a new etherpad</li>
+<li>    brian proposes moving class docs to interface</li></ul></li>
+<li>    example: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/836822/4/cinder/volume/driver.py" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/836822/4/cinder/volume/driver.py</a></li>
+<li>    yoga etherpad found that can be reused <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/yoga-volume-driver-API" class="wa-ext">https://etherpad.opendev.org/p/yoga-volume-driver-API</a></li>
+<li>    gorka and brian propose first pass to define work items</li>
+<li>    will revisit this in the PTG in following days</li>
+<li>    edit review policy to only need one +2 to help things go faster</li>
+<li>    if something does merge that needs fixing, this can be done quickly
+<ul><li>    as long as it's before the doc freeze</li></ul></li>
+<li>    action item: review old etherpad, start assignments tomorrowish</li></ul></li></ul>
+<h3><span id="User_visible_information_in_volume_types_2" class="mw-headline">User visible information in volume types</span></h3>
+<ul><li>    Spec: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/909195" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/909195</a></li>
+<li>    many possible ways to realize this are outlined in the spec - please read the options</li>
+<li>    Needs a decision in which direction this should be going</li>
+<li>    Presented in cinder meeting previously</li>
+<li>    usecase: weather a volume type leads to encryption or replication in the backend or not</li>
+<li>    need encryption and replication extra specs to be visible for users</li>
+<li>    extra table in DB for extra spec metadata
+<ul><li>    whitelist blacklist in API to evaluate if it should be visible for users or not</li></ul></li>
+<li>    Alan already worked on user visible extra specs
+<ul><li>    it shows replication
+<ul><li>    Josephine says it is partial info
+<ul><li>    replication can be from cinder side - volume type</li>
+<li>    can be from backend side - this part is not visible currently</li></ul></li></ul></li></ul></li>
+<li>    Brian proposes a metadata field in volume type that shows these properties
+<ul><li>    operators might have to duplicate info - in metadata and extra specs</li></ul></li>
+<li>    metadefs in glance could be a reference
+<ul><li>    catalog of metadata for various resources</li>
+<li>    encryption - true/false</li></ul></li>
+<li>    Gorka says it seems to be a 2 part problem
+<ul><li>    show extra specs to admins</li>
+<li>    human operator knows about it but it isn't reported anywhere - like RBD supporting replication</li></ul></li>
+<li>    we need drivers to report the backend information and it can be shown to users with user visible extra specs</li>
+<li>    we need a standardized way to describe the properties like encryption/replication etc -- won't be a good idea to do it description</li>
+<li>    define keys and validate in metadefs to maintain standardized key names</li>
+<li>    we can do the metadef things in parts
+<ul><li>    define keys that should be used</li>
+<li>    then start validating + more features</li></ul></li>
+<li>    example from glance/nova image properties
+<ul><li>    <a rel="noopener noreferrer" href="https://docs.openstack.org/glance/latest/admin/useful-image-properties.html" class="wa-ext">https://docs.openstack.org/glance/latest/admin/useful-image-properties.html</a></li></ul></li>
+<li>    we will be going with the approach of metadefs</li>
+<li>    #action: update the spec to leverage metadefs to achieve this functionality
+<ul><li>    the metadefs can be part 2 (nice to have) for now</li></ul></li></ul>
+<h3><span id="Make_backup_driver.27s_dependencies_optional" class="mw-headline">Make backup driver's dependencies optional</span></h3>
+<ul><li>    Bug: <a rel="noopener noreferrer" href="https://bugs.launchpad.net/cinder/+bug/2058601" class="wa-ext">https://bugs.launchpad.net/cinder/+bug/2058601</a></li>
+<li>    While dependencies of volume drivers are optional, dependencies of backup drivers are mandatory so are installed always</li>
+<li>    Can we apply the same approach to avoid installing unused packages ?
+<ul><li>    gcs: google-api-python-client, oauth2client  <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/902122" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/902122</a></li>
+<li>    s3: boto3  <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/902104" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/902104</a></li>
+<li>    swift: python-swiftclient  TBD</li>
+<li>    ceph: rados and rbd are already optional dependencies</li>
+<li>    glusterfs, nfs and posix: No additional dependency is needed</li></ul></li>
+<li>    proposal to move dependencies to driver-requirements</li>
+<li>    will packages like boto3 still be checked by requirements checks?</li>
+<li>    modification to setup.cfg</li>
+<li>    comments to denote which requirements are for volume drivers vs. backup drivers</li>
+<li>    will start with s3 patch as POC, others to follow</li>
+<li>    concerns about centralized checks (licenses, etc) if packages optional</li>
+<li>    Brian is mentioning about: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/requirements/+/915165" class="wa-ext">https://review.opendev.org/c/openstack/requirements/+/915165</a>
+<ul><li>    this removes driver specific depnendencies from global requirements and UC</li></ul></li>
+<li>    glance_store maintains driver dependencies in test-requirements
+<ul><li>    <a rel="noopener noreferrer" href="https://github.com/openstack/glance_store/blob/master/test-requirements.txt#L20-L28" class="wa-ext">https://github.com/openstack/glance_store/blob/master/test-requirements.txt#L20-L28</a></li></ul></li>
+<li>    we should have a centralized way for monitoring these dependencies so we don't end up in a conflict where glance and cinder are not able to install a package due to version conflict?</li>
+<li>    team thinks the content of setup.cfg is not checked by the requirements tooling</li>
+<li>    #action: takashi to revise his patches (separate out the backend driver requirements in setup.cfg by a comment)
+<ul><li>    takashi to check on whether requirements job pays attention to setup.cfg "extras"</li></ul></li></ul>
+<h3><span id="Simplify_deployments_2" class="mw-headline">Simplify deployments</span></h3>
+<ul><li>    Working in TripleO / Puppet some time, I found a few points which can be improved to simplify deployments</li>
+<li>    The objective of this topic is gather ideas and agree with the approach</li>
+<li>    Common backend_host for all backends
+<ul><li>    When c-vol is deployed in act/sby mode, backend_host is configured properly so that volumes can be managed after failover</li>
+<li>    However backend_host needs to be configured in every single backend section which seems to be redundant</li>
+<li>    <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/789089" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/789089</a>
+<ul><li>    (whoami-rajat) isn't this achievable with backend_defaults section?
+<ul><li>    No. This does not work now and that's what I'm proposing in the above patch</li></ul></li>
+<li>    Gorka agrees makes sense to have this ability
+<ul><li>    It would have 3 ways of configuring it (in order of preference)
+<ul><li>    In the specific driver section</li>
+<li>    In the backend_defaults section -&gt; These needs the proposed patch</li>
+<li>    In the host option of the [DEFAULT] section -&gt; This needs dedicated config file for cinder-volume, otherwise it affects the other services like c-scheduler or c-backup</li></ul></li></ul></li></ul></li></ul></li>
+<li>    Use predictable names to define internal tenants, instead of ids
+<ul><li>    cinder has cinder_internal_tenant_project_id and cinder_internal_tenant_user_id to define internal tenants
+<ul><li>    <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/797245/12/cinder/context.py" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/797245/12/cinder/context.py</a></li></ul></li>
+<li>    However this is not predictable until internal tenant is actually created</li>
+<li>    <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/797245" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/797245</a>
+<ul><li>    TODO(tkajinam) Add config example . Probably before/after</li>
+<li>    TODO(tkajinam) Needs update in <a rel="noopener noreferrer" href="https://docs.openstack.org/cinder/latest/admin/image-volume-cache.html" class="wa-ext">https://docs.openstack.org/cinder/latest/admin/image-volume-cache.html</a></li></ul></li>
+<li>    Dedicated quotas section for quota-related options
+<ul><li>    <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/772181" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/772181</a></li>
+<li>    The same was done in nova, manila. Neutron uses the dedicated [QUOTAS] section. Can we make the same change in cinder to make the interface consistent ?</li>
+<li>    Probably more options can be migrated to dedicated sections to slim up the DEFAULT section ?
+<ul><li>    <a rel="noopener noreferrer" href="https://github.com/openstack/cinder/blob/b0f0b9015b9dfa228dff98eeee5116d8eca1c3cc/cinder/opts.py#L240-L326" class="wa-ext">https://github.com/openstack/cinder/blob/b0f0b9015b9dfa228dff98eeee5116d8eca1c3cc/cinder/opts.py#L240-L326</a></li></ul></li></ul></li>
+<li>    Duplicate options to parse http forward header
+<ul><li>    <a rel="noopener noreferrer" href="https://launchpad.net/bugs/1967686" class="wa-ext">https://launchpad.net/bugs/1967686</a></li>
+<li>    <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/836252" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/836252</a></li></ul></li></ul></li>
+<li>    Consensus to continue discussion in the reviews, no objections to ideas proposed</li>
+<li>    priority for reviews may be appropriate, patches have been posted for some time</li></ul>
+<h3><span id="Add_reponse_schema_validation_.28and_fix_gaps_in_our_request_body_and_query_string_validation" class="mw-headline">Add reponse schema validation (and fix gaps in our request body and query string validation</span></h3>
+<ul><li>    Spec: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/914543" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/914543</a></li>
+<li>    We (the SDK team) would like to generate OpenAPI schemas (with extensions to support e.g. microversions and actions) for core OpenStack services. We'd like these to be stored in-tree to ensure things are complete and up-to-date, to avoid landing another large deliverable on the SDK team, and to allow Cinder to fix their own issues</li>
+<li>    OpenAPI 3.1 is a superset of JSONSchema, which means we can use the same tooling we currently use for this (read: JSON Schema *everywhere*)</li>
+<li>    This will take the form of a glob of new JSON Schema dictionaries in 'cinder/api/schemas' plus decorators for our various (non-deprecated) APIs
+<ul><li>    We will also add decorators to indicate other things that will be useful in spec generation, such as a highlighting removed APIs (HTTP 410 (Gone)) and resource actions (HTTP 400 (Bad Request))</li></ul></li>
+<li>    Validation of response bodies will be enabled by a new config options and will be opt-in to avoid breaking production. We will however turn it on by default in our unit, functional and integration tests</li>
+<li>    Eventually API documentation will switch from os-api-ref to a new tool developed and owned by the SDK team, but this is a stretch goal. When this happens, only the Sphinx extension itself will live out-of-tree (like os-api-ref today)</li>
+<li>    Advantages:
+<ul><li>    We can start auto-generating API bindings in a load of languages (Go, Python, Rust, ...)</li>
+<li>    We will have a mechanism to avoid accidentally introducing API changes</li>
+<li>    Our API documentation will be (automatically) validated</li>
+<li>    We will likely highlight bugs and issues with the API</li></ul></li>
+<li>    Disadvantages
+<ul><li>    There will be a lot of "large" reviews to be attended to (but see point about self-validation above)</li></ul></li>
+<li>    Open questions:
+<ul><li>    Do we add schemas for deprecated but not removed APIs/actions (e.g. proxy APIs)
+<ul><li>    Brian suggests no, to discourage use of deprecated APIs
+<ul><li>    example: consistency group <a rel="noopener noreferrer" href="https://docs.openstack.org/api-ref/block-storage/v3/#consistency-groups-deprecated" class="wa-ext">https://docs.openstack.org/api-ref/block-storage/v3/#consistency-groups-deprecated</a></li></ul></li></ul></li>
+<li>    Do we want to publish the combined API schema via an API endpoint, or just statically in our docs?
+<ul><li>    My gut says no, since this will force API (micro)versioning constraints upon us, making it hard to fix bugs or tighten validation in the schema, change the OpenAPI schema version, etc.</li>
+<li>    Consensus is no (brian, rajat)</li></ul></li>
+<li>    Meta point: ideally, nova and cinder should come to the same decisions on the above questions
+<ul><li>    Nova on Friday</li></ul></li>
+<li>    Does the pending deprecation of Paste affect any of this?
+<ul><li>    <a rel="noopener noreferrer" href="https://lists.openstack.org/archives/list/openstack-discuss@lists.openstack.org/message/P4KN435GV2SET2J6IQC773QF37IRFVFW/" class="wa-ext">https://lists.openstack.org/archives/list/openstack-discuss@lists.openstack.org/message/P4KN435GV2SET2J6IQC773QF37IRFVFW/</a></li></ul></li></ul></li>
+<li>    Meeting Notes:
+<ul><li>    Rajat to review spec, there is some schema validation in cinder already</li>
+<li>    what we have does not handle responses
+<ul><li>    we do handle responses but not as part of cinder schema validation, it is done with API sample tests (and also validations on tempest side)</li></ul></li>
+<li>    Stephen will clean up existing patch as POC</li></ul></li></ul>
+<h3><span id="Documentation_of_Ceph_auth_caps_for_RBD_clients_used_by_Cinder_.2F_Glance_.2F_Nova_is_missing_or_inconsistent" class="mw-headline">Documentation of  Ceph auth caps for RBD clients used by Cinder / Glance / Nova is missing or inconsistent</span></h3>
+<ul><li>    ML post: <a rel="noopener noreferrer" href="https://lists.openstack.org/archives/list/openstack-discuss@lists.openstack.org/thread/E3VYY24HUGBNH7626ALOGZMJRVX5VOSZ/" class="wa-ext">https://lists.openstack.org/archives/list/openstack-discuss@lists.openstack.org/thread/E3VYY24HUGBNH7626ALOGZMJRVX5VOSZ/</a> </li>
+<li>    leading to bug report: <a rel="noopener noreferrer" href="https://bugs.launchpad.net/glance/+bug/2051244" class="wa-ext">https://bugs.launchpad.net/glance/+bug/2051244</a></li>
+<li>    Let us write down the proper caps for once and document them!
+<ul><li>    Ensure we only grant services permissions and to pool they actually require</li>
+<li>    Let's properly use the Ceph managed caps / profiles (<a rel="noopener noreferrer" href="https://docs.ceph.com/en/latest/rados/operations/user-management/#authorization-capabilities" class="wa-ext">https://docs.ceph.com/en/latest/rados/operations/user-management/#authorization-capabilities</a>) like "rbd".
+<ul><li>    Especially the resulting blocklist capability is important to now run into weird lock issues (<a rel="noopener noreferrer" href="https://docs.ceph.com/en/latest/rbd/rbd-exclusive-locks/#rbd-exclusive-locks" class="wa-ext">https://docs.ceph.com/en/latest/rbd/rbd-exclusive-locks/#rbd-exclusive-locks</a>)</li></ul></li></ul></li>
+<li>    Each project should use correct profile and documentation should be consistent.</li>
+<li>    What is current state?</li>
+<li>    Someone to go through deployment and document profiles and premissions necessary, and then translate that into documentation, this would be helpful</li>
+<li>    Request seems very reasonable, no objections.</li>
+<li>    Would be great if devstack-plugin-ceph could deploy in this way as well, for consistency.</li>
+<li>    crohmann: Kindly keep me in the loop, I'd really love this cleaned up and glady help writing the patches / docs once proper caps have been determined!</li></ul>
+<h3><span id="Cinder_Backup_improvements_2" class="mw-headline">Cinder Backup improvements</span></h3>
+<ul><li>    There is a pile of bugfixes and optimizations to cinder-backup. (very sorry about the delays -- zaitcev)</li>
+<li>    Bugfixes
+<ul><li>    Optimize getting parent backup for new incremental
+<ul><li>    <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/484729" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/484729</a></li></ul></li>
+<li>    Speed up starting cinder-backup
+<ul><li>    <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/657543" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/657543</a>
+<ul><li>    zaitcev took over so cannot vote +2, someone else please review</li></ul></li></ul></li>
+<li>    Ceph: Catch more failure conditions on volume backup
+<ul><li>    <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/897245" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/897245</a></li></ul></li>
+<li>    Fix snapshot status is always backing-up
+<ul><li>    <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/806665" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/806665</a></li>
+<li>    Cinder backup DB table lacks any indices</li>
+<li>    <a rel="noopener noreferrer" href="https://bugs.launchpad.net/cinder/+bug/2048396" class="wa-ext">https://bugs.launchpad.net/cinder/+bug/2048396</a></li>
+<li>    This should already be merged that adds those indexes: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/819669" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/819669</a>
+<ul><li>    so, code is probably out of date at Christian's installation
+<ul><li>    <a rel="noopener noreferrer" href="https://paste.opendev.org/show/bRnPc1qFNuu5jNw4t8eQ/" class="wa-ext">https://paste.opendev.org/show/bRnPc1qFNuu5jNw4t8eQ/</a></li></ul></li>
+<li>    crohmann: I did indeed miss this patch, yes. But this "only" add an index for "deleted", would it not make sense to have indexes on volume_id, project_id and also the deleted column to cover the most common selections?</li></ul></li></ul></li>
+<li>    Idea to use this week's Review meeting on Friday to focus on pending backup patches
+<ul><li>    <a rel="noopener noreferrer" href="https://review.opendev.org/q/project:openstack/cinder+dir:cinder/backup+status:open,50" class="wa-ext">https://review.opendev.org/q/project:openstack/cinder+dir:cinder/backup+status:open,50</a></li>
+<li>    <a rel="noopener noreferrer" href="https://review.opendev.org/q/project:openstack/cinder+dir:cinder/backup+status:open+branch:master+label:Verified%3E%3D1+not+label%3ACode-Review%3C%3D-1" class="wa-ext">https://review.opendev.org/q/project:openstack/cinder+dir:cinder/backup+status:open+branch:master+label:Verified%3E%3D1+not+label%3ACode-Review%3C%3D-1</a></li></ul></li></ul></li>
+<li>    Features / Specs
+<ul><li>    Ceph: Add option to keep only last n snapshots per backup
+<ul><li>    This was discussed over a loooong period of time and I'd appreciate for this to be either merged or rejected for good</li>
+<li>    Another installation was asking about this as well <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/810457/comments/19fa14ba_e49102ad" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/810457/comments/19fa14ba_e49102ad</a></li>
+<li>    Bug: <a rel="noopener noreferrer" href="https://bugs.launchpad.net/cinder/+bug/1703011" class="wa-ext">https://bugs.launchpad.net/cinder/+bug/1703011</a></li>
+<li>    Topic: <a rel="noopener noreferrer" href="https://review.opendev.org/q/topic:ceph_keep_snapshots" class="wa-ext">https://review.opendev.org/q/topic:ceph_keep_snapshots</a>
+<ul><li>    Patch: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/810457" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/810457</a></li></ul></li></ul></li>
+<li>    Spec to introduce new backup_status field for volume
+<ul><li>    <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/868761" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/868761</a></li>
+<li>    Accepted and merged a while ago, but not implemented yet.</li>
+<li>    jbernard and happystacker mentioned in past weeklies they would pick this one up</li></ul></li>
+<li>    Volume backup timeout for large volumes when using backend based on chunkeddriver 
+<ul><li>    Actually a bug, <a rel="noopener noreferrer" href="https://bugs.launchpad.net/cinder/+bug/1918119" class="wa-ext">https://bugs.launchpad.net/cinder/+bug/1918119</a></li>
+<li>    See Enrico Bocchi and Luis Fernandez Alvarez from Cern about their endevours with Cinder-Backup (Recording: <a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=ni-UgftgAy0" class="wa-ext">https://www.youtube.com/watch?v=ni-UgftgAy0</a>)</li>
+<li>    Jon Bernard from RedHat offered to look into the performance issues with chunkeddriver we discussed before <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/cinder-bobcat-meetings#L464" class="wa-ext">https://etherpad.opendev.org/p/cinder-bobcat-meetings#L464</a></li>
+<li>    Later zaitcev mentioned he was going to work on this issue.
+<ul><li>    (confirmed, although it took a back seat to encrypted backups for now)
+<ul><li>    Which are also great to have! Really, thanks for working on them!</li>
+<li>    But backups via chunked driver also have to be fast enough for them to even be considered instead of ceph/rbd</li></ul></li>
+<li>    All backup drivers targeting object storage or NFS, which are based on the abstract chunked driver, are really slow - so only Ceph RBD is fast enough to be used for realistically large volumes</li>
+<li>    This causes cinder-backup to not really support "offsite-backups"</li>
+<li>    Bug <a rel="noopener noreferrer" href="https://bugs.launchpad.net/cinder/+bug/1918119" class="wa-ext">https://bugs.launchpad.net/cinder/+bug/1918119</a></li>
+<li>    Cern talk about it being too slow to use</li>
+<li>    See past discussion <a rel="noopener noreferrer" href="https://meetings.opendev.org/meetings/cinder/2024/cinder.2024-01-24-14.01.log.html#l-64" class="wa-ext">https://meetings.opendev.org/meetings/cinder/2024/cinder.2024-01-24-14.01.log.html#l-64</a></li>
+<li>    zaitcev was working on this last I believe, but jbernard was also showing some interest in fixing this</li></ul></li>
+<li>    The "chunkeddriver" either in the way it's implemented or even the whole approach needs to be reworked to make it feasable to use offsite-locations</li></ul></li>
+<li>    mypy, Ceph: correct types of file-likes in backup and restore (by zaitcev)
+<ul><li>    <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/866093" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/866093</a></li>
+<li>    See discussion around moderizing Python stack (e.g by adding Types) - <a rel="noopener noreferrer" href="https://lists.openstack.org/archives/list/openstack-discuss@lists.openstack.org/thread/4V63CHMZ4GPC4IYN7JCJPVKHLZAHN5BL/" class="wa-ext">https://lists.openstack.org/archives/list/openstack-discuss@lists.openstack.org/thread/4V63CHMZ4GPC4IYN7JCJPVKHLZAHN5BL/</a></li>
+<li>    Could / should we add typing to cinder (-backup) and will you accept patches? - YES
+<ul><li>    That would be great to have, we would like to have typing in all Cinder if possible</li></ul></li></ul></li></ul></li>
+<li>    zaitcev is working on encrypting backups in chunkdriver. See  spec <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/862601" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/862601</a> and review placeholder <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/915192" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/915192</a></li></ul>
+<h3><span id="Migrate_cinder_backup_backend_transparently" class="mw-headline">Migrate cinder backup backend transparently</span></h3>
+<ul><li>    use case: migrate a backup backend data (like swift) to another (like S3) without downtime
+<ul><li>    new data should go to s3 but old data should be intact</li></ul></li>
+<li>    It's not really a migration in the sense of moving data from one backend to the other
+<ul><li>    It's about using a new backup backend and still have the old one readable</li>
+<li>    Ideally they want to be able to do incremental backups in the new backend and restore using both (following the chain)</li></ul></li>
+<li>    Alan mentions about supporting multiple backup backends as a solution
+<ul><li>    this will allow access to old backups (with the swift backend)</li>
+<li>    new backups will go into the new backend (with the s3 backend)</li>
+<li>    <a rel="noopener noreferrer" href="https://specs.openstack.org/openstack/cinder-specs/specs/victoria/backup-backends-configuration.html" class="wa-ext">https://specs.openstack.org/openstack/cinder-specs/specs/victoria/backup-backends-configuration.html</a></li></ul></li>
+<li>    Gorka mentions the need of backup_type (similar to volume_type for volume backends)</li>
+<li>    this is an example of spec template
+<ul><li>    <a rel="noopener noreferrer" href="https://github.com/openstack/cinder-specs/blob/master/specs/template.rst" class="wa-ext">https://github.com/openstack/cinder-specs/blob/master/specs/template.rst</a></li></ul></li>
+<li>    We used to have another spec that tried to do something similar
+<ul><li>    <a rel="noopener noreferrer" href="https://specs.openstack.org/openstack/cinder-specs/specs/untargeted/generic-backup-implementation.html" class="wa-ext">https://specs.openstack.org/openstack/cinder-specs/specs/untargeted/generic-backup-implementation.html</a></li></ul></li>
+<li>    Old patch that started this work: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/519355" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/519355</a></li>
+<li>    limitation: do incremental backup on new backend (s3) which has parent backup in old backend (swift)
+<ul><li>    could be a followup feature</li>
+<li>    workaround: create a full backup in new backend -- customers will be charged more (2TB full backup vs 200MB incremental backup)</li></ul></li>
+<li>    Minimum implementation
+<ul><li>    create backup_type and associate it to a particular backup backend</li>
+<li>    In creae backup, scheduler will check if the backup_type is associated to a backend, then create it there else randomize the create between the available backup backends</li>
+<li>    Configuration of enabled_backup_backends and the sections? Maybe this can be optional and we just use [DEFAULT] for now in all of them</li>
+<li>    create, delete, restore etc features should work based on the backup type</li></ul></li>
+<li>    #action: write a high level spec for discussion based on the above points</li>
+<li>    reach out to us on #openstack-cinder channel on OFTC</li></ul>
+<h2><span id="Wednesday_10_April" class="mw-headline">Wednesday 10 April</span></h2>
+<h3><span id="general_info.2Fobservations" class="mw-headline">general info/observations</span></h3>
+<ul><li>    QA team is discussing Replace paramiko with libssh2 </li>
+<li>    cinder CI updates for Dalmatian: <a rel="noopener noreferrer" href="https://review.opendev.org/q/topic:%22dalmatian-ci-update%22" class="wa-ext">https://review.opendev.org/q/topic:%22dalmatian-ci-update%22</a></li>
+<li>    we should probably discuss this FIXME: <a rel="noopener noreferrer" href="https://opendev.org/openstack/cinder-tempest-plugin/src/commit/a259e8d43eb2ee78fe3ad6d0424ecd42bfd18cbd/.zuul.yaml#L11-L13" class="wa-ext">https://opendev.org/openstack/cinder-tempest-plugin/src/commit/a259e8d43eb2ee78fe3ad6d0424ecd42bfd18cbd/.zuul.yaml#L11-L13</a>
+<ul><li>    action: rosmaita - deprecate the tgt iscsi helper</li></ul></li></ul>
+<h3><span id="Continue_doc_conversation_from_day_before" class="mw-headline">Continue doc conversation from day before</span></h3>
+<ul><li>    <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/document-driver-interface" class="wa-ext">https://etherpad.opendev.org/p/document-driver-interface</a></li>
+<li>    Deadlines: To be decided in the next upstream meeting</li></ul>
+<h3><span id="Cross_project_with_glance_about_same_store_image_migration_.28whoami-rajat.29" class="mw-headline">Cross project with glance about same store image migration (whoami-rajat)</span></h3>
+<ul><li>    Meeting will be in the Cinder "room"
+<ul><li>    <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/apr2024-ptg-glance#L157" class="wa-ext">https://etherpad.opendev.org/p/apr2024-ptg-glance#L157</a></li>
+<li>    <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/glance-specs/+/914639" class="wa-ext">https://review.opendev.org/c/openstack/glance-specs/+/914639</a></li>
+<li>    Generic Image migration + Optimization for same store migration</li>
+<li>    WIP Spec (high level details for discussion purposes): <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/glance-specs/+/914639" class="wa-ext">https://review.opendev.org/c/openstack/glance-specs/+/914639</a></li>
+<li>    Description:
+<ul><li>    Currently the preferred way of migration in glance is two step
+<ul><li>    1. Copy the image from source store to destination store</li>
+<li>    2. delete the image from source store</li></ul></li>
+<li>    As i can see, it has two problems with this approach:
+<ul><li>    1. requires manual intervention from operators after waiting for image copy to finish and then delete the image from source store</li>
+<li>    2. No way for stores to optimize the operation</li></ul></li>
+<li>    This can be addressed by introducing a migration operation in glance which will have two features
+<ul><li>    1. A generic migration workflow where we will perform the image copy and delete in the same API operation</li>
+<li>    2. Allow an interface for glance store methods to optimize the migration if possible else it will fall back to the generic workflow</li></ul></li></ul></li></ul></li></ul>
+<h3><span id="Cross_project_session_with_nova_and_glance_about_in-flight_image_encryption_.28rosmaita.29" class="mw-headline">Cross project session with nova and glance about in-flight image encryption (rosmaita)</span></h3>
+<ul><li>    <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/glance-specs/+/609667" class="wa-ext">https://review.opendev.org/c/openstack/glance-specs/+/609667</a></li>
+<li>    Nova and Cinder require LUKS format
+<ul><li>    for encryption, cinder gets the binary secret (a byte array) from barbican and converts it into a string of hex digits (which is used as the luks passphrase), Nova doesn't - it generates passphrases directly and stores them in Barbican</li></ul></li>
+<li>    current proposal/patchset:
+<ul><li>    Glance uses GPG encryption, conversion to LUKS could happen at upload-time to prevent performance impact on every boot</li>
+<li>    <a rel="noopener noreferrer" href="https://specs.openstack.org/openstack/cinder-specs/specs/zed/image-encryption.html#proposed-change" class="wa-ext">https://specs.openstack.org/openstack/cinder-specs/specs/zed/image-encryption.html#proposed-change</a></li>
+<li>    using container_format seems good for LUKS but it's not technically correct since container format should sit below the image format and not above it</li></ul></li>
+<li>    new proposal (as interpreted by mhen)
+<ul><li>    get rid of GPG encryption and vastly simplify the patchset by using LUKS encryption for images like Cinder and Nova already do when creating images of encrypted disks
+<ul><li>    as proposed by Dan Smith (Nova)</li></ul></li>
+<li>    figure out which metadata to add to Glance images to properly reflect the new use cases
+<ul><li>    maybe streamline existing attributes like "cinder_encryption_key_id" and rename it to the same as Nova and the (to-be-introduced) user-side are using</li></ul></li>
+<li>    Cinder would keep its behavior for Cinder-created encrypted volumes
+<ul><li>    Cinder lets Barbican generate a binary key as secret_type=symmetric</li>
+<li>    Cinder uses binascii.hexlify() on the binary key and passes the result as passphrase to LUKS</li>
+<li>    any image created from such volume would keep the reference to the key that is marked as secret_type=symmetric and would trigger the binascii.hexlify() call before use</li></ul></li>
+<li>    support for Nova- or user-supplied images is to be added to Cinder
+<ul><li>    secret_type=passphrase indicates that the Barbican secret carries the final passphrase (not binary), this instructs Cinder *not* to binascii.hexlify() the secret payload before passing it to LUKS</li>
+<li>    users can use qemu tooling to create a LUKS image and put the passphrase into Barbican by specifying secret_type=passphrase
+<ul><li>    as an alternative users can have Barbican create the key, do hexlify themselves and specify secret_type=symmetric to imitate what Cinder does, if they want the entropy of Barbican (e.g. HSM)</li></ul></li>
+<li>    Cinder can use the LUKS encryption contained in the image as-is and copy the LUKS-encrypted blocks 1:1 into the volume backend storage, it just needs to differentiate between secret_types to handle the key/passphrase correctly
+<ul><li>    it already does this when restoring images it created itself during the "os-volume_upload_image" Cinder API action from encrypted volumes</li></ul></li></ul></li></ul></li></ul>
+<h2><span id="Thursday_11_April" class="mw-headline">Thursday 11 April</span></h2>
+<h3><span id="Add_Active-Active_support_for_NetApp_iSCSI.2FFCP_drivers" class="mw-headline">Add Active-Active support for NetApp iSCSI/FCP drivers</span></h3>
+<ul><li> As part of this release, we will implement active-active support for NetApp iSCSI and FCP drivers. This will allow users to configure NetApp iSCSI/FCP backends in cinder clustered environments.</li>
+<li> failover and failover_completed methods will be implemented as proposed in this spec <a rel="noopener noreferrer" href="https://specs.openstack.org/openstack/cinder-specs/specs/ocata/ha-aa-replication.html" class="wa-ext">https://specs.openstack.org/openstack/cinder-specs/specs/ocata/ha-aa-replication.html</a></li>
+<li> geguileo: Sounds good, and they already have experience since they did it for the NFS driver</li>
+<li> Mind the release schedule and deadlines (feature freeze)</li></ul>
+<h3><span id="Discuss_bug_https:.2F.2Fbugs.launchpad.net.2Fcinder.2F.2Bbug.2F2060830" class="mw-headline">Discuss bug <a rel="noopener noreferrer" href="https://bugs.launchpad.net/cinder/+bug/2060830" class="wa-ext">https://bugs.launchpad.net/cinder/+bug/2060830</a></span></h3>
+<ul><li> create volume from volume/snapshot creates a lock with delete_volume</li>
+<li> operations are serialized due to single lock for clone operations</li>
+<li> lock prevents source volume from being deleted during operation (same for snapshots)</li>
+<li> other operations managed by status field to handle this</li>
+<li> why do we use a shared lock for this particilar one?</li>
+<li> we could update the status as with other operations</li>
+<li> problem: no reference counting for nested operations, no way to reach original state</li>
+<li> gorka empathizes</li>
+<li> a read-write lock would be quite approproate for this case</li>
+<li> tooz makes this ^ complicated</li>
+<li> consensus growing around cinder-specific solution using the DB to implement a rw-lock</li>
+<li> DB will be mysql/mariadb as it's the one we officially support</li>
+<li> alternative is to set status field and implement ref counts, not ideal but consistent with code base</li>
+<li> #action: revisit in upstream meeting if anyone interested can assemble a solution using db locking semantics</li></ul>
+<h3><span id="Volume_encryption_with_user_defined_keys_2" class="mw-headline">Volume encryption with user defined keys</span></h3>
+<ul><li> Spec: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/914513/1" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/914513/1</a></li>
+<li> Cinder currently lags support the API to create a volume with a predefined (e.g. already stored in Barbican) encryption key.</li>
+<li> Meeting Notes:
+<ul><li>The idea is to create volumes from pre-existing keys from barbican</li>
+<li>The preferred way is to ask cinder to create an encrypted volume and cinder communicates with barbican to create the key</li>
+<li>Cinder creates the passphrase by converting the barbican key into a hex value (binascii.hexlify())</li>
+<li>The user will not be able to decrypt the volume with their keys in barbican since they need to mimic cinder's procedure for encryption using the custom passphrase as long as Cinder strictly transforms it using binascii.hexlify() like it does currently</li>
+<li>here's the info about the secret types:
+<ul><li> <a rel="noopener noreferrer" href="https://docs.openstack.org/barbican/latest/api/reference/secret_types.html" class="wa-ext">https://docs.openstack.org/barbican/latest/api/reference/secret_types.html</a></li>
+<li><a rel="noopener noreferrer" href="https://docs.openstack.org/cinder/latest/contributor/contributing.html" class="wa-ext">https://docs.openstack.org/cinder/latest/contributor/contributing.html</a> (it outlines how we work and the role of specs, etc)</li></ul></li>
+<li>The proposal is to have the development in parallel of
+<ul><li>1. API change to allow creating volumes with pre-existing secret in barbican
+<ul><li>implement passing Barbican secret ids during volume creation API call and skip secret order create done by Cinder internally</li>
+<li>but check received secrets in regards to their metadata (cipher, mode, bit length) to be compatible with the volume type's encryption specification
+<ul><li>(which Cinder didn't need to do before since it always created secrets itself in a closed ecosystem)</li></ul></li></ul></li>
+<li>2. support for "passphrase" secret types from Barbican which will circumvent Cinder's binascii.hexlify() conversion and used as passphrases as-is in Cinder
+<ul><li>currently only "symmetric" is supported, which is transformed using binascii.hexlify() by Cinder before passing it to LUKS</li></ul></li></ul></li>
+<li>need to review the documentation around this, particularly, what an encryption type is and what the fields are used for (admin facing), and also what needs to be supplied as end user facing docs</li></ul></li></ul>
+<h3><span id="Review_CI_updates" class="mw-headline">Review CI updates</span></h3>
+<p><a rel="noopener noreferrer" href="https://review.opendev.org/q/topic:%22dalmatian-ci-update%22" class="wa-ext">https://review.opendev.org/q/topic:%22dalmatian-ci-update%22</a>
+</p>
+<h2><span id="Friday_12_April" class="mw-headline">Friday 12 April</span></h2>
+<h3><span id="Review_development_cycle_processes_.26_schedule_.26_documentation_--.3E_postpone" class="mw-headline">Review development cycle processes &amp; schedule &amp; documentation --&gt; postpone</span></h3>
+<ul><li><a rel="noopener noreferrer" href="https://docs.openstack.org/cinder/latest/contributor/index.html#managing-development" class="wa-ext">https://docs.openstack.org/cinder/latest/contributor/index.html#managing-development</a></li>
+<li>some stuff is out of date, some things may be missing</li>
+<li>should be interesting to anyone who wants to know what goes into making cinder and all it associated products</li></ul>
+<h3><span id="Cinder_Backup_improvements_3" class="mw-headline">Cinder Backup improvements</span></h3>
+<ul><li>There is a pile of bugfixes and optimizations to cinder-backup. (very sorry about the delays -- zaitcev)</li>
+<li>Improvements
+<ul><li>Optimize getting parent backup for new incremental
+<ul><li><a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/484729" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/484729</a></li></ul></li>
+<li>Speed up starting cinder-backup
+<ul><li><a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/657543" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/657543</a>
+<ul><li>zaitcev took over so cannot vote +2, someone else please review</li></ul></li></ul></li></ul></li></ul>
+<ul><li>Bugfixes
+<ul><li>Ceph: Catch more failure conditions on volume backup
+<ul><li><a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/897245" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/897245</a></li></ul></li>
+<li>Fix snapshot status is always backing-up
+<ul><li><a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/806665" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/806665</a></li></ul></li>
+<li>Cinder backup DB table lacks any indices -- this is already done
+<ul><li><a rel="noopener noreferrer" href="https://bugs.launchpad.net/cinder/+bug/2048396" class="wa-ext">https://bugs.launchpad.net/cinder/+bug/2048396</a></li>
+<li>This should already be merged that adds those indexes: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/819669" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/819669</a>
+<ul><li>so, code is probably out of date at Christian's installation
+<ul><li><a rel="noopener noreferrer" href="https://paste.opendev.org/show/bRnPc1qFNuu5jNw4t8eQ/" class="wa-ext">https://paste.opendev.org/show/bRnPc1qFNuu5jNw4t8eQ/</a></li></ul></li>
+<li>crohmann: I did indeed miss this patch, yes. But this "only" add an index for "deleted", would it not make sense to have indexes on volume_id, project_id and also the deleted column to cover the most common selections?
+<ul><li>It also adds it on the project_id</li>
+<li>Adding an index on the volume_id makes sense for deployments with a lot of backups per project (&lt;- volume ?)</li></ul></li></ul></li></ul></li>
+<li>Idea to use this week's Review meeting on Friday to focus on pending backup patches
+<ul><li><a rel="noopener noreferrer" href="https://review.opendev.org/q/project:openstack/cinder+dir:cinder/backup+status:open,50" class="wa-ext">https://review.opendev.org/q/project:openstack/cinder+dir:cinder/backup+status:open,50</a></li>
+<li><a rel="noopener noreferrer" href="https://review.opendev.org/q/project:openstack/cinder+dir:cinder/backup+status:open+branch:master+label:Verified%3E%3D1+not+label%3ACode-Review%3C%3D-1" class="wa-ext">https://review.opendev.org/q/project:openstack/cinder+dir:cinder/backup+status:open+branch:master+label:Verified%3E%3D1+not+label%3ACode-Review%3C%3D-1</a></li></ul></li></ul></li>
+<li>    Features / Specs
+<ul><li>    Ceph: Add option to keep only last n snapshots per backup
+<ul><li>    This was discussed over a loooong period of time and I'd appreciate for this to be either merged or rejected for good</li>
+<li>    Another installation was asking about this as well <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/810457/comments/19fa14ba_e49102ad" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/810457/comments/19fa14ba_e49102ad</a></li>
+<li>    Bug: <a rel="noopener noreferrer" href="https://bugs.launchpad.net/cinder/+bug/1703011" class="wa-ext">https://bugs.launchpad.net/cinder/+bug/1703011</a></li>
+<li>    Topic: <a rel="noopener noreferrer" href="https://review.opendev.org/q/topic:ceph_keep_snapshots" class="wa-ext">https://review.opendev.org/q/topic:ceph_keep_snapshots</a>
+<ul><li>    Patch: <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/810457" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/810457</a></li></ul></li></ul></li>
+<li>    Spec to introduce new backup_status field for volume
+<ul><li>    <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/868761" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/868761</a></li>
+<li>    Accepted and merged a while ago, but not implemented yet.</li>
+<li>    Jbernard and happystacker mentioned in past weeklies they would pick this one up</li></ul></li>
+<li>    Volume backup timeout for large volumes when using backend based on chunkeddriver 
+<ul><li>    Actually a bug, <a rel="noopener noreferrer" href="https://bugs.launchpad.net/cinder/+bug/1918119" class="wa-ext">https://bugs.launchpad.net/cinder/+bug/1918119</a></li>
+<li>    See Enrico Bocchi and Luis Fernandez Alvarez from Cern about their endevours with Cinder-Backup</li>
+<li>    Jon Bernard from RedHat offered to look into the performance issues with chunkeddriver we discussed before <a rel="noopener noreferrer" href="https://etherpad.opendev.org/p/cinder-bobcat-meetings#L464" class="wa-ext">https://etherpad.opendev.org/p/cinder-bobcat-meetings#L464</a></li>
+<li>    Later zaitcev mentioned he was going to work on this issue.
+<ul><li>    (confirmed, although it took a back seat to encrypted backups for now)</li>
+<li>    Which are also great to have! Really, thanks for working on them!</li>
+<li>    But backups via chunked driver also have to be fast enough for them to even be considered instead of ceph/rbd</li></ul></li>
+<li>    All backup drivers targeting object storage or NFS, which are based on the abstract chunked driver, are really slow - so only Ceph RBD is fast enough to be used for realistically large volumes
+<ul><li>    This causes cinder-backup to not really support "offsite-backups"</li>
+<li>    Bug <a rel="noopener noreferrer" href="https://bugs.launchpad.net/cinder/+bug/1918119" class="wa-ext">https://bugs.launchpad.net/cinder/+bug/1918119</a></li>
+<li>    Cern talk about it being too slow to use</li>
+<li>    See past discussion <a rel="noopener noreferrer" href="https://meetings.opendev.org/meetings/cinder/2024/cinder.2024-01-24-14.01.log.html#l-64" class="wa-ext">https://meetings.opendev.org/meetings/cinder/2024/cinder.2024-01-24-14.01.log.html#l-64</a></li>
+<li>    zaitcev was working on this last I believe, but jbernard was also showing some interest in fixing this</li></ul></li>
+<li>    The "chunkeddriver" either in the way it's implemented or even the whole approach needs to be reworked to make it feasable to use offsite-locations</li></ul></li>
+<li>    mypy, Ceph: correct types of file-likes in backup and restore (by zaitcev)
+<ul><li>    <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/866093" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/866093</a></li>
+<li>    See discussion around moderizing Python stack (e.g by adding Types) - <a rel="noopener noreferrer" href="https://lists.openstack.org/archives/list/openstack-discuss@lists.openstack.org/thread/4V63CHMZ4GPC4IYN7JCJPVKHLZAHN5BL/" class="wa-ext">https://lists.openstack.org/archives/list/openstack-discuss@lists.openstack.org/thread/4V63CHMZ4GPC4IYN7JCJPVKHLZAHN5BL/</a></li>
+<li>    Could / should we add typing to cinder (-backup) and will you accept patches? - YES
+<ul><li>    That would be great to have, we would like to have typing in all Cinder if possible</li></ul></li></ul></li></ul></li>
+<li>    zaitcev is working on encrypting backups in chunkdriver. See  spec <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder-specs/+/862601" class="wa-ext">https://review.opendev.org/c/openstack/cinder-specs/+/862601</a> and review placeholder <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/cinder/+/915192" class="wa-ext">https://review.opendev.org/c/openstack/cinder/+/915192</a></li></ul>
+<h3><span id="Just_FYI:_new_Spec_for_Image_Encryption_with_LUKS" class="mw-headline">Just FYI: new Spec for Image Encryption with LUKS</span></h3>
+<ul><li>    <a rel="noopener noreferrer" href="https://review.opendev.org/c/openstack/glance-specs/+/915726" class="wa-ext">https://review.opendev.org/c/openstack/glance-specs/+/915726</a></li>
+<li>    Should there be a spec for Cinder too?</li></ul>
+
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html class="client-nojs" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<title>Xenapi-sm-volume-driver - OpenStack</title>
+<script>document.documentElement.className = document.documentElement.className.replace( /(^|\s)client-nojs(\s|$)/, "$1client-js$2" );</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"Xenapi-sm-volume-driver","wgTitle":"Xenapi-sm-volume-driver","wgCurRevisionId":77966,"wgRevisionId":77966,"wgArticleId":700,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["Spec"],"wgBreakFrames":false,"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgMonthNamesShort":["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"wgRelevantPageName":"Xenapi-sm-volume-driver","wgRelevantArticleId":700,"wgRequestId":"5144f06422affeb96275164f","wgIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgWikiEditorEnabledModules":{"toolbar":true,"dialogs":true,"preview":false,"publish":false},"wgULSAcceptLanguageList":["en-us","en"],"wgULSCurrentAutonym":"English","wgCategoryTreePageCategoryOptions":"{\"mode\":0,\"hideprefix\":20,\"showcount\":true,\"namespaces\":false}"});mw.loader.state({"site.styles":"ready","noscript":"ready","user.styles":"ready","user.cssprefs":"ready","user":"ready","user.options":"loading","user.tokens":"loading","ext.uls.pt":"ready","mediawiki.legacy.shared":"ready","mediawiki.legacy.commonPrint":"ready","mediawiki.sectionAnchor":"ready","skins.strapping":"loading"});mw.loader.implement("user.options@0j3lz3q",function($,jQuery,require,module){mw.user.options.set({"variant":"en"});});mw.loader.implement("user.tokens@1s7arvx",function ( $, jQuery, require, module ) {
+mw.user.tokens.set({"editToken":"+\\","patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});/*@nomin*/;
+
+});mw.loader.load(["mediawiki.page.startup","ext.uls.interface"]);});</script>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=ext.uls.pt%7Cmediawiki.legacy.commonPrint%2Cshared%7Cmediawiki.sectionAnchor&amp;only=styles&amp;skin=strapping"/>
+<script async="" src="/w/load.php?debug=false&amp;lang=en&amp;modules=startup&amp;only=scripts&amp;skin=strapping"></script>
+<link rel="stylesheet" href="/w/skins/strapping/bootstrap/css/bootstrap.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/bootstrap/awesome/css/font-awesome.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/screen.css?303" media="screen"/><link rel="stylesheet" href="/w/skins/strapping/theme.css?303" media="screen"/>
+<meta name="ResourceLoaderDynamicStyles" content=""/>
+<link rel="stylesheet" href="/w/load.php?debug=false&amp;lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=strapping"/>
+<meta name="generator" content="MediaWiki 1.28.2"/>
+<link rel="shortcut icon" href="/favicon.ico"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="OpenStack (en)"/>
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.openstack.org/w/api.php?action=rsd"/>
+<link rel="copyright" href="http://creativecommons.org/licenses/by/3.0/"/>
+<link rel="alternate" type="application/atom+xml" title="OpenStack Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom"/>
+<style type='text/css'>
+li#pt-openidlogin {
+background: url(/w/extensions/OpenID/skin/icons/openid-inputicon.png) top left no-repeat;
+padding-left: 20px;
+text-transform: none;
+}
+</style>
+<!--[if lt IE 7]><style type="text/css">body{behavior:url("/w/skins/strapping/csshover.min.htc")}</style><![endif]-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-Xenapi-sm-volume-driver rootpage-Xenapi-sm-volume-driver skin-strapping action-view">
+<div id="userbar" class="navbar navbar-static">
+  <div class="navbar-inner">
+    <div style="width: auto;" class="container">
+
+      <div class="pull-left">
+                          <ul class="nav logo-container" role="navigation"><li id="p-logo"><a href="/wiki/Main_Page"  title="Visit the main page"><img src="https://wiki.openstack.org/w/images/thumb/c/c4/OpenStack_Logo_-_notext.png/30px-OpenStack_Logo_-_notext.png" alt="OpenStack"></a><li></ul>
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+            <li class="dropdown" id="p-namespaces" class="vectorMenu">
+                            <a data-toggle="dropdown" class="dropdown-toggle brand" role="menu">Page <b class="caret"></b></a>
+                                                                                                      <ul aria-labelledby="Namespaces" role="menu" class="dropdown-menu" >
+
+                <li id="ca-nstab-main" class="selected"><a href="/wiki/Xenapi-sm-volume-driver"  title="View the content page [c]" accesskey="c" tabindex="-1">Page</a></li><li id="ca-talk" class="new"><a href="/w/index.php?title=Talk:Xenapi-sm-volume-driver&amp;action=edit&amp;redlink=1"  title="Discussion about the content page [t]" accesskey="t" tabindex="-1">Discussion</a></li><li id="ca-viewsource"><a href="/w/index.php?title=Xenapi-sm-volume-driver&amp;action=edit"  title="This page is protected.&#10;You can view its source [e]" accesskey="e" tabindex="-1">View source</a></li><li id="ca-history" class="collapsible"><a href="/w/index.php?title=Xenapi-sm-volume-driver&amp;action=history"  title="Past revisions of this page [h]" accesskey="h" tabindex="-1">History</a></li></ul></li></ul>
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav" role="navigation">
+          <li class="dropdown" id="p-Print/export" class="vectorMenu">
+          <a data-toggle="dropdown" class="dropdown-toggle" role="menu">Print/export <b class="caret"></b></a>
+          <ul aria-labelledby="Print/export" role="menu" class="dropdown-menu" >
+                <li class=""><a id="coll-create_a_book" href="/w/index.php?title=Special:Book&amp;bookcmd=book_creator&amp;referer=Xenapi-sm-volume-driver">Create a book</a></li>
+                <li class=""><a id="coll-download-as-rl" href="/w/index.php?title=Special:Book&amp;bookcmd=render_article&amp;arttitle=Xenapi-sm-volume-driver&amp;returnto=Xenapi-sm-volume-driver&amp;oldid=77966&amp;writer=rl">Download as PDF</a></li>
+                <li class=""><a id="t-print" href="/w/index.php?title=Xenapi-sm-volume-driver&amp;printable=yes" title="Printable version of this page [p]" accesskey="p">Printable version</a></li>         </li>
+         </ul></ul>
+<!-- /Print/export -->
+
+<!-- 0 -->
+
+          <ul class="nav" role="navigation">
+
+            <li class="dropdown" id="p-toolbox" class="vectorMenu">
+
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">Tools <b class="caret"></b></a>
+
+              <ul aria-labelledby="Tools" role="menu" class="dropdown-menu" >
+
+                <li id="t-info"><a href="/w/index.php?title=Xenapi-sm-volume-driver&amp;action=info" title="More information about this page">Page information</a></li><li id="t-permalink"><a href="/w/index.php?title=Xenapi-sm-volume-driver&amp;oldid=77966" title="Permanent link to this revision of the page">Permanent link</a></li><li class="divider"></li><li id="t-specialpages"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q">Special pages</a></li><li id="t-recentchangeslinked"><a href="/wiki/Special:RecentChangesLinked/Xenapi-sm-volume-driver" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k">Related changes</a></li><li class="divider"></li><li id="t-whatlinkshere"><a href="/wiki/Special:WhatLinksHere/Xenapi-sm-volume-driver" title="A list of all wiki pages that link here [j]" accesskey="j">What links here</a></li>              </ul>
+
+            </li>
+
+          </ul>
+          
+<!-- /0 -->
+      </div>
+
+      <div class="pull-right">
+        
+<!-- 0 -->
+            <form class="navbar-search" action="/w/index.php" id="searchform">
+              <input id="searchInput" class="search-query" type="search" accesskey="f" title="Special:Search" placeholder="Search" name="search" value="">
+              <input type="submit" name="fulltext" value="Search" title="Search the pages for this text" id="mw-searchButton" class="searchButton btn hidden"/>            </form>
+
+          
+<!-- /0 -->
+
+<!-- 0 -->
+          <ul class="nav pull-right" role="navigation">
+            <li class="dropdown" id="p-notifications" class="vectorMenu">
+                        </li>
+                        <li class="dropdown" id="p-createaccount" class="vectorMenu">
+              <li id="pt-createaccount"><a href="/w/index.php?title=Special:CreateAccount&amp;returnto=Xenapi-sm-volume-driver" title="You are encouraged to create an account and log in; however, it is not mandatory">Create account</a></li>            </li>
+            <li class="dropdown" id="p-login" class="vectorMenu">
+            <li id="pt-login"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Xenapi-sm-volume-driver" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o">Log in</a></li>            </li>
+            <li class="dropdown" id="p-openidlogin" class="vectorMenu">
+            <li id="pt-openidlogin"><a href="/w/index.php?title=Special:OpenIDLogin&amp;returnto=Xenapi-sm-volume-driver">Log in / create account with OpenID</a></li>            </li>
+                                    <li class="dropdown" id="p-personaltools" class="vectorMenu">
+              <a data-toggle="dropdown" class="dropdown-toggle" role="button">
+                <i class="icon-user"></i>
+                 <b class="caret"></b></a>
+              <ul aria-labelledby="Personal tools" role="menu" class="dropdown-menu" >
+              <li id="pt-uls" class="active"><a href="#" class="uls-trigger autonym">English</a></li>              </ul>
+            </li>
+                      </ul>
+          
+<!-- /0 -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <div id="mw-page-base" class="noprint"></div>
+    <div id="mw-head-base" class="noprint"></div>
+
+    <!-- Header -->
+    <div id="page-header" class="container signed-out">
+      <section class="span12">
+
+      
+      <ul class="navigation nav nav-pills pull-right searchform-disabled">
+
+      
+<!-- 0 -->
+
+                <li class=""><a href="http://www.openstack.org" id="n-Home" rel="nofollow">Home</a></li>
+                <li class=""><a href="http://www.openstack.org/software" id="n-Software" rel="nofollow">Software</a></li>
+                <li class=""><a href="http://www.openstack.org/user-stories" id="n-User-Stories" rel="nofollow">User Stories</a></li>
+                <li class=""><a href="http://www.openstack.org/community" id="n-Community" rel="nofollow">Community</a></li>
+                <li class=""><a href="http://www.openstack.org/profile" id="n-Profile" rel="nofollow">Profile</a></li>
+                <li class=""><a href="http://www.openstack.org/blog" id="n-Blog" rel="nofollow">Blog</a></li>
+                <li class=""><a href="http://wiki.openstack.org" id="n-Wiki" rel="nofollow">Wiki</a></li>
+                <li class=""><a href="http://docs.openstack.org" id="n-Documentation" rel="nofollow">Documentation</a></li>
+<!-- /coll-print_export -->
+
+      </ul>
+
+    </section>
+    </div>
+
+    
+    
+    <!-- content -->
+    <section id="content" class="mw-body container 0">
+      <div id="top"></div>
+      <div id="mw-js-message" style="display:none;"></div>
+            <!-- bodyContent -->
+      <div id="bodyContent">
+                        <!-- jumpto -->
+        <div id="jump-to-nav" class="mw-jump">
+          Jump to: <a href="#mw-head">navigation</a>,
+          <a href="#p-search">search</a>
+        </div>
+        <!-- /jumpto -->
+        
+        <!-- innerbodycontent -->
+                  <div id="innerbodycontent" class="row nolayout"><div class="offset1 span10">
+            <h1 id="firstHeading" class="firstHeading page-header">
+              <span dir="auto">Xenapi-sm-volume-driver</span>
+            </h1>
+            <!-- subtitle -->
+            <div id="contentSub" ></div>
+            <!-- /subtitle -->
+                        <div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr"><ul><li> <b>Launchpad Entry</b>: NovaSpec:xenapi-sm-support</li>
+<li> <b>Created</b>: 1 February 2011</li>
+<li> <b>Contributors</b>: Renuka Apte, Armando Migliaccio</li></ul>
+<div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Summary"><span class="tocnumber">1</span> <span class="toctext">Summary</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#Glossary"><span class="tocnumber">2</span> <span class="toctext">Glossary</span></a></li>
+<li class="toclevel-1 tocsection-3"><a href="#Release_Note"><span class="tocnumber">3</span> <span class="toctext">Release Note</span></a></li>
+<li class="toclevel-1 tocsection-4"><a href="#Rationale"><span class="tocnumber">4</span> <span class="toctext">Rationale</span></a></li>
+<li class="toclevel-1 tocsection-5"><a href="#User_stories"><span class="tocnumber">5</span> <span class="toctext">User stories</span></a></li>
+<li class="toclevel-1 tocsection-6"><a href="#Assumptions"><span class="tocnumber">6</span> <span class="toctext">Assumptions</span></a></li>
+<li class="toclevel-1 tocsection-7"><a href="#Design"><span class="tocnumber">7</span> <span class="toctext">Design</span></a>
+<ul>
+<li class="toclevel-2 tocsection-8"><a href="#Definitions"><span class="tocnumber">7.1</span> <span class="toctext">Definitions</span></a></li>
+<li class="toclevel-2 tocsection-9"><a href="#Operation"><span class="tocnumber">7.2</span> <span class="toctext">Operation</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-10"><a href="#Implementation"><span class="tocnumber">8</span> <span class="toctext">Implementation</span></a>
+<ul>
+<li class="toclevel-2 tocsection-11"><a href="#Commands"><span class="tocnumber">8.1</span> <span class="toctext">Commands</span></a></li>
+<li class="toclevel-2 tocsection-12"><a href="#API_Changes"><span class="tocnumber">8.2</span> <span class="toctext">API Changes</span></a></li>
+<li class="toclevel-2 tocsection-13"><a href="#New_Tables"><span class="tocnumber">8.3</span> <span class="toctext">New Tables</span></a></li>
+<li class="toclevel-2 tocsection-14"><a href="#Code_Changes"><span class="tocnumber">8.4</span> <span class="toctext">Code Changes</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-15"><a href="#Test.2FDemo_Plan"><span class="tocnumber">9</span> <span class="toctext">Test/Demo Plan</span></a></li>
+<li class="toclevel-1 tocsection-16"><a href="#Unresolved_issues"><span class="tocnumber">10</span> <span class="toctext">Unresolved issues</span></a></li>
+<li class="toclevel-1 tocsection-17"><a href="#BoF_agenda_and_discussion"><span class="tocnumber">11</span> <span class="toctext">BoF agenda and discussion</span></a></li>
+</ul>
+</div>
+
+<h2><span class="mw-headline" id="Summary">Summary</span></h2>
+<p>Design and implement a new driver for Nova-Volume, based on XenAPI Storage Manager. This will provide basic storage functionality (like volume creation, and destruction) on a number of different storage back-ends, but it will enable the capability of using more sophisticated storage back-ends for operations like cloning/snapshotting etc. To have an idea of the benefits of using XenAPI SM to provide back-end storage services, the list below shows some of the storage plugins already supported in <a href="/wiki/XenServer" title="XenServer">XenServer</a>/XCP:
+</p>
+<ul><li> NFS VHD: SR plugin which stores disks as VHD files on a remote NFS filesystem</li>
+<li> Local VHD on LVM: SR plugin which represents disks as VHD disks on Logical Volumes within a locally-attached Volume Group</li>
+<li> HBA LUN-per-VDI driver: SR plugin which represents LUNs as VDIs sourced by hardware HBA adapters, e.g. hardware-based iSCSI or FC support</li>
+<li> NetApp: SR driver for mapping of LUNs to VDIs on a NETAPP server, providing use of fast snapshot and clone features on the filer</li>
+<li> LVHD over FC:  SR plugin which represents disks as VHDs on Logical Volumes within a Volume Group created on an HBA LUN, e.g. hardware-based iSCSI or FC support</li>
+<li> iSCSI: Base ISCSI SR driver, provides a LUN-per-VDI. Does not support creation of VDIs but accesses existing LUNs on a target.</li>
+<li> LVHD over iSCSI: SR plugin which represents disks as Logical Volumes within a Volume Group created on an iSCSI LUN</li>
+<li> <a href="/w/index.php?title=EqualLogic&amp;action=edit&amp;redlink=1" class="new" title="EqualLogic (page does not exist)">EqualLogic</a>: SR driver for mapping of LUNs to VDIs on a EQUALLOGIC array group, providing use of fast snapshot and clone features on the array</li></ul>
+<h2><span class="mw-headline" id="Glossary">Glossary</span></h2>
+<ul><li> <a href="/wiki/XenServer" title="XenServer">XenServer</a>: Commercial, supported product from Citrix</li>
+<li> Xen Cloud Platform (XCP): Open-source equivalent of <a href="/wiki/XenServer" title="XenServer">XenServer</a> (and the development project for the toolstack). Everything said about <a href="/wiki/XenServer" title="XenServer">XenServer</a> below applies equally to XCP</li>
+<li> XenAPI: The management API exposed by <a href="/wiki/XenServer" title="XenServer">XenServer</a> and XCP</li>
+<li> xapi: The primary daemon on <a href="/wiki/XenServer" title="XenServer">XenServer</a> and Xen Cloud Platform; the one that exposes the XenAPI</li></ul>
+<h2><span class="mw-headline" id="Release_Note">Release Note</span></h2>
+<p>No direct impact on user consuming the external HTTP API services. This blueprint enables the use of several storage back-ends by writing a single nova-volume driver, rather than several ones, as many as the specific storage back-ends required to be supported are needed. In due course, leveraging capabilities of specific back-ends, will enable operations like volume snapshotting, cloning, etc. that can be exposed via official API.
+</p>
+<h2><span class="mw-headline" id="Rationale">Rationale</span></h2>
+<p>This new driver will sit alongside drivers already developed like AoE, iSCSI and SAN (both running on commodity boxes running Linux). However, the latter is slightly different as it will still run on commodity hardware, but it access remote controllers on SAN hardware by some protocol like SSH, CLI or custom API. This is clearly undesirable because every time there is a need to support new hardware, a new driver must be designed and developed. The adoption of XenAPI SM will enable a number of storage back-end that are abstracted by a common API. Moreover, this becomes premium value to customers of service providers and may become differentiator for enterprise private clouds.
+</p>
+<h2><span class="mw-headline" id="User_stories">User stories</span></h2>
+<p>The system administrator of a medium sized company deploys a private cloud based on <a href="/wiki/OpenStack" title="OpenStack">OpenStack</a>. He had previously bought and deployed a NetApp filer to provide back-end storage to employees' virtual machines. He now uses XenAPISM volume driver to provide block storage to VMs created using the <a href="/wiki/OpenStack" title="OpenStack">OpenStack</a> private cloud.
+</p><p>A service provider wants to deliver premium storage to its customers. Storage back-ends like <a href="/wiki/NetApp" title="NetApp">NetApp</a> or <a href="/w/index.php?title=EqualLogic&amp;action=edit&amp;redlink=1" class="new" title="EqualLogic (page does not exist)">EqualLogic</a> can be easily supported using XenAPISM volume driver.
+</p>
+<h2><span class="mw-headline" id="Assumptions">Assumptions</span></h2>
+<p>For the design and implementation of the new Nova-Volume driver, XenAPI for <a href="/wiki/XenServer" title="XenServer">XenServer</a>/XCP is going to be used.
+</p>
+<h2><span class="mw-headline" id="Design">Design</span></h2>
+<h3><span class="mw-headline" id="Definitions">Definitions</span></h3>
+<ul><li> Backend: A term for a particular     storage backend. This could be iSCSI, NFS, Netapp etc.</li>
+<li> Backend-config: All the parameters   required to connect to a specific backend. For e.g. For NFS, this       would be the server, path, etc.</li>
+<li> Flavor: A user friendly term to specify some notion of       quality of service. For example, "gold" might mean that         the volumes will use a backend where backups are possible.</li></ul>
+<p>The concept of flavor has been introduced in keeping with the LUNR work. No API changes have been introduced to allow for creating a volume of a particular flavor. This will be deferred until the LUNR code is available.
+</p><p>A flavor can be associated with multiple backends. Some kind of policy will decide which backend will be used to create a volume of a particular flavor. Until we have a way of selecting flavor, we will use a simple "first-fit" policy, where the first backend that can successfully create this volume is the one that is used.
+</p><p>The entity relationship diagram is given below:
+</p><p><a href="/wiki/File:Erd-xenapi-sm.png" class="image"><img alt="Erd-xenapi-sm.png" src="/w/images/6/6a/Erd-xenapi-sm.png" width="517" height="346" /></a>
+</p>
+<h3><span class="mw-headline" id="Operation">Operation</span></h3>
+<p>Using the nova-manage command detailed in the implementation, an admin can add flavors and backends.
+</p><p>One or more nova-volume service instances will be deployed per availability zone. When an instance is started, it will create storage repositories (SRs) to connect to the backends available within that zone. All nova-volume instances within a zone can see all the available backends. These instances are completely symmetric and hence should be able to service any create_volume request within the zone.
+</p>
+<h2><span class="mw-headline" id="Implementation">Implementation</span></h2>
+<h3><span class="mw-headline" id="Commands">Commands</span></h3>
+<p>A category called “sm” has been added to nova-manage in the class <b><a href="/w/index.php?title=StorageManagerCommands&amp;action=edit&amp;redlink=1" class="new" title="StorageManagerCommands (page does not exist)">StorageManagerCommands</a></b>
+</p><p>The following actions will be added:
+</p>
+<ol><li> flavor_list</li>
+<li> flavor_create</li>
+<li> flavor_delete</li>
+<li> backend_list</li>
+<li> backend_add</li>
+<li> backend_remove</li></ol>
+<p>Usage:
+</p><p>nova-manage sm flavor_create &lt;label&gt; &lt;description&gt;
+</p><p>nova-manage sm flavor_delete&lt;label&gt;
+</p><p>nova-manage sm backend_add &lt;flavor label&gt; &lt;SR type&gt; [config connection parameters]
+</p><p>Note: SR type and config connection parameters are in keeping with the Xen Command Line Interface. <a rel="nofollow" class="external free" href="http://support.citrix.com/article/CTX124887">http://support.citrix.com/article/CTX124887</a>
+</p><p>nova-manage sm backend_delete &lt;backend-id&gt;
+</p><p>Examples:
+</p><p>nova-manage sm flavor_create gold "Not all that glitters"
+</p><p>nova-manage sm flavor_delete gold
+</p><p>nova-manage sm backend_add gold nfs name_label=toybox-renuka server=myserver serverpath=/local/scratch/myname
+</p><p>nova-manage sm backend_remove 1
+</p>
+<h3><span class="mw-headline" id="API_Changes">API Changes</span></h3>
+<p>As mentioned above, the API changes required to create/delete a volume<b> </b><i>of a particular flavor </i>will be deferred till the LUNR code is available. It is therefore not possible to create a volume for a particular flavor yet, although the code/design exists.
+</p><p>The existing euca-create-volume and euca-delete-volume commands should be used.
+</p>
+<h3><span class="mw-headline" id="New_Tables">New Tables</span></h3>
+<p>SM Flavor:
+</p>
+<table border="1" cellpadding="2" cellspacing="0">
+<tr>
+<td>Field
+</td>
+<td style="&quot;border-width:1px">Type
+</td>
+<td style="&quot;border-width:1px">Null
+</td>
+<td style="&quot;border-width:1px">Key
+</td>
+<td style="&quot;border-width:1px">Default
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">created_at
+</td>
+<td style="&quot;border-width:1px">datetime
+</td>
+<td style="&quot;border-width:1px">YES
+</td>
+<td style="&quot;border-width:1px">
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">updated_at
+</td>
+<td style="&quot;border-width:1px">datetime
+</td>
+<td style="&quot;border-width:1px">YES
+</td>
+<td style="&quot;border-width:1px">
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">deleted_at
+</td>
+<td style="&quot;border-width:1px">datetime
+</td>
+<td style="&quot;border-width:1px">YES
+</td>
+<td style="&quot;border-width:1px">
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">deleted
+</td>
+<td style="&quot;border-width:1px">tinyint(1)
+</td>
+<td style="&quot;border-width:1px">YES
+</td>
+<td style="&quot;border-width:1px">
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">id
+</td>
+<td style="&quot;border-width:1px">int(11)
+</td>
+<td style="&quot;border-width:1px">NO
+</td>
+<td style="&quot;border-width:1px">PRI
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">label
+</td>
+<td style="&quot;border-width:1px">varchar(255)
+</td>
+<td style="&quot;border-width:1px">YES
+</td>
+<td style="&quot;border-width:1px">
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">description
+</td>
+<td style="&quot;border-width:1px">varchar(255)
+</td>
+<td style="&quot;border-width:1px">YES
+</td>
+<td style="&quot;border-width:1px">
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr></table>
+<p>Backend-config:
+</p>
+<table border="1" cellpadding="2" cellspacing="0">
+<tr>
+<td>Field
+</td>
+<td style="&quot;border-width:1px">Type
+</td>
+<td style="&quot;border-width:1px">Null
+</td>
+<td style="&quot;border-width:1px">Key
+</td>
+<td style="&quot;border-width:1px">Default
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">created_at
+</td>
+<td style="&quot;border-width:1px">datetime
+</td>
+<td style="&quot;border-width:1px">YES
+</td>
+<td style="&quot;border-width:1px">
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">updated_at
+</td>
+<td style="&quot;border-width:1px">datetime
+</td>
+<td style="&quot;border-width:1px">YES
+</td>
+<td style="&quot;border-width:1px">
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">deleted_at
+</td>
+<td style="&quot;border-width:1px">datetime
+</td>
+<td style="&quot;border-width:1px">YES
+</td>
+<td style="&quot;border-width:1px">
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">deleted
+</td>
+<td style="&quot;border-width:1px">tinyint(1)
+</td>
+<td style="&quot;border-width:1px">YES
+</td>
+<td style="&quot;border-width:1px">
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">id
+</td>
+<td style="&quot;border-width:1px">int(11)
+</td>
+<td style="&quot;border-width:1px">NO
+</td>
+<td style="&quot;border-width:1px">PRI
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">flavor_id
+</td>
+<td style="&quot;border-width:1px">int(11)
+</td>
+<td style="&quot;border-width:1px">NO
+</td>
+<td style="&quot;border-width:1px">MUL
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">sr_uuid
+</td>
+<td style="&quot;border-width:1px">varchar(255)
+</td>
+<td style="&quot;border-width:1px">YES
+</td>
+<td style="&quot;border-width:1px">
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">sr_type
+</td>
+<td style="&quot;border-width:1px">varchar(255)
+</td>
+<td style="&quot;border-width:1px">YES
+</td>
+<td style="&quot;border-width:1px">
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">config_params
+</td>
+<td style="&quot;border-width:1px">varchar(2047)
+</td>
+<td style="&quot;border-width:1px">YES
+</td>
+<td style="&quot;border-width:1px">
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr></table>
+<p>SM Volume:
+</p>
+<table border="1" cellpadding="2" cellspacing="0">
+<tr>
+<td>Field
+</td>
+<td style="&quot;border-width:1px">Type
+</td>
+<td style="&quot;border-width:1px">Null
+</td>
+<td style="&quot;border-width:1px">Key
+</td>
+<td style="&quot;border-width:1px">Default
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">created_at
+</td>
+<td style="&quot;border-width:1px">datetime
+</td>
+<td style="&quot;border-width:1px">YES
+</td>
+<td style="&quot;border-width:1px">
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">updated_at
+</td>
+<td style="&quot;border-width:1px">datetime
+</td>
+<td style="&quot;border-width:1px">YES
+</td>
+<td style="&quot;border-width:1px">
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">deleted_at
+</td>
+<td style="&quot;border-width:1px">datetime
+</td>
+<td style="&quot;border-width:1px">YES
+</td>
+<td style="&quot;border-width:1px">
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">deleted
+</td>
+<td style="&quot;border-width:1px">tinyint(1)
+</td>
+<td style="&quot;border-width:1px">YES
+</td>
+<td style="&quot;border-width:1px">
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">id
+</td>
+<td style="&quot;border-width:1px">int(11)
+</td>
+<td style="&quot;border-width:1px">NO
+</td>
+<td style="&quot;border-width:1px">PRI
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">backend_id
+</td>
+<td style="&quot;border-width:1px">int(11)
+</td>
+<td style="&quot;border-width:1px">NO
+</td>
+<td style="&quot;border-width:1px">MUL
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr>
+<tr>
+<td style="&quot;border-width:1px">vdi_uuid
+</td>
+<td style="&quot;border-width:1px">varchar(255)
+</td>
+<td style="&quot;border-width:1px">YES
+</td>
+<td style="&quot;border-width:1px">
+</td>
+<td style="&quot;border-width:1px">NULL
+</td></tr></table>
+<h3><span class="mw-headline" id="Code_Changes">Code Changes</span></h3>
+<p>A new volume driver called XenSMDriver has been added to nova/volume. It leverages the xenapi  storage manager to control the available backends. Functions have been exposed to create/forget storage repositories and connect to them.
+</p><p>A do_setup function is added to volume driver in order to perform initialization (which includes creating backend repositories) when the service is started.
+</p>
+<h2><span class="mw-headline" id="Test.2FDemo_Plan">Test/Demo Plan</span></h2>
+<p>Unit tests will be provided as code is developed.
+</p>
+<h2><span class="mw-headline" id="Unresolved_issues">Unresolved issues</span></h2>
+<p>None at the time of writing
+</p>
+<h2><span class="mw-headline" id="BoF_agenda_and_discussion">BoF agenda and discussion</span></h2>
+<p>Related topics:
+</p>
+<ul><li> Having VM's root devices running on block storage</li>
+<li> Thin provisioning</li>
+<li> Fast cloning</li>
+<li> Advanced volume API (Volume as a Service)</li>
+<li> Fibre channel and <a href="/w/index.php?title=StorageLink&amp;action=edit&amp;redlink=1" class="new" title="StorageLink (page does not exist)">StorageLink</a></li>
+<li> Dedup</li></ul>
+<hr />
+
+<!-- 
+NewPP limit report
+Cached time: 20240414120106
+Cache expiry: 86400
+Dynamic content: false
+CPU time usage: 0.072 seconds
+Real time usage: 0.073 seconds
+Preprocessor visited node count: 69/1000000
+Preprocessor generated node count: 76/1000000
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 2/40
+Expensive parser function count: 0/100
+-->
+
+<!-- 
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 - -total
+-->
+
+<!-- Saved in parser cache with key openstack_wiki:pcache:idhash:700-0!*!0!!en!5!* and timestamp 20240414120106 and revision id 77966
+ -->
+</div>          </div></div>
+                <!-- /innerbodycontent -->
+
+                <!-- printfooter -->
+        <div class="printfooter">
+        Retrieved from "<a dir="ltr" href="https://wiki.openstack.org/w/index.php?title=Xenapi-sm-volume-driver&amp;oldid=77966">https://wiki.openstack.org/w/index.php?title=Xenapi-sm-volume-driver&amp;oldid=77966</a>"        </div>
+        <!-- /printfooter -->
+                        <!-- catlinks -->
+        <div id="catlinks" class="catlinks" data-mw="interface"><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="/wiki/Special:Categories" title="Special:Categories">Category</a>: <ul><li><a href="/wiki/Category:Spec" title="Category:Spec">Spec</a></li></ul></div></div>        <!-- /catlinks -->
+                        <div class="visualClear"></div>
+        <!-- debughtml -->
+                <!-- /debughtml -->
+      </div>
+      <!-- /bodyContent -->
+    </section>
+    <!-- /content -->
+
+      <!-- footer -->
+
+      
+      <div id="footer" class="footer container">
+        <div class="row">
+    
+            <ul id="footer-places">
+                              <li id="footer-places-privacy"><a href="/wiki/OpenStack:Privacy_policy" title="OpenStack:Privacy policy">Privacy policy</a></li>
+                              <li id="footer-places-about"><a href="/wiki/OpenStack:About" title="OpenStack:About">About OpenStack</a></li>
+                              <li id="footer-places-disclaimer"><a href="/wiki/OpenStack:General_disclaimer" title="OpenStack:General disclaimer">Disclaimers</a></li>
+                                        </ul>
+                                <ul id="footer-icons" class="noprint">
+                  <li id="footer-copyrightico">
+                    <a href="http://creativecommons.org/licenses/by/3.0/"><img src="/w/resources/assets/licenses/cc-by.png" alt="Attribution 3.0 Unported (CC BY 3.0)" width="88" height="31"/></a>
+                  </li>
+                  <li id="footer-poweredbyico">
+                    <a href="//www.mediawiki.org/"><img src="/w/resources/assets/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" srcset="/w/resources/assets/poweredby_mediawiki_132x47.png 1.5x, /w/resources/assets/poweredby_mediawiki_176x62.png 2x" width="88" height="31"/></a>
+                  </li>
+                </ul>
+                  </div>
+      </div>
+      <!-- /footer -->
+
+
+    <script>(window.RLQ=window.RLQ||[]).push(function(){mw.loader.load("/w/load.php?debug=false\u0026lang=en\u0026modules=skins.strapping\u0026only=scripts\u0026skin=strapping");mw.loader.load(["mediawiki.toc","mediawiki.action.view.postEdit","site","mediawiki.user","mediawiki.hidpi","mediawiki.page.ready","mediawiki.searchSuggest","ext.uls.init","ext.uls.geoclient"]);});</script><script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-17511903-5', 'auto');
+  ga('set', 'anonymizeIp', true);
+  ga('send', 'pageview');
+
+</script>
+<script>(window.RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":162});});</script>
+  </body>
+</html>

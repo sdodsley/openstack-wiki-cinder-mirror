@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Cinder/3rdParty-drivers-py3-update - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../../index.html">wiki.openstack.org archive</a>
+<a href="../../../index.html">All pages</a>
+<a href="../../../ci-systems.html">CI systems</a>
+<a href="../../../files.html">Files</a>
+<form action="../../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../../index.html">All pages</a> / <a href="../../../pages/Cinder.html">Cinder</a></div>
+<h1 class="wa-title">Cinder/3rdParty-drivers-py3-update</h1>
+<div class="wa-old">This is an older version of the page. <a href="../../../pages/Cinder/3rdParty-drivers-py3-update.html">Go to the newest archived version</a>.</div><div class="wa-meta"><b>Archived copy.</b> This content was captured 2019-09-22<span class="wa-sep">|</span><a href="https://web.archive.org/web/20190922120212/https://wiki.openstack.org/wiki/Cinder/3rdParty-drivers-py3-update" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Cinder/3rdParty-drivers-py3-update<span class="wa-sep">|</span>Wiki revision 171784<details><summary>2 archived versions of this page</summary><ol reversed><li><a href="../../../pages/Cinder/3rdParty-drivers-py3-update.html">2024-01-21 to 2026-08-30 (newest)</a> - revision 174333</li><li><b>2019-09-22</b> - revision 171784 - this version</li></ol></details></div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Cinder_Third_Party_CI_update_to_Python_3.7"><span class="tocnumber">1</span> <span class="toctext">Cinder Third Party CI update to Python 3.7</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Background"><span class="tocnumber">1.1</span> <span class="toctext">Background</span></a></li>
+<li class="toclevel-2"><a href="#What_this_means_for_Cinder_Third_Party_CI"><span class="tocnumber">1.2</span> <span class="toctext">What this means for Cinder Third Party CI</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Tips_for_Converting_Your_CI_to_Python_3"><span class="tocnumber">2</span> <span class="toctext">Tips for Converting Your CI to Python 3</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Ubuntu-based_CI"><span class="tocnumber">2.1</span> <span class="toctext">Ubuntu-based CI</span></a></li>
+<li class="toclevel-2"><a href="#Using_pyenv"><span class="tocnumber">2.2</span> <span class="toctext">Using pyenv</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h2><span id="Cinder_Third_Party_CI_update_to_Python_3.7" class="mw-headline">Cinder Third Party CI update to Python 3.7</span></h2>
+<p>The key point of this page is to share tips about updating Third Party CI to run Python 3.7.  (Feel free to skip ahead to that part!)
+</p>
+<h3><span id="Background" class="mw-headline">Background</span></h3>
+<p>Python 2 (that is, Python 2 itself, not simply OpenStack support for Python 2) is end-of-life on 1 January 2020.  This means that the Train release of OpenStack is the last release that will support Python 2.  The OpenStack Technical Committee has declared that Python 2 support will be <b>dropped completely </b> during the beginning of the U development cycle (that is, late in 2019).
+</p><p>Reference: <a rel="noopener noreferrer" href="https://governance.openstack.org/tc/resolutions/20180529-python2-deprecation-timeline.html" class="wa-ext">2018-05-29 Python2 Deprecation Timeline</a>
+</p>
+<h3><span id="What_this_means_for_Cinder_Third_Party_CI" class="mw-headline">What this means for Cinder Third Party CI</span></h3>
+<p>Walt explained on the <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-discuss/2019-May/006001.html" class="wa-ext">mailing list</a>:
+</p><p>Hello Cinder folks,
+</p><p>The train release is going to be the last release of OpenStack with python 2 support.  Train also is going to require supporting python 3.6 and 3.7.  This means that we should be enabling and or switching over all of our 3rd party CI runs to python 3 to ensure that our drivers and all of their required libraries run properly in a python 3.6/3.7 environment. This will help driver maintainers discover any python3 incompatibilities with their driver as well as any required libraries.  At the PTG in Denver, the cinder team agreed that we wanted driver CI systems to start using python3 by milestone 2 for Train.  This would be the July 22-26th time frame [1].
+</p><p>We are also working on adding driver library requirements to the OpenStack global requirements project [2] [3]. This effort will provide native install primitives for driver libraries in cinder.  This process also requires the driver libraries to run in python3.6/3.7.
+</p><p>The Cinder team wants to maintain it's high quality of driver support in the train release.  By enabling python 3.6 and python 3.7 in CI tests, this will help everyone ship Cinder with the required support in Train and the following releases.
+</p><p>Walt
+</p><p>[1] <a rel="noopener noreferrer" href="https://releases.openstack.org/train/schedule.html" class="wa-ext">https://releases.openstack.org/train/schedule.html</a>
+</p><p>[2] <a rel="noopener noreferrer" href="https://review.opendev.org/#/c/656724/" class="wa-ext">https://review.opendev.org/#/c/656724/</a>
+</p><p>[3] <a rel="noopener noreferrer" href="https://review.opendev.org/#/c/657395/" class="wa-ext">https://review.opendev.org/#/c/657395/</a>
+</p><p>Jay followed up with an <a rel="noopener noreferrer" href="http://lists.openstack.org/pipermail/openstack-discuss/2019-May/006018.html" class="wa-ext">additional note</a> that the Cinder team wanted to see drivers running Python 3 in their CI environments by Train Milestone 2 (week of July 22).
+</p><p>Because the Train release of OpenStack is supposed to support both Python 3.6 and Python 3.7, it's acceptable to have your CI running 3.7 only on the theory that anything that runs in 3.7 will also run in 3.6.
+</p>
+<h2><span id="Tips_for_Converting_Your_CI_to_Python_3" class="mw-headline">Tips for Converting Your CI to Python 3</span></h2>
+<p>Please share your experiences to help other CI maintainers.  If you can't edit this wiki page (permissions were restricted due to a really bad spam storm in 2017), please slap your comments into a <a rel="noopener noreferrer" href="http://paste.openstack.org/" class="wa-ext">paste</a> and contact jungleboyj, smcginnis, or rosmaita in the #openstack-cinder IRC channel and we'll add them for you.
+</p><p>The latest runtime may not be available as a distribution package for the distro you are using, but that is acceptable. Newer versions can be installed from third party package repos (PPAs or other RPM repos) or by directly installing the <a rel="noopener noreferrer" href="https://www.python.org/downloads/" class="wa-ext">Python runtime source release</a>. Another option that has been reported to work well is to use the <a rel="noopener noreferrer" href="https://github.com/pyenv/pyenv" class="wa-ext">pyenv Python version manager</a>.
+</p>
+<h3><span id="Ubuntu-based_CI" class="mw-headline">Ubuntu-based CI</span></h3>
+<p>Chris M reports that if you are running Ubuntu 16.04, you can convert very easily. (Though he also reported that he only found out how easy it was after trying a bunch of other stuff that didn't work out.  In particular, he said "My first thought was to update my CI to Ubuntu 18.04 (Bionic Beaver) to get native support for Python 3.7, but the kernels in the Ubuntu cloud images crashed when I launched nested VMs, so I went back to 16.04 and used the "deadsnakes" PPA to load Python 3.7 on Xenial.")
+</p><p>So you can profit from what he learned, Chris had success converting his Ubuntu 16.04 CI to run Python 3.7 by doing this:
+</p><p>Key steps prior to running stack.sh on Ubuntu 16.04:                                                                                                                                                                                                                 
+</p>
+<pre>   add-apt-repository ppa:deadsnakes/ppa
+   apt-get -q update
+   apt-get install -y python3.7
+</pre>
+<p>Lines to add to local.conf:
+</p>
+<pre>   [[local|localrc]]
+   USE_PYTHON3=True
+   PYTHON3_VERSION=3.7
+   :
+</pre>
+<h3><span id="Using_pyenv" class="mw-headline">Using pyenv</span></h3>
+<p>Another possibility is to use pyenv to build whatever version of python you want.
+</p><p>Unlike virtualenv, pyenv doesn't use the system python as a base--it builds python from scratch.  It gives you plenty of choices for installable pythons, it has a CLI that supports tab completion, allows a user to set their global python version, can set a local python on a per-project basis (you add a .python-version in the root dir of the project), and you can set multiple local pythons (in preference order) for tox to work with.
+</p><p>To install it, you do need some prerequisites, because you are going to compile your own Python interpreter.  For Ubuntu 16.04, for example:
+</p>
+<pre> sudo apt-get install -y make build-essential libssl-dev zlib1g-dev libbz2-dev \
+   libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev libncursesw5-dev \
+   xz-utils tk-dev libffi-dev liblzma-dev python-openssl git
+</pre>
+<p>For Fedora:
+</p>
+<pre> sudo dnf install zlib-devel bzip2 bzip2-devel readline-devel sqlite sqlite-devel \
+   openssl-devel xz xz-devel libffi-devel python-devel python3-devel
+ sudo dnf group install 'C Development Tools and Libraries'
+</pre>
+<p>Those are roughly the packages you'll need.  You don't have to search for the other distro equivalents yourself: there's a handy wiki page you can consult:
+</p><p><a rel="noopener noreferrer" href="https://github.com/pyenv/pyenv/wiki/Common-build-problems" class="wa-ext">https://github.com/pyenv/pyenv/wiki/Common-build-problems</a>
+</p><p>You install pyenv as a regular user.
+</p><p>Easy way:
+</p>
+<pre> curl -L \
+   <a rel="noopener noreferrer" href="https://raw.githubusercontent.com/pyenv/pyenv-installer/master/bin/pyenv-installer" class="wa-ext">https://raw.githubusercontent.com/pyenv/pyenv-installer/master/bin/pyenv-installer</a> \
+   | bash
+</pre>
+<p>(It will output some instructions to add some stuff to your .bash_profile, or it may add them automatically for you.)
+</p><p>Slightly less easy but more transparent way:
+</p>
+<pre> mkdir -p ~/.pyenv
+ git clone <span>git://github.com/pyenv/pyenv.git</span> ~/.pyenv
+ git clone <span>git://github.com/pyenv/pyenv-which-ext.git</span> ~/.pyenv/plugins/pyenv-which-ext
+ git clone <span>git://github.com/pyenv/pyenv-virtualenv.git</span> ~/.pyenv/plugins/pyenv-virtualenv
+ git clone <span>git://github.com/pyenv/pyenv-doctor.git</span> ~/.pyenv/plugins/pyenv-doctor
+</pre>
+<p>(There are other plugins, you can poke around on github.  And you don't need all these, they're just the ones I use a lot.)
+</p><p>Then add some stuff to your .bashrc :
+</p>
+<pre> cat &lt;&lt; 'EOF' &gt;&gt; ~/.bashrc
+ # set up pyenv
+ export PYENV_ROOT="$HOME/.pyenv"
+ export PATH="$PYENV_ROOT/bin:$PATH"
+ # enable shims and completions for pyenv
+ if command -v pyenv 1&gt;/dev/null 2&gt;&amp;1; then
+   eval "$(pyenv init -)"
+   eval "$(pyenv virtualenv-init -)"
+ fi
+ EOF
+</pre>
+<p>Open a new shell.  The pyenv-doctor plugin checks to make sure you've got all the
+dependencies installed.  Invoke it with
+</p>
+<pre> $ pyenv doctor
+</pre>
+<p>Some useful pyenv commands:
+</p>
+<pre> # list all available python versions
+ $ pyenv install -l
+</pre>
+<pre> # install a version
+ $ pyenv install &lt;version&gt;
+</pre>
+<pre> # list installed versions (virtualenvs show up here, too)
+ $ pyenv versions
+</pre>
+<pre> # set global python for current user
+ $ pyenv global &lt;version&gt;
+</pre>
+<pre> # create a virtualenv (using currently active python version)
+ $ pyenv virtualenv &lt;name&gt;
+</pre>
+<pre> # create a virtualenv with a specific version of python
+ $ pyenv virtualenv &lt;version&gt; &lt;name&gt;
+</pre>
+<pre> # activate/deactivate virtualenvs
+ $ pyenv activate &lt;name&gt;
+ $ pyenv deactivate
+</pre>
+<pre> # list virtualenvs
+ $ pyenv virtualenvs
+</pre>
+<pre> # specify virtualenv or python version for a project
+ # (do in root directory of the project)
+ $ pyenv local &lt;virtualenv or version&gt;
+</pre>
+<pre> # view active python environment
+ $ pyenv version
+</pre>
+<pre> # remove a python version or virtualenv
+ $ pyenv uninstall &lt;virtualenv or version&gt;
+</pre>
+<p>And of course there's 'pyenv help'.
+</p><p>One other thing: if you're using pyenv to do openstack development, tox needs to be able to find multiple python versions.  A good way to do this is to use pyenv to install the particular versions you want of py27, py35, py36, py37.  Then pick the directory where your working openstack repos live (e.g., ~/repos/openstack).  In that directory, you can make all the pythons you just built local:
+</p>
+<pre> $ pyenv local 2.7.15 3.5.6 3.6.7 3.7.1
+</pre>
+<p>This creates a .python-version file in that directory with these pythons listed (vertically, if you prefer to create the file by hand).  The ordering matters: 'python' in that dir or its subs will invoke the first version listed, 'python3' will invoke the first 3.x listed.  Tox uses 'python3.5', 'python3.6', 'python3.7' to get the specific py3x it wants; it will get the specific version listed in the .python-version file for each of these.
+</p><p>Once you know that you can build pythons with pyenv, you can install a system-wide python into /usr/local (though you probably don't want to overwrite any exisiting system python that other parts of the system may be depending on).
+</p>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

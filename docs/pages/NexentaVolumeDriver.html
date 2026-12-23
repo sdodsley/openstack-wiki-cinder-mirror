@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>NexentaVolumeDriver - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">NexentaVolumeDriver</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2016-06-23 to 2026-08-30<span class="wa-sep">|</span><a href="https://web.archive.org/web/20160623163521/https://wiki.openstack.org/wiki/NexentaVolumeDriver" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/NexentaVolumeDriver<span class="wa-sep">|</span>Wiki revision 52396<details><summary>2 archived versions of this page</summary><ol reversed><li><b>2016-06-23 to 2026-08-30 (newest)</b> - revision 52396 - this version</li><li><a href="../history/NexentaVolumeDriver/20130520155116.html">2013-05-20</a></li></ol></details></div>
+<article class="wa-content"><div class="wa-tablewrap"><table style="color:#000000;background-color:#FFFFFF;vertical-align:middle">
+<tr>
+<td> <a href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/File:Warning.svg"><img src="https://web.archive.org/web/2026im_/https://wiki.openstack.org/w/images/thumb/1/17/Warning.svg/40px-Warning.svg.png" alt="Warning.svg" loading="lazy" width="40" height="40"></a>
+</td>
+<td> <b>Old Design Page</b>
+<p>This page was used to help design a feature for a previous release of OpenStack.
+It may or may not have been implemented.
+As a result, this page is unlikely to be updated and could contain outdated information.
+It was last updated on 2014-05-15
+</p>
+</td></tr></table></div>
+<ul><li> <b>Launchpad Entry</b>: <a rel="noopener noreferrer" href="https://blueprints.launchpad.net/nova/+spec/nexenta-volume-driver" class="wa-ext">nexenta-volume-driver</a></li>
+<li> <b>Created</b>: 11 Nov 2011</li>
+<li> <b>Contributors</b>: Yuriy Taraday</li></ul>
+<div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Summary"><span class="tocnumber">1</span> <span class="toctext">Summary</span></a></li>
+<li class="toclevel-1"><a href="#Release_Note"><span class="tocnumber">2</span> <span class="toctext">Release Note</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Requirements"><span class="tocnumber">2.1</span> <span class="toctext">Requirements</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Rationale"><span class="tocnumber">3</span> <span class="toctext">Rationale</span></a></li>
+<li class="toclevel-1"><a href="#User_stories"><span class="tocnumber">4</span> <span class="toctext">User stories</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Nexenta_Appliance_Configuration"><span class="tocnumber">4.1</span> <span class="toctext">Nexenta Appliance Configuration</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Example_Configuration"><span class="tocnumber">4.1.1</span> <span class="toctext">Example Configuration</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#OpenStack_Nova_configuration"><span class="tocnumber">4.2</span> <span class="toctext">OpenStack Nova configuration</span></a></li>
+<li class="toclevel-2"><a href="#User_Experience"><span class="tocnumber">4.3</span> <span class="toctext">User Experience</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Assumptions"><span class="tocnumber">5</span> <span class="toctext">Assumptions</span></a></li>
+<li class="toclevel-1"><a href="#Design"><span class="tocnumber">6</span> <span class="toctext">Design</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Volumes_Back-End"><span class="tocnumber">6.1</span> <span class="toctext">Volumes Back-End</span></a></li>
+<li class="toclevel-2"><a href="#Volumes_Export"><span class="tocnumber">6.2</span> <span class="toctext">Volumes Export</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Implementation"><span class="tocnumber">7</span> <span class="toctext">Implementation</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Code_Changes"><span class="tocnumber">7.1</span> <span class="toctext">Code Changes</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Test.2FDemo_Plan"><span class="tocnumber">8</span> <span class="toctext">Test/Demo Plan</span></a></li>
+<li class="toclevel-1"><a href="#Unresolved_issues"><span class="tocnumber">9</span> <span class="toctext">Unresolved issues</span></a></li>
+<li class="toclevel-1"><a href="#External_links"><span class="tocnumber">10</span> <span class="toctext">External links</span></a></li>
+</ul>
+</div>
+
+<h2><span id="Summary" class="mw-headline">Summary</span></h2>
+<p>We would like to introduce the <span class="wa-redlink" title="This page did not exist on the wiki">NexentaStor</span> support for the nova-volume service. This blueprint proposes the driver based on the iSCSI driver already integrated into the <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/OpenStack" class="wa-wb">OpenStack</a> nova-volume service, with the basic capabilities to create, export and delete volumes and snapshots.
+</p><p>The driver can interact with the <span class="wa-redlink" title="This page did not exist on the wiki">NexentaStor</span> Appliance using its REST API, or using DBus API. The default API is REST, and the DBus requires patched libdbus to function properly.
+</p><p>The proposal is to add <span class="wa-redlink" title="This page did not exist on the wiki">NexentaStor</span> driver to the nova-volume service.
+</p>
+<h2><span id="Release_Note" class="mw-headline">Release Note</span></h2>
+<p><span class="wa-redlink" title="This page did not exist on the wiki">NexentaStor</span> Appliance is NAS/SAN software platform designed for building reliable and fast network storage arrays. The <span class="wa-redlink" title="This page did not exist on the wiki">NexentaStor</span> is based on the <span class="wa-redlink" title="This page did not exist on the wiki">OpenSolaris</span> and uses ZFS as a disk management system. <span class="wa-redlink" title="This page did not exist on the wiki">NexentaStor</span> can serve as a storage node for the <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/OpenStack" class="wa-wb">OpenStack</a> and provide block-level volumes for the virtual servers via iSCSI protocol. 
+</p>
+<h3><span id="Requirements" class="mw-headline">Requirements</span></h3>
+<ul><li> Openstack nova-volume service installed</li>
+<li> <span class="wa-redlink" title="This page did not exist on the wiki">NexentaStor</span> Appliance installed and configured</li>
+<li> Dedicated ‘volume’ object created on appliance</li></ul>
+<h2><span id="Rationale" class="mw-headline">Rationale</span></h2>
+<p><span class="wa-redlink" title="This page did not exist on the wiki">NexentaStor</span> Appliance provides reliable block-level volumes which are easy to manage via simple REST interface. It automates many common storage administration tasks. It is intended to be used with commodity hardware and basically is vendor-independent. This makes <span class="wa-redlink" title="This page did not exist on the wiki">NexentaStor</span> Appliance software useful as a base for storage nodes in IaaS clouds.
+</p>
+<h2><span id="User_stories" class="mw-headline">User stories</span></h2>
+<p>User installs nova-volume service on the Openstack node and configures volume_driver, specifies communication transport and IP address of the <span class="wa-redlink" title="This page did not exist on the wiki">NexentaStor</span> appliance. Additional parameters for volumes can be specified in the flag file, i.e. block size. User can then create volumes with standard Nova API calls.
+</p>
+<h3><span id="Nexenta_Appliance_Configuration" class="mw-headline">Nexenta Appliance Configuration</span></h3>
+<p>To get the volumes stored to the Nexenta appliance, it has to be configured appropriately. Configuration of appliance includes the following steps:
+</p>
+<ul><li> install and configure <span class="wa-redlink" title="This page did not exist on the wiki">NexentaStor</span> software via management console and web interface using initial configuration wizard;</li>
+<li> use management console or web interface to create ZFS volume, for example, ‘nova-volumes’;</li>
+<li> specify base volume name in the nova.conf on the Openstack node that runs nova-volume.</li></ul>
+<h4><span id="Example_Configuration" class="mw-headline">Example Configuration</span></h4>
+<p>For example, we have an appliance with 8 disks, two of which are used for system pool 'syspool'. This leaves us 6 disks to create storage pool:
+</p>
+<pre>
+nmc@nexentastor:/$ show lun disk
+LUN ID      Device    Type         Size         Volume     Mounted Attach GUID
+c1t0d0      sd0       disk         147GB        syspool    no      mpt    00825b934e690f9000059a03000b
+c1t1d0      sd2       disk         500GB                   no      mpt    00c469d24e68c469000b4c830006
+c1t2d0      sd3       disk         500GB                   no      mpt    00c469d24e6a0070000e519b0011
+c1t3d0      sd4       disk         500GB                   no      mpt    00c469d24e6a053400070c500012
+c1t4d0      sd5       disk         500GB                   no      mpt    00c469d24e6f25ab000bb7770008
+c1t5d0      sd6       disk         500GB                   no      mpt    00c469d24e6f25ab000bcd6d0009
+c1t6d0      sd7       disk         500GB                   no      mpt    00c469d24e6f514500045e94000c
+c1t9d0      sd9       disk         147GB        syspool    no      mpt    00c469d24e79b0ca0007a8000004
+</pre>
+<p><br>
+We want to create a 'nova-volumes' volume from this disks as 2 three-way mirrors to improve data protection. The pool can be created by the following command:
+</p>
+<pre>
+nmc@nexentastor:/$ create volume nova-volumes mirror c1t1d0 c1t2d0 c1t3d0 mirror c1t4d0 c1t5d0 c1t6d0 -y
+</pre>
+<p>This will non-interactively create volume 'nova-volumes'. We can see its properties with the command:
+</p>
+<pre>
+nmc@nexentastor:/$ show volume nova status
+volume: nova
+ state: ONLINE
+ scan: none requested
+config:
+
+        NAME        STATE     READ WRITE CKSUM
+        nova        ONLINE       0     0     0
+          mirror-0  ONLINE       0     0     0
+            c1t1d0  ONLINE       0     0     0
+            c1t2d0  ONLINE       0     0     0
+            c1t3d0  ONLINE       0     0     0
+          mirror-1  ONLINE       0     0     0
+            c1t4d0  ONLINE       0     0     0
+            c1t5d0  ONLINE       0     0     0
+            c1t6d0  ONLINE       0     0     0
+
+errors: No known data errors
+</pre>
+<p><br>
+</p>
+<h3><span id="OpenStack_Nova_configuration" class="mw-headline"><a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/OpenStack" class="wa-wb">OpenStack</a> Nova configuration</span></h3>
+<p>You can set up the driver by setting following flags in nova.conf:
+</p>
+<ul><li> volume_driver - should be set to nexenta.volume.<span class="wa-redlink" title="This page did not exist on the wiki">NexentaDriver</span>;</li>
+<li> nouse_local_volumes - this is necessary for all SAN drivers;</li>
+<li> nexenta_host - should be hostname or IP address of Nexenta appliance;</li>
+<li> nexenta_volume - should be set to the name of ZFS volume that should contain all Nova volumes;</li>
+<li> nexenta_user - name of user at Nexenta appliance with REST API access (e.g. admin);</li>
+<li> nexenta_password - password for that user.</li></ul>
+<p>Example config following:
+</p>
+<pre>
+--volume_driver=nexenta.volume.NexentaDriver
+--nouse_local_volumes
+--nexenta_host=172.16.1.10
+--nexenta_volume=nova
+--nexenta_user=admin
+--nexenta_password=secrete
+</pre>
+<p><br>
+</p>
+<h3><span id="User_Experience" class="mw-headline">User Experience</span></h3>
+<p>The <span class="wa-redlink" title="This page did not exist on the wiki">NexentaStor</span> appliance using SAS disk drives and connected to the Compute node by 1Gbps Ethernet provides following input and output rates:
+</p>
+<ul><li> up to 60 Mbytes per second on sequential writes</li>
+<li> up to 132 Mbytes per second on random reads </li>
+<li> up to 1000 volumes per appliance tested</li></ul>
+<h2><span id="Assumptions" class="mw-headline">Assumptions</span></h2>
+<p>This driver assumes user has installed <span class="wa-redlink" title="This page did not exist on the wiki">NexentaStor</span> software on at least one appliance and configured it to have a logical volume dedicated to Openstack volumes.
+</p>
+<h2><span id="Design" class="mw-headline">Design</span></h2>
+<p>Driver extends iSCSI driver in the same way as all SAN drivers. All operations are performed using one of two transport modules: either D-Bus or JSON RPC transport supported. 
+</p>
+<h3><span id="Volumes_Back-End" class="mw-headline">Volumes Back-End</span></h3>
+<p>ZFS zvols are used as base for exported volumes. Zvol is a ZFS entity that essentialy is virtual block device. Its flexible configuration allows block sizes from 512 bytes to 128 Kbytes, and use of advanced ZFS specific features like built-in integrity control, deduplication and caching. Zvols can be sparse and consume only so much disk space as the size of actually written data.
+</p><p>The driver supports the following features of underlying ZFS zvols:
+</p>
+<ul><li> block size can be specified in bytes or Kbytes with --nexenta_blocksize flag;</li>
+<li> use of sparse volumes can be configured with --nexenta_sparse flag;</li></ul>
+<h3><span id="Volumes_Export" class="mw-headline">Volumes Export</span></h3>
+<p>Common iSCSI initiator-target scheme is used for export. Each volume is exported through dedicated target which is placed in separate target group to ensure correct iSCSI LUN numbering.
+</p>
+<h2><span id="Implementation" class="mw-headline">Implementation</span></h2>
+<p>Driver functionality is separated into three modules. Two modules implement transports: nexenta.jsonrpc for JSON RPC and nexenta.NZA for D-Bus. Latter requires patched libdbus installed in the system. The nexenta.volume module contains the driver code.
+</p><p>Minor exception handling issue was fixed in the main nova code to enhance the behavior of the driver.
+</p>
+<h3><span id="Code_Changes" class="mw-headline">Code Changes</span></h3>
+<p>Nexenta driver code should be included as package under nova.volume package.
+</p>
+<h2><span id="Test.2FDemo_Plan" class="mw-headline">Test/Demo Plan</span></h2>
+<p>You can see the demonstration of the function of this driver in this video:
+<a rel="noopener noreferrer" href="http://www.youtube.com/watch?v=q76OONdWo8I" class="wa-ext">http://www.youtube.com/watch?v=q76OONdWo8I</a>
+</p>
+<h2><span id="Unresolved_issues" class="mw-headline">Unresolved issues</span></h2>
+<ul><li> Currently one cannot delete a snapshot if there is a volume created from it due to Nexenta limitations.</li></ul>
+<h2><span id="External_links" class="mw-headline">External links</span></h2>
+<ul><li> <a rel="noopener noreferrer" href="http://www.nexenta.com/" class="wa-ext">http://www.nexenta.com/</a> -- official Nexenta Systems Inc. website. Documentation and downloads for <span class="wa-redlink" title="This page did not exist on the wiki">NexentaStor</span> software.</li>
+<li> <a rel="noopener noreferrer" href="http://www.nexentastor.org/" class="wa-ext">http://www.nexentastor.org/</a> -- <span class="wa-redlink" title="This page did not exist on the wiki">NexentaStor</span> Community website. Open source projects, discussion boards and community downloads.</li>
+<li> <a rel="noopener noreferrer" href="http://www.nexentastor.org/projects/osvd/files" class="wa-ext">[1]</a>] -- driver's download page, you can find [<a rel="noopener noreferrer" href="http://www.nexentastor.org/attachments/download/213/openstack-nexenta-driver.tar.bz2" class="wa-ext">driver itself</a> and <a rel="noopener noreferrer" href="http://www.nexentastor.org/attachments/download/212/nexenta_dbus.diff.bz2" class="wa-ext">patch for libdbus</a> here.</li></ul>
+<hr>
+
+
+
+
+</article>
+<div class="wa-cats">Categories: Spec</div>
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

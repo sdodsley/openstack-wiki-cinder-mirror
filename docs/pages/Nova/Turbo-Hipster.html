@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Nova/Turbo-Hipster - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../../index.html">wiki.openstack.org archive</a>
+<a href="../../index.html">All pages</a>
+<a href="../../ci-systems.html">CI systems</a>
+<a href="../../files.html">Files</a>
+<form action="../../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../../index.html">All pages</a> / Nova</div>
+<h1 class="wa-title">Nova/Turbo-Hipster</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2020-08-08<span class="wa-sep">|</span><a href="https://web.archive.org/web/20200808100205/https://wiki.openstack.org/wiki/Nova/Turbo-Hipster" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/Nova/Turbo-Hipster<span class="wa-sep">|</span>Wiki revision 60465</div>
+<article class="wa-content"><h2><span id="Database_CI" class="mw-headline">Database CI</span></h2>
+<p>Turbo-Hipster is continuous integration for OpenStack nova database migrations. For each new patchset for <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Nova" class="wa-wb">Nova</a> the database migrations are ran against real user datasets and timed to catch performance issues that may cause significant maintenance times for operators.
+</p><p>Doing a large OpenStack deployment has always been hard when it came to database migrations. Running a migration requires downtime, and when you have giant datasets that downtime could be hours. To help catch these issues <a rel="noopener noreferrer" href="http://josh.people.rcbops.com/2013/09/building-a-zuul-worker/" class="wa-ext">Turbo-Hipster</a> will now run your patchset’s migrations against copies of real databases. This will give you valuable feedback on the success of the patch, and how long it might take to migrate.
+</p><p><a href="../ThirdPartySystems/DB_Datasets_CI.html">3rd Party CI information at ThirdPartySystems/DB Datasets CI</a>
+</p>
+<h3><span id="What_should_I_do_if_Turbo-Hipster_fails.3F" class="mw-headline">What should I do if Turbo-Hipster fails?</span></h3>
+<p>That depends on why it has failed. Here are some scenarios and steps you can take for different errors:
+</p><p><br>
+</p>
+<pre> FAILURE – Did not find the end of a migration after a start
+</pre>
+<p>If you look at the log you should find that a migration began but never finished. Hopefully there’ll be a traceroute for you to follow through to get some hints about why it failed.
+</p><p><br>
+</p>
+<pre> WARNING – Migration %s took too long
+</pre>
+<p>In this case your migration took a long time to run against one of our test datasets. You should reconsider what operations your migration is performing and see if there are any optimisations you can make, or if each step is really necessary. If there is no way to speed up your migration you can email us at rcbau@rcbops.com for an exception.
+</p><p><br>
+</p>
+<pre> FAILURE – Final schema version does not match expectation
+</pre>
+<p>Somewhere along the line the migrations stopped and did not reach the expected version. The datasets start at previous releases and have to upgrade all the way through. If you see this inspect the log for traceroutes or other hints about the failure.
+</p><p><br>
+</p>
+<pre> FAILURE – Could not setup seed database. FAILURE – Could not find seed database.
+</pre>
+<p>These two are internal errors. If you see either of these, contact us at rcbau@rcbops.com to let us know so we can fix and rerun the tests for you.
+</p><p><br>
+</p>
+<pre> FAILURE – Could not import required module.
+</pre>
+<p>This error probably shouldn’t happen as Jenkins should catch it in the unit tests before Turbo-Hipster launches. If you see this, please contact us at rcbau@rcbops.com and let us know.
+</p><p><br>
+If you receive an error that you think is a false positive, leave a comment on the review with the sole contents of "recheck migrations".
+</p><p><br>
+</p>
+<h3><span id="Escalation" class="mw-headline">Escalation</span></h3>
+<p>If you see any continued false positives or have any questions or problems please contact us on <a rel="noopener noreferrer" href="mailto:rcbau@rcbops.com" class="wa-ext">rcbau@rcbops.com</a>
+</p>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>

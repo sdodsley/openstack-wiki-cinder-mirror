@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">
+<title>VancouverSummit2018Summary - wiki.openstack.org archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wa-top"><div class="wa-top-in">
+<a class="wa-brand" href="../index.html">wiki.openstack.org archive</a>
+<a href="../index.html">All pages</a>
+<a href="../ci-systems.html">CI systems</a>
+<a href="../files.html">Files</a>
+<form action="../search.html" method="get"><input type="search" name="q" placeholder="Search the archive" aria-label="Search the archive"><button type="submit">Search</button></form>
+</div></header>
+<main class="wa-main">
+<div class="wa-crumb"><a href="../index.html">All pages</a></div>
+<h1 class="wa-title">VancouverSummit2018Summary</h1>
+<div class="wa-meta"><b>Archived copy.</b> This content was captured 2019-06-13 to 2026-09-05<span class="wa-sep">|</span><a href="https://web.archive.org/web/20190613104627/https://wiki.openstack.org/wiki/VancouverSummit2018Summary" rel="noopener noreferrer">Wayback Machine capture</a><span class="wa-sep">|</span>Original address: https://wiki.openstack.org/wiki/VancouverSummit2018Summary<span class="wa-sep">|</span>Wiki revision 161841</div>
+<article class="wa-content"><div id="toc" class="toc"><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1"><a href="#Monday_May_21.2C_2018"><span class="tocnumber">2</span> <span class="toctext">Monday May 21, 2018</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Standalone_Cinder_Introduction"><span class="tocnumber">2.1</span> <span class="toctext">Standalone Cinder Introduction</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Summary"><span class="tocnumber">2.1.1</span> <span class="toctext">Summary</span></a></li>
+<li class="toclevel-3"><a href="#Key_Points"><span class="tocnumber">2.1.2</span> <span class="toctext">Key Points</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Planning_to_use_Placement_in_Cinder"><span class="tocnumber">2.2</span> <span class="toctext">Planning to use Placement in Cinder</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Summary_2"><span class="tocnumber">2.2.1</span> <span class="toctext">Summary</span></a></li>
+<li class="toclevel-3"><a href="#Key_Points_2"><span class="tocnumber">2.2.2</span> <span class="toctext">Key Points</span></a></li>
+<li class="toclevel-3"><a href="#To_Dos"><span class="tocnumber">2.2.3</span> <span class="toctext">To Dos</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Tuesday_May_22.2C_2018"><span class="tocnumber">3</span> <span class="toctext">Tuesday May 22, 2018</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Cinder_High_Availability_.28HA.29_Discussion"><span class="tocnumber">3.1</span> <span class="toctext">Cinder High Availability (HA) Discussion</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Summary_3"><span class="tocnumber">3.1.1</span> <span class="toctext">Summary</span></a></li>
+<li class="toclevel-3"><a href="#Key_Points_3"><span class="tocnumber">3.1.2</span> <span class="toctext">Key Points</span></a></li>
+<li class="toclevel-3"><a href="#To_Dos_2"><span class="tocnumber">3.1.3</span> <span class="toctext">To Dos</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Multi-attach_Introduction_and_Future_Direction"><span class="tocnumber">3.2</span> <span class="toctext">Multi-attach Introduction and Future Direction</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Summary_4"><span class="tocnumber">3.2.1</span> <span class="toctext">Summary</span></a></li>
+<li class="toclevel-3"><a href="#Key_Points_4"><span class="tocnumber">3.2.2</span> <span class="toctext">Key Points</span></a></li>
+<li class="toclevel-3"><a href="#To_Dos_3"><span class="tocnumber">3.2.3</span> <span class="toctext">To Dos</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Wednesday_May_23.2C_2018"><span class="tocnumber">4</span> <span class="toctext">Wednesday May 23, 2018</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Cinder.27s_Documentation_Discussion"><span class="tocnumber">4.1</span> <span class="toctext">Cinder's Documentation Discussion</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Summary_5"><span class="tocnumber">4.1.1</span> <span class="toctext">Summary</span></a></li>
+<li class="toclevel-3"><a href="#Key_Points_5"><span class="tocnumber">4.1.2</span> <span class="toctext">Key Points</span></a></li>
+<li class="toclevel-3"><a href="#To_Dos_4"><span class="tocnumber">4.1.3</span> <span class="toctext">To Dos</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<h2><span id="Introduction" class="mw-headline">Introduction</span></h2>
+<p>This page summarizes the discussions had during the Cinder related Forum sessions at OpenStack Summit in Vancouver, May 21-24, 2018.
+</p><p>The full list of Etherpads for Forum sessions may be seen  <a title="Not in this archive: opens the Wayback Machine" href="https://web.archive.org/web/2026/https://wiki.openstack.org/wiki/Forum/Vancouver2018" class="wa-wb">here.</a>
+<br>
+<br>
+<br>
+</p>
+<h2><span id="Monday_May_21.2C_2018" class="mw-headline">Monday May 21, 2018</span></h2>
+<h3><span id="Standalone_Cinder_Introduction" class="mw-headline">Standalone Cinder Introduction</span></h3>
+<p><b>Etherpad:</b>  <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/YVR18-Standalone-Cinder-Intro" class="wa-ext">https://etherpad.openstack.org/p/YVR18-Standalone-Cinder-Intro</a>
+<br>
+</p>
+<h4><span id="Summary" class="mw-headline">Summary</span></h4>
+<p>There was a lot of interest in this topic and the session was well attended.  John Griffith did a great job of providing an overview of what Standalone Cinder is, how it is being used and how it might be used in the future.
+</p>
+<h4><span id="Key_Points" class="mw-headline">Key Points</span></h4>
+<ul><li>  What is Standalone Cinder for?
+<ul><li> It is a way for users to take the robust technology that is in Cinder and use it to support other storage solutions.</li></ul></li>
+<li> How is it different from the CSI plugin for Cinder?
+<ul><li> Unlike the plugin it doesn't require the whole OpenStack infrastructure to be installed.</li>
+<li> Can be used with no-auth to function without Keystone.</li></ul></li>
+<li> All management functionality between Cinder and Standalone Cinder is the same.</li>
+<li> Cinder is modular.  Whatever additional pieces that a person may need can be plugged in.</li>
+<li> Standalone Cinder currently has a lot more functionality than CSI.</li>
+<li> Challenges going forward are with how to handle attachment/detachment in standalone environments.</li></ul>
+<p><br>
+<b>YouTube Link:</b>  <a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=jh9HSp0FURs" class="wa-ext">https://www.youtube.com/watch?v=jh9HSp0FURs</a>
+<br>
+<br>
+</p>
+<h3><span id="Planning_to_use_Placement_in_Cinder" class="mw-headline">Planning to use Placement in Cinder</span></h3>
+<p><b>Etherpad:</b>  <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/YVR-cinder-placement" class="wa-ext">https://etherpad.openstack.org/p/YVR-cinder-placement</a>
+<br>
+</p>
+<h4><span id="Summary_2" class="mw-headline">Summary</span></h4>
+<p>A placement service has been under development for quite some time now.  The goal is to be able to provide better control over where compute, networking and storage resources are placed in the user's environment.  This is a concept that has not yet been adopted by Cinder.  The goal of the discussion was to make the Cinder team aware of what is available and to start discussion on how we could/could not use the placement service.
+</p>
+<h4><span id="Key_Points_2" class="mw-headline">Key Points</span></h4>
+<ul><li> Cinder team shared that our current scheduler design keeps status or resource in-memory:
+<ul><li> As a result we can only achieve an HA environment by doing active/passive scheduler configuration.</li>
+<li> Design is racey and has issues in HA environments.</li></ul></li>
+<li> Concerns were raised about if the placement service could be deployed as an HA Active/Active service.
+<ul><li> CERN is currently running with 20 instances today and seeing no issues.</li>
+<li> All state is kept in the database for the placement service.</li>
+<li> Locking is handled through SQL and should be robust.</li>
+<li> Potentially resolves the other HA Active/Active issues we have been looking at in Cinder.</li></ul></li>
+<li> The negative:
+<ul><li> Makes Cinder dependent on another service.</li>
+<li> This, obviously, impacts Standalone Cinder</li></ul></li></ul>
+<h4><span id="To_Dos" class="mw-headline">To Dos</span></h4>
+<ul><li> Take the discussion back to the team and highlight the positives/negatvies.</li>
+<li> Decide if we want to go forward using the placement service.</li>
+<li> Determine how we will handle the impact on Standalone Cinder if we do choose to use it.</li></ul>
+<p><br>
+<b>YouTube Link:</b> N/A (wasn't able to get a recording of this session)
+<br>
+<br>
+</p>
+<h2><span id="Tuesday_May_22.2C_2018" class="mw-headline">Tuesday May 22, 2018</span></h2>
+<h3><span id="Cinder_High_Availability_.28HA.29_Discussion" class="mw-headline">Cinder High Availability (HA) Discussion</span></h3>
+<p><b>Etherpad:</b>  <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/YVR18-cinder-ha-forum" class="wa-ext">https://etherpad.openstack.org/p/YVR18-cinder-ha-forum</a>
+<br>
+</p>
+<h4><span id="Summary_3" class="mw-headline">Summary</span></h4>
+<p>There was notable interest in this Forum session as well.  People want Active/Active HA Cinder support.  The feel it is important to get it working if it can be done without making things more complex.  People have been designing their own workaround to try to make this work so it seems like we should invest some time into getting something officially supported in place.
+</p>
+<h4><span id="Key_Points_3" class="mw-headline">Key Points</span></h4>
+<ul><li> Why do people want this?
+<ul><li> They want HA access to their volume processes but do not want to have to deal with using tools like Pacemaker.</li></ul></li>
+<li> Interesting secondary item to come out of this:
+<ul><li> People are using multiple Cinder volume processes against one backend to load balance and avoid individual processes from getting overwhelmed.</li>
+<li> Sounds like this works but something we may want to look into further in the future.</li></ul></li>
+<li> No backends are currently supporting this.</li>
+<li> Need documentation
+<ul><li> Would be nice to have some best practices coming from those trying this out.</li></ul></li>
+<li> There were questions about the backup service
+<ul><li> Doesn't seem like this really needs to be HA.</li>
+<li> Main concern was with consistency of state after a failure which appears to be accounted for.</li></ul></li></ul>
+<h4><span id="To_Dos_2" class="mw-headline">To Dos</span></h4>
+<ul><li> Improve documentation
+<ul><li> At least create some stub documentation.</li>
+<li> Use planet.openstack.org to aggregate existing blogs.</li></ul></li>
+<li> Start participating in the Self Healing SIG as they are covering a number of these topics.</li></ul>
+<p><br>
+<b>YouTube Link:</b>  <a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=feXaheKV8i4" class="wa-ext">https://www.youtube.com/watch?v=feXaheKV8i4</a>
+<br>
+<br>
+</p>
+<h3><span id="Multi-attach_Introduction_and_Future_Direction" class="mw-headline">Multi-attach Introduction and Future Direction</span></h3>
+<p><b>Etherpad:</b>  <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/YVR18-cinder-mutiattach-forum" class="wa-ext">https://etherpad.openstack.org/p/YVR18-cinder-mutiattach-forum</a>
+<br>
+</p>
+<h4><span id="Summary_4" class="mw-headline">Summary</span></h4>
+<p>Operators were very interested in this discussion.  The main reasons for interest were to do shared volumes (read-only) that could be used by Kubernetes and to have Raw block access for HA DBs.  It was clear that the time and effort put into multi-attach thus far was not wasted effort.  Everyone seemed pleased with the direction we had taken and the progress made.
+</p>
+<h4><span id="Key_Points_4" class="mw-headline">Key Points</span></h4>
+<ul><li> Team shared what existed for support including how to use multi-attach support.</li>
+<li> What's next?
+<ul><li> PowerVM support in Stein hopefully.</li>
+<li> Add read-only and read/write attachment modes</li>
+<li> Add support for creating multiple servers attach to the same volume in a single request.</li>
+<li> Operators would like to see support for more drivers.</li></ul></li>
+<li> There is interest in getting support in the RBD driver as well.</li></ul>
+<h4><span id="To_Dos_3" class="mw-headline">To Dos</span></h4>
+<ul><li> Get the read-only or read/write changes in place.</li>
+<li> Determine if we will be able to get RBD support in the future.</li>
+<li> Get tempest tests in place that better exercise this functionality:
+<ul><li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/548356/" class="wa-ext">https://review.openstack.org/#/c/548356/</a></li>
+<li> <a rel="noopener noreferrer" href="https://review.openstack.org/#/c/487884/" class="wa-ext">https://review.openstack.org/#/c/487884/</a></li></ul></li></ul>
+<p><br>
+<b>YouTube Link:</b>  <a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=XP_aQsUbgrI&amp;t=4s" class="wa-ext">https://www.youtube.com/watch?v=XP_aQsUbgrI&amp;t=4s</a>
+<br>
+<br>
+</p>
+<h2><span id="Wednesday_May_23.2C_2018" class="mw-headline">Wednesday May 23, 2018</span></h2>
+<h3><span id="Cinder.27s_Documentation_Discussion" class="mw-headline">Cinder's Documentation Discussion</span></h3>
+<p><b>Etherpad:</b>  <a rel="noopener noreferrer" href="https://etherpad.openstack.org/p/YVR18-cinder-documentation-forum" class="wa-ext">https://etherpad.openstack.org/p/YVR18-cinder-documentation-forum</a>
+<br>
+</p>
+<h4><span id="Summary_5" class="mw-headline">Summary</span></h4>
+<p>This session was more lightly attended but was still very productive as a small focused work session.  We had a documentation specialist from RedHat in attendance who I think will be a good contact for future work.
+</p>
+<h4><span id="Key_Points_5" class="mw-headline">Key Points</span></h4>
+<ul><li> We need to start taking documentation for Standalone Cinder into account.
+<ul><li> Perhaps a decision tree as to whether you want a full install or standalone?\</li></ul></li>
+<li> Don't have much documentation for Standalone Cinder, brick-cinderclient, etc.</li>
+<li> Better documentation on the different way to install with direction to the associated documentation would be helpful.</li>
+<li> We don't have good documentation on how to work with the config file.  Something we should look into further.</li>
+<li> How many vendors have good pointers to their documentation?</li>
+<li> We need a way to organize this work.</li>
+<li> Do we have parity between the documentation and what drivers are actually still in tree?</li>
+<li> There might be benefit to creating a basic troubleshooting guide.
+<ul><li> We have a good bit of this information from past Summit presentations.  We could collect it into one place.</li></ul></li></ul>
+<h4><span id="To_Dos_4" class="mw-headline">To Dos</span></h4>
+<ul><li> Create a blueprint to start collecting up the To Dos.</li>
+<li> Ensure the current documentation matches actually existing drivers.</li>
+<li> Propose a more user friendly landing page for new contributors.</li>
+<li> Start developing content for missing components.</li></ul>
+<p><br>
+<br>
+<b>YouTube Link:</b>  <a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=jH9CDS42N5w" class="wa-ext">https://www.youtube.com/watch?v=jH9CDS42N5w</a>
+<br>
+<br>
+</p>
+
+
+
+
+
+</article>
+
+</main>
+<footer class="wa-foot">Archived copies of wiki.openstack.org pages, recovered from the Internet Archive Wayback Machine. Wiki content was published under the <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">Creative Commons Attribution 3.0</a> licence. Raw captures, Markdown copies and the build scripts are in the <a href="https://github.com/sdodsley/openstack-wiki-cinder-mirror" rel="noopener noreferrer">GitHub repository</a>. Built 2026-12-23.</footer>
+</body>
+</html>
